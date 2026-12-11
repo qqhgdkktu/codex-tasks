@@ -32,7 +32,7 @@ e^{-(n-800)^2/3042}\mathbf1_{0\le n<1888,\ n\equiv i\pmod3}.
 Normalize the two vectors separately. Write $`F(C)=S(B)-S(RB)`$ on this purification after $`C`$ in bits. Entropies are finite by the bounded input energy and finite output mean energy. Let $`U=10^{-195}`$, $`b=10^{-188}`$ and $`t_0=0.7222,\ t_1=0.7219`$. Use the following hypotheses:
 
 ```math
-2.12b\le F(G_{t_0})\le2.13b,\qquad F(G_{t_1})\ge-4.58b. \tag{H}
+2.12b\le F(G_{t_0})\le2.13b,\qquad F(G_{t_1})\ge-4.58b.\qquad (H)
 ```
 
 The upper bound at $`t_0`$ is included to simplify the constants. The sign of $`F(G_{t_1})`$ alone would be insufficient. [Section 5](#5-what-is-assumed-about-the-two-computations) explains precisely how the archived intervals imply (H).
@@ -95,7 +95,7 @@ For completeness, substitute $`x=(v+v^{-1})/2`$ in the function on $`[-1,1]`$. T
 For a polynomial $`R\ge0`$ on $`[0,d]`$ of degree at most $`2k`$,
 
 ```math
-R(0)\le \frac{(k+1)^2}{d}\int_0^d R(x)\,dx. \tag{1}
+R(0)\le \frac{(k+1)^2}{d}\int_0^d R(x)\,dx.\qquad (1)
 ```
 
 Here is a proof of the Gauss–Radau endpoint weight. Rescale to $`d=1`$. For the usual Legendre polynomials $`P_i`$, the kernel $`K(x)=\sum_{i=0}^k(2i+1)(-1)^iP_i(2x-1)`$ reproduces evaluation at zero under integration for degree at most $`k`$, by orthogonality. Therefore $`K`$ is orthogonal to lower degrees with weight $`x`$ and has $`k`$ distinct interior roots. Otherwise the product of factors at its interior sign changes has lower degree and multiplying by it gives a fixed nonzero sign almost everywhere, a contradiction. Interpolation at zero and the roots gives exact integration through degree $`2k`$ by division by $`xK`$. Every weight is the integral of a squared Lagrange basis polynomial, hence positive. At zero that polynomial before squaring is $`K/K(0)`$ and the weight is $`1/K(0)=1/(k+1)^2`$. This proves (1).

@@ -30,8 +30,7 @@ The infimum allows *arbitrary joint processing of the block*. There is no produc
 
 ```math
 \frac{\eta(q)^N}{4(\lfloor N/2\rfloor+1)^2}
-\ \le\ \tfrac12-d_N(q)\ \le\ \eta(q)^N.
-\tag{5}
+\ \le\ \tfrac12-d_N(q)\ \le\ \eta(q)^N.\qquad (5)
 ```
 
 In particular the exact exponential decay rate of the gap for fixed $`q`$ is $`-\log\eta(q)`$.
@@ -69,7 +68,7 @@ r=r(q)=\tfrac34\left(\sqrt{1-q}-\sqrt{q/3}\right)^2,
 Apply $`V^{\otimes n}`$, discard the environments and swap the **whole output blocks** with probability $`1/2`$. Both marginals then equal $`(D_q^{\otimes n}+D_r^{\otimes n})/2`$. Half the diamond norm between Pauli channels equals the total variation distance of their Pauli laws. The triangle inequality gives the upper bound, and a maximally entangled test gives equality because distinct Pauli strings give orthogonal Bell vectors. Conditional on the number of errors, the string is uniform among strings of that weight. Thus, writing $`B_{n,u}=\mathrm{Bin}(n,u)`$ and $`\mathrm{TV}(P,Q)=\tfrac12\sum_k|P(k)-Q(k)|`$,
 
 ```math
-d_n(q)\le\tfrac12\mathrm{TV}(B_{n,q},B_{n,r})\le\tfrac12.\tag{1}
+d_n(q)\le\tfrac12\mathrm{TV}(B_{n,q},B_{n,r})\le\tfrac12.\qquad (1)
 ```
 
 ## A finite-block lower bound from two Bell tests
@@ -81,7 +80,7 @@ For any orthogonal projections $`S,T`$, $`\|S+T\|\le 1+\|ST\|`$ in operator norm
 For $`t>0`$, insert $`e^{-t\sum_iP_i}e^{t\sum_iP_i}`$ and $`e^{t\sum_iQ_i}e^{-t\sum_iQ_i}`$ in this order between the projections. The outside factors on the test subspaces have norm at most $`e^{-tnp}`$ each. The middle product is a tensor power, so
 
 ```math
-\|T_AT_B\|\le\exp\{n[h(t)-2pt]\},\qquad h(t)=\log\|e^{tP}e^{tQ}\|.\tag{2}
+\|T_AT_B\|\le\exp\{n[h(t)-2pt]\},\qquad h(t)=\log\|e^{tP}e^{tQ}\|.\qquad (2)
 ```
 
 There is no commutativity assumption between $`P`$ and $`Q`$. The bases $`|\phi\rangle_{RA}|j\rangle_B`$ and $`|\phi\rangle_{RB}|k\rangle_A`$ have cross inner products $`\delta_{jk}/2`$. Their span splits into two mutually orthogonal planes. On each plane the projectors have rank one with overlap amplitude $`1/2`$. On the remaining subspace both vanish. In one plane the product $`e^{tP}e^{tQ}`$ has determinant $`e^{2t}`$ and the sum of squared singular values is
@@ -93,13 +92,13 @@ There is no commutativity assumption between $`P`$ and $`Q`$. The bases $`|\phi\
 Writing its singular values as $`e^{t\pm u}`$ with $`u\ge 0`$ gives $`\sinh u=\sinh(t)/2`$. Consequently
 
 ```math
-h(t)=t+\mathrm{arsinh}(\sinh(t)/2)=\tfrac32t+\tfrac1{16}t^3+O(t^5).\tag{3}
+h(t)=t+\mathrm{arsinh}(\sinh(t)/2)=\tfrac32t+\tfrac1{16}t^3+O(t^5).\qquad (3)
 ```
 
 On the true product channel the Bell count has law $`B_{n,1-q}`$. The difference of test probabilities is bounded above by the trace distance of the normalized Choi states, hence by half the diamond distance of the channels. Taking the infimum gives
 
 ```math
-d_n(q)\ge\Pr\{B_{n,1-q}\ge np\}-\tfrac12-\tfrac12\exp\{n[h(t)-2pt]\}.\tag{4}
+d_n(q)\ge\Pr\{B_{n,1-q}\ge np\}-\tfrac12-\tfrac12\exp\{n[h(t)-2pt]\}.\qquad (4)
 ```
 
 Here and below a probability involving $`B_{n,u}`$ refers to a random variable with that law. For $`q<a`$ fixed, choose $`b<p<1-q`$ and then a small fixed $`t>0`$. By (3) the exponential vanishes, and the law of large numbers gives the first result together with (1).
@@ -139,8 +138,7 @@ In other words, the effects $`I-(I+X^2)^{-1}`$ and $`I-(I+Y^2)^{-1}`$ sum to at 
 
 ```math
 g_n\le\sum_i \frac{p_{n,i}}{1+e^{2ti-nh(t)}}
-\le \left[e^{h(t)}\big(q+(1-q)e^{-2t}\big)\right]^n.
-\tag{6}
+\le \left[e^{h(t)}\big(q+(1-q)e^{-2t}\big)\right]^n.\qquad (6)
 ```
 
 To evaluate the bracket, work on one principal plane in the basis in which $`P=\mathrm{diag}(1,0)`$. We may take $`Q=HPH`$ for
@@ -169,8 +167,7 @@ Average the state of this sum with its image under the exchange of the two outpu
 Mix these joint states using weights $`p_{n,i}`$. The resulting common marginal has probability at least $`p_{n,i}(1+C_{n,ii})/2`$ for every count $`i`$, with identical conditional distribution to the target on its support. Since one minus total variation is the sum of the pointwise minima, the Pauli distance formula in (1) gives
 
 ```math
-g_n\ge \tfrac12\sum_i p_{n,i}C_{n,ii}.
-\tag{7}
+g_n\ge \tfrac12\sum_i p_{n,i}C_{n,ii}.\qquad (7)
 ```
 
 On the tensor power of a single principal plane set $`W=w^{\otimes n}`$ and $`U=H^{\otimes n}`$. The restriction of $`F_{n,j}`$ to this space is $`UE_{n,j}U`$ and $`\|E_{n,i}W\|^2=p_{n,i}`$. Expanding both vectors in the count decomposition gives
@@ -183,8 +180,7 @@ On the tensor power of a single principal plane set $`W=w^{\otimes n}`$ and $`U=
 Indeed the operator norm of $`E_{n,i}UE_{n,j}`$ on this subspace is bounded by the full-space norm $`C_{n,ij}`$. By Cauchy–Schwarz,
 
 ```math
-\sum_{i,j}p_{n,i}p_{n,j}C_{n,ij}^2\ge\frac{\eta^{2n}}{(n+1)^2}.
-\tag{8}
+\sum_{i,j}p_{n,i}p_{n,j}C_{n,ij}^2\ge\frac{\eta^{2n}}{(n+1)^2}.\qquad (8)
 ```
 
 Now double the block. The range of $`E_{2n,i+j}`$ contains that of $`E_{n,i}\otimes E_{n,j}`$, and that of $`F_{2n,i+j}`$ contains the range of $`F_{n,j}\otimes F_{n,i}`$. Consequently $`C_{2n,i+j,i+j}\ge C_{n,ij}C_{n,ji}=C_{n,ij}^2`$, using exchange symmetry. Convolving the binomial laws in (7) and applying (8) gives $`g_{2n}\ge\eta^{2n}/(2(n+1)^2)`$.
