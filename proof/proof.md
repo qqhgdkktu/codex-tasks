@@ -97,7 +97,7 @@ In a join, augmented simplicial chains are the tensor product of the augmented c
 It suffices to show
 
 $$
-k+1\le 2^{r-1}(a+1). \tag{1}
+k+1\le 2^{r-1}(a+1). \qquad (1)
 $$
 
 Every maximal independent set dominates its graph. This gives two local rules for meeting a list of such sets in $U$.
@@ -117,7 +117,7 @@ $$
 Put $\sigma=r-3-b$. We have $t+e\le j+\sigma$. Since vertices of $J$ have degree at least two,
 
 $$
-0\le B=\sum_{v\in J}(\deg_G(v)-2)=2e+t-2j\le2\sigma-t. \tag{2}
+0\le B=\sum_{v\in J}(\deg_G(v)-2)=2e+t-2j\le2\sigma-t. \qquad (2)
 $$
 
 In particular $r\ge3+b$. Mark those vertices of $J$ of degree at least three in $G$ or adjacent to $R$. Their number $z$ is at most $B+t\le2\sigma$. The unmarked vertices belong to $U$ and have degree two in $G$. Their induced subgraph consists of cycles and paths, including isolated vertices as paths. Each path sends exactly two edges to marked vertices. At least $t$ incidences of marked vertices go to supports. Hence the number $p_0$ of paths satisfies
@@ -135,7 +135,7 @@ $$
 The number of list positions used is at most the number of unmarked vertices, so the cap $a\le n$ is harmless. Substituting $\ell=r+d$ and $d\le b$ gives
 
 $$
-k+1\le j+2r+d-2\le4a+10r-26-7b-2t. \tag{3}
+k+1\le j+2r+d-2\le4a+10r-26-7b-2t. \qquad (3)
 $$
 
 **Closing the cases.**

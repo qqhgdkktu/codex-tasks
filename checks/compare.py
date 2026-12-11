@@ -12,6 +12,9 @@ online = (base / "proof/ru/README.md").read_text(encoding="utf-8")
 title, byline, body = online.split("\n\n", 2)
 assert "Mikita Aharodni" in byline and "(RESULT.md)" in byline
 normalized = body.replace(r"_{\ast}", "_*").replace(r"\vert_{C", "|_{C")
+normalized = normalized.replace(r"\mathrm{tr}", r"\operatorname{tr}")
+for number in ("1", "2", "3"):
+    normalized = normalized.replace(r"\qquad (" + number + ")", r"\tag{" + number + "}")
 assert title + "\n\n" + normalized == paper, "Russian editions diverged"
 blocks = re.findall(r"```text\n(.*?)```", paper, re.S)
 assert len(blocks) == 2
