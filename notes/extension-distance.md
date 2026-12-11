@@ -12,28 +12,29 @@ The infimum allows *arbitrary joint processing of the block*. There is no produc
 
 ## Results
 
-1. For $`a\le q\le 1`$, $`d_n(q)=0`$. For fixed $`0\le q<a`$, $`d_n(q)\to 1/2`$.
-2. For fixed $`c\ge 0`$ and $`q_n=a-c/\sqrt n`$ in the physical range,
+**1.** For $`a\le q\le 1`$, $`d_n(q)=0`$. For fixed $`0\le q<a`$, $`d_n(q)\to 1/2`$.
 
-   ```math
-   \lim_{n\to\infty}d_n(q_n)=\Phi(c/\sigma)-\tfrac12.
-   ```
+**2.** For fixed $`c\ge 0`$ and $`q_n=a-c/\sqrt n`$ in the physical range,
 
-3. For $`q_n=a-\delta_n`$ with $`\delta_n>0`$, $`\delta_n\to 0`$ and $`n\delta_n^2\to\infty`$,
+```math
+\lim_{n\to\infty}d_n(q_n)=\Phi(c/\sigma)-\tfrac12.
+```
 
-   ```math
-   \lim_{n\to\infty}\frac{-\log(1/2-d_n(q_n))}{n\delta_n^2}=\frac83.
-   ```
+**3.** For $`q_n=a-\delta_n`$ with $`\delta_n>0`$, $`\delta_n\to 0`$ and $`n\delta_n^2\to\infty`$,
 
-4. For $`0\le q<a`$ put $`\eta(q)=(1-2q)/2+\sqrt{3q(1-q)}`$. For every $`N\ge1`$,
+```math
+\lim_{n\to\infty}\frac{-\log(1/2-d_n(q_n))}{n\delta_n^2}=\frac83.
+```
 
-   ```math
-   \frac{\eta(q)^N}{4(\lfloor N/2\rfloor+1)^2}
-   \ \le\ \tfrac12-d_N(q)\ \le\ \eta(q)^N.
-   \tag{5}
-   ```
+**4.** For $`0\le q<a`$ put $`\eta(q)=(1-2q)/2+\sqrt{3q(1-q)}`$. For every $`N\ge1`$,
 
-   In particular the exact exponential decay rate of the gap for fixed $`q`$ is $`-\log\eta(q)`$.
+```math
+\frac{\eta(q)^N}{4(\lfloor N/2\rfloor+1)^2}
+\ \le\ \tfrac12-d_N(q)\ \le\ \eta(q)^N.
+\tag{5}
+```
+
+In particular the exact exponential decay rate of the gap for fixed $`q`$ is $`-\log\eta(q)`$.
 
 These statements concern approximation by self-compatible channels. Even a distance approaching $`1/2`$ does not produce an encoding or imply positive quantum capacity. The asymptotic arguments below are analytic. [Cloner.lean](../formal/Cloner.lean) addresses the Gram extension, Bell inequalities and one-site algebra. It does not formalize the norm bounds on arbitrary tensor powers or the limits. No priority claim is made for the estimates.
 
