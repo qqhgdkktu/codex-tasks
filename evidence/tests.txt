@@ -1,0 +1,27 @@
+test_incomplete_sector (test_bounds.IntervalTests.test_incomplete_sector) ... ok
+test_inflated_trace_deficit (test_bounds.IntervalTests.test_inflated_trace_deficit) ... ok
+test_positive_but_insufficient (test_bounds.IntervalTests.test_positive_but_insufficient) ... ok
+test_published_intervals (test_bounds.IntervalTests.test_published_intervals) ... ok
+test_exact_matrix_units (test_coefficients.SpinCoefficientTests.test_exact_matrix_units) ... ok
+test_asymmetric_marginals (test_distance.DistanceTests.test_asymmetric_marginals) ... ok
+test_binomial_probabilities (test_distance.DistanceTests.test_binomial_probabilities) ... ok
+test_fixed_noise_exponent_bounds (test_distance.DistanceTests.test_fixed_noise_exponent_bounds) ... ok
+test_gaussian_window_consistency (test_distance.DistanceTests.test_gaussian_window_consistency) ... ok
+test_two_projectors_and_singular_values (test_distance.DistanceTests.test_two_projectors_and_singular_values) ... ok
+test_bad_control (test_ledger.Ledger.test_bad_control) ... ok
+test_bad_prior (test_ledger.Ledger.test_bad_prior) ... ok
+test_exact_budget (test_ledger.Ledger.test_exact_budget) ... ok
+test_insufficient_margin (test_ledger.Ledger.test_insufficient_margin) ... ok
+test_no_control (test_ledger.Ledger.test_no_control) ... ok
+test_quarter_is_not_hashing (test_ledger.Ledger.test_quarter_is_not_hashing) ... ok
+test_simulation_and_radau_are_both_needed (test_ledger.Ledger.test_simulation_and_radau_are_both_needed) ... ok
+test_spin_mixture (test_ledger.Ledger.test_spin_mixture) ... ok
+test_binomial_shifts (test_spectrum.DirectChecks.test_binomial_shifts) ... ok
+test_elements (test_spectrum.DirectChecks.test_elements) ... ok
+test_ritz_lower_list (test_spectrum.DirectChecks.test_ritz_lower_list) ... ok
+test_reference_and_every_spin (test_spin.SpinTests.test_reference_and_every_spin) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.413s
+
+OK

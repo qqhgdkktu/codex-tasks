@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Qubit depolarizing channel threshold: interval calculations and Lean proofs"
+message: "Please cite the research note and identify the Git commit used for numerical verification."
+type: software
+authors:
+  - family-names: Aharodni
+    given-names: Mikita
+date-released: "2026-12-12"
+repository-code: "https://github.com/qqhgdkktu/depolarizing-threshold"
+keywords:
+  - qubit depolarizing channel
+  - quantum capacity
+  - quantum error correction
+  - coherent information
+  - interval arithmetic
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Aharodni
+      given-names: Mikita
+  title: "Positivity of the Quantum Capacity of the Qubit Depolarizing Channel"
+  year: 2026
+  month: 12
+  notes: "Research note for technical review, 12 December 2026."
+  url: "https://github.com/qqhgdkktu/depolarizing-threshold/blob/main/reports/depolarizing-threshold-en.pdf"

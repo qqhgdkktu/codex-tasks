@@ -1,0 +1,32 @@
+{"flint": "0.9.0", "precision": 880, "threads": 1, "q": "417/2000", "t": "361/500", "mu": 960, "c_yu": "97/100", "prior": "1/2", "input": 2100, "output": 1950, "cutoff": "1e-243", "poly": true, "kernel_sha256": "4772af18b3d05aa6a732e1234cb31838de61c97c5ff00286c01179c3b6a1ff90"}
+offset 0/0
+offset 0/400
+offset 0/600
+offset 0/1000
+offset 0/1200
+offset 0/1600
+offset 0/1800
+offset 1/0
+offset 1/200
+offset 1/600
+offset 1/800
+offset 1/1200
+offset 1/1400
+offset 1/1800
+Channel formed.
+dimension=650, factor rank=351, residual<=[7.14959e-243 +/- 1.59e-249]
+dimension=351, retained=346, gram<=[9.48859e-246 +/- 3.89e-252], residual<=[2.94913e-264 +/- 3.38e-270]
+dimension=1300, factor rank=357, residual<=[1.19902e-242 +/- 4.15e-248]
+dimension=357, retained=352, gram<=[9.96061e-264 +/- 2.22e-270], residual<=[3.84581e-264 +/- 4.07e-270]
+dimension=650, factor rank=351, residual<=[2.98082e-243 +/- 3.52e-249]
+dimension=351, retained=346, gram<=[2.19353e-250 +/- 2.47e-256], residual<=[4.51448e-264 +/- 3.65e-270]
+dimension=1300, factor rank=356, residual<=[1.97239e-242 +/- 1.78e-248]
+dimension=356, retained=351, gram<=[2.74823e-246 +/- 4.93e-252], residual<=[4.68817e-264 +/- 2.62e-270]
+dimension=650, factor rank=351, residual<=[1.16570e-243 +/- 3.77e-249]
+dimension=351, retained=346, gram<=[1.00830e-263 +/- 2.97e-269], residual<=[1.93862e-264 +/- 2.43e-270]
+dimension=1300, factor rank=357, residual<=[1.58063e-242 +/- 4.64e-248]
+dimension=357, retained=351, gram<=[5.07594e-246 +/- 2.32e-252], residual<=[1.77391e-264 +/- 3.12e-270]
+trace deficit <= [5.8149752e-240 +/- 4.73e-248]
+trace deficit <= [1.9039547e-239 +/- 1.10e-247]
+{"Ic": "[7.15227937e-227 +/- 5.82e-236]", "positive": true, "negative": false, "directional_lower": "[7.152279364653960586912e-227 +/- 3.89e-249]", "directional_upper": "[7.152279366658604301061e-227 +/- 3.91e-250]"}
+Seconds: 1753.7
