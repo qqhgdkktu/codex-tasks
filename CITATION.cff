@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the research note below and identify the commit used for computational checks."
+title: "Height Bounds and Rank Obstructions for Rational Diophantine Septuples"
+authors:
+  - given-names: "Mikita"
+    family-names: "Aharodni"
+date-released: "2026-12-12"
+repository-code: "https://github.com/qqhgdkktu/diophantine-septuple"
+url: "https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/diophantine-septuple-en.pdf"
+abstract: >-
+  We exclude a rational Diophantine septuple with six entries of height at
+  most 5000 and a seventh of height at most 10^12. Further results concern
+  a specified pair, quadruples with equal outer gaps, and the Konavle family.
+  The general existence question remains open.
+keywords:
+  - rational Diophantine septuple
+  - rational Diophantine 7-tuple
+  - number theory
+  - elliptic curves
+  - Lean 4
+  - FrontierMath

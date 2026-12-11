@@ -1,33 +1,58 @@
-# Russian preprint and figure
+# Height Bounds and Rank Obstructions for Rational Diophantine Septuples
 
-*О высоте и структуре рациональных диофантовых семёрок* (12 December 2026).
-[Read the PDF](diophantine-septuple.pdf) or
-[download the editable manuscript](diophantine-septuple.docx?raw=1).
-The text has 14 pages in the supplied PDF. The Word file contains native
-equations, tables and reference notes. For a version-specific citation,
-give the title, date and full commit hash from `git rev-parse HEAD`.
-No external peer review is claimed.
+**Mikita Aharodni**
 
-[Figure in Russian](gibbs-ru.svg) · [Figure in English](gibbs-en.svg).
-The solid lines are the 20 square pairs in [Gibbs's example](https://dujella.github.io/ratio.html).
-A dashed line marks the failed pair. The example explains the condition
-in §1.1 and does not settle the existence question.
+*12 December 2026 • Research note for technical review*
 
-To regenerate the manuscript and the two standalone vector figures from
-the repository root, use the following commands. Only the Word build needs
-additional Python packages. The figures read [the example data](../examples/gibbs.json)
-and check the exact arithmetic before drawing the edges.
+[English PDF](diophantine-septuple-en.pdf) · [LaTeX source](diophantine-septuple-en.tex)
+
+[Русский PDF](diophantine-septuple.pdf) · [Редактируемый Word](diophantine-septuple.docx?raw=1) · [Исходный текст и вёрстка Word](build.py)
+
+The English paper gives the arguments in theorem order. The Russian
+manuscript, *О высоте и структуре рациональных диофантовых семёрок*,
+places technical details in three appendices. The two texts give the
+same four partial results. The numbering of individual equations and
+sections differs. The general existence question remains open.
+
+The [figure in English](gibbs-en.svg) and [рисунок на русском](gibbs-ru.svg)
+show the 20 square pairs in [Gibbs's example](https://dujella.github.io/ratio.html).
+The dashed line marks the failed pair. This illustration concerns one
+example and gives no general obstruction.
+
+## Rebuilding the papers and figures
+
+Run the following commands at the repository root. The English PDF uses
+Tectonic 0.17.0, the 11-point article class and Latin Modern fonts.
+The Russian Word file uses native equations, tables, reference notes and
+Times New Roman. Its PDF was exported by LibreOffice Writer 26.8.0.0.alpha0.
 
 ```sh
-python3 -m pip install python-docx==1.2.0 lxml==6.1.1
 mkdir -p build
+tectonic --outdir build report/diophantine-septuple-en.tex
+python3 -m pip install python-docx==1.2.0 lxml==6.1.1
 python3 report/build.py build/diophantine-septuple.docx
 soffice --headless --convert-to pdf --outdir build build/diophantine-septuple.docx
 python3 report/figure.py
 ```
 
-The supplied PDF was exported by LibreOffice Writer 26.8.0.0.alpha0 with
-Times New Roman available. Pagination, PDF metadata and archive timestamps
-can vary with the platform and renderer. The [audit](../AUDIT.md) describes
-the checks on the supplied documents. To verify the distributed files
-from the repository root, run `shasum -a 256 -c report/SHA256SUMS`.
+The Python packages above are needed only to generate the Word file.
+The figures use [the example data](../examples/gibbs.json) and verify
+the arithmetic before drawing the edges. Pagination, PDF metadata and
+archive timestamps may vary with the platform and renderer. To check
+the distributed files, run `shasum -a 256 -c report/SHA256SUMS`.
+
+See the [independent audit](../AUDIT.md) and [formal scope](../formal/).
+The work includes AI-assisted derivation, implementation and verification.
+It has not undergone external peer review. For a version-specific citation,
+use [the citation metadata](../CITATION.cff) and the full commit hash
+from `git rev-parse HEAD`.
+
+## Verifying the distributed manuscripts
+
+For a separate transcription check, install `pypdf` (tested with 6.21.4)
+and run `python3 report/check_manuscripts.py` from the repository root.
+It checks the A4 page sizes, bylines, external link targets and final
+modulus. It also recomputes Gibbs's 20 roots from the numbers in the
+example, tests the failed pair, and compares the six rows of the Word
+census table with the saved enumeration. These checks assume the census
+file is correct. Its full regeneration is described in [height/](../height/).

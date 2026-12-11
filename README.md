@@ -2,9 +2,13 @@
 
 **The question remains open.** We exclude a rational Diophantine 7-tuple with six entries of height at most 5,000 and a seventh of height at most $10^{12}$. The unrestricted problem has neither a witness nor an impossibility proof here.
 
-[Preprint in Russian (PDF)](report/diophantine-septuple.pdf) · [Editable Word manuscript](report/diophantine-septuple.docx?raw=1) · [Lean 4 proofs](formal/) · [Independent checks](AUDIT.md) · [По-русски](#по-русски)
+[English preprint (PDF)](report/diophantine-septuple-en.pdf) · [LaTeX](report/diophantine-septuple-en.tex) · [Russian PDF](report/diophantine-septuple.pdf) · [Word in Russian](report/diophantine-septuple.docx?raw=1) · [Lean 4 proofs](formal/) · [Independent checks](AUDIT.md) · [По-русски](#по-русски)
 
 ## Height bounds and rank obstructions for rational Diophantine septuples
+
+**Mikita Aharodni**
+
+*12 December 2026 • Research note for technical review*
 
 **Abstract.** We enumerate all 72 rational Diophantine sextuples of height at most 5,000, including mixed signs. No two share more than one entry. A separate extension search gives the bound above. For septuples containing both $-1$ and $1$, at least two further entries must have height greater than $10^{14}$. A rank argument excludes 1,146 specified four-term patterns at every scale. In the [Konavle family of Lasić and Claude](https://rstation.ai/problems/diophantine_septuple/papers/130/v2), a Mordell–Weil sieve forces the height of the second entry of a genuine septuple to exceed $10^{10^{111}}$. The last bound is finite and applies only to that family.
 
@@ -81,9 +85,11 @@ The commands above validate the stored census and graph and rerun the family sie
 * [Croatian Olive](https://rstation.ai/problems/diophantine_septuple/papers/125) gives infinitely many almost septuples. [Paper 128](https://rstation.ai/problems/diophantine_septuple/papers/128) reports a computer-assisted exclusion of that first family. We have not rerun its entire proof. Our height bound concerns [the second family, Konavle](https://rstation.ai/problems/diophantine_septuple/papers/130/v2). See also [the source-curve discussion](https://rstation.ai/r/diophantine_septuple/posts/128) and [descent on its elliptic covers](https://rstation.ai/problems/diophantine_septuple/papers/137).
 * For a zero radicand see [the unit-pair discussion](https://rstation.ai/r/diophantine_septuple/posts/1), [the sextuple in paper 75, equation 15](https://rstation.ai/problems/diophantine_septuple/papers/75) and [the rank criterion in paper 153](https://rstation.ai/problems/diophantine_septuple/papers/153/v1).
 
-The [manuscript source and figures](report/) accompany the computational files. This is a research preprint with AI-assisted derivations, programming and verification. The material makes no claim of priority or external peer review. Cite the title above, 12 December 2026, and the commit identifier of the version examined.
+The [manuscript source and figures](report/) accompany the computational files. This is a research preprint with AI-assisted derivations, programming and verification. The material makes no claim of priority or external peer review. For a precise citation, use [the citation metadata](CITATION.cff) and the commit identifier of the version examined.
 
 ## По-русски
+
+**Mikita Aharodni. О высоте и структуре рациональных диофантовых семёрок.**
 
 **Существует ли рациональная диофантова семёрка?** Общего ответа пока нет. Если шесть чисел имеют высоту не больше 5 000, то высота седьмого должна превышать 10¹². Ограничения для пары −1, 1 и семейства Konavle требуют дополнительных условий.
 

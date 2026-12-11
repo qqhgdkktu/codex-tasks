@@ -79,14 +79,24 @@ are confined to `propext`, `Quot.sound`, and `Classical.choice`.
 An initial elaboration error in the Konavle multiplication step was fixed
 before these successful runs. The open proposition is a definition.
 
-I checked the [14-page PDF](report/diophantine-septuple.pdf) and
-[Word manuscript](report/diophantine-septuple.docx), including the
-appendices. Rebuilding the Word file from [its source](report/build.py)
-gave identical contents for each component of the document archive.
-I verified the 20 printed roots from the Word table and the census
-counts using exact arithmetic. Both formats contain the same 16 distinct
-external link targets. This comparison does not imply continued availability
-of those sites.
+The first manuscript inspection covered the original 14-page edition.
+The [revised Russian PDF](report/diophantine-septuple.pdf) now has 11
+pages. The [English paper](report/diophantine-septuple-en.pdf) gives
+additional proof details in 12 pages. The [Word source](report/build.py)
+produces the [editable Russian manuscript](report/diophantine-septuple.docx).
+A second reading compared both revised texts with the audited results,
+including the 20 printed roots, the height census and the four theorem
+statements. An imprecise comment on scaling in the English draft was
+corrected. Preserving product $-1$ requires a scaling factor of $\pm 1$.
+
+The release checks covered the rendered pages, the author bylines, and
+the links in each edition. Rebuilding the Word file gave identical
+contents for its 22 archive components. A [transcription check](report/check_manuscripts.py)
+recomputes the example and compares the six census rows. The Russian
+PDF and Word contain the same 16 distinct external targets. The English
+paper cites the sextuple paper by DOI and omits the additional arXiv
+link, leaving 15 targets. These comparisons do not verify continued
+availability of external sites.
 
 The manuscript was checked against the theorem types. In particular,
 `regular_unique` assumes $x\ne\pm1$, and `last_square` needs the square
