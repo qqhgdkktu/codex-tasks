@@ -1,0 +1,17 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Septuple.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.six_with_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.twenty_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.no_residue_five' depends on axioms: [propext, Quot.sound]
+'Septuple.missing_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.gibbs_not_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.cross_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.unique_zero_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.regular_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.irregular_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Septuple.lean: 11 theorem audits passed.
+'Konavle.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Konavle.norm_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Konavle.last_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Konavle.lean: 3 theorem audits passed.
