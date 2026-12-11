@@ -66,7 +66,7 @@ In particular the total variation of this monotone function is at most $`6.71b`$
 
 Write $`a=1-t_0`$, $`z=z(t_0)+u`$ and $`w=z/(a+z)`$. The thermal environment is a mixture of number states with weights $`(1-w)w^m`$. Keep $`0\le m<520`$ without renormalizing. For real $`u`$, $`w<0.411`$ and the discarded weight $`p=w^{520}<2\cdot10^{-201}`$.
 
-Use the homogeneous extension $`F(A)=S(A_B)-S(A)`$ for a positive substate $`A`$ on $`RB`$, with $`S(A)=-\operatorname{Tr}A\log_2 A`$. The terms from scaling cancel. Keeping the good/bad label in a classical register changes the functional by $`I(R;\mathrm{label}\mid B)\in[0,h_2(p)]`$, and the discarded branch has absolute contribution at most $`p`$ because the reference is a qubit. Hence dropping the tail costs at most $`h_2(p)+p<2\cdot10^{-198}`$. Here $`h_2(p)\le p(\log_2(1/p)+2)`$.
+Use the homogeneous extension $`F(A)=S(A_B)-S(A)`$ for a positive substate $`A`$ on $`RB`$, with $`S(A)=-\mathrm{Tr}\,A\log_2 A`$. The terms from scaling cancel. Keeping the good/bad label in a classical register changes the functional by $`I(R;\mathrm{label}\mid B)\in[0,h_2(p)]`$, and the discarded branch has absolute contribution at most $`p`$ because the reference is a qubit. Hence dropping the tail costs at most $`h_2(p)+p<2\cdot10^{-198}`$. Here $`h_2(p)\le p(\log_2(1/p)+2)`$.
 
 The remaining output substate $`A(z)`$ and its marginal are finite matrix sums of fixed positive matrices of trace one with coefficients $`(1-w)w^m`$. The beam splitter preserves total photon number, so their dimensions are at most $`2\cdot2407`$ and $`2407`$. This avoids a separate output truncation.
 
@@ -79,7 +79,7 @@ Map $`[-1,1]`$ to $`[0,L]`$ and take the closed Bernstein ellipse of parameter $
 
 Indeed $`w=z/(a+z)`$ and the tangent of its phase has the additional nonnegative term $`(\Im z)^2`$ in the denominator. Therefore all coefficient phases lie in $`[-0.004,2.92]`$, an interval of width less than $`\pi`$. The lower half is its conjugate. For each matrix restrict to the fixed span of the ranges of its positive summands. Every nonzero vector on this span has a strictly positive quadratic form for at least one summand. The numerical range thus lies in the same sector and excludes zero (rotate the sector about its midpoint). The principal matrix logarithm is holomorphic there, even at multiple eigenvalues. Common zero directions are omitted permanently.
 
-The sum of absolute weights is at most $`a/(|a+z|-|z|)<2`$, by rationalizing the denominator using the above bounds (also $`\Re z<0.195`$). Thus $`|\lambda|\le2`$ for all eigenvalues. Each $`|\lambda\operatorname{Log}\lambda/\ln 2|<16`$ by $`|\arg\lambda|<\pi`$ and the elementary bound on $`r|\ln r|`$. The trace is the sum over eigenvalues with multiplicity even for a nonnormal matrix. Consequently the homogeneous entropy difference is analytic on a neighborhood of the ellipse and has modulus below $`10^6`$.
+The sum of absolute weights is at most $`a/(|a+z|-|z|)<2`$, by rationalizing the denominator using the above bounds (also $`\Re z<0.195`$). Thus $`|\lambda|\le2`$ for all eigenvalues. Each $`|\lambda\mathrm{Log}\,\lambda/\ln 2|<16`$ by $`|\arg\lambda|<\pi`$ and the elementary bound on $`r|\ln r|`$. The trace is the sum over eigenvalues with multiplicity even for a nonnormal matrix. Consequently the homogeneous entropy difference is analytic on a neighborhood of the ellipse and has modulus below $`10^6`$.
 
 Expanding in Chebyshev polynomials gives a **real** polynomial $`P`$ of degree at most 155 with
 

@@ -19,7 +19,7 @@ Write $`B`$ for the receiver and $`E`$ for the entire purifying environment. Bot
 I_c(\rho_n)=H(X\mid E^n)-H(X\mid B^n).
 ```
 
-For either output let $`\rho,\sigma`$ denote the two conditional states of one block. Write $`Q=\operatorname{Tr}\sqrt{\rho}\sqrt{\sigma}`$, which lies in $`(0,1)`$ here. Parity around the midpoint of the two means is a unitary involution interchanging the states. Consequently the Chernoff overlap is minimized at exponent $`1/2`$ by symmetry and convexity. We show directly that
+For either output let $`\rho,\sigma`$ denote the two conditional states of one block. Write $`Q=\mathrm{Tr}\,\sqrt{\rho}\sqrt{\sigma}`$, which lies in $`(0,1)`$ here. Parity around the midpoint of the two means is a unitary involution interchanging the states. Consequently the Chernoff overlap is minimized at exponent $`1/2`$ by symmetry and convexity. We show directly that
 
 ```math
 \lim_{n\to\infty}-\frac1n\log H(X\mid Y^n)=-\log Q,\qquad Y=B,E.
@@ -33,16 +33,16 @@ Let $`A=\pi\rho^{\otimes n}`$, $`D=(1-\pi)\sigma^{\otimes n}`$, and $`P_e`$ be t
 -\log(1-P_e)\le H(X\mid Y^n)\le h(P_e)
 ```
 
-with $`h`$ binary entropy. The upper bound follows by measuring and applying Fano's inequality. For the lower bound, $`Z=(A+D+|A-D|)/2`$ dominates both operators and $`\operatorname{Tr}Z=1-P_e`$ by the optimal binary test. Operator monotonicity of the logarithm and nonnegativity of relative entropy give
+with $`h`$ binary entropy. The upper bound follows by measuring and applying Fano's inequality. For the lower bound, $`Z=(A+D+|A-D|)/2`$ dominates both operators and $`\mathrm{Tr}\,Z=1-P_e`$ by the optimal binary test. Operator monotonicity of the logarithm and nonnegativity of relative entropy give
 
 ```math
-H(X\mid Y^n)\ge\operatorname{Tr}(A+D)[\log(A+D)-\log Z]\ge-\log\operatorname{Tr}Z.
+H(X\mid Y^n)\ge\mathrm{Tr}(A+D)[\log(A+D)-\log Z]\ge-\log\mathrm{Tr}\,Z.
 ```
 
 One can add $`\epsilon I`$ inside the logarithms and pass to the limit on the supports. All ensemble entropies are finite since the states have finite energy.
 
 The error satisfies $`P_e\le\sqrt{\pi(1-\pi)}\,Q^n`$. Indeed put $`L=\sqrt A-\sqrt D`$. Then
-$`\operatorname{Tr}|A-D|\ge\operatorname{Tr}[\operatorname{sgn}(L)(A-D)]=\operatorname{Tr}|L|(\sqrt A+\sqrt D)\ge\operatorname{Tr}L^2`$, where the last inequality holds in an eigenbasis of $`L`$.
+$`\mathrm{Tr}|A-D|\ge\mathrm{Tr}[\mathrm{sgn}(L)(A-D)]=\mathrm{Tr}|L|(\sqrt A+\sqrt D)\ge\mathrm{Tr}\,L^2`$, where the last inequality holds in an eigenbasis of $`L`$.
 
 Choose eigenbases $`u_i,v_i`$ for $`\rho,\sigma`$ related by the involution, with common eigenvalues $`\lambda_i`$. Put $`p_{ij}=\lambda_i|\langle u_i,v_j\rangle|^2`$ and $`r_{ij}=\lambda_j|\langle u_i,v_j\rangle|^2`$. The optimal projective test $`T`$ satisfies
 
@@ -62,13 +62,13 @@ The expectation is subexponential by the law of large numbers. Together these in
 
 ## Computing the two exponents
 
-Use vacuum covariance $`I`$ and $`[x,p]=2i`$. For a Gaussian covariance $`V=S\operatorname{diag}(\nu_j I_2)S^T`$ write $`V^\#`$ for the covariance of the normalized square root of the state. Replace each symplectic eigenvalue $`\nu_j`$ by $`\nu_j+\sqrt{\nu_j^2-1}`$, keeping $`S`$ fixed. For means differing by $`\delta`$, [Pirandola and Lloyd, Theorem 2, equations (52)–(55)](https://arxiv.org/pdf/0806.1625#page=4) give
+Use vacuum covariance $`I`$ and $`[x,p]=2i`$. For a Gaussian covariance $`V=S\mathrm{diag}(\nu_j I_2)S^T`$ write $`V^\#`$ for the covariance of the normalized square root of the state. Replace each symplectic eigenvalue $`\nu_j`$ by $`\nu_j+\sqrt{\nu_j^2-1}`$, keeping $`S`$ fixed. For means differing by $`\delta`$, [Pirandola and Lloyd, Theorem 2, equations (52)–(55)](https://arxiv.org/pdf/0806.1625#page=4) give
 
 ```math
 \xi=\tfrac14\delta^T(V^\#)^{-1}\delta.
 ```
 
-For one mode rotate the common input covariance to $`\operatorname{diag}(s,1/s)`$, $`s>0`$. Define
+For one mode rotate the common input covariance to $`\mathrm{diag}(s,1/s)`$, $`s>0`$. Define
 
 ```math
 w=1+1/a,\quad b=(1-a)w,\quad
@@ -78,16 +78,13 @@ w=1+1/a,\quad b=(1-a)w,\quad
 The beam splitter mixes the input and the first mode of a two-mode squeezed vacuum purifying the bath. With the environment ordered by modes, the two covariances are
 
 ```math
-V_B=\operatorname{diag}(as+b,a/s+b),\quad
+V_B=\mathrm{diag}(as+b,a/s+b),\quad
 W_E=\begin{pmatrix}
-(1-a)s+aw&0&c&0\\
-0&(1-a)/s+aw&0&-c\\
-c&0&w&0\\
-0&-c&0&w
+(1-a)s+aw&0&c&0\\ 0&(1-a)/s+aw&0&-c\\ c&0&w&0\\ 0&-c&0&w
 \end{pmatrix}.
 ```
 
-An input difference $`d=(d_x,d_p)^T`$ gives differences $`\sqrt a\,d`$ and $`(-\sqrt{1-a}\,d,0,0)^T`$ respectively, with the latter understood as concatenation. The symplectic spectra are $`\nu`$ for $`B`$ and $`(\nu,1)`$ for $`E`$. For instance the two environment squared eigenvalues have product $`\det W_E=\nu^2`$ and sum $`-\operatorname{Tr}[(JW_E)^2]/2=\nu^2+1`$, with $`J`$ the direct sum of the standard two-dimensional symplectic forms.
+An input difference $`d=(d_x,d_p)^T`$ gives differences $`\sqrt a\,d`$ and $`(-\sqrt{1-a}\,d,0,0)^T`$ respectively, with the latter understood as concatenation. The symplectic spectra are $`\nu`$ for $`B`$ and $`(\nu,1)`$ for $`E`$. For instance the two environment squared eigenvalues have product $`\det W_E=\nu^2`$ and sum $`-\mathrm{Tr}[(JW_E)^2]/2=\nu^2+1`$, with $`J`$ the direct sum of the standard two-dimensional symplectic forms.
 
 Writing $`W=W_E`$, Williamson decomposition gives
 

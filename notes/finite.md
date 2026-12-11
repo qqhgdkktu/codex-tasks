@@ -63,8 +63,8 @@ Call the result $`W(x,y)`$, with the same retained levels. At the center $`(t,r)
 **Sampling without replacement.** For a hypergeometric probability of $`k`$ successes among $`w`$ draws out of $`P`$ positions with $`S`$ successes, divide by the binomial probability with parameter $`S/P`$. The ratio is
 
 ```math
-\frac{\prod_{i<k}(1-i/S)\prod_{i<w-k}(1-i/(P-S))}
-     {\prod_{i<w}(1-i/P)} .
+\frac{\prod_{i\lt k}(1-i/S)\prod_{i\lt w-k}(1-i/(P-S))}
+     {\prod_{i\lt w}(1-i/P)} .
 ```
 
 Products start at zero. For both $`H,J`$ all three populations are at least $`0.08M`$, and $`w<2100`$. The numerator and denominator separately belong to $`[1-3\cdot10^7/M,1]`$ by summing the deficits of the factors. Also $`1\le c_M/c\le1+2/M`$. Thus the amplitude ratio differs from one by at most $`10^8/M`$. Disjoint support yields $`\|W_M-W\|\le2\cdot10^8/M`$. Expanding the difference of the outer products of purified vectors and then tracing gives

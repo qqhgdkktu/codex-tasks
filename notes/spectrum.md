@@ -20,7 +20,7 @@ Kraus labels are $`n-k`$ and $`j-k`$. Equal labels on both sides preserve the di
 \sqrt{j!(j+d)!}
 \sum_{k=0}^{\min(j,N-d-1)}
 \frac{r^{j-k}}{(j-k)!}\frac{a(Ta)^{k+d/2}}{k!(k+d)!}
-\sum_{\substack{k\le n<N-d\\n\equiv i\ (3)}}
+\sum_{k\le n\lt N-d,\ n\equiv i\ (3)}
 b_n b_{n+d}\frac{(1-T)^{n-k}}{(n-k)!}.
 ```
 
@@ -31,7 +31,7 @@ Multiply the two loss and two amplifier amplitudes to obtain this identity. The 
 For each retained positive semidefinite sector $`M`$:
 
 1. Optionally propose a thin real factor $`A`$ by pivoted Cholesky on midpoints. Recompute $`e\ge\|M-AA^T\|_F`$ with outward bounds using the original ball matrix. The nonzero spectra of $`AA^T`$ and $`A^TA`$ agree, and Weyl's inequality bounds each ordered shift by $`e`$. Work with $`C=A^TA`$, or $`C=M,\ e=0`$ on the direct path.
-2. Use approximate eigenvectors and a polar iteration to propose a rectangular matrix $`V`$ of exact dyadic midpoints. Only the following certified inequalities on the **final** $`V`$ matter. Enclose $`\delta\ge\|V^TV-I\|_F`$ and $`s\ge\|\operatorname{offdiag}(V^TCV)\|_F`$. The code rejects a failed Gram refinement. Put $`D_i`$ equal to the exact diagonal entries of $`V^TCV`$.
+2. Use approximate eigenvectors and a polar iteration to propose a rectangular matrix $`V`$ of exact dyadic midpoints. Only the following certified inequalities on the **final** $`V`$ matter. Enclose $`\delta\ge\|V^TV-I\|_F`$ and $`s\ge\|\mathrm{offdiag}(V^TCV)\|_F`$. The code rejects a failed Gram refinement. Put $`D_i`$ equal to the exact diagonal entries of $`V^TCV`$.
 3. By Weyl, the descending eigenvalues of $`V^TCV`$ dominate the descending $`D_i-s`$. Also $`VV^T\preceq(1+\delta)I`$. Compare $`C^{1/2}VV^TC^{1/2}`$ with $`(1+\delta)C`$ and use the nonzero spectrum identity again. Thus the sorted, downward-rounded numbers
    $`l_i=\max(0,(D_i-s)/(1+\delta)-e)`$,
    padded by zeros, bound the descending spectrum of $`M`$ from below. The implementation can sum the entropy terms without sorting. Sorting preserves componentwise bounds. All discarded directions, including the flag, get zero lower bounds.
@@ -65,7 +65,7 @@ The arithmetic is computer-assisted. The trusted base includes the stated Gaussi
 For the [cross-check at 0.2084](../audit/shift.py) put $`h_k=\binom{k+d}d`$. If $`z_n`$ is the input diagonal at offset $`d`$ for a fixed reference label, then the product of the loss amplitudes on both sides contains the binomial factor $`\binom nk\sqrt{h_n/h_k}`$. The amplifier factor is $`\binom jk\sqrt{h_j/h_k}`$. Define
 
 ```math
-P(x)=\sum_{n<N-d}z_n\sqrt{h_n}\,x^n,\qquad
+P(x)=\sum_{n\lt N-d}z_n\sqrt{h_n}\,x^n,\qquad
 u_k=[x^k]P(1-T+Tx).
 ```
 

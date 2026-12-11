@@ -49,7 +49,7 @@ A_s|i\rangle=s|ii,i\rangle+(|01\rangle+|10\rangle)|1-i\rangle,\qquad
 B_0|i\rangle=|1-i,1-i,i\rangle.
 ```
 
-With $`[V](\rho)=\operatorname{Tr}_E(V\rho V^\dagger)`$ the extension is $`((4-4q)[A_2]+(4q-1)([A_{-1}]+3[B_0]))/18`$. Each marginal is $`D_q`$, and tracing either marginal gives the input trace.
+With $`[V](\rho)=\mathrm{Tr}_E(V\rho V^\dagger)`$ the extension is $`((4-4q)[A_2]+(4q-1)([A_{-1}]+3[B_0]))/18`$. Each marginal is $`D_q`$, and tracing either marginal gives the input trace.
 
 Now let $`0\le q\le a`$. Use the asymmetric cloning isometry of [Fiurášek, Filip and Cerf, Eq. (24)](https://arxiv.org/pdf/quant-ph/0505212#page=3). If $`|\phi\rangle=(|00\rangle+|11\rangle)/\sqrt2`$, set
 
@@ -59,24 +59,24 @@ V|\psi\rangle=\alpha|\psi\rangle_A|\phi\rangle_{BE}+\beta|\psi\rangle_B|\phi\ran
 \beta=2\sqrt{q/3},\qquad \alpha=\sqrt{1-q}-\sqrt{q/3}.
 ```
 
-The cross contraction of the two isometries is $`I/2`$, and $`\alpha^2+\beta^2+\alpha\beta=1`$. At $`A`$ the two cross terms add to $`\alpha\beta\rho`$. The other two contributions are $`\alpha^2\rho`$ and $`\beta^2 I\operatorname{Tr}(\rho)/2`$. The roles of $`\alpha,\beta`$ reverse at $`B`$. The marginals are therefore $`D_q,D_r`$, where
+The cross contraction of the two isometries is $`I/2`$, and $`\alpha^2+\beta^2+\alpha\beta=1`$. At $`A`$ the two cross terms add to $`\alpha\beta\rho`$. The other two contributions are $`\alpha^2\rho`$ and $`\beta^2 I\mathrm{Tr}(\rho)/2`$. The roles of $`\alpha,\beta`$ reverse at $`B`$. The marginals are therefore $`D_q,D_r`$, where
 
 ```math
 r=r(q)=\tfrac34\left(\sqrt{1-q}-\sqrt{q/3}\right)^2,
 \qquad r(a-\delta)=a+\delta+O(\delta^2).
 ```
 
-Apply $`V^{\otimes n}`$, discard the environments and swap the **whole output blocks** with probability $`1/2`$. Both marginals then equal $`(D_q^{\otimes n}+D_r^{\otimes n})/2`$. Half the diamond norm between Pauli channels equals the total variation distance of their Pauli laws. The triangle inequality gives the upper bound, and a maximally entangled test gives equality because distinct Pauli strings give orthogonal Bell vectors. Conditional on the number of errors, the string is uniform among strings of that weight. Thus, writing $`B_{n,u}=\operatorname{Bin}(n,u)`$ and $`\operatorname{TV}(P,Q)=\tfrac12\sum_k|P(k)-Q(k)|`$,
+Apply $`V^{\otimes n}`$, discard the environments and swap the **whole output blocks** with probability $`1/2`$. Both marginals then equal $`(D_q^{\otimes n}+D_r^{\otimes n})/2`$. Half the diamond norm between Pauli channels equals the total variation distance of their Pauli laws. The triangle inequality gives the upper bound, and a maximally entangled test gives equality because distinct Pauli strings give orthogonal Bell vectors. Conditional on the number of errors, the string is uniform among strings of that weight. Thus, writing $`B_{n,u}=\mathrm{Bin}(n,u)`$ and $`\mathrm{TV}(P,Q)=\tfrac12\sum_k|P(k)-Q(k)|`$,
 
 ```math
-d_n(q)\le\tfrac12\operatorname{TV}(B_{n,q},B_{n,r})\le\tfrac12.\tag{1}
+d_n(q)\le\tfrac12\mathrm{TV}(B_{n,q},B_{n,r})\le\tfrac12.\tag{1}
 ```
 
 ## A finite-block lower bound from two Bell tests
 
 Feed normalized Bell pairs to the input of the joint channel, keeping the references $`R`$. On a single triple $`RAB`$, let $`P`$ project onto the Bell state of $`RA`$ tensored with the identity of $`B`$. Define $`Q`$ by exchanging $`A`$ and $`B`$. Let $`P_i,Q_i`$ act on the $`i`$-th triple. For $`b<p<1`$ let $`T_A,T_B`$ be the spectral projections of $`\sum_i P_i,\sum_i Q_i`$ onto $`[np,\infty)`$.
 
-For any orthogonal projections $`S,T`$, $`\|S+T\|\le 1+\|ST\|`$ in operator norm. Indeed map $`(u,v)`$ in $`\operatorname{ran}S\oplus\operatorname{ran}T`$ to $`u+v`$. The squared norm is at most $`1+\|ST\|`$ on unit vectors, and the map times its adjoint is $`S+T`$. For the joint channel with equal marginals the two tests have equal success probability, hence each is at most $`(1+\|T_AT_B\|)/2`$.
+For any orthogonal projections $`S,T`$, $`\|S+T\|\le 1+\|ST\|`$ in operator norm. Indeed map $`(u,v)`$ in $`\mathrm{ran}\,S\oplus\mathrm{ran}\,T`$ to $`u+v`$. The squared norm is at most $`1+\|ST\|`$ on unit vectors, and the map times its adjoint is $`S+T`$. For the joint channel with equal marginals the two tests have equal success probability, hence each is at most $`(1+\|T_AT_B\|)/2`$.
 
 For $`t>0`$, insert $`e^{-t\sum_iP_i}e^{t\sum_iP_i}`$ and $`e^{t\sum_iQ_i}e^{-t\sum_iQ_i}`$ in this order between the projections. The outside factors on the test subspaces have norm at most $`e^{-tnp}`$ each. The middle product is a tensor power, so
 
@@ -87,13 +87,13 @@ For $`t>0`$, insert $`e^{-t\sum_iP_i}e^{t\sum_iP_i}`$ and $`e^{t\sum_iQ_i}e^{-t\
 There is no commutativity assumption between $`P`$ and $`Q`$. The bases $`|\phi\rangle_{RA}|j\rangle_B`$ and $`|\phi\rangle_{RB}|k\rangle_A`$ have cross inner products $`\delta_{jk}/2`$. Their span splits into two mutually orthogonal planes. On each plane the projectors have rank one with overlap amplitude $`1/2`$. On the remaining subspace both vanish. In one plane the product $`e^{tP}e^{tQ}`$ has determinant $`e^{2t}`$ and the sum of squared singular values is
 
 ```math
-\operatorname{Tr}(e^{2tP}e^{2tQ})=2e^{2t}+\tfrac14(e^{2t}-1)^2 .
+\mathrm{Tr}(e^{2tP}e^{2tQ})=2e^{2t}+\tfrac14(e^{2t}-1)^2 .
 ```
 
 Writing its singular values as $`e^{t\pm u}`$ with $`u\ge 0`$ gives $`\sinh u=\sinh(t)/2`$. Consequently
 
 ```math
-h(t)=t+\operatorname{arsinh}(\sinh(t)/2)=\tfrac32t+\tfrac1{16}t^3+O(t^5).\tag{3}
+h(t)=t+\mathrm{arsinh}(\sinh(t)/2)=\tfrac32t+\tfrac1{16}t^3+O(t^5).\tag{3}
 ```
 
 On the true product channel the Bell count has law $`B_{n,1-q}`$. The difference of test probabilities is bounded above by the trace distance of the normalized Choi states, hence by half the diamond distance of the channels. Taking the infimum gives
@@ -143,11 +143,11 @@ g_n\le\sum_i \frac{p_{n,i}}{1+e^{2ti-nh(t)}}
 \tag{6}
 ```
 
-To evaluate the bracket, work on one principal plane in the basis in which $`P=\operatorname{diag}(1,0)`$. We may take $`Q=HPH`$ for
+To evaluate the bracket, work on one principal plane in the basis in which $`P=\mathrm{diag}(1,0)`$. We may take $`Q=HPH`$ for
 
 ```math
 H=\tfrac12\begin{pmatrix}1&\sqrt3\\ \sqrt3&-1\end{pmatrix},
-\quad L=\operatorname{diag}(e^t,1),
+\quad L=\mathrm{diag}(e^t,1),
 \quad w=(\sqrt{1-q},\sqrt q)^{\mathsf T}.
 ```
 
