@@ -2,7 +2,7 @@
 
 **Mikita Aharodni** · Research preprint · 12 December 2026
 
-[English PDF](docs/tree-covers-en.pdf) · [LaTeX](docs/tree-covers-en.tex) · [Read online](proof/proof.md) · [Препринт на русском, PDF](docs/tree-covers.pdf) · [Word](docs/tree-covers.docx) · [Русский текст с проверками](proof/ru/RESULT.md) · [Lean 4](lean/README.md) · [Finite search](search/README.md)
+[English PDF](docs/tree-covers-en.pdf) · [LaTeX](docs/tree-covers-en.tex) · [Read online](proof/proof.md) · [Препринт на русском, PDF](docs/tree-covers.pdf) · [Word](docs/tree-covers.docx) · [Русский текст с проверками](proof/ru/README.md) · [Lean 4](lean/README.md) · [Finite search](search/README.md)
 
 **How many spanning trees on the same n labels suffice to connect every vertex subset?** The preprint proposes the exact minimum **c(n) = n − 2 for every n ≥ 4**. Equivalently, this is the ordinary covering number for shortest cherry-picking sequences on a rooted phylogenetic star with n leaves.
 
@@ -30,10 +30,10 @@ The composite has zero diagonal in each cellular basis, hence alternating trace 
 | --- | --- | --- |
 | Can n − 2 trees be constructed for every n ≥ 4? | [Upper.lean](lean/Upper.lean) proves this directly, including acyclicity, pairwise distinctness and induced connectivity. | Gives the upper bound. |
 | Which steps of the lower bound are formal? | [Lean statements and hypotheses](lean/README.md) cover counting, combinatorial implications and the trace argument. | The topology and the construction of the chain maps remain outside Lean. |
-| Do the small graph calculations agree? | [verify.py](proof/ru/verify.py) and [audit.py](proof/ru/audit.py) check 204 graph types, 247 graph/parameter pairs, 648 blocks and 691,374 coordinate multisets within the [stated ranges](proof/ru/RESULT.md). | The audit shares graph data and checks counts separately by Burnside's lemma. |
+| Do the small graph calculations agree? | [verify.py](proof/ru/verify.py) and [audit.py](proof/ru/audit.py) check 204 graph types, 247 graph/parameter pairs, 648 blocks and 691,374 coordinate multisets within the [stated ranges](proof/ru/README.md). | The audit shares graph data and checks counts separately by Burnside's lemma. |
 | Is c(9) = 7 obtained without the topology? | [Eight-vertex obstruction](search/eight.md), [nine-vertex enumeration](search/README.md) and [second implementation](checks/independent.md). Both bounded-degree searches retain the same eight prefixes among 15,496,670. | The searches share the ordering argument. [Lean](lean/Terminal.lean) verifies the eight final obstructions only. |
 
-Run these commands from the repository root with Python 3.10 or later. They use the standard library. The two scripts in `proof/ru` must stay together.
+Run these commands from the repository root with Python 3.10 or later. They use the standard library. Keep both scripts together with the [original Russian manuscript and its numerical transcripts](proof/ru/RESULT.md). The [reading edition](proof/ru/README.md) uses equivalent TeX notation for GitHub.
 
 ```sh
 python3 -B proof/ru/verify.py
@@ -68,4 +68,4 @@ Mikita Aharodni. *The Minimum Number of Trees Covering Every Vertex Subset*. Pre
 
 В [русском препринте](docs/tree-covers.pdf) предложено доказательство того, что для любого n ≥ 4 достаточно и необходимо ровно n − 2 деревьев. Каждое непустое подмножество должно порождать связный подграф хотя бы в одном дереве. Для девяти вершин получен отдельный вычислительный результат c(9) = 7.
 
-[Редактируемый Word](docs/tree-covers.docx) содержит формулы, четыре рисунка и ссылки на литературу. В [подробной версии](proof/ru/RESULT.md) приведены общее доказательство и протоколы проверок. Формализация нижней оценки в Lean частичная. Внешнего научного рецензирования пока не было.
+[Редактируемый Word](docs/tree-covers.docx) содержит формулы, четыре рисунка и ссылки на литературу. В [подробной версии](proof/ru/README.md) приведены общее доказательство и протоколы проверок. Формализация нижней оценки в Lean частичная. Внешнего научного рецензирования пока не было.

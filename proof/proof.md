@@ -32,13 +32,13 @@ $$
 
 Call a nonempty set admissible if it contains no occupied vertex and never contains both ends of an edge coordinate. These are precisely the nonempty independent sets of $G_C$. A set admissible for a face is admissible for the cell, since a fixed endpoint excluded at the face prevents inclusion of the entire edge.
 
-Write $N(G)$ for the flag complex whose vertices are the nonempty independent sets of $G$ and whose simplices are pairwise intersecting families of such sets. Write $N_*$ for this construction on the edgeless graph on $V$. Put $N_C=N(G_C)\subseteq N_*$.
+Write $N(G)$ for the flag complex whose vertices are the nonempty independent sets of $G$ and whose simplices are pairwise intersecting families of such sets. Write $N_{\ast}$ for this construction on the edgeless graph on $V$. Put $N_C=N(G_C)\subseteq N_{\ast}$.
 
 **Carrier lemma.** There is an augmentation-preserving chain map
 
 $$
-F:C_*^{\rm cub}(P)\longrightarrow C_*^{\rm simp}(N_*),
-\qquad F(C)\in C_*^{\rm simp}(N_C)
+F:C_{\ast}^{\rm cub}(P)\longrightarrow C_{\ast}^{\rm simp}(N_{\ast}),
+\qquad F(C)\in C_{\ast}^{\rm simp}(N_C)
 $$
 
 equivariant for $\mathfrak S_V\times\mathfrak S_m$. The first factor relabels every coordinate simultaneously. The second permutes coordinates and acts trivially on the target.
@@ -155,18 +155,18 @@ $$
 Z_A=\{q\in Q:q_{i(A)}\in |T_{i(A)}[A]|\}.
 $$
 
-For a nonempty simplex $\tau$ of $N_*$ let $Z(\tau)=\bigcup_{A\in\tau}Z_A$. These cylinders have a common point. In each coordinate the imposed subtrees are pairwise intersecting. Root the tree. For each subtree take its nearest vertex to the root, and choose a deepest such vertex $x$. For any other subtree, take a vertex in its intersection with the subtree giving $x$. Both nearest vertices lie on the path from the root to this intersection, in depth order. Thus $x$ belongs to the other subtree too. Unconstrained coordinates are arbitrary.
+For a nonempty simplex $\tau$ of $N_{\ast}$ let $Z(\tau)=\bigcup_{A\in\tau}Z_A$. These cylinders have a common point. In each coordinate the imposed subtrees are pairwise intersecting. Root the tree. For each subtree take its nearest vertex to the root, and choose a deepest such vertex $x$. For any other subtree, take a vertex in its intersection with the subtree giving $x$. Both nearest vertices lie on the path from the root to this intersection, in depth order. Thus $x$ belongs to the other subtree too. Unconstrained coordinates are arbitrary.
 
 Contract $Q$ coordinatewise to the common point along unique paths, moving a fraction $s$ of each distance at time $s$. This is continuous in the path metric of a tree and preserves every cylinder. Consequently the union $Z(\tau)$ is contractible. Define an augmentation-preserving chain map
 
 $$
-D:C_*^{\rm simp}(N_*)\longrightarrow C_*^{\rm cub}(Q),\qquad
-D(\tau)\in C_*^{\rm cub}(Z(\tau)).
+D:C_{\ast}^{\rm simp}(N_{\ast})\longrightarrow C_{\ast}^{\rm cub}(Q),\qquad
+D(\tau)\in C_{\ast}^{\rm cub}(Z(\tau)).
 $$
 
 At a vertex $A$ take a vertex of $Z_A$. Inductively the image of the boundary is a reduced cycle in $Z(\tau)$, because the carrier of a face is contained in the carrier of the simplex. Fill it by a cubical chain there, using contractibility and cellular homology.
 
-Consider $E=D\circ F|_{C_*^{\rm cub}(Q)}$. For a cell $C$ and a simplex $\tau$ occurring in $F(C)$, every $A\in\tau$ is admissible. If coordinate $i(A)$ is a vertex of $C$, it lies outside $A$. If it is an edge, at least one endpoint is absent, so its open edge does not meet the induced subtree. Thus the relative interior of $C$ misses every $Z_A$ in the union. The cell cannot occur in $D(\tau)$.
+Consider $E=D\circ F\vert_{C_{\ast}^{\rm cub}(Q)}$. For a cell $C$ and a simplex $\tau$ occurring in $F(C)$, every $A\in\tau$ is admissible. If coordinate $i(A)$ is a vertex of $C$, it lies outside $A$. If it is an edge, at least one endpoint is absent, so its open edge does not meet the induced subtree. Thus the relative interior of $C$ misses every $Z_A$ in the union. The cell cannot occur in $D(\tau)$.
 
 Every diagonal entry of $E$ in the cellular bases is zero. Its alternating trace is therefore zero. For any endomorphism of a finite chain complex this alternating trace equals the alternating trace on homology. Indeed, filter each chain group by boundaries and cycles. The trace on boundaries cancels the trace on the quotient by cycles one degree higher, via the differential. But $Q$ is nonempty and contractible. The only ordinary homology is $H_0(Q;\mathbb Q)=\mathbb Q$, on which the augmentation-preserving map acts as the identity. The same alternating trace is one. This contradiction proves the lower bound and hence the theorem.
 

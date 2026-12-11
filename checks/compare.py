@@ -7,6 +7,12 @@ if not __debug__:
     raise SystemExit("Assertions must be enabled.")
 
 paper = (base / "proof/ru/RESULT.md").read_text(encoding="utf-8")
+# The reading edition adds a byline and avoids emphasis markers in TeX.
+online = (base / "proof/ru/README.md").read_text(encoding="utf-8")
+title, byline, body = online.split("\n\n", 2)
+assert "Mikita Aharodni" in byline and "(RESULT.md)" in byline
+normalized = body.replace(r"_{\ast}", "_*").replace(r"\vert_{C", "|_{C")
+assert title + "\n\n" + normalized == paper, "Russian editions diverged"
 blocks = re.findall(r"```text\n(.*?)```", paper, re.S)
 assert len(blocks) == 2
 for name, expected in zip(("verify", "audit"), blocks):
