@@ -1,42 +1,52 @@
 \documentclass[a4paper,11pt]{article}
-\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{1B405B}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{accent}SubsetConnectivity and phylogenetic stars}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
 \usepackage{amsmath,amssymb,amsthm,graphicx}
-\usepackage[hidelinks,unicode]{hyperref}
-\hypersetup{pdftitle={The minimum number of trees covering every vertex subset},
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdfauthor={Mikita Aharodni},pdftitle={The minimum number of trees covering every vertex subset},
 pdfsubject={SubsetConnectivity and cherry-picking sequences on a phylogenetic star},
 pdfkeywords={tree covers, phylogenetics, induced connectivity, algebraic topology}}
-\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
 \newtheorem{lemma}{Lemma}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{1.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 0.6pt minus 0.4pt}
 \setlength{\emergencystretch}{2em}
 \clubpenalty=10000
 \widowpenalty=10000
 \raggedbottom
 \begin{document}
-\begin{center}
-{\LARGE\bfseries The minimum number of trees\\[3pt] covering every vertex subset\par}
-\vspace{7pt}
-{\large SubsetConnectivity and cherry-picking sequences on a phylogenetic star\par}
-\vspace{7pt}
-{\small Preprint \enspace$\cdot$\enspace 12 December 2026}
-\end{center}
-\begin{abstract}
-Let $c(n)$ be the minimum size of a family of spanning trees on $n$ labels such that every nonempty subset induces a connected subgraph of at least one tree. We propose a proof that $c(n)=n-2$ for all $n\ge4$. For the lower bound we construct an equivariant chain map using an intersection complex of independent sets. A second map, obtained from the Helly property of subtrees, would give an endomorphism with zero diagonal and alternating trace one. We also give a separate computer-assisted argument for $c(9)=7$.
-\end{abstract}
-\section{Statement}
+\thispagestyle{plain}
+{\color{accent}\rule{\linewidth}{0.65pt}}\par
+\vspace{11pt}
+{\LARGE\bfseries The Minimum Number of Trees\\[2pt] Covering Every Vertex Subset\par}
+\vspace{2pt}
+{\large Shortest cherry-picking sequences on a phylogenetic star\par}
+\vspace{10pt}
+\textbf{Mikita Aharodni}\par
+{\small\itshape 12 December 2026\qquad\textbullet\quad Research note for technical review\par}
+\vspace{8pt}
+\textbf{Abstract.} How many spanning trees on the same labels are necessary to connect every vertex subset in at least one tree? We propose an exact formula for all orders starting at four. The proof uses an equivariant chain map into a complex of pairwise intersecting independent sets. A second map, obtained from the Helly property of subtrees, would give an endomorphism with zero diagonal and alternating trace one if the family were too small. A separate finite calculation establishes $c(9)=7$.
 
-Let $V$ be a set of $n$ labels. A tree $T$ on $V$ covers $A\ne\varnothing$ if its induced graph $T[A]$ is connected. In particular, paths through vertices outside $A$ do not count. Let $c(n)$ denote the least size of a family covering every nonempty $A\subseteq V$.
+\textbf{Theorem (SubsetConnectivity).} Let $V$ be a set of $n\ge4$ labels and let $c(n)$ be the minimum size of a family of trees on $V$ such that every nonempty $A\subseteq V$ induces a connected subgraph in at least one tree. Then
+\begin{equation}
+\boxed{\;c(n)=n-2.\;}
+\end{equation}
+The witnessing tree may depend on $A$. All paths used to connect its vertices must stay inside $A$. Equivalently, on a rooted phylogenetic star we seek a minimum family of shortest cherry-picking sequences that reduce all restrictions, with no prescribed surviving leaf.
 
-\begin{theorem}
-For every $n\ge4$ we have $c(n)=n-2$.
-\end{theorem}
+\section{The covering problem and the upper bound}
 
-The question was posed by Kollmann, Murakami and Suzuki~\cite[\S7]{KMS}. Their Theorem 5.1 identifies this number with the ordinary covering number for shortest cherry-picking sequences on a rooted phylogenetic star. Their paper reports orders 4 through 7. A separate research note on eight leaves~\cite{catalogue} gives a computational treatment of order 8. We do not use those lower bounds.
+The question was posed by Kollmann, Murakami and Suzuki~\cite[\S7]{KMS}. Their Theorem 5.1 establishes the equivalence above, and they report the values for orders 4 through 7. A separate research note on eight leaves~\cite{catalogue} gives a computational treatment of order 8. We do not use those lower bounds.
 
 \textbf{Convention and equivalence.} Section 5 of the original paper quantifies over all subsets (p.~15) and counts the empty set as connected in every tree in the proof of Theorem 5.2 (p.~17). Removing that requirement leaves the same minimum.
 
-On the full star, direct an edge from $x$ to $y$ for each step $(x,y)$ of a shortest sequence, which deletes $x$ and retains $y$. Deletion times increase along these arrows, with time $+\infty$ for the final survivor. Thus every label leads to that survivor and the $n-1$ edges form a tree $T$. On restriction to a nonempty label set $A$, exactly the pairs with both endpoints in $A$ act. Neither endpoint has appeared as a first entry at an earlier step, so both are still present. The number of survivors is $|A|-|E(T[A])|$, the number of components of the induced forest. It is one precisely when $T[A]$ is connected. Conversely, successively recording a leaf of a tree and its neighbour and deleting that leaf yields a shortest sequence. This is the ordinary cover problem, where the surviving label can depend on the restriction.
+On the full star, direct an edge from $x$ to $y$ for each step $(x,y)$ of a shortest sequence, which deletes $x$ and retains $y$. Deletion times increase along these arrows, with time $+\infty$ for the final survivor. Thus every label leads to that survivor and the $n-1$ edges form a tree $T$. On restriction to a nonempty label set $A$, exactly the pairs with both endpoints in $A$ act. Neither endpoint has appeared as a first entry at an earlier step, so both are still present. The number of survivors is $|A|-|E(T[A])|$, the number of components of the induced forest. It is one precisely when $T[A]$ is connected. Conversely, successively recording a leaf of a tree and its neighbour and deleting that leaf yields a shortest sequence. This yields the ordinary covering number.
 
 \textbf{Upper bound.} The paths $1,2,3,4$ and $3,1,4,2$ partition the six pairs into their edge sets. Their consecutive triples give all four triples. Both cover the full set and every singleton. Upon adding a label, attach it as a leaf to each previous tree and add a star centred on it. Connectivity is preserved on the old subsets, and the new star covers each set containing the added label. This gives $n-2$ trees.
 
@@ -117,7 +127,7 @@ In a join, augmented simplicial chains are the tensor product of the augmented c
 
 It suffices to show
 \[
-k+1\le 2^{r-1}(a+1). \tag{1}
+k+1\le 2^{r-1}(a+1). \tag{2}
 \]
 Every maximal independent set dominates its graph. This gives two local rules for meeting a list of such sets in $U$.
 
@@ -133,7 +143,7 @@ k=\ell+t+e+b,\qquad k+3\le\ell+r+j .
 \]
 Put $\sigma=r-3-b$. We have $t+e\le j+\sigma$. Since vertices of $J$ have degree at least two,
 \[
-0\le B=\sum_{v\in J}(\deg_G(v)-2)=2e+t-2j\le2\sigma-t. \tag{2}
+0\le B=\sum_{v\in J}(\deg_G(v)-2)=2e+t-2j\le2\sigma-t. \tag{3}
 \]
 In particular $r\ge3+b$. Mark those vertices of $J$ of degree at least three in $G$ or adjacent to $R$. Their number $z$ is at most $B+t\le2\sigma$. The unmarked vertices belong to $U$ and have degree two in $G$. Their induced subgraph consists of cycles and paths, including isolated vertices as paths. Each path sends exactly two edges to marked vertices. At least $t$ incidences of marked vertices go to supports. Hence the number $p_0$ of paths satisfies
 \[
@@ -145,17 +155,17 @@ j\le z+4a+2p_0\le8\sigma+4a-2t.
 \]
 The number of list positions used is at most the number of unmarked vertices, so the cap $a\le n$ is harmless. Substituting $\ell=r+d$ and $d\le b$ gives
 \[
-k+1\le j+2r+d-2\le4a+10r-26-7b-2t. \tag{3}
+k+1\le j+2r+d-2\le4a+10r-26-7b-2t. \tag{4}
 \]
 \textbf{Closing the cases.}
 
 \begin{itemize}\item If $U$ is empty, $j\le t\le2\sigma$. Hence $k+1\le4r-8-b\le2^{r-1}$ for $r\ge3$. The weaker bound $4r-8\le 2^{r-1}$ is an equality at 3 and 4 and persists by induction.
-\item For $U$ nonempty, $a\ge1$. At $r=3$ use (3) directly. For $r\ge5$ one has $4a+10r-26\le2^{r-1}(a+1)$, starting at $(r,a)=(5,1)$ and increasing either variable.
-\item At $r=4$, (3) suffices if $a\ge2$ or $b+t\ge1$.
+\item For $U$ nonempty, $a\ge1$. At $r=3$ use (4) directly. For $r\ge5$ one has $4a+10r-26\le2^{r-1}(a+1)$, starting at $(r,a)=(5,1)$ and increasing either variable.
+\item At $r=4$, (4) suffices if $a\ge2$ or $b+t\ge1$.
 \item Otherwise $r=4$, $a=1$ and $b=t=0$. Now $U=G[J]$ and $B\le2$. If $j\ge9$, each maximal independent set $X$ of $U$ has at least three vertices, since domination gives $j\le3|X|+B$. A pair that cannot be met simultaneously must be disjoint with every cross-edge present. Otherwise one common vertex or two nonadjacent ones would suffice. This forces a $K_{3,3}$ and $B\ge6$, a contradiction. So $j\le8$, whence $k+1\le j+6\le14<16$.
 
 \end{itemize}
-This proves (1). Lemma~2 gives zero reduced homology in degree $k-1$ in every remaining case. The induction constructing $F$ is complete.
+This proves (2). Lemma~2 gives zero reduced homology in degree $k-1$ in every remaining case. The induction constructing $F$ is complete.
 
 \section{Return map and trace}
 
@@ -206,10 +216,10 @@ Give each edge weight equal to the number of remaining demands containing its en
 
 Exactly eight prefixes permit a completion on pairs and triples. For each of them, 37 sets are uncovered by the first five trees. Among these sets are two pairs $vx,vy$ and a four-set $A$ containing $x,y$ but excluding $v$. An internal path in $A$ from $x$ to $y$ and the two edges through $v$ would form a cycle. Thus none can be completed.
 
-\section*{Verification and provenance}
+\subsection*{Verification and scope}
 Lean 4 checks the unrestricted upper construction, selected combinatorial implications, the dimension estimate from the counting hypotheses, the trace contradiction given chain contractions and the eight terminal obstructions. The construction of the chain maps, the homological arguments and the exhaustiveness of the search are outside the formalization. Scripts, statements of hypotheses and the finite certificates are available in~\cite{code}. The manuscript and checks were developed with AI assistance, including GPT-6.3 Astra and independent AI review. The work has not undergone external peer review.
 
-\begin{thebibliography}{9}
+\begingroup\small\begin{thebibliography}{9}
 \bibitem{Barmak}
 J.~A. Barmak, \href{https://arxiv.org/abs/1007.0418}{Star clusters in independence complexes of graphs}, \emph{Adv. Math.} \textbf{241} (2013), 33--57.
 \bibitem{Hatcher}
@@ -220,5 +230,5 @@ B. Kollmann, Y. Murakami and T. Suzuki, How many cherry-picking sequences are ne
 \href{https://github.com/vltanh/phylogenetics-open-questions/blob/main/answers/packages/kollmann2026.1-cherry-picking-covers/paper.tex}{Covering induced phylogenies by shortest cherry-picking sequences}, research note for catalogue question kollmann2026.1, November 2026.
 \bibitem{code}
 \emph{Tree covers}. Source code, enumeration details and verification files accompanying this preprint. \url{https://github.com/qqhgdkktu/tree-covers}.
-\end{thebibliography}
+\end{thebibliography}\endgroup
 \end{document}

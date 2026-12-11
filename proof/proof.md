@@ -1,5 +1,7 @@
 # The minimum number of trees covering every vertex subset
 
+**Mikita Aharodni** · 12 December 2026
+
 **A proposed proof of the SubsetConnectivity formula for all orders.** This is a research manuscript for independent scrutiny. The proof uses rational chains. The finite computations in this repository are independent checks. The Lean files formalize selected arguments, with the remaining dependencies listed [separately](../lean/README.md).
 
 ## 1. Statement

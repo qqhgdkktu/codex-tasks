@@ -1,5 +1,7 @@
 # SubsetConnectivity and the covering number of a phylogenetic star
 
+**Mikita Aharodni** · Research preprint · 12 December 2026
+
 [English PDF](docs/tree-covers-en.pdf) · [LaTeX](docs/tree-covers-en.tex) · [Read online](proof/proof.md) · [Препринт на русском, PDF](docs/tree-covers.pdf) · [Word](docs/tree-covers.docx) · [Русский текст с проверками](proof/ru/RESULT.md) · [Lean 4](lean/README.md) · [Finite search](search/README.md)
 
 **How many spanning trees on the same n labels suffice to connect every vertex subset?** The preprint proposes the exact minimum **c(n) = n − 2 for every n ≥ 4**. Equivalently, this is the ordinary covering number for shortest cherry-picking sequences on a rooted phylogenetic star with n leaves.
@@ -50,6 +52,10 @@ sh check.sh search
 The English paper can be rebuilt with `cd docs && tectonic tree-covers-en.tex` using [the supplied figure](docs/figures/paths-en.png).
 
 Running `sh check.sh all` performs all three verification steps. The search is the longest. No external solver or network service is needed once the toolchains are available.
+
+## Citation
+
+Mikita Aharodni. *The Minimum Number of Trees Covering Every Vertex Subset*. Preprint, 12 December 2026. [Manuscript](docs/tree-covers-en.pdf) · [Citation metadata](CITATION.cff).
 
 ## References
 
