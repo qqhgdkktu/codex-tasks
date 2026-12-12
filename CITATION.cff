@@ -4,18 +4,17 @@ title: "Height Bounds and Rank Obstructions for Rational Diophantine Septuples"
 authors:
   - given-names: "Mikita"
     family-names: "Aharodni"
-version: "2.0-draft.4096"
+version: "2.0-draft.konavle"
 repository-code: "https://github.com/qqhgdkktu/diophantine-septuple"
 abstract: >-
   Rank zero yields a dense family of forbidden ratios for four entries
-  with equal outer gaps. A separate calculation gives a height bound in
-  the Konavle family. Under specified descent hypotheses a specialization
-  requires a point on one of five quartics over a field of degree eight.
-  All five quartics on covers 561, 769 and 4096 have points over every
-  completion but no point over the field itself. Under the descent
-  hypotheses, including a separate pairing condition on 849, the Konavle
-  family is excluded. The general existence question remains open.
+  with equal outer gaps. A companion paper classifies all 32 rational
+  triples on the two square equations in the Konavle construction.
+  Six local-global obstructions over a field of degree eight exclude
+  genuine septuples in this family. This computer-assisted proof is
+  partially formalized. The general existence question remains open.
 keywords:
+  - Konavle
   - rational Diophantine septuple
   - rational Diophantine 7-tuple
   - number theory

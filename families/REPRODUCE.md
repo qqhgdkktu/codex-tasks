@@ -1,5 +1,7 @@
 # Reproducing the calculations on four Konavle covers
 
+For the full [classification](../konavle/) use the [integrated command](../konavle/#reproduction). It requires only the third archive below. The independent [Kummer computations](../konavle/kummer/) establish the upper bounds, and the [849 proof](../konavle/konavle-exclusion.pdf#page=8) treats the last class directly. This page documents the earlier four-cover reduction.
+
 The [supplement](../report/konavle.pdf) uses the source congruence from
 [the family sieve](README.md), the assignment of the four square classes,
 and the inclusion of each global Kummer image in a specified space of

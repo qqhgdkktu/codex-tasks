@@ -1,0 +1,18 @@
+Support, eight norm identities and scalar relation verified.
+Place 0 over 2 projected 14 13 14 14 pairs 26 26 26 26
+Place 1 over 2 projected 12 10 12 12 pairs 24 24 24 24
+Place 2 over 2 projected 10 9 11 11 pairs 21 22 22 22
+Place 3 over 3 projected 10 9 11 11 pairs 19 20 20 20
+Place 4 over 3 projected 9 8 10 10 pairs 19 20 20 20
+Place 5 over 3 projected 8 7 9 9 pairs 19 20 20 20
+Place 6 over 13 projected 8 7 9 9 pairs 17 18 18 18
+Place 7 over 13 projected 8 7 9 9 pairs 15 16 16 16
+Place 8 over 13 projected 8 7 9 9 pairs 14 14 14 15
+Place 9 over 19 projected 7 6 8 8 pairs 13 13 13 14
+Place 10 over 19 projected 7 6 8 8 pairs 12 12 12 13
+Place 11 over 645529 projected 6 5 7 7 pairs 12 12 12 13
+561 first 6 pair 8 quotient 7
+769 first 5 pair 8 quotient 7
+849 first 7 pair 8 quotient 7
+4096 first 7 pair 8 quotient 7
+PASS: 100 local witnesses, four pair spaces and the first-coordinate inclusions.

@@ -8,6 +8,8 @@
 
 [Русский PDF](diophantine-septuple.pdf) · [Редактируемый Word](diophantine-septuple.docx?raw=1) · [Исходный текст и вёрстка Word](build.py)
 
+The [classification of the rational points on the Konavle curve](../konavle/konavle-exclusion.pdf) gives a computer-assisted proof of the exclusion of this family. See [the appendices and verification](../konavle/), [русский PDF](../konavle/konavle-exclusion-ru.pdf) and [Word](../konavle/konavle-exclusion-ru.docx?raw=1). Earlier texts retain their original scope.
+
 Five shorter papers accompany the main text.
 
 * [Prime ratios](prime-ratios.pdf) ([source](prime-ratios.tex), 3 pages) gives the prime specialization separately.

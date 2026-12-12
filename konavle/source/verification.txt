@@ -1,0 +1,19 @@
+SageMath 10.10
+Final pair, source chart and torsion translate verified as polynomials.
+Rank 3, saturation index 1, torsion order 2, lengths [3231, 1969, 1346, 3588, 4107, 2858].
+All 115 points in the box are in the subgroup, including both signs.
+Formal chord and finite-centre increment identities checked.
+Centre (468 : -9828 : 1), u=1/2, w=33/4, z=81/16, D=8.
+Centre (702 : 18252 : 1), u=2, w=48, z=20736, D=14.
+Centre (0 : 1 : 0), u=1, w=15, z=432, D=10.
+Centre (144 : -1512 : 1), u=1/5, w=177/25, z=4666248/390625, D=10.
+All 32 signed central triples and eight distinct source classes checked.
+Good reduction and annihilation verified at all 736 initial and extension primes.
+Trial q=4, excluded 448 odd shifts.
+Trial q=4, excluded 448 odd shifts.
+Trial q=4, excluded 448 odd shifts.
+Trial q=4, excluded 448 odd shifts.
+Trial q=4, excluded 448 odd shifts.
+Trial q=8, excluded 3584 odd shifts.
+N=15382497255320355943694182090214307928114690027315865226240. The initial and extension lift counts require the separate grid replay.
+Source reduction verified for the 13 matching places, 33+6 rows and 283.

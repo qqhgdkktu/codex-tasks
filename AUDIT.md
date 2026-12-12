@@ -4,7 +4,9 @@
 
 The revision date identifies the manuscript. The checks below were run on 12 December 2026.
 
-The general existence problem remains open. This section distinguishes
+The general existence problem remains open. The [Konavle classification](konavle/konavle-exclusion.pdf) covers the second Croatian construction without a height bound. The [review](konavle/review.md) explains the independent implementations, shared inputs and limits of the checks. The [full run](konavle/verification.txt) covers 32 programs, including the dyadic calculation on 849 and the alternate Kummer computation. All 35 damaged certificate tests were rejected. The new English paper has 11 pages and the Russian summary has 7. The [Word source](konavle/build_ru.py) generates 19 native math objects and two footnotes.
+
+The classification uses the three appendices on [the rational source](konavle/source/), [twists](konavle/twist/) and [Kummer images](konavle/kummer/). This section distinguishes
 the checks on the revision from the archived first-edition review below.
 
 * [Prime specializations](obstruction/prime_patterns.py) reproduce counts
@@ -47,8 +49,8 @@ the checks on the revision from the archived first-edition review below.
   descent. The supplement gives five necessary quartics. The notes on
   [769](case769/konavle-769.pdf), [561](case561/konavle-561.pdf) and
   [4096](case4096/konavle-4096.pdf) exclude all five quartics independently
-  of those hypotheses. The application to the entire family retains the
-  descent hypotheses and the separate pairing condition on 849.
+  of those hypotheses. These were the hypotheses at the stage of those notes.
+  The classification proves the inputs and treats [849 directly](konavle/verify849.py).
 * The [769 audit](case769/AUDIT.md) covers the conic points, the two
   implementations of the local arithmetic and seven negative controls.
   All 14 new [Lean results](case769/Obstruction.lean) were checked.
@@ -63,7 +65,8 @@ the checks on the revision from the archived first-edition review below.
   the same six products. The fault tests reject eleven altered inputs.
   The [fourth report](case4096/lean-audit.txt) repeats 54 statements and
   adds [38 new ones](case4096/Cover4096.lean). The four reports together
-  cover 160 distinct statements in nine files.
+  cover 160 distinct statements in nine files. The [fifth report](konavle/lean-audit.txt)
+  adds [12 statements on 849](konavle/Cover849.lean) and repeats 92. The total is 172 in ten files.
 * [Lean](formal/) checks 97 statements in six files. The 73 added
   statements include the control of torsion, global sign, local depth
   implication and conditional residual classification. The formalization

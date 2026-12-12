@@ -1,5 +1,7 @@
 # A height bound for the Konavle family
 
+The [subsequent classification](../konavle/) excludes a genuine septuple in this family without a height bound. This page presents the earlier sieve and the original conditional reduction. For the full argument see [the arithmetic appendices](../konavle/#companion-proofs).
+
 **Theorem (computer-assisted).** Suppose the seven functions of the
 [Konavle construction, Paper 130 v2](https://rstation.ai/problems/diophantine_septuple/papers/130/v2)
 give seven distinct nonzero rationals and all 21 products plus one are squares.
@@ -397,6 +399,6 @@ use the power basis ordered by increasing exponent. The subsequent notes on
 and [4096](../case4096/konavle-4096.pdf) exclude all $K$-points on all
 five quartics without a height bound. See the certificates and instructions
 for [769](../case769/), [561](../case561/) and [4096](../case4096/).
-The application to the entire family depends on the descent hypotheses
-above, including the pairing condition that excludes word 32 on 849.
+The [classification](../konavle/konavle-exclusion.pdf) proves the descent inputs and
+excludes word 32 on 849 by a sixth quartic without assuming a pairing row.
 See the [reproduction guide](REPRODUCE.md) for the scope of the checks.

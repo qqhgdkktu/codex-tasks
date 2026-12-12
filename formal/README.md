@@ -102,3 +102,7 @@ leaves word 32 on 849 under the stated assumptions. The theorem
 `four_covers` requires the additional hypothesis `filter849`. The
 [norm implication](../case4096/konavle-4096.pdf) and the identification
 of the finite tables with the number-field data are [external inputs](../case4096/AUDIT.md).
+
+### Direct obstruction on 849 and the four-cover implication
+
+Run `python3 konavle/check_lean.py` from the repository root. The [fifth audit](../konavle/lean-audit.txt) covers 104 declarations, including 12 added in [Cover849.lean](../konavle/Cover849.lean). The combined total is 172 distinct statements in ten files. The new checks include the selector, three dyadic conic identities, the odd residues, the local parity and the implication `Cover849.all_four`. The latter requires the abstract group and localization data, initial divisibility, local division and the arithmetic interpretation of all four obstructions. It has no separate pairing filter on 849. The [proof over the number fields](../konavle/) and the [formal assumptions](../konavle/review.md#5-formal-scope-and-reproduction) should be read together.
