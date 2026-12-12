@@ -354,7 +354,7 @@ where $\theta=264$. The character is zero on all 40 eligible reductions
 among the 288 points. It would be one if the first two signs differed.
 The same-sign argument is taken from the cited work. Conditional on it
 and the other explicit inputs, this step leaves 561, 769 and 4096 with two
-coefficient classes each before the subsequent analysis of 769. The height bound above does not use these data.
+coefficient classes each before the subsequent analysis of 769 and 561. The height bound above does not use these data.
 
 ```sh
 python3 families/mask849.py
@@ -392,10 +392,12 @@ eight. The depth below is measured after orienting $u$ near its control.
 
 The [five equations](quartics.json) have the form
 $Z^2=cX^4+A_0X^2Y^2+(B_0/c)Y^4$ with $XY\ne0$. All coefficients
-use the power basis ordered by increasing exponent. The [subsequent note on 769](../case769/konavle-769.pdf)
-excludes all $K$-points on that quartic, without any bound on height.
-The other four equations remain undecided here. See the [certificate
-and reproduction commands](../case769/) for the new calculation. A point on a quartic would still
+use the power basis ordered by increasing exponent. The later notes on
+[769](../case769/konavle-769.pdf) and [561](../case561/konavle-561.pdf)
+exclude all $K$-points on their respective quartics without a height bound.
+See the certificates and instructions for [769](../case769/) and
+[561](../case561/). Under the stated hypotheses, including the pairing
+condition for 849, the three equations on 4096 remain. A point on a quartic would still
 require an argument to recover a rational specialization. See the
 [reproduction guide](REPRODUCE.md) for the precise scope of the SageMath,
 Python, C++ and Lean checks.

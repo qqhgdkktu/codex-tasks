@@ -44,23 +44,28 @@ the checks on the revision from the archived first-edition review below.
 * The [supplement](report/konavle.pdf) assumes the stated source congruence,
   assignment of classes, global upper spaces and, for 849, the pairing
   obstruction. Matching computations do not prove completeness of the
-  descent. The supplement gives five necessary quartics. The subsequent
-  [note on 769](case769/konavle-769.pdf) excludes its quartic unconditionally.
-  For a septuple the reduction retains its stated hypotheses, including
-  the separate pairing condition on 849. This leaves one equation on
-  561 and three on 4096.
+  descent. The supplement gives five necessary quartics. The notes on
+  [769](case769/konavle-769.pdf) and [561](case561/konavle-561.pdf)
+  exclude their respective quartics independently of those hypotheses.
+  The application to septuples retains the descent hypotheses and the
+  separate pairing condition on 849. It leaves three equations on 4096.
 * The [769 audit](case769/AUDIT.md) covers the conic points, the two
   implementations of the local arithmetic and seven negative controls.
   All 14 new [Lean results](case769/Obstruction.lean) were checked.
   The [report](case769/lean-audit.txt) repeats 29 of the earlier statements.
-  The two audits cover 111 distinct statements.
+* The [561 audit](case561/AUDIT.md) checks 12 finite places for the
+  quartic and 15 for the auxiliary curve. Two calculations of the local
+  symbols agree. Both use SageMath number-field arithmetic. Seven altered
+  inputs were rejected. The [third Lean report](case561/lean-audit.txt)
+  includes 43 prior statements and [11 new ones](case561/Cover561.lean).
+  Together the three reports cover 122 distinct statements in eight files.
 * [Lean](formal/) checks 97 statements in six files. The 73 added
   statements include the control of torsion, global sign, local depth
   implication and conditional residual classification. The formalization
   does not construct the number fields or certify the large searches,
   descent, rank and infinitude arguments or solubility of the quartics.
 * The revision has 18 A4 pages in each main PDF. The separate notes
-  have 3, 9 and 5 pages. The main editable Word file
+  have 3, 9, 5 and 5 pages. The main editable Word file
   contains 47 native math objects and 14 reference notes. The [check
   script](report/check_manuscripts.py) verifies the two moduli, selected
   numerical columns, prime counts, Gibbs example, census and 25 Russian

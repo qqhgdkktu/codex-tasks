@@ -71,8 +71,21 @@ are outside these 97 theorems.
 Run `python3 case769/check_lean.py` at the repository root. It recompiles
 [Residual.lean](Residual.lean) and [Obstruction.lean](../case769/Obstruction.lean).
 The [second audit](../case769/lean-audit.txt) repeats 29 statements and
-adds 14. This yields 111 distinct statements in seven files. The theorem
+adds 14. At this stage there are 111 distinct statements in seven files. The theorem
 `exclude769` assumes `represents` and the reciprocity input in `LocalData`.
 The theorem `remaining_cases` also assumes `filter849`. Neither result
 formalizes the construction of the auxiliary curve or the computation of
 Hilbert symbols. See [the note](../case769/konavle-769.pdf) for those steps.
+
+### Supplement on 561
+
+Run `python3 case561/check_lean.py` from the repository root. The
+[third audit](../case561/lean-audit.txt) checks the two preceding
+files and [Cover561.lean](../case561/Cover561.lean). It repeats 43
+statements and adds 11, for a total of 122 distinct statements across
+the eight files. The new results include the residue computation at 17,
+the parity test and the conditional implication `only4096`. The latter
+assumes the arithmetic interpretation and reciprocity for both covers
+and the filter on 849. The [note on 561](../case561/konavle-561.pdf)
+supplies the geometric argument. The finite computations take place in
+[SageMath](../case561/AUDIT.md).

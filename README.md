@@ -4,7 +4,9 @@
 
 [English preprint (PDF)](report/diophantine-septuple-en.pdf) · [LaTeX](report/diophantine-septuple-en.tex) · [Russian PDF](report/diophantine-septuple.pdf) · [Word in Russian](report/diophantine-septuple.docx?raw=1) · [Konavle supplement](report/konavle.pdf) · [Short note on prime ratios](report/prime-ratios.pdf) · [Lean 4 proofs](formal/) · [Independent checks](AUDIT.md) · [По-русски](#по-русски)
 
-**Konavle cover 769.** The quartic attached to word 96 has points over every completion of its degree-eight field and no point over the field itself. This is a failure of the Hasse principle. The [proof](case769/konavle-769.pdf) and [finite certificate](case769/certificate.json) establish this statement independently of the earlier descent tables. The application to septuples uses the hypotheses below.
+**Konavle covers 561 and 769.** Each of two explicit quartics has points over every completion of its degree-eight field and no point over the field itself. These are failures of the Hasse principle. The proofs use [a certificate for 561](case561/certificate.json) and [one for 769](case769/certificate.json). Under the descent hypotheses below, including the separate pairing assumption for 849, only three necessary equations on cover 4096 remain.
+
+[Note on 561](case561/) · [English PDF](case561/konavle-561.pdf) · [Русский PDF](case561/konavle-561-ru.pdf) · [Word](case561/konavle-561-ru.docx?raw=1) · [SageMath checks](case561/verification.txt) · [Lean 4](case561/Cover561.lean) · [Standalone archive](case561/konavle-561.zip?raw=1)
 
 [Note on 769](case769/) · [English PDF](case769/konavle-769.pdf) · [Русский PDF](case769/konavle-769-ru.pdf) · [Word](case769/konavle-769-ru.docx?raw=1) · [SageMath checks](case769/verification.txt) · [Lean 4](case769/Obstruction.lean) · [Standalone archive](case769/konavle-769.zip?raw=1)
 
@@ -14,7 +16,7 @@
 
 *14 December 2026 • Second edition, draft for technical review*
 
-**Abstract.** We give a rank obstruction for four entries with equal outer gaps. A descent for four linear forms in primes gives an explicit dense family of forbidden ratios. Another criterion produces infinitely many maximal quadruples for each qualifying square ratio. We also enumerate the 72 signed sextuples of height at most 5,000. In the Konavle family the height of the second entry of a genuine septuple must exceed $10^{10^{115}}$. Under explicit descent hypotheses the supplement reduces a genuine Konavle specialization to a point on one of five quartics over a field of degree eight. The subsequent note on 769 excludes one of these five quartics.
+**Abstract.** We give a rank obstruction for four entries with equal outer gaps. A descent for four linear forms in primes gives an explicit dense family of forbidden ratios. Another criterion produces infinitely many maximal quadruples for each qualifying square ratio. We also enumerate the 72 signed sextuples of height at most 5,000. In the Konavle family the height of the second entry of a genuine septuple must exceed $10^{10^{115}}$. Under explicit descent hypotheses the supplement reduces a genuine Konavle specialization to a point on one of five quartics over a field of degree eight. Two subsequent notes exclude the quartics for word 96 on 769 and word 32 on 561. Statements about remaining equations in each note refer to the stage reached there.
 
 The [first edition](https://github.com/qqhgdkktu/diophantine-septuple/tree/d6ca864bd9a12b2b116734feed7d9228cba64646) is the published baseline. The second edition and its supplements are drafts for discussion. The date above identifies the intended revision. The calculations and file checks were performed on 12 December 2026.
 
@@ -59,8 +61,9 @@ Write $H(A/B)=\max(|A|,B)$ in lowest terms with $B>0$. We use the multiplicative
 | Konavle cover 849, conditional | Opposite first two signs are excluded under the stated Selmer and local hypotheses. The supplement gives a second route to excluding 849 using an isogeny pairing. | [Precise assumptions](families/README.md#6-conditional-calculation-on-cover-849), [finite replay](families/mask849.py) |
 | Four Konavle covers, conditional | All three local signs agree. The initial reduction gives five necessary quartics, one each for 561 and 769 and three for 4096. | [Proof](report/konavle.pdf), [exact coefficients](families/quartics.json), [SageMath and independent checks](families/REPRODUCE.md) |
 | Konavle 769 | The quartic for word 96 has no point over its field. The global product of the normalized local symbols is −1. | [Proof](case769/konavle-769.pdf), [two computations](case769/AUDIT.md), [source](case769/konavle-769.tex) |
+| Konavle 561 | The quartic for word 32 has no point over its field. In the chosen normalization the only negative local symbol occurs above 17. | [Proof](case561/konavle-561.pdf), [two computations](case561/AUDIT.md), [source](case561/konavle-561.tex) |
 
-For the application to a septuple on 769 we use the source congruence, twist assignment and upper bound for the Kummer image from [Theorem 2 of the four-cover supplement](report/konavle.pdf). With the separate pairing assumption for 849, **four necessary quartics remain**. They have word 32 for 561 and words 32, 80 and 112 for 4096. A point on one of them need not give a septuple.
+The application to septuples on 561 and 769 uses the source congruence, twist assignment and upper inclusion for the Kummer image from [Theorem 2 of the four-cover supplement](report/konavle.pdf). With the separate pairing assumption for 849, **only words 32, 80 and 112 on 4096 remain**. Word 80 there has the same leading coefficient as word 32 on 561. The twist changes the other coefficients, so the exclusion does not carry over. A point on a remaining quartic need not give a septuple.
 
 The hypotheses in this table are **separate**. We have no proof that every hypothetical septuple would satisfy any of these additional hypotheses. The finite height restrictions leave arbitrarily large candidates.
 
@@ -86,7 +89,7 @@ python3 check.py candidate.json                       # supply your own file
 
 ## Formal scope and reproduction
 
-[Septuple.lean](formal/Septuple.lean) defines the open proposition `Septuple.OpenProblem`. The proved statements cover the root certificate, a sextuple with a zero radicand, the Gibbs example, the impossibility of two disjoint zero pairs, and the uniqueness of a regular third entry when $x\ne\pm1$. [Konavle.lean](formal/Konavle.lean) proves that if $n\ne 0$ and the last edge is a rational square, the defining equations imply that $\Psi(u^2)$ is a square. [Revision.lean](formal/Revision.lean) adds the two binary rank implications, a reduction at 283 and the conditional sign implication. [Division.lean](formal/Division.lean) treats the ambiguity in two successive divisions. [Odd.lean](formal/Odd.lean) proves the common sign implication under the finite reduction tests. [Residual.lean](formal/Residual.lean) proves the conditional classification of the remaining classes. The [main axiom report](formal/axioms.txt) covers 97 statements. The [note on 769](case769/Obstruction.lean) adds 14, bringing the total to 111 distinct statements. The [second report](case769/lean-audit.txt) includes the 29 imported statements from Residual.lean and the 14 new ones. The geometry and local symbols are external to Lean.
+[Septuple.lean](formal/Septuple.lean) defines the open proposition `Septuple.OpenProblem`. The proved statements cover the root certificate, a sextuple with a zero radicand, the Gibbs example, the impossibility of two disjoint zero pairs, and the uniqueness of a regular third entry when $x\ne\pm1$. [Konavle.lean](formal/Konavle.lean) proves that if $n\ne 0$ and the last edge is a rational square, the defining equations imply that $\Psi(u^2)$ is a square. [Revision.lean](formal/Revision.lean) adds the two binary rank implications, a reduction at 283 and the conditional sign implication. [Division.lean](formal/Division.lean) treats the ambiguity in two successive divisions. [Odd.lean](formal/Odd.lean) proves the common sign implication under the finite reduction tests. [Residual.lean](formal/Residual.lean) proves the conditional classification of the remaining classes. The [main axiom report](formal/axioms.txt) covers 97 statements. The [note on 769](case769/Obstruction.lean) adds [14 statements](case769/lean-audit.txt) and the [note on 561](case561/Cover561.lean) adds 11, bringing the total to **122 distinct statements**. The [third report](case561/lean-audit.txt) checks 54 of these, including 43 from the earlier files. The theorem `only4096` is conditional. The geometry and local symbols are external to Lean.
 
 Lean does **not** certify the large searches, elliptic-curve descent, height comparison or Mordell–Weil sieve. Those arguments combine mathematical proofs with executable finite checks. The [independent implementations](independent/) check the basis, the local rank bounds, the lifting calculation and the [search for seventh entries](independent/extensions.py).
 
@@ -96,6 +99,7 @@ From the repository root, use Python 3.10 or later with assertions enabled, a C+
 python3 -m unittest discover -s tests -v
 python3 formal/audit.py
 python3 case769/check_lean.py
+python3 case561/check_lean.py
 python3 height/check.py
 python3 height/extension_tests.py
 python3 anchors/check.py --edges anchors/edges-10000000.txt
@@ -107,7 +111,16 @@ python3 families/dyadic.py
 python3 families/mask849.py
 ```
 
-With SageMath 10.10 available in Python, run `python case769/verify.py`, `python case769/independent.py` and `python case769/negative.py`. The [instructions for 769](case769/README.md) include an optional comparison with the source archives.
+With SageMath 10.10 available in Python, run the following checks. The instructions for [561](case561/README.md) and [769](case769/README.md) include optional comparisons with the source archives.
+
+```sh
+python case561/verify.py --quartics families/quartics.json
+python case561/independent.py
+python case561/negative.py
+python case769/verify.py --quartics families/quartics.json
+python case769/independent.py
+python case769/negative.py
+```
 
 The commands above validate the stored census and graph and rerun the family sieve. **Full regeneration** of the large census, all extension searches and the graph is documented separately in [height/](height/README.md#reproduction) and [anchors/](anchors/README.md#reproduce-from-the-repository-root). The [audit](AUDIT.md) records which runs were repeated and which checks used a second implementation.
 
@@ -122,13 +135,15 @@ The command `python3 families/mask849.py` checks the finite tables for that labe
 * [Croatian Olive](https://rstation.ai/problems/diophantine_septuple/papers/125) gives infinitely many almost septuples. [Paper 128](https://rstation.ai/problems/diophantine_septuple/papers/128) reports a computer-assisted exclusion of that first family. We have not rerun its entire proof. Our height bound concerns [the second family, Konavle](https://rstation.ai/problems/diophantine_septuple/papers/130/v2). See also [the source-curve discussion](https://rstation.ai/r/diophantine_septuple/posts/128) and [descent on its elliptic covers](https://rstation.ai/problems/diophantine_septuple/papers/137).
 * For a zero radicand see [the unit-pair discussion](https://rstation.ai/r/diophantine_septuple/posts/1), [the sextuple in paper 75, equation 15](https://rstation.ai/problems/diophantine_septuple/papers/75) and [the rank criterion in paper 153](https://rstation.ai/problems/diophantine_septuple/papers/153/v1).
 
-The [manuscript source and figures](report/) accompany the computational files. This is a research preprint with AI-assisted derivations, programming and verification. The material makes no claim of priority or external peer review. For a precise citation, use [the citation metadata](CITATION.cff) and the full Git commit identifier. The [file digests](report/SHA256SUMS) and [769 digests](case769/SHA256SUMS) record the distributed versions.
+The [manuscript source and figures](report/) accompany the computational files. This is a research preprint with AI-assisted derivations, programming and verification. The material makes no claim of priority or external peer review. For a precise citation, use [the citation metadata](CITATION.cff) and the full Git commit identifier. SHA-256 digests are available for the [manuscripts](report/SHA256SUMS), [561](case561/SHA256SUMS) and [769](case769/SHA256SUMS).
 
 ## По-русски
 
 **Mikita Aharodni. О высоте и структуре рациональных диофантовых семёрок.**
 
-**Существует ли рациональная диофантова семёрка?** Общего ответа пока нет. Во второй редакции доказано, что в любом интервале выше единицы есть бесконечно много отношений, исключающих четвёрку с равными крайними промежутками. См. теорему 3А и приложение Г. Для семейства Konavle усилена нижняя граница высоты. Вывод для накрытия 849 в приложении Д зависит от указанных там внешних вычислений. В [дополнении](report/konavle.pdf) при явных гипотезах исключены смешанные знаки на четырёх накрытиях. Из [пяти необходимых уравнений](families/quartics.json) исключено уравнение для 769. У него есть решения во всех пополнениях поля K, но нет решения над самим K. Перенос этого вывода на семейство Konavle использует предпосылки спуска. С учётом отдельной предпосылки для 849 остаются четыре уравнения на ветвях 561 и 4096. Наличие точки на одном из них само по себе не даёт семёрку.
+**Существует ли рациональная диофантова семёрка?** Общего ответа пока нет. Во второй редакции доказано, что в любом интервале выше единицы есть бесконечно много отношений, исключающих четвёрку с равными крайними промежутками. См. теорему 3А и приложение Г. Для семейства Konavle усилена нижняя граница высоты. Вывод для накрытия 849 в приложении Д зависит от указанных там внешних вычислений. В [дополнении](report/konavle.pdf) при явных гипотезах исключены смешанные знаки на четырёх накрытиях. Из [пяти необходимых уравнений](families/quartics.json) исключены два, для 561 и 769. У каждого из них есть решения во всех пополнениях поля K, но нет решения над самим K. Перенос этого вывода на семейство Konavle использует предпосылки спуска. С учётом отдельной предпосылки для 849 остаются три уравнения на ветви 4096 для классов 32, 80 и 112. Наличие точки на одном из них само по себе не даёт семёрку.
+
+[Доказательство для 561](case561/konavle-561-ru.pdf) · [Word](case561/konavle-561-ru.docx?raw=1) · [Программы и данные](case561/) · [Проверка в Lean](case561/lean-audit.txt)
 
 [Доказательство для 769](case769/konavle-769-ru.pdf) · [Word](case769/konavle-769-ru.docx?raw=1) · [Программы и данные](case769/) · [Проверка в Lean](case769/lean-audit.txt)
 
