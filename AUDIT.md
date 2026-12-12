@@ -45,10 +45,10 @@ the checks on the revision from the archived first-edition review below.
   assignment of classes, global upper spaces and, for 849, the pairing
   obstruction. Matching computations do not prove completeness of the
   descent. The supplement gives five necessary quartics. The notes on
-  [769](case769/konavle-769.pdf) and [561](case561/konavle-561.pdf)
-  exclude their respective quartics independently of those hypotheses.
-  The application to septuples retains the descent hypotheses and the
-  separate pairing condition on 849. It leaves three equations on 4096.
+  [769](case769/konavle-769.pdf), [561](case561/konavle-561.pdf) and
+  [4096](case4096/konavle-4096.pdf) exclude all five quartics independently
+  of those hypotheses. The application to the entire family retains the
+  descent hypotheses and the separate pairing condition on 849.
 * The [769 audit](case769/AUDIT.md) covers the conic points, the two
   implementations of the local arithmetic and seven negative controls.
   All 14 new [Lean results](case769/Obstruction.lean) were checked.
@@ -58,14 +58,19 @@ the checks on the revision from the archived first-edition review below.
   symbols agree. Both use SageMath number-field arithmetic. Seven altered
   inputs were rejected. The [third Lean report](case561/lean-audit.txt)
   includes 43 prior statements and [11 new ones](case561/Cover561.lean).
-  Together the three reports cover 122 distinct statements in eight files.
+* The [4096 audit](case4096/AUDIT.md) covers 48 finite lifts on the three
+  targets and 39 on the two auxiliary curves. Two SageMath programs give
+  the same six products. The fault tests reject eleven altered inputs.
+  The [fourth report](case4096/lean-audit.txt) repeats 54 statements and
+  adds [38 new ones](case4096/Cover4096.lean). The four reports together
+  cover 160 distinct statements in nine files.
 * [Lean](formal/) checks 97 statements in six files. The 73 added
   statements include the control of torsion, global sign, local depth
   implication and conditional residual classification. The formalization
   does not construct the number fields or certify the large searches,
   descent, rank and infinitude arguments or solubility of the quartics.
 * The revision has 18 A4 pages in each main PDF. The separate notes
-  have 3, 9, 5 and 5 pages. The main editable Word file
+  have 3, 9, 5, 5 and 6 pages. The main editable Word file
   contains 47 native math objects and 14 reference notes. The [check
   script](report/check_manuscripts.py) verifies the two moduli, selected
   numerical columns, prime counts, Gibbs example, census and 25 Russian

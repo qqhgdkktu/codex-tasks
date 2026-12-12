@@ -89,3 +89,16 @@ assumes the arithmetic interpretation and reciprocity for both covers
 and the filter on 849. The [note on 561](../case561/konavle-561.pdf)
 supplies the geometric argument. The finite computations take place in
 [SageMath](../case561/AUDIT.md).
+
+### Supplement on 4096
+
+Run `python3 case4096/check_lean.py` and `python3 case4096/compare_tables.py`
+from the repository root. The [fourth audit](../case4096/lean-audit.txt)
+repeats 54 statements and adds 38 in [Cover4096.lean](../case4096/Cover4096.lean).
+The total across nine files is 160 distinct statements. The checks cover
+finite residue norms, dyadic congruences, the two rows of signs and the
+conditional counting argument for the rank bound. The theorem `only849`
+leaves word 32 on 849 under the stated assumptions. The theorem
+`four_covers` requires the additional hypothesis `filter849`. The
+[norm implication](../case4096/konavle-4096.pdf) and the identification
+of the finite tables with the number-field data are [external inputs](../case4096/AUDIT.md).

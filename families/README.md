@@ -392,12 +392,11 @@ eight. The depth below is measured after orienting $u$ near its control.
 
 The [five equations](quartics.json) have the form
 $Z^2=cX^4+A_0X^2Y^2+(B_0/c)Y^4$ with $XY\ne0$. All coefficients
-use the power basis ordered by increasing exponent. The later notes on
-[769](../case769/konavle-769.pdf) and [561](../case561/konavle-561.pdf)
-exclude all $K$-points on their respective quartics without a height bound.
-See the certificates and instructions for [769](../case769/) and
-[561](../case561/). Under the stated hypotheses, including the pairing
-condition for 849, the three equations on 4096 remain. A point on a quartic would still
-require an argument to recover a rational specialization. See the
-[reproduction guide](REPRODUCE.md) for the precise scope of the SageMath,
-Python, C++ and Lean checks.
+use the power basis ordered by increasing exponent. The subsequent notes on
+[769](../case769/konavle-769.pdf), [561](../case561/konavle-561.pdf)
+and [4096](../case4096/konavle-4096.pdf) exclude all $K$-points on all
+five quartics without a height bound. See the certificates and instructions
+for [769](../case769/), [561](../case561/) and [4096](../case4096/).
+The application to the entire family depends on the descent hypotheses
+above, including the pairing condition that excludes word 32 on 849.
+See the [reproduction guide](REPRODUCE.md) for the scope of the checks.

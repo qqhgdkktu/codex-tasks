@@ -142,6 +142,7 @@ The third replay verified the compact local and pairing certificates.
 including the matrices and bases, the common field data, three dyadic
 contexts, and the indicated output summaries. It compares files and cannot
 establish how those files were generated. The scope of the [97 Lean
-statements](../formal/README.md) is separate. Neither the global
-solubility of the five quartics nor the existence problem for rational
-Diophantine septuples is decided here.
+statements](../formal/README.md) is separate. The later proofs for
+[769](../case769/), [561](../case561/) and [4096](../case4096/) establish
+global insolubility of all five quartics. Their reproduction instructions
+are in the respective directories. The general existence question remains open.

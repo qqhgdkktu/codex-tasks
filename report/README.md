@@ -8,12 +8,13 @@
 
 [Русский PDF](diophantine-septuple.pdf) · [Редактируемый Word](diophantine-septuple.docx?raw=1) · [Исходный текст и вёрстка Word](build.py)
 
-Four shorter papers accompany the main text.
+Five shorter papers accompany the main text.
 
 * [Prime ratios](prime-ratios.pdf) ([source](prime-ratios.tex), 3 pages) gives the prime specialization separately.
 * [Four Konavle covers](konavle.pdf) ([source](konavle.tex), 9 pages) gives the conditional sign comparison and the five necessary quartics. The [arithmetic checks](../families/REPRODUCE.md) and [coefficient file](../families/quartics.json) accompany this supplement.
 * [Konavle 769](../case769/konavle-769.pdf) ([source](../case769/konavle-769.tex), 5 pages) excludes one of the five necessary quartics. [Русский PDF](../case769/konavle-769-ru.pdf) · [Word](../case769/konavle-769-ru.docx?raw=1) · [Proof and data](../case769/).
-* [Konavle 561](../case561/konavle-561.pdf) ([source](../case561/konavle-561.tex), 5 pages) excludes a second quartic. Under the descent hypotheses and the pairing condition for 849 the three quartics for 4096 remain. [Русский PDF](../case561/konavle-561-ru.pdf) · [Word](../case561/konavle-561-ru.docx?raw=1) · [Proof and data](../case561/).
+* [Konavle 561](../case561/konavle-561.pdf) ([source](../case561/konavle-561.tex), 5 pages) excludes a second quartic. [Русский PDF](../case561/konavle-561-ru.pdf) · [Word](../case561/konavle-561-ru.docx?raw=1) · [Proof and data](../case561/).
+* [Konavle 4096](../case4096/konavle-4096.pdf) ([source](../case4096/konavle-4096.tex), 6 pages) excludes the remaining three quartics. Theorem 2 states the consequence for the Konavle family under the descent hypotheses, including the pairing condition on 849. [Русский PDF](../case4096/konavle-4096-ru.pdf) · [Word](../case4096/konavle-4096-ru.docx?raw=1) · [Proof and data](../case4096/).
 
 The English paper gives the arguments in theorem order. The Russian
 manuscript, *О высоте и структуре рациональных диофантовых семёрок*,
