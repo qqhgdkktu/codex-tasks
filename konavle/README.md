@@ -10,6 +10,8 @@
 
 [English paper](konavle-exclusion.pdf) · [LaTeX](konavle-exclusion.tex) · [Кратко по-русски](konavle-exclusion-ru.pdf) · [Word](konavle-exclusion-ru.docx?raw=1) · [Related literature](RELATED.md) · [Independent checks](review.md) · [Run log](verification.txt) · [Lean 4](Cover849.lean) · [Checksums](SHA256SUMS)
 
+For citation, the [preprint, proof programs and verification log at commit c51e295](https://github.com/qqhgdkktu/diophantine-septuple/tree/c51e2951bc53ad42eadb353521374172e0fe5332/konavle) are a fixed version of the mathematical result.
+
 ## Classification
 
 For $v=u^2$ put
