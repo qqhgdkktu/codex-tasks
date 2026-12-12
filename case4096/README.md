@@ -1,12 +1,6 @@
 # Three failures of the Hasse principle on the Konavle cover 4096
 
-**Do the three residual quartics have points over the octic field? No.**
-All three have points over every completion. Theorem 1 of the
-[research note](konavle-4096.pdf) excludes global points without
-a height restriction or any assumption about the earlier Selmer bounds.
-Theorem 2 applies the result to the Konavle family under explicit
-descent hypotheses. The unrestricted rational Diophantine septuple
-problem remains open.
+The three quartics for words 80, 32 and 112 are everywhere locally soluble and have no point over their octic field. [Theorem 1](konavle-4096.pdf) uses two products of Hilbert symbols. The proof of this theorem requires no Selmer rank bound.
 
 Mikita Aharodni · 14 December 2026 · Research note for technical review
 
@@ -57,18 +51,8 @@ checks square residues of the two tangent products at that place.
   If the global Kummer image lies in the indicated seven-dimensional
   space, it has dimension at most five. With the rational two-torsion
   this gives rank at most four for the curve over the octic field.
-* **Konavle.** The [four-cover reduction](https://github.com/qqhgdkktu/diophantine-septuple/blob/1bfd51d57938021fb39cc9288a06eabff445ee2a/report/konavle.pdf)
-  uses a source congruence, a twist assignment and upper inclusions
-  for the Kummer images. Under these assumptions the three quartics
-  exhaust the alternatives on 4096. Together with the results for
-  [561](https://github.com/qqhgdkktu/diophantine-septuple/tree/1bfd51d57938021fb39cc9288a06eabff445ee2a/case561) and
-  [769](https://github.com/qqhgdkktu/diophantine-septuple/tree/1bfd51d57938021fb39cc9288a06eabff445ee2a/case769), only word 32
-  on 849 remains before the separate pairing condition on 849. With
-  that condition the entire Konavle family is excluded.
-* **Rational Diophantine septuples.** The [Konavle construction](https://rstation.ai/problems/diophantine_septuple/papers/130/v2)
-  satisfies 20 of the 21 pair conditions. An arbitrary seven-tuple
-  need not belong to it. The [FrontierMath question](https://epoch.ai/frontiermath/open-problems/diophantine-septuple)
-  is not settled by these results.
+* **Konavle.** Theorem 2 assumes the four-cover reduction and a pairing on 849. The [Konavle classification](https://github.com/qqhgdkktu/diophantine-septuple/tree/main/konavle) proves the arithmetic inputs and treats 849 directly. It uses Theorem 1 of this note, independently of Theorem 2.
+* **Scope.** The [Konavle family](https://rstation.ai/problems/diophantine_septuple/papers/130/v2) is one construction. The general [FrontierMath problem](https://epoch.ai/frontiermath/open-problems/diophantine-septuple) remains open.
 
 ## Reproduction
 

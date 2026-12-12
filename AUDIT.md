@@ -1,13 +1,14 @@
 # Verification of the rational Diophantine septuple calculations
 
-## Second edition, draft dated 14 December 2026
+[Current checks](#second-edition) · [Commands](#verification-commands) · [First edition](#first-edition-audit-retained-for-provenance)
 
-The revision date identifies the manuscript. The checks below were run on 12 December 2026.
+## Second edition
 
-The general existence problem remains open. The [Konavle classification](konavle/konavle-exclusion.pdf) covers the second Croatian construction without a height bound. The [review](konavle/review.md) explains the independent implementations, shared inputs and limits of the checks. The [full run](konavle/verification.txt) covers 32 programs, including the dyadic calculation on 849 and the alternate Kummer computation. All 35 damaged certificate tests were rejected. The new English paper has 11 pages and the Russian summary has 7. The [Word source](konavle/build_ru.py) generates 19 native math objects and two footnotes.
+The revision is dated 14 December 2026. The checks were run on 12 December 2026.
 
-The classification uses the three appendices on [the rational source](konavle/source/), [twists](konavle/twist/) and [Kummer images](konavle/kummer/). This section distinguishes
-the checks on the revision from the archived first-edition review below.
+The general existence problem remains open. The [Konavle classification](konavle/konavle-exclusion.pdf) covers the second Croatian construction without a height bound. The [review](konavle/review.md) explains the independent implementations, shared inputs and limits of the checks. The [full run](konavle/verification.txt) covers 32 programs, including the dyadic calculation on 849 and the alternate Kummer computation. All 35 damaged certificate tests were rejected. The English Konavle paper has 11 pages and the Russian summary has 7. The [Word source](konavle/build_ru.py) generates 19 native math objects and two footnotes.
+
+The [paper index](report/) identifies the lemmas established in the three arithmetic appendices. The last section below records the checks on the first edition.
 
 * [Prime specializations](obstruction/prime_patterns.py) reproduce counts
   1, 9, 198 and 7,489 for the four cutoffs. The two split-descent programs
@@ -76,13 +77,65 @@ the checks on the revision from the archived first-edition review below.
   have 3, 9, 5, 5 and 6 pages. The main editable Word file
   contains 47 native math objects and 14 reference notes. The [check
   script](report/check_manuscripts.py) verifies the two moduli, selected
-  numerical columns, prime counts, Gibbs example, census and 25 Russian
-  versus 24 English link targets. Rendered pages were inspected. These
+  numerical columns, prime counts, Gibbs example, census and 28 Russian
+  versus 27 English link targets. Rendered pages were inspected. These
   checks concern the draft, which has not undergone external peer review.
+
+## Verification commands
+
+From the repository root, use Python 3.10 or later with assertions enabled, a C++17 compiler supporting unsigned 128-bit integers, and Lean 4.36.0 with its standard library. No Mathlib checkout is required.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 formal/audit.py
+python3 case769/check_lean.py
+python3 case561/check_lean.py
+python3 konavle/check_lean.py
+python3 case4096/check_lean.py
+python3 case4096/compare_tables.py
+python3 height/check.py
+python3 height/extension_tests.py
+python3 anchors/check.py --edges anchors/edges-10000000.txt
+python3 obstruction/check.py -v
+python3 obstruction/prime_patterns.py
+python3 families/test_konavle.py -v
+python3 families/verify.py
+python3 families/dyadic.py
+python3 families/mask849.py
+```
+
+For the [complete Konavle calculation](konavle/#reproduction), use SageMath 10.10, PARI 2.17.4, a C++17 compiler and Lean 4.36.0. This verifies the digest of the external archive and reads only data from it.
+
+```sh
+mkdir -p build
+curl -fL 'https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revision=14' -o build/dyadic.zip
+python konavle/reproduce.py build/dyadic.zip --alternate --lean
+```
+
+Individual quartic certificates can also be checked without this download. The instructions for [561](case561/README.md), [769](case769/README.md) and [4096](case4096/README.md) include optional comparisons with the source archives.
+
+```sh
+python case561/verify.py --quartics families/quartics.json
+python case561/independent.py
+python case561/negative.py
+python case769/verify.py --quartics families/quartics.json
+python case769/independent.py
+python case769/negative.py
+python case4096/verify.py --quartics families/quartics.json
+python case4096/independent.py
+python case4096/negative.py
+python konavle/verify849.py
+python konavle/independent849.py
+python konavle/negative849.py
+```
+
+The commands above validate the stored census and graph and rerun the family sieve. **Full regeneration** of the large census, all extension searches and the graph is documented separately in [height/](height/README.md#reproduction) and [anchors/](anchors/README.md#reproduce-from-the-repository-root). The [audit](AUDIT.md) records which runs were repeated and which checks used a second implementation.
+
+The command `python3 families/mask849.py` checks the finite tables for that label. The [optional replay](families/README.md#6-conditional-calculation-on-cover-849) reads their source data from the pinned revision of the external archive. For the four covers see the [separate reproduction guide](families/REPRODUCE.md). It distinguishes new calculations in SageMath from a replay of the supplied descent code.
 
 ---
 
-# First-edition audit, retained for provenance
+## First-edition audit, retained for provenance
 
 The rest of this file applies to the [first edition](https://github.com/qqhgdkktu/diophantine-septuple/tree/d6ca864bd9a12b2b116734feed7d9228cba64646).
 Its counts of Lean statements, links and digits refer to those files.
@@ -98,7 +151,7 @@ I received the question and working files in a separate context. The
 table distinguishes a rerun from a second implementation.
 Both can share a mistaken mathematical premise.
 
-## Question and conventions
+### Question and conventions
 
 I checked the [Epoch AI prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
 Its introductory paragraph mentions positive entries. The prompt requires
@@ -106,7 +159,7 @@ distinct nonzero rationals, permits both signs, and imposes no diagonal
 conditions. Zero is a rational square. All cutoffs here use the inclusive
 height $H(a/b)=\max(|a|,b)$ for coprime integers with $b>0$.
 
-## Reproduced results
+### Reproduced results
 
 | Calculation | Independent work | Result |
 |---|---|---|
@@ -132,7 +185,7 @@ the primary numerator divisibility sieve. I ran it with and without
 undefined-behavior sanitization. The separate scripts, commands, and
 mathematical details are in [independent/](independent/).
 
-## Mathematical review
+### Mathematical review
 
 * I traced both sign choices, the $xy=-1$ case, cancellation in reduced
   fractions, and the height limits in the edge and extension searches.
@@ -158,7 +211,7 @@ mathematical details are in [independent/](independent/).
   $H(u),H(x_2)>10^{10^{111}}$ applies only in this family. The remaining
   eight congruence classes contain infinitely many coefficient vectors.
 
-## Lean and manuscript
+### Lean and manuscript
 
 I ran Lean 4.36.0, inspected the inferred types via `#check` for all 14
 theorems, and reran [formal/audit.py](formal/audit.py). The resulting

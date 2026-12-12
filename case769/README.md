@@ -1,39 +1,18 @@
 # A local–global obstruction on the Konavle cover 769
 
-**Does the residual quartic for word 96 have a point over its octic field? No.**
-It has a point over every completion. Theorem 1 of the [research note](konavle-769.pdf)
-gives an explicit failure of the Hasse principle. The argument also excludes the
-square class $(1,c)$ on the isogenous elliptic curve over $K$.
+The quartic for word 96 has points over every completion of its octic field and none over the field itself. Theorem 1 also excludes the corresponding Kummer class on the isogenous elliptic curve.
 
 Mikita Aharodni · 14 December 2026 · Research note for technical review
 
-[Русский PDF](konavle-769-ru.pdf) · [Редактируемый Word](konavle-769-ru.docx) ·
+[English PDF](konavle-769.pdf) · [Русский PDF](konavle-769-ru.pdf) · [Редактируемый Word](konavle-769-ru.docx) ·
 [LaTeX](konavle-769.tex) · [Certificate](certificate.json) ·
 [Arithmetic checks](verification.txt) · [Lean audit](lean-audit.txt)
 
 ## Application to rational Diophantine septuples
 
-The [FrontierMath problem](https://epoch.ai/frontiermath/open-problems/diophantine-septuple)
-asks for seven distinct nonzero rational numbers such that $ab+1$ is a rational
-square for all 21 pairs of different entries. The
-[Konavle construction](https://rstation.ai/problems/diophantine_septuple/papers/130/v2)
-gives twenty square conditions. The last condition leads to a descent with
-several labels. A label denotes a choice of twist. The control $u=2$ on
-label 769 has a zero entry.
+In the [Konavle construction](https://rstation.ai/problems/diophantine_septuple/papers/130/v2), the parameter $u=2$ gives a zero second entry. For a noncentral solution on cover 769, the division argument forces word 96. This uses the source congruence, twist assignment and upper bound for the Kummer image proved in Lemmas 3–5 of the [Konavle classification](https://github.com/qqhgdkktu/diophantine-septuple/tree/main/konavle). The pairing on 849 is unnecessary for this implication.
 
-The **application to a genuine septuple** uses three inputs from Theorems 1–2
-of *Division by Powers of Two on Four Konavle Covers* (included under
-`prior/` in the archive). These are the congruence on the source curve, the
-square-class assignment of the twist, and containment of the Kummer image in
-the stated seven-dimensional space. With these inputs a nondegenerate
-specialization on 769 forces the excluded class. No assumption for label 849
-enters that argument.
-
-With the separate pairing assumption for 849 in Theorem 2 of the companion
-paper, four necessary quartics remain. They are word 32 for 561 and words 32,
-80 and 112 for 4096. Nothing here proves that a point on any of them yields
-a septuple. The unrestricted existence problem and the full Konavle family
-remain undecided by this work.
+The standalone archive includes the division argument in `prior/`.
 
 ## Proof and certificate
 

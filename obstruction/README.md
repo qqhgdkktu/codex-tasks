@@ -11,7 +11,7 @@ If $q=w^2$ with $w>0$, there are infinitely many quadruples. They are all
 maximal if $1+q$ is nonsquare, or if $w$ is nonsquare and $E_w$ has rank
 zero. See [Theorem 3](../report/diophantine-septuple-en.pdf#page=4).
 
-**Infinite family.** Theorem 3A on page 8 treats $q=2P/Q$ with four
+**Infinite family.** [Theorem 3A](../report/diophantine-septuple-en.pdf#page=7) on pp. 7–8 treats $q=2P/Q$ with four
 simultaneously prime linear forms. It gives an asymptotic in every fixed
 interval strictly above one. Proposition 3B treats square ratios, e.g.
 $q=(335/109)^2$. Infinitely many maximal quadruples for each admissible
@@ -47,9 +47,7 @@ fractions $q=m/n>1$ with $m\le100$. The test gives no exclusion for the other
 
 These are restrictions on a specific pattern. No argument here forces a septuple
 to contain four members with equal outer and inner sums. For sets that do,
-the test only excludes certain ratios. The proof uses classical results and exact
-integer computations in Python. It has not been formalized in Lean. No claim
-of priority is made.
+the test only excludes certain ratios. The [short proof](../report/prime-ratios.pdf) gives the prime family without using the tables. [Lean](../formal/Revision.lean) checks the finite binary implications. The descent and analytic argument are outside the formalization.
 
 ## Reproduce the calculations
 

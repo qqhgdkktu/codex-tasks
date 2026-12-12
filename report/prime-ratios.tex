@@ -47,9 +47,9 @@
 {\small\itshape 14 December 2026\quad\textbullet\quad Short note for technical review\par}
 \vspace{11pt}
 
-\term{Abstract}For any fixed open interval in $(1,\infty)$ we give infinitely many rational ratios for which a quadruple with equal outer gaps is impossible at every translation and scale. The proof combines a rank-zero criterion with the theorem of Green and Tao on linear equations in primes. We compute the asymptotic number of distinct ratios in this family.
+\term{Abstract}We exhibit a dense set of rational ratios $q>1$ for which no rational Diophantine quadruple has successive gaps proportional to $1,q-1,1$. A split descent proves rank zero for the associated elliptic curves. The linear forms theorem of Green and Tao gives an asymptotic count of these ratios by height.
 
-A rational Diophantine quadruple consists of four distinct nonzero rationals such that $1+ij$ is a rational square for all distinct members $i,j$. Either sign is allowed and the square may vanish. For $q>1$ consider the pattern
+A rational Diophantine quadruple consists of four distinct nonzero rationals such that $1+ij$ is a rational square for all distinct members $i,j$. Either sign is allowed and the square may vanish. For rational $q>1$ consider
 \begin{equation}\label{shape}
  a,\qquad b=a+h,\qquad c=a+qh,\qquad d=a+(q+1)h,\qquad h\ne0 .
 \end{equation}
@@ -67,8 +67,8 @@ Then $q=2P/Q$ is forbidden. For fixed $1<A<B<\infty$ let $N_{A,B}(X)$ count the 
  \,\frac{X^2}{(\log X)^4}.}
 \end{equation}
 
-The count refers to this explicit family. In particular the set of forbidden ratios is dense. For example, $(P,Q,R,S)=(29,53,5,37)$ excludes every quadruple
-$a,a+53t,a+58t,a+111t$ with $t\ne0$. Nothing here requires a hypothetical rational Diophantine septuple to contain such four entries.
+The asymptotic counts only the prime family \eqref{linear}. For instance, $(P,Q,R,S)=(29,53,5,37)$ excludes every quadruple
+$a,a+53t,a+58t,a+111t$ with $t\ne0$. The argument does not force a hypothetical septuple to contain this pattern.
 
 \section{A rank obstruction}
 \term{Lemma}If $q>1$ is a rational nonsquare and
@@ -106,7 +106,7 @@ give four squares each. Indeed, expansion gives
 and its permutations. At least one $t_\pm$ is nonzero. Either case contradicts the preceding exclusion of $t$.\done
 
 \section{The four prime values}
-\term{Proof of the theorem}For the integral model $y^2=x(x+n^2)(x+m^2)$ put $m=2P,n=Q$. Only the sign and primes dividing $2mn(m^2-n^2)$ can occur in the square classes. At a prime outside the support at most one integral difference can have positive valuation, necessarily even. Negative valuations of $x$ are shared by all three differences and even.
+\term{Proof of the theorem}For the integral model $y^2=x(x+n^2)(x+m^2)$ put $m=2P,n=Q$. Only the sign and primes dividing $2mn(m^2-n^2)$ can occur in the square classes. Outside this support at most one integral difference has positive valuation, necessarily even. Negative valuations of $x$ are shared by all three differences and even.
 
 At each odd prime in the support two roots coincide modulo that prime. The separate difference has even valuation. Off the collision the other two differences are in the same class, so the separate one is square. At the collision its unit class is fixed by the distinct residues of the roots. In particular, if this unit is nonsquare and the colliding roots differ by a number of valuation one, both colliding differences have odd valuation. Indeed their minimum valuation is one and their parities agree. The derivative replacement gives the same rule at a root.
 
@@ -136,7 +136,7 @@ $0<2P\le X,\ 2P/B<Q<2P/A$. All four forms are positive there. Its area in $(i,j)
 
 The local factors at $2,3$ have product $2^4(3/2)^4=81$. At $p\ge5$ the change to $(P,Q)$ is invertible. Four distinct lines through zero exclude $4p-3$ of the $p^2$ pairs, giving the factor in \eqref{asym}. These positive factors are $1+O(p^{-2})$. The reduced numerator is $2P$, so the three counts add without multiplicity. This proves \eqref{asym}.\done
 
-\term{Scope}This note isolates the nonsquare case of Theorem 3 and the proof of Theorem 3A in the second draft of \emph{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}. The proof here uses no numerical rank table. AI tools assisted with derivation, writing and checks. Only the finite binary implication in the prime descent has been checked in Lean as part of the parent manuscript. The note has not been externally peer reviewed.
+\term{Scope}This is the nonsquare case of Theorem 3 and the proof of Theorem 3A in \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/diophantine-septuple-en.pdf}{\emph{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}}, second edition. Lean checks the finite binary implication in §2. AI tools assisted with derivation and exposition. This note has not undergone external peer review.
 
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}

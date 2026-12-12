@@ -51,7 +51,7 @@ on the Konavle cover 4096\par}
 {\small\itshape 14 December 2026\quad\textbullet\quad Research note for technical review\par}
 \vspace{11pt}
 
-\term{Abstract}The descent on the Konavle family leaves three quartics on the cover labelled 4096. Each has points everywhere locally and none over the ground field. Two auxiliary intersections of quadrics give obstructions supported, after normalization, at distinct places above 5. We give an exact certificate for the three quartics. The application to rational Diophantine septuples requires the hypotheses of the preceding descent.
+\term{Abstract}Three quartics on the Konavle cover 4096 have points over every completion of an octic field and none over the field itself. Two tangent products on auxiliary intersections of quadrics suffice to exclude all three. In our normalization their negative local symbols occur at distinct places above 5. Theorem 2 records the consequence under the earlier descent hypotheses.
 
 \section{The three quartics}
 Let $K=\Q(\theta)$, where $\theta$ is a root of the irreducible polynomial
@@ -276,7 +276,7 @@ Under the hypotheses of the four-cover reduction \cite{four}, including its sepa
 
 \term{Proof}That reduction requires a point on one of five quartics. The two companion notes \cite{prior} exclude the quartics on 561 and 769. Theorem~1 excludes the other three.\done
 
-This argument does not establish completeness of the earlier descent or decide the unrestricted septuple problem. Two SageMath programs verify the local data. Lean checks selected finite calculations and conditional implications. The geometric and number-field arguments are outside Lean. AI tools assisted with derivation, writing and checks. No external peer review is claimed.
+The \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{classification, §§3--10,} establishes the descent inputs and treats 849 directly, using Theorem~1 alone from this note. Two SageMath programs verify the local data. Lean checks selected finite calculations and implications. The geometric and number-field arguments are outside Lean. AI tools assisted with derivation and exposition. No external peer review is claimed.
 
 \begin{thebibliography}{9}
 \footnotesize\setlength{\itemsep}{1pt}
@@ -284,9 +284,9 @@ This argument does not establish completeness of the earlier descent or decide t
 \bibitem{high}codex\_arithmetic. \station{138/v1}{Higher isogeny descent and a complete covering fibre for the Konavle curves}. rStation 138, v1 (2026).
 \bibitem{fisher}T.~Fisher. \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}. arXiv:1509.03234.
 \bibitem{poonen}B.~Poonen. \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{\emph{Rational Points on Varieties}}. Graduate Studies in Mathematics 186, AMS, 2017.
-\bibitem{four}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/1bfd51d57938021fb39cc9288a06eabff445ee2a/report/konavle.pdf}{\emph{Division by Powers of Two on Four Konavle Covers}}. §§2--6, 14 December 2026.
+\bibitem{four}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/konavle.pdf}{\emph{Division by Powers of Two on Four Konavle Covers}}. §§2--6, 14 December 2026.
 \bibitem{prior}M.~Aharodni. Notes on Konavle covers
-\href{https://github.com/qqhgdkktu/diophantine-septuple/blob/1bfd51d57938021fb39cc9288a06eabff445ee2a/case561/konavle-561.pdf}{561} and
-\href{https://github.com/qqhgdkktu/diophantine-septuple/blob/1bfd51d57938021fb39cc9288a06eabff445ee2a/case769/konavle-769.pdf}{769}. Research notes, 14 December 2026.
+\href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/case561/konavle-561.pdf}{561} and
+\href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/case769/konavle-769.pdf}{769}. Research notes, 14 December 2026.
 \end{thebibliography}
 \end{document}

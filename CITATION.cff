@@ -1,18 +1,19 @@
 cff-version: 1.2.0
-message: "Second-edition draft for technical review, 14 December 2026. Cite the full Git commit identifier."
-title: "Height Bounds and Rank Obstructions for Rational Diophantine Septuples"
+message: "For an individual paper cite its title, Mikita Aharodni, the revision date 14 December 2026 and the full Git commit identifier."
+title: "Rational Diophantine septuples: the Konavle curve and rank obstructions"
 authors:
   - given-names: "Mikita"
     family-names: "Aharodni"
-version: "2.0-draft.konavle"
+version: "2.0-draft.review"
 repository-code: "https://github.com/qqhgdkktu/diophantine-septuple"
 abstract: >-
-  Rank zero yields a dense family of forbidden ratios for four entries
-  with equal outer gaps. A companion paper classifies all 32 rational
-  triples on the two square equations in the Konavle construction.
-  Six local-global obstructions over a field of degree eight exclude
-  genuine septuples in this family. This computer-assisted proof is
-  partially formalized. The general existence question remains open.
+  The two square equations of the Konavle construction have exactly 32
+  rational affine solutions. All are degenerate. A separate rank criterion
+  excludes a dense family of ratios for Diophantine quadruples with equal
+  outer gaps. The unrestricted existence problem remains open.
+  This repository contains preprints, arithmetic certificates and partial
+  formalizations in Lean 4.
+
 keywords:
   - Konavle
   - rational Diophantine septuple

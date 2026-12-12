@@ -127,8 +127,11 @@ def main():
     en = pdf_checks(NAME + '-en.pdf')
     pdf_checks('konavle.pdf')
     pdf_checks('prime-ratios.pdf')
-    require(ru == word and len(ru) == 25, 'Word and Russian PDF links')
+    require(ru == word and len(ru) == 28, 'Word and Russian PDF links')
     require(en == ru - {'https://arxiv.org/abs/1507.00569'}, 'English PDF bibliography')
+    for file in ('report/konavle.pdf', 'konavle/konavle-exclusion.pdf'):
+        require('https://github.com/qqhgdkktu/diophantine-septuple/blob/main/' + file in en,
+                'current companion link ' + file)
     for line in (HERE / 'SHA256SUMS').read_text().splitlines():
         expected, file = line.split()
         require(hashlib.sha256((ROOT / file).read_bytes()).hexdigest() == expected, file)

@@ -136,6 +136,15 @@ def note(par,author,title,url,end=''):
     pp.append(runxml(end+'.'))
     f.append(pp); foot.append(f)
 
+def cite_paper(par, title, url, tail=''):
+    anchor=elem('w:hyperlink',r__id=doc.part.relate_to(url,RT.HYPERLINK,is_external=True))
+    label=runxml(title,link=True)
+    label.find(qn('w:rPr')).find(qn('w:sz')).set(qn('w:val'),'22')
+    anchor.append(label)
+    par._p.append(anchor)
+    if tail: par.add_run(tail)
+    return par
+
 def p(text,lead=''):
     par=doc.add_paragraph()
     if lead:
@@ -304,7 +313,7 @@ def nextpage(title):
 def sq(t):
     return (t,'2')
 
-p('Рассмотрим последнюю необходимую квартику ветви 561. Её старший коэффициент — вполне положительная единица кольца целых числового поля K. Кривая имеет точки во всех пополнениях, но над самим K точек нет. После нормировки произведения касательных отрицательный знак остаётся в одном месте над 17. При предпосылках предыдущего спуска с учётом результата для 769 остаются три уравнения на ветви 4096.','Аннотация.')
+p('Квартика, соответствующая классу 32 на накрытии 561, нарушает принцип Хассе. Она имеет точки над всеми пополнениями поля K степени восемь, но не над самим K. Её старший коэффициент — вполне положительная единица, не являющаяся квадратом. После нормировки произведения касательных единственный отрицательный символ Гильберта возникает в месте над 17.','Аннотация.')
 head('1. Кривая и основной результат')
 p('Пусть K = ℚ(θ), где θ — корень неприводимого многочлена')
 eq(('t','8'),' − 2',('t','7'),' + 51',('t','6'),' + 40',('t','5'),' − 668',('t','4'),' + 6432',('t','3'),' − 46356',sq('t'),' − 26352t + 360432.')
@@ -320,13 +329,13 @@ p('Для кривой (3) нарушается принцип Хассе. Дл�
 eq('𝒟(',('sub','K','v'),') ≠ ∅    (∀v),      𝒟(K) = ∅.',boxed=True)
 p('Для доказательства используются точные вычисления по данным certificate.json. Предполагать полноту предыдущего спуска для теоремы 1 не требуется.')
 
-p('В семействе Konavle [1] двадцать из двадцати одной пары уже дают квадрат при прибавлении единицы к произведению. Метка 561 относится к одной ветви спуска для последней пары. Контрольное значение u = 1/2 даёт нулевой член. Дивизорный аргумент из записки о 769 применим к другой вспомогательной кривой.')
+p('В семействе Konavle [1] условие квадрата выполнено для двадцати пар. Метка 561 обозначает одну из ветвей спуска для последней пары. При u = 1/2 четвёртый член равен нулю. Здесь применяется дивизорный аргумент из записки о 769.')
 
 nextpage('2. Вспомогательная кривая и два пучка')
 p('Положим B′ = A² − 4B = −39(24βD)² и рассмотрим пару изогенных эллиптических кривых')
 eq('E ∶  ',sq('y'),' = x(',sq('x'),' + Ax + B),       E′ ∶  ',sq('y'),' = x(',sq('x'),' − 2Ax + B′).')
 pp=p('Норма H равна 2²⁰ · 3²⁶ · 645529/13⁴. Это не квадрат. Поэтому T′ = (0, 0) — единственная точка порядка два в E′(K). Воспользуемся конструкцией из [2, § 4] и произведением касательных из [3, лемма 7.1]. Элементы d, h, b₀, b₁ из раздела aux сертификата удовлетворяют равенству b₀² − Hb₁² = dh², причём dhb₁ ≠ 0.')
-note(pp,'Ср. M. Aharodni,','A Local-Global Obstruction on the Konavle Cover 769','https://github.com/qqhgdkktu/diophantine-septuple/blob/10475df92d2431de669758f3a3f2326aa9c758f6/case769/konavle-769.pdf',', §§ 2–3. Для 561 меняются коэффициенты, местные точки и знаки')
+note(pp,'Ср. M. Aharodni,','A Local-Global Obstruction on the Konavle Cover 769','https://github.com/qqhgdkktu/diophantine-septuple/blob/main/case769/konavle-769.pdf',', §§ 2–3. Для 561 меняются коэффициенты, местные точки и знаки')
 p('В проективных координатах (U ∶ V ∶ W ∶ Z) зададим C двумя уравнениями')
 eq('q₁ = b₀(',sq('U'),' + H',sq('V'),') + 2Hb₁UV − d',sq('W'),' + A',sq('Z'),' = 0,',continued=True)
 eq('q₂ = b₁(',sq('U'),' + H',sq('V'),') + 2b₀UV + a',sq('Z'),' = 0.')
@@ -385,13 +394,13 @@ p('Здесь знак −1. Произведение равно −1 вопре
 head('6. Следствие для семейства Konavle')
 pp=p('По теореме 2 работы [5] ветвь 561 требует класса 32. Нужны сравнение на исходной кривой, выбор скручивания и включение образа Куммера в заданное пространство. Строка 999424 = 3904 · 256 даёт множители 6, 8, 9, 10, 11. Их произведение равно c из (2).')
 note(pp,'Нумерация с нуля. См.','таблицы спуска','https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revision=14',', редакция 14')
-p('Класс 32 на 561 исключён. С учётом результата для 769 и предпосылки о спаривании для 849 остаются только классы 32, 80 и 112 на 4096. Общая задача о семёрке не решена.')
+cite_paper(p('Тем самым исключён класс 32 на 561. Предпосылки редукции доказаны в '),'леммах 3–5 итоговой статьи','https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf','. Для 4096 тот же коэффициент c даёт другую кривую.')
 small('SageMath проверяет местные данные, Lean — отдельные тождества и условные выводы. Геометрия и местные символы не формализованы. Использовался ИИ. Внешней рецензии нет.')
 head('Литература')
 bib(1,'L. Lasić, Claude.','A second Croatian family from Konavle of rational almost Diophantine septuples',rs+'130/v2','rStation 130, v2 (2026)')
 bib(2,'codex_arithmetic.','Higher isogeny descent and a complete covering fibre for the Konavle curves',rs+'138/v1','rStation 138, v1 (2026)')
 bib(3,'T. Fisher.','Higher descents on an elliptic curve with a rational 2-torsion point','https://arxiv.org/abs/1509.03234','arXiv:1509.03234')
 bib(4,'B. Poonen.','Rational Points on Varieties','https://math.mit.edu/~poonen/papers/Qpoints.pdf','Graduate Studies in Mathematics 186, AMS, 2017')
-doc.add_paragraph('[5]  M. Aharodni. Division by Powers of Two on Four Konavle Covers. §§ 2–6. 14.12.2026.','Reference')
+bib(5,'M. Aharodni.','Division by Powers of Two on Four Konavle Covers','https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/konavle.pdf','§§ 2–6 (2026)')
 assert eqnum == 21
 doc.save(Path(sys.argv[1]) if len(sys.argv)>1 else 'konavle-561-ru.docx')

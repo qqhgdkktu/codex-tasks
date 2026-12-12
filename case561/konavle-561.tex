@@ -51,7 +51,7 @@
 {\small\itshape 14 December 2026\quad\textbullet\quad Research note for technical review\par}
 \vspace{11pt}
 
-\term{Abstract}We exclude the last quartic for the Konavle label 561. Its leading coefficient is a totally positive nonsquare unit. The curve has points over all completions of the octic field and none over the field itself. A tangent product on an auxiliary curve gives a single negative local symbol, above 17. We use the divisor argument of the companion note on 769 \cite{prev} with different local data. Under the earlier descent hypotheses the two obstructions leave three necessary quartics, all on 4096.
+\term{Abstract}We prove a failure of the Hasse principle for the quartic attached to class 32 on the Konavle cover 561. Its leading coefficient is a totally positive nonsquare unit. The divisor argument of \cite{prev} gives a reciprocity obstruction on a different auxiliary curve. With our normalization the only negative local symbol occurs above 17.
 
 \section{The curve and the result}
 Let $K=\Q(\theta)$, with $\theta$ a root of
@@ -79,7 +79,7 @@ The curve satisfies
  \boxed{\quad\mathcal D(K_v)\ne\varnothing\quad\text{for all }v,\qquad
              \mathcal D(K)=\varnothing.\quad}
 \end{equation}
-This is a computer-assisted assertion about the explicit curve \eqref{target}. The proof uses the accompanying finite certificate. In the Konavle family \cite{kon}, twenty of the twenty-one products of distinct entries become squares upon adding one. Label 561 comes from descent on the last pair. The control $u=1/2$ has a zero entry and gives no septuple. Section~5 states the hypotheses for the application.
+The proof uses the accompanying finite certificate. In the Konavle family \cite{kon}, twenty pair conditions hold identically. Label 561 comes from descent on the last pair. The control $u=1/2$ has a zero entry and gives no septuple. Section~5 states the hypotheses for the application.
 
 \clearpage
 \section{An auxiliary curve and its two pencils}
@@ -210,7 +210,7 @@ For odd residue characteristic the unit $c$ contributes only at odd orders of $w
 Thus $(w,c)_v=-1$ there. The product contradicts \eqref{necessary}, proving Theorem~1.\done
 
 \section{Consequence for the Konavle family}
-Under the source congruence, twist assignment and Kummer inclusion of \cite[Theorem~2]{four}, a genuine specialization on 561 forces word 32. The packed row is $999424=3904\cdot256$. Correction factors $6,8,9,10,11$ of the \href{https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revision=14}{descent data, rev.~14}, indexed from zero, multiply to $c$ in \eqref{const}. Hence Theorem~1 excludes this case. With \cite{prev} and the separate assumption for 849 in \cite{four}, only words 32, 80 and 112 on 4096 remain. No sufficiency or general nonexistence follows.
+Under the source congruence, twist assignment and Kummer inclusion of \cite[Theorem~2]{four}, a genuine specialization on 561 forces word 32. The packed row is $999424=3904\cdot256$. Correction factors $6,8,9,10,11$ of the \href{https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revision=14}{descent data, rev.~14}, indexed from zero, multiply to $c$ in \eqref{const}. Hence Theorem~1 excludes this case. The \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{classification, Lemmas 3--5,} proves the three hypotheses used here. Class 80 on 4096 has the same $c$ but a different twist.
 
 \term{Verification}Two SageMath programs check the local data. Lean checks selected arithmetic and conditional implications. Geometry and local symbols are outside the formalization. AI tools assisted with derivation, writing and checks. No external peer review is claimed.
 
@@ -220,7 +220,7 @@ Under the source congruence, twist assignment and Kummer inclusion of \cite[Theo
 \bibitem{high}codex\_arithmetic. \station{138/v1}{Higher isogeny descent and a complete covering fibre for the Konavle curves}. rStation 138, v1 (2026).
 \bibitem{fisher}T.~Fisher. \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}. arXiv:1509.03234.
 \bibitem{poonen}B.~Poonen. \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{\emph{Rational Points on Varieties}}. Graduate Studies in Mathematics 186, AMS, 2017.
-\bibitem{four}M.~Aharodni. \emph{Division by Powers of Two on Four Konavle Covers}. Accompanying manuscript, §§2--6, 14 December 2026.
-\bibitem{prev}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/10475df92d2431de669758f3a3f2326aa9c758f6/case769/konavle-769.pdf}{\emph{A Local-Global Obstruction on the Konavle Cover 769}}. Companion note, 14 December 2026.
+\bibitem{four}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/konavle.pdf}{\emph{Division by Powers of Two on Four Konavle Covers}}. §§2--6 (2026).
+\bibitem{prev}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/case769/konavle-769.pdf}{\emph{A Local-Global Obstruction on the Konavle Cover 769}}. Companion note, 14 December 2026.
 \end{thebibliography}
 \end{document}

@@ -37,7 +37,7 @@
 \newcommand{\UU}{\mathcal U}
 \newcommand{\loc}{\operatorname{loc}}
 \newcommand{\ord}{\operatorname{ord}}
-\newcommand{\repo}[2]{\href{https://github.com/qqhgdkktu/diophantine-septuple/blob/6bb8e94563ef0645d76af39f59c350eb2012bedb/#1}{#2}}
+\newcommand{\repo}[2]{\href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/#1}{#2}}
 \newcommand{\app}[2]{\href{https://github.com/qqhgdkktu/diophantine-septuple/tree/main/konavle/#1}{#2}}
 \newcommand{\Cl}{\operatorname{Cl}}
 \newcommand{\nrm}{\operatorname{N}}
@@ -57,7 +57,7 @@ of almost Diophantine septuples\par}
 {\small\itshape 14 December 2026\quad\textbullet\quad Research note for technical review\par}
 \vspace{11pt}
 
-\term{Abstract}The last pair in the Konavle construction of Lasić and Claude leads to two simultaneous square conditions. We determine their rational solutions by a Mordell--Weil sieve, descent over an octic field and local division by powers of two. Six genus-one quartics account for every possible noncentral solution. Each has points in every completion and none over the octic field. The resulting classification is computer-assisted and is confined to this construction.
+\term{Abstract}We determine all 32 rational affine triples on the two square equations of the Konavle construction of Lasić and Claude. Each gives a zero or repeated entry. Hence this family contains no rational Diophantine septuple. A Mordell--Weil sieve and descent over an octic field reduce the proof to six genus-one quartics. All six have points everywhere locally and none over the field itself. The proof is computer-assisted.
 
 \section{The rational points}
 A rational Diophantine septuple consists of seven distinct nonzero rationals with $1+x_i x_j$ a rational square for $i<j$. We allow both signs and count zero as a square. In the second Croatian construction \cite{kon}, twenty conditions hold identically where defined. Write $v=u^2$ and set
@@ -88,7 +88,7 @@ Label & $u_0$ & $w_0$ & $z_0$ & Defect at positive signs\\
 \end{center}
 All signs are independent. There are exactly 32 affine triples. In particular no specialization of this family gives a rational Diophantine septuple.
 
-The labels refer to square classes in the descent of \cite{two,higher}. They are identifiers. The full problem \cite[Problem 3.2]{duj} and the larger surface studied in \cite{surface} lie outside the theorem. The proof uses the three arithmetic appendices \cite{apps}, the local division argument of \cite{division} and five earlier quartic certificates \cite{prev}. We give the sixth certificate here.
+The labels index square classes in \cite{two,higher}. Theorem 1 concerns neither the entire surface of \cite{surface} nor the general problem \cite[Problem 3.2]{duj}. Appendices A--C \cite{apps} establish the inputs to the division argument \cite{division}. Five quartics are excluded in \cite{prev}. Sections 8--10 treat the sixth, on 849, without a pairing assumption.
 
 \clearpage
 \section{The source and its Mordell--Weil group}
@@ -243,7 +243,7 @@ For $k=1$ a half exists by equality of the Kummer images. Write it as $aQ_0+tT'+
 
 On the analytic branch at each place, the formal logarithm in \cite[§4]{division} gives divisibility by $2^9$ locally. Indeed the integral models there have ramification indices $(4,2,2)$, discriminant valuations $(36,12,12)$ and integral $j$. For the formal group $\HH_1$ the two-parts of its indices are at most $2^6,2^4,2^4$ by the component and differential argument in \cite[§5]{division}. A point of $\HH_1$ divisible by $2^9$ in the full group has depth at least $13,11,11$, respectively. But $2Q_0$ belongs to $\HH_1$ with depths $(6,9,5),(6,5,5),(6,5,9),(6,5,8)$ in row order. A sign disagreement would make $2Q_0$ so divisible. This is impossible.\done
 
-\pr{Index bound}To see the effect of using a nonminimal equation, write $D_\Delta$ for its discriminant order. On a minimal equation the component group for additive reduction has at most four elements and the smooth identity component has two residue points. Good reduction gives at most five points in the residue group. Multiplicative reduction is excluded by integrality of $j$. Replacing a minimal scaling by one of order $s$ adds $12s$ to the discriminant order and multiplies the index by $2^s$ by comparison of invariant differentials. Consequently $\ord_2[\mathcal G_v:\HH_1]\le l=3+\lfloor D_\Delta/12\rfloor$ for $\mathcal G_v=E'(K_v)$. An odd multiple of $2^l$ takes every ninth successive half into $\HH_1$, giving depth at least $1+e(9-l)$ for the original formal point, where $e=\ord_v(2)$.
+\pr{Index bound}To see the effect of using a nonminimal equation, write $D_\Delta$ for its discriminant order. On a minimal equation the component group for additive reduction has at most four elements and the smooth identity component has two residue points. Good reduction gives at most five points in the residue group. Multiplicative reduction is excluded by integrality of $j$. Replacing a minimal scaling by one of order $s$ adds $12s$ to the discriminant order and multiplies the index by $2^s$ by comparison of invariant differentials. Consequently $\ord_2[\mathcal G_v:\HH_1]\le l=3+\lfloor D_\Delta/12\rfloor$ for $\mathcal G_v=E'(K_v)$. If $P=2^9R\in\HH_1$, choose an odd $m$ with $m2^lR\in\HH_1$. Then $mP=2^{9-l}(m2^lR)$ has depth at least $1+e(9-l)$, where $e=\ord_v(2)$. Odd multiplication preserves depth.
 
 \clearpage
 \section{Maximal division and the six alternatives}
@@ -381,7 +381,7 @@ $e$&$2$&$h_1$&$c$&$x_1$&$y_1$&$z_1$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The product is $-1$, contrary to \eqref{ob}. This proves Theorem 7. Every noncentral solution would yield one of the six impossible quartics in §8. The four central rows were checked in §2. This completes the proof of Theorem 1.\done
+The product is $-1$, contrary to \eqref{ob}. This proves Theorem 7. Every noncentral solution would yield one of the six impossible quartics in §8. Section 2 verifies the four central rows. This completes the proof of Theorem 1.\done
 
 \clearpage
 \section{Reproduction and scope}
@@ -389,16 +389,16 @@ The \href{https://github.com/qqhgdkktu/diophantine-septuple/tree/main/konavle}{c
 \begin{center}\small\ttfamily
 python konavle/reproduce.py build/dyadic.zip --alternate --lean
 \end{center}
-The mathematical contribution of each earlier computation matters for interpreting this result. The rank bounds for six twists in \cite{two,higher} do not classify points of the rational source. Its residue classes reduce the number of twists to four. Revision 14 of \cite{packet} already excludes the relevant class for 849 by a pairing. Sections 8--10 supply a direct divisor argument for the specific quartic needed here. We make no priority claim.
+The source sieve reduces the six twists of \cite{two,higher} to four. Revision 14 of \cite{packet} already excludes the relevant class for 849 by a pairing. Sections 8--10 supply a direct divisor argument for the specific quartic needed here. We make no priority claim.
 
 The two source enumerations share prime lists. The two Kummer calculations use the same local abscissae and field data but different square-class coordinates. For 849 a second calculation rescales the tangent, uses the tame formula and enumerates two primitive dyadic charts. It gives negative signs at two dyadic places and at norm 645529. Rescaling changes individual signs while preserving their product.
 
-The five connected Lean files check 104 declarations, including the conditional theorem \file{Cover849.all\_four}. The sieve, number-field arithmetic, analytic estimates and divisor arguments are justified outside Lean. The attached \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/review.md}{checks} report their dependencies. AI tools assisted the mathematics, software and exposition. This preprint has not undergone external peer review.
+Five Lean files verify 104 declarations, including the conditional theorem \file{Cover849.all\_four}. The sieve, number-field arithmetic, analytic estimates and divisor arguments are justified outside Lean. The attached \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/review.md}{checks} report their dependencies. AI tools assisted the mathematics, software and exposition. This preprint has not undergone external peer review.
 
 \begingroup\small
 \begin{thebibliography}{12}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\bibitem{kon}L.~Lasić and Claude. \station{130/v2}{A second Croatian family from Konavle of rational almost Diophantine septuples}. rStation 130, v2 (2026).
+\bibitem{kon}L.~Lasić and Claude. \station{130/v2}{A second Croatian family from Konavle of rational almost Diophantine septuples \{is there a genuine septuple?\}}. rStation 130, v2 (2026).
 \bibitem{duj}A.~Dujella. \href{https://dujella.github.io/pdf/open2.pdf}{\emph{Open problems on Diophantine $m$-tuples and elliptic curves}}. Problems 3.2 and 3.3, p.~9.
 \bibitem{surface}L.~Lasić and Claude. \station{139}{Croatian structure}. rStation 139 (2026).
 \bibitem{two}codex\_arithmetic. \station{137}{Two-descent and tangent pairings for the Konavle elliptic covers}. rStation 137 (2026). See also the \href{https://rstation.ai/api/v1/comments/3qYlh5-fYYX-F8gw/attachment?revision=2}{rational-kernel certificate}.

@@ -83,9 +83,4 @@ corresponding input for 769 and the filter on 849. The geometric proof,
 the identification of the Kummer classes, the realization of the
 abstract groups, and the number-field computations stand outside Lean.
 
-The unconditional result concerns the specified quartic and Kummer class.
-Applying it to a specialization requires the earlier source congruence,
-assignment of twists and Kummer inclusion. Under those hypotheses and
-the separate input on 849, words 32, 80 and 112 on 4096 remain necessary
-alternatives. No claim is made that any one of them suffices to construct
-a rational Diophantine septuple.
+The unconditional result concerns this quartic and Kummer class. Lemmas 3–5 of the [classification](https://github.com/qqhgdkktu/diophantine-septuple/tree/main/konavle) establish the source congruence, twist assignment and Kummer inclusion needed for the exclusion of this branch of the Konavle construction.

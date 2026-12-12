@@ -136,6 +136,15 @@ def note(par,author,title,url,end=''):
     pp.append(runxml(end+'.'))
     f.append(pp); foot.append(f)
 
+def cite_paper(par, title, url, tail=''):
+    anchor=elem('w:hyperlink',r__id=doc.part.relate_to(url,RT.HYPERLINK,is_external=True))
+    label=runxml(title,link=True)
+    label.find(qn('w:rPr')).find(qn('w:sz')).set(qn('w:val'),'22')
+    anchor.append(label)
+    par._p.append(anchor)
+    if tail: par.add_run(tail)
+    return par
+
 def p(text,lead=''):
     par=doc.add_paragraph()
     if lead:
@@ -304,7 +313,7 @@ def nextpage(title):
 def sq(t):
     return (t,'2')
 
-p('Предыдущий спуск для семейства Konavle оставил три квартики на накрытии 4096. У каждой есть точки во всех пополнениях основного поля, но нет точек над самим полем. Две вспомогательные кривые дают препятствия в разных местах над 5. Приведён точный вычислительный сертификат. Применение к семёркам зависит от предпосылок спуска.','Аннотация.')
+p('Три квартики на накрытии 4096 имеют точки над всеми пополнениями поля K степени восемь, но не над самим K. Чтобы исключить все три класса, достаточно двух произведений касательных на вспомогательных кривых. В выбранной нормировке отрицательные местные символы возникают в разных местах над 5. Теорема 2 даёт следствие при явных предпосылках спуска.','Аннотация.')
 head('1. Три квартики')
 p('Пусть K = ℚ(θ), где θ — корень неприводимого многочлена')
 eq(('t','8'),' − 2',('t','7'),' + 51',('t','6'),' + 40',('t','5'),' − 668',('t','4'),' + 6432',('t','3'),' − 46356',sq('t'),' − 26352t + 360432.',continued=True)
@@ -331,7 +340,7 @@ nextpage('2. Две вспомогательные кривые')
 p('Положим B′ = A² − 4B = −39(24βD)² и рассмотрим пару изогенных эллиптических кривых')
 eq('E ∶  ',sq('y'),' = x(',sq('x'),' + Ax + B),       E′ ∶  ',sq('y'),' = x(',sq('x'),' − 2Ax + B′).')
 pp=p('Норма H равна 2²⁰ · 3²⁶ · 645529/13⁴. Это не квадрат. Поэтому T′ = (0, 0) — единственная точка порядка два в E′(K). Воспользуемся конструкцией из [2, § 4] и произведением касательных из [3, лемма 7.1]. В каждой из двух строк раздела curves файла certificate.json элементы d, h, b₀, b₁ удовлетворяют равенству b₀² − Hb₁² = dh², причём dhb₁ ≠ 0.')
-note(pp,'Ср. M. Aharodni,','A Local-Global Obstruction on the Konavle Cover 769','https://github.com/qqhgdkktu/diophantine-septuple/blob/10475df92d2431de669758f3a3f2326aa9c758f6/case769/konavle-769.pdf',', §§ 2–3. Здесь другие коэффициенты, местные точки и знаки')
+note(pp,'Ср. M. Aharodni,','A Local-Global Obstruction on the Konavle Cover 769','https://github.com/qqhgdkktu/diophantine-septuple/blob/main/case769/konavle-769.pdf',', §§ 2–3. Здесь другие коэффициенты, местные точки и знаки')
 p('В проективных координатах (U ∶ V ∶ W ∶ Z) зададим кривую C, то есть C_A либо C_B по порядку строк, двумя уравнениями')
 eq('q₁ = b₀(',sq('U'),' + H',sq('V'),') + 2Hb₁UV − d',sq('W'),' + A',sq('Z'),' = 0,',continued=True)
 eq('q₂ = b₁(',sq('U'),' + H',sq('V'),') + 2b₀UV + a',sq('Z'),' = 0.')
@@ -405,13 +414,14 @@ pp=p('Конструкция Konavle [1] даёт двадцать требуе�
 note(pp,'Нумерация с нуля. См.','таблицы спуска','https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revision=14',', редакция 14')
 p('При предпосылках редукции к четырём накрытиям из [5], включая отдельное условие на спаривание для 849, в семействе Konavle нет рациональной диофантовой семёрки.','Теорема 2 (условная).')
 p('Указанная редукция требует точки на одной из пяти квартик. Записки о 561 и 769 [6] исключают две из них. Теорема 1 исключает три остальных.  □','Доказательство.')
-small('Полнота спуска и общий вопрос о семёрке остаются за рамками работы. Местные данные проверены двумя программами SageMath. Lean охватывает отдельные вычисления и условные выводы. Геометрия и числовые поля не формализованы. Использовался ИИ. Внешней рецензии нет.')
+cite_paper(p('В '),'итоговой статье','https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf',' обоснованы предпосылки спуска и отдельно исключён класс на 849. Из этой записки там нужна лишь теорема 1.')
+small('SageMath проверяет местные данные, Lean — отдельные вычисления и условные выводы. Геометрия и теория числовых полей не формализованы. Использовался ИИ. Внешней рецензии нет.')
 head('Литература')
 bib(1,'L. Lasić, Claude.','A second Croatian family from Konavle of rational almost Diophantine septuples',rs+'130/v2','rStation 130, v2 (2026)')
 bib(2,'codex_arithmetic.','Higher isogeny descent and a complete covering fibre for the Konavle curves',rs+'138/v1','rStation 138, v1 (2026)')
 bib(3,'T. Fisher.','Higher descents on an elliptic curve with a rational 2-torsion point','https://arxiv.org/abs/1509.03234','arXiv:1509.03234')
 bib(4,'B. Poonen.','Rational Points on Varieties','https://math.mit.edu/~poonen/papers/Qpoints.pdf','Graduate Studies in Mathematics 186, AMS, 2017')
-base='https://github.com/qqhgdkktu/diophantine-septuple/blob/1bfd51d57938021fb39cc9288a06eabff445ee2a/'
+base='https://github.com/qqhgdkktu/diophantine-septuple/blob/main/'
 bib(5,'M. Aharodni.','Division by Powers of Two on Four Konavle Covers',base+'report/konavle.pdf','§§ 2–6. 14.12.2026')
 bib(6,'M. Aharodni.','Note on the Konavle cover 561',base+'case561/konavle-561.pdf','14.12.2026. Для 769 см. сноску в § 2')
 assert eqnum == 21

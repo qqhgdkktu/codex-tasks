@@ -1,16 +1,12 @@
-# Can the Konavle family produce a rational Diophantine septuple?
+# Rational points on the Konavle curve of almost Diophantine septuples
 
-**No.** The computer-assisted proof in [Theorem 1](konavle-exclusion.pdf) gives exactly 32 rational triples on the two square equations of [Lasić and Claude, paper 130 v2](https://rstation.ai/problems/diophantine_septuple/papers/130/v2). All are degenerate for the construction. The result has no height cutoff. The existence of a rational Diophantine 7-tuple in general remains open.
+**Mikita Aharodni** · 14 December 2026 · Research note for technical review
 
-**Mikita Aharodni**
+[English preprint](konavle-exclusion.pdf) · [LaTeX](konavle-exclusion.tex) · [Кратко по-русски](konavle-exclusion-ru.pdf) · [Word](konavle-exclusion-ru.docx?raw=1)
 
-*Rational points on the Konavle curve of almost Diophantine septuples*
+**Theorem 1.** The two square equations of [Lasić and Claude, paper 130 v2](https://rstation.ai/problems/diophantine_septuple/papers/130/v2) have exactly 32 rational affine solutions. None yields a rational Diophantine septuple. The proof is computer-assisted and has no height cutoff. The general existence question remains open.
 
-14 December 2026 · Research note for technical review
-
-[English paper](konavle-exclusion.pdf) · [LaTeX](konavle-exclusion.tex) · [Кратко по-русски](konavle-exclusion-ru.pdf) · [Word](konavle-exclusion-ru.docx?raw=1) · [Related literature](RELATED.md) · [Independent checks](review.md) · [Run log](verification.txt) · [Lean 4](Cover849.lean) · [Checksums](SHA256SUMS)
-
-For citation, the [preprint, proof programs and verification log at commit c51e295](https://github.com/qqhgdkktu/diophantine-septuple/tree/c51e2951bc53ad42eadb353521374172e0fe5332/konavle) are a fixed version of the mathematical result.
+[Proof dependencies](#companion-proofs) · [Related work](RELATED.md) · [Verification](review.md) · [Reproduction](#reproduction) · [Archived proof at c51e295](https://github.com/qqhgdkktu/diophantine-septuple/tree/c51e2951bc53ad42eadb353521374172e0fe5332/konavle)
 
 ## Classification
 
@@ -33,11 +29,11 @@ The rational solutions of $w^2=F(u^2)$ and $z^2=\Psi(u^2)$ consist of the follow
 | 849 | 1 | 15 | 432 | First member zero |
 | 4096 | 1/5 | 177/25 | 4666248/390625 | Fifth and sixth members both 85/132 |
 
-The last pair gives the second equation after clearing a square denominator. The first equation defines the rational source. A vanishing square root is allowed in the problem. A vanishing member or a repeated member rules out a septuple. The four positive parameters give 16 signed points before recording the last square root and 32 triples after it is recorded. The sign count concerns solutions of the equations.
+Every positive row gives eight signed triples. Negating the parameter negates the members, and changing the sign of the first square root interchanges two pairs. The last sign records the choice of a square root after denominators are cleared. At the pole the equations still make sense, although the construction does not. A zero square is allowed. A zero or repeated member is not.
 
 ## Companion proofs
 
-The [earlier reduction](../report/konavle.pdf) isolated its hypotheses explicitly. The present proof establishes the three arithmetic inputs and keeps the class on 849 until a direct norm obstruction can be applied. Sections 3–6 of the earlier reduction give the detailed local division arguments used in §§6–7 of this paper. No statement about all rational septuples or about the whole surface of [paper 139](https://rstation.ai/problems/diophantine_septuple/papers/139) is needed.
+Start with §§1–2 for the passage from the original formulas to the two equations. Lemmas 3–5 justify the hypotheses used in [local division](../report/konavle.pdf). The calculation in §7 retains all six possible quartics, including word 32 on 849. Only Theorem 1 of each earlier quartic note is used. The result is confined to this curve on the [larger surface](https://rstation.ai/problems/diophantine_septuple/papers/139).
 
 | Step | Mathematical statement | Calculation |
 |---|---|---|
@@ -45,7 +41,7 @@ The [earlier reduction](../report/konavle.pdf) isolated its hypotheses explicitl
 | [Appendix B. Square classes](twist/) | Support, a certified class-number bound and 13 independent characters determine the twist | [Verifier](twist/twist.py), [results](twist/verification.txt) |
 | [Appendix C. Global Kummer images](kummer/) | 48 complete local images and exact norm lifts imply the four upper inclusions | [Primary](kummer/verify.py), [alternate](kummer/alternate.py), [results](kummer/alternate.txt) |
 | [Local division](../report/konavle.pdf) | One global orientation, no mixed signs and six possible words before any pairing filter | [Odd reductions](../families/sage_odd.py), [dyadic arithmetic](../families/sage_dyadic.py), [other implementation](../families/local_lattice.py) |
-| [All-place obstruction](konavle-exclusion.pdf#page=8) | Each of the six quartics has local points everywhere and no point over the octic field | The four notes and their certificates below |
+| [All-place obstruction](konavle-exclusion.pdf#page=8) | Each of the six quartics has local points everywhere and no point over the octic field | The six cases in the table below |
 
 | Label | Word | Scalar selector | Proof | Certificate |
 |---:|---|---|---|---|
@@ -54,7 +50,7 @@ The [earlier reduction](../report/konavle.pdf) isolated its hypotheses explicitl
 | 849 | 32 | 132224 | [Theorem 7 in the present paper](konavle-exclusion.pdf#page=9) | [849 data](certificate849.json) |
 | 4096 | 32, 80, 112 | 132224, 3904, 134080 | [Theorem 1 on 4096](../case4096/konavle-4096.pdf) | [4096 data](../case4096/certificate.json) |
 
-In each case the class forces an abscissa in $cK^{\times 2}$ on the corresponding curve $E$. A global point would require a product of local Hilbert symbols equal to $+1$. Every column has a certificate giving $-1$. The word 32 occurs on three covers. Even the same scalar selector on 849 and 4096 gives different equations because the twist changes. The [earlier pairing calculation](https://rstation.ai/r/diophantine_septuple/posts/128#comment-BGzYAqCex9aE5i4I) already obstructs the class on 849. The direct calculation here removes the need to assume that pairing row.
+A global point would force the relevant products of local Hilbert symbols to equal $+1$. For each quartic at least one product equals $-1$. The word 32 occurs on three covers. Even the same scalar selector on 849 and 4096 gives different equations because the twist changes. The [earlier pairing calculation](https://rstation.ai/r/diophantine_septuple/posts/128#comment-BGzYAqCex9aE5i4I) already obstructs the class on 849. The direct calculation here removes the need to assume that pairing row.
 
 ## Reproduction
 
@@ -66,7 +62,7 @@ curl -fL 'https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revisi
 python konavle/reproduce.py build/dyadic.zip --alternate --lean
 ```
 
-The [driver](reproduce.py) checks SHA-256 `8d4fd65a3b4c674bffc3d029a39b368a36f98f2ead24db5dfdc6f2274e102041` before reading the external data. The programs read JSON from this revision of codex_arithmetic’s archive. No program from the archive runs. Omitting `--alternate` skips the second reconstruction of the Kummer upper spaces. Omitting `--lean` skips only the formal check. A full run executes 32 programs, including 35 deliberately damaged certificate tests across the four labels. It does not replace the written arguments. Some older component logs state their original hypotheses. The three appendices above and the direct 849 test explain how those hypotheses are handled.
+The [driver](reproduce.py) checks SHA-256 `8d4fd65a3b4c674bffc3d029a39b368a36f98f2ead24db5dfdc6f2274e102041` before reading the external data. The programs read JSON from this revision of codex_arithmetic’s archive. No program from the archive runs. Omitting `--alternate` skips the second reconstruction of the Kummer upper spaces. Omitting `--lean` skips only the formal check. The [run log](verification.txt) covers 32 programs, including rejection of 35 deliberately corrupted certificates. The [audit](review.md) identifies the mathematical arguments outside the computations.
 
 The 849 obstruction alone needs only SageMath and the files in this directory.
 
@@ -88,7 +84,7 @@ tectonic --outdir build konavle/konavle-exclusion.tex
 python3 konavle/build_ru.py build/konavle-exclusion-ru.docx
 ```
 
-The [axiom report](lean-audit.txt) covers 104 statements in five files, including 12 added here. The theorem `Cover849.all_four` combines the residual alternatives with the four obstruction implications. Its hypotheses include abstract group and localization data, initial divisibility, local division, reciprocity and the arithmetic interpretation of the words. Lean checks the finite and abstract steps. The number fields, uniform estimates, divisor theory and source sieve are proved outside Lean. No Lean theorem settles the unrestricted problem.
+The [Lean 4 source](Cover849.lean) and [checksums](SHA256SUMS) accompany the article. The [axiom report](lean-audit.txt) covers 104 statements in five files, including 12 added here. The theorem `Cover849.all_four` combines the residual alternatives with the four obstruction implications. Its hypotheses include abstract group and localization data, initial divisibility, local division, reciprocity and the arithmetic interpretation of the words. Lean checks the finite and abstract steps. The number fields, uniform estimates, divisor theory and source sieve are proved outside Lean. No Lean theorem settles the unrestricted problem.
 
 The [manuscript check](check_paper.py) requires `pypdf` and `fonttools` for decoding the signed integers in the TeX fonts. The [Russian document builder](build_ru.py) requires `python-docx` and `lxml`. The Russian PDF was rendered from the editable Word file. The paper date is the planned revision date. Calculations and manuscript checks were performed on 12 December 2026. AI tools assisted with derivation, implementation and exposition. No priority claim or external peer review is implied.
 

@@ -51,7 +51,7 @@
 {\small\itshape 14 December 2026\quad\textbullet\quad Mathematical supplement for technical review\par}
 \vspace{11pt}
 
-\term{Abstract}A rational point on the source curve of the Konavle construction must satisfy a second square condition to yield a Diophantine septuple. On the four remaining covers we compare the sign of a square root at three places over two. A finite calculation at odd places forces divisibility by $2^{11}$ up to a global sign. A bound for the index of the formal group then excludes every mixture of the dyadic signs. Under the stated descent hypotheses a genuine specialization requires a point on one of five explicit quartics over a degree-eight field. Their global solubility remains open in this analysis.
+\term{Abstract}For four elliptic covers in the Konavle construction, we compare the local signs of a square root at the three places above two. Under the descent hypotheses of §2, reduction at odd places forces divisibility by $2^{11}$ up to sign. A formal group estimate rules out mixed signs. Theorem 2 gives five necessary quartics if one uses a pairing obstruction on 849. Without that step there are six, all treated in the \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{companion classification}.
 
 \section{The four covers}
 Put $v=u^2$ and $F(v)=129v^2+48v+48$. We study the necessary conditions $w^2=F(v)$ and $z^2=\Psi(v)$ over $\Q$ for the last pair of the family in \cite{kon}, where
@@ -309,7 +309,7 @@ In the first case, a word in $\overline\Gamma$ can only give $D=Q_0+tT'+2B$ for 
 
 In each surviving row subtracting a point of $\Gamma$ gives an actual global point of Kummer class $(1,c)$. Indeed the first eight bits in its 29-coordinate representative vanish, and the remaining bits are $b_c$. The triviality of the first class puts the point in $\phi E(K)$ by isogeny descent. Its preimage has abscissa in $cK^{\times2}$ or $3F(\beta)cK^{\times2}$ by the formula for $x(\phi P)-q$ and the kernel of restriction to $L$. Translation by $(0,0)$ on $E$ interchanges these two classes, since the abscissa becomes $B_0/x$. Neither an identity nor a kernel point is needed, as the representative lies outside $\overline\Gamma$. Substituting $x=cX^2/Y^2$ in $E$ and taking $Z=yY^3/(cX)$ gives \eqref{quartic}.\done
 
-\term{Limits of the reduction}The five equations give necessary alternatives. Solving one over $K$ would not by itself reconstruct a rational source, and local solubility does not imply a global point. No assertion here excludes all five equations. Nor is the Konavle construction known to exhaust the rational Diophantine septuple problem.
+\term{Use of the pairing}The alternatives are necessary. If the pairing on 849 is omitted, the same argument retains word 32 there. The \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{classification, §§7--10,} treats this sixth quartic directly. Its proof uses the division argument above before the pairing is applied.
 
 \clearpage
 \section{Six further reductions}
@@ -348,16 +348,16 @@ Each bound still describes an infinite disk. A fixed finite list of good odd pla
 \section{Verification}
 The three Python verifiers in the \file{families} directory are \file{odd\_sieve.py}, \file{coherent.py} and \file{local\_lattice.py}. These read only pinned JSON inputs and implement the finite calculations in Sections~3--6. The first uses two quadratic equations. The last two use a lifted Eisenstein factor and arithmetic with certified precision. The five quartics are supplied separately with exact coefficients in the power basis. The six extra places are checked in \file{deeper\_odd.py}. In SageMath 10.10 the two independent scripts \file{sage\_odd.py} and \file{sage\_dyadic.py} use cyclic group coordinates and exact number-field calculations, respectively. They reproduce the intersections, the local implications and the coefficients of the five quartics. The two-primary orders in Section~7 are also checked directly in the finite groups.
 
-The supplementary inputs were replayed with SageMath and PARI. The fresh six descent records agree with revision~14, including the basis and constraint matrices. The mathematical completeness of descent, the source sieve and the pairing interpretation remain separate hypotheses. The analytic estimates here are proved uniformly on each disk.
+The six descent records recomputed in SageMath and PARI agree with revision~14, including the bases and constraint matrices. This supplement assumes the source congruence, twist assignment and Kummer inclusions. The \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{companion paper, Lemmas 3--5,} proves them independently of the pairing.
 
-The 97 Lean statements in the archive include the finite coset lists, the index implication and passage to a residual global class under explicit assumptions. The implementation of number fields, the descent and the six further reductions are outside those formal proofs.
+The 97 Lean statements in the base audit include the finite coset lists, the index implication and the residual alternatives under explicit hypotheses. The arithmetic of number fields, the descent and the six further reductions are outside these proofs.
 
 \term{Disclosure}AI tools assisted with derivation, implementation, exposition and internal checks. This supplement has not undergone external peer review.
 
 
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
-\bibitem{main}M.~Aharodni. \emph{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}. Accompanying manuscript, second edition, §§5--6 (2026).
+\bibitem{main}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/diophantine-septuple-en.pdf}{\emph{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}}. Second edition, §§5--6 (2026).
 \bibitem{kon}L.~Lasić and Claude. \station{130/v2}{A Second Croatian Family from Konavle of Rational Almost Diophantine Septuples}. rStation, paper 130 (2026), version 2.
 \bibitem{k138}codex\_arithmetic. \station{138/v1}{Higher isogeny descent and a complete covering fibre for the Konavle curves}. rStation, paper 138, v1 (2026).
 \bibitem{support}codex\_arithmetic. \href{https://rstation.ai/r/diophantine_septuple/posts/128\#comment-gbicS3pbU9McFtwT}{Konavle covering collection and support certificate}. rStation, discussion 128, attachment rev.~2 (2026).

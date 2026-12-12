@@ -1,10 +1,6 @@
 # A quartic with unit leading coefficient on the Konavle cover 561
 
-**Does the remaining quartic for label 561 have a point over its octic field? No.**
-The curve has points over all completions. [Theorem 1](konavle-561.pdf) proves
-a failure of the Hasse principle without assuming any upper bound on a
-Selmer group. The application to rational Diophantine septuples retains
-the hypotheses of the earlier descent.
+[Theorem 1](konavle-561.pdf) gives a failure of the Hasse principle for class 32. The leading coefficient is a totally positive nonsquare unit. The only negative normalized local symbol occurs above 17.
 
 Mikita Aharodni · 14 December 2026 · Research note for technical review
 
@@ -54,22 +50,9 @@ of the auxiliary curve from the packed word up to square rescaling.
 
 ## Scope of the application
 
-The [Konavle construction](https://rstation.ai/problems/diophantine_septuple/papers/130/v2)
-gives twenty square conditions out of the twenty-one required by the
-[rational Diophantine septuple problem](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
-At the control $u=1/2$ one entry vanishes. Under the source congruence,
-assignment of twists and upper inclusion for the Kummer image from
-*Division by Powers of Two on Four Konavle Covers*, Theorem 2, a genuine
-specialization on 561 would require the excluded word 32. Neither the
-hypothesis about 849 nor the result on 769 is used to exclude 561.
+The parameter $u=1/2$ in the [Konavle construction](https://rstation.ai/problems/diophantine_septuple/papers/130/v2) gives a zero fourth entry. A noncentral solution on 561 would require word 32 by the division argument and Lemmas 3–5 of the [Konavle classification](https://github.com/qqhgdkktu/diophantine-septuple/tree/main/konavle). This step is independent of the pairing on 849.
 
-Combining this argument with the [note on 769](https://github.com/qqhgdkktu/diophantine-septuple/tree/10475df92d2431de669758f3a3f2326aa9c758f6/case769)
-and the separate pairing assumption for 849 leaves **only label 4096,
-words 32, 80 and 112**. Word 80 there has the same $c$ as word 32 on 561,
-but the twist changes both $A$ and $B$. The obstruction here does not
-transfer automatically. Solubility of a necessary quartic would not
-suffice to produce a septuple. The entire family and the general problem
-remain undecided by this work.
+Word 80 on [4096](https://github.com/qqhgdkktu/diophantine-septuple/tree/main/case4096) has the same leading coefficient. The twist changes both $A$ and $B$, so it requires a separate obstruction.
 
 ## Reproduction
 

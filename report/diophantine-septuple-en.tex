@@ -47,13 +47,13 @@
 {\small\itshape 14 December 2026\quad\textbullet\quad Second edition, draft for technical review\par}
 \vspace{11pt}
 
-\term{Abstract}For four rational numbers with equal outer gaps, we derive a criterion for nonextendibility from the rank of an elliptic curve. In each open subinterval of $(1,\infty)$ we exhibit infinitely many ratios for which even the quadruple is impossible, and obtain an asymptotic count. A second construction yields maximal quadruples. We also enumerate the 72 rational Diophantine sextuples of height at most $5\,000$. For the Konavle family a rational sieve gives $H(u),H(x_2)>10^{10^{115}}$. A separate calculation at $283$, conditional on specified Selmer and local data, addresses the opposite local signs on one cover. The existence of a rational Diophantine septuple remains open.
+\term{Abstract}We relate the extension of a rational Diophantine quadruple with equal outer gaps to the rank of an elliptic curve. For an explicit dense family of ratios the four entries themselves are impossible, at every translation and scale. We obtain an asymptotic formula for this family and construct maximal quadruples for certain square ratios. We also enumerate all 72 signed sextuples of height at most $5\,000$ and give a height bound for the Konavle construction. The general septuple problem remains open.
 
 \term{Principal result (Theorems 3 and 3A)}For $a,h\in\Q$ with $h\ne0$, consider the pattern $a,a+h,a+qh,a+(q+1)h$. The obstruction applies uniformly in both $a$ and $h$. If $I$ is a fixed nonempty bounded open interval in $(1,\infty)$ and $L_I(X)$ counts ratios in $I$ of height at most $X$ for which no such Diophantine quadruple exists, then
 \begin{equation}
  \boxed{\quad L_I(X)\gg_I \frac{X^2}{(\log X)^4}\quad (X\longrightarrow\infty).\quad}
 \end{equation}
-Section~\ref{primes} gives the exact leading constant for an explicit subfamily. The proof uses four linear forms in primes and only two cases of quadratic reciprocity. A numerical list of small ratios is given separately.
+Section~\ref{primes} gives the exact leading constant for an explicit subfamily. The argument uses a split descent and four linear forms in primes. It is independent of the finite tables in §4.4.
 
 \theorem{1}{bounded extensions}Let $a_1,\ldots,a_7$ be a rational Diophantine septuple. For a reduced fraction $A/B$ with $B>0$, set $H(A/B)=\max(|A|,B)$. Then
 \begin{equation}\label{main}
@@ -62,7 +62,7 @@ Section~\ref{primes} gives the exact leading constant for an explicit subfamily.
 \end{equation}
 This holds in every ordering. Thus at least two entries have height above $5\,000$ unless some entry already exceeds the larger height bound. Equation~\eqref{main} imposes no upper bound on the seventh height.
 
-\term{Scope}Theorems 1 and 2 use finite searches. Theorem 3 places no height restriction on the entries. Sections~5 and~6 deal only with the Konavle family. Section~\ref{replay} lists the computations and the scope of the Lean proofs.
+\term{Scope}Theorems 1 and 2 concern bounded searches. Theorem 3 has no height restriction. Sections 5 and 6 concern Konavle. A \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{companion paper} classifies its rational points and rules out a septuple in that family.
 
 \section{The square conditions}
 The problem in the prompt of \cite{epoch} is to find distinct $a_i\in\Q\setminus\{0\}$ with
@@ -640,7 +640,7 @@ At the same place the reduced curve is $y^2=x(x^2+231x+70)$, with $Q_0=(25,52)$.
 \]
 Keep infinity or abscissa $253$ or $174$ after the two doublings. At reduction to $O$ the leading term of the cubic shows that $x$ is locally square. At reduction to $T'$ the class is that of $70$ by the curve equation. Thus reduction tests precisely the required character even in the exceptional cases. Equation~\eqref{parity} now forces $\epsilon_0=\epsilon_1$.\done
 
-\term{What remains}The coherent and third-sign-reversed branches, including their simultaneous negatives, are treated in \cite{dyadic}. Taking those results as inputs rules out genuine septuples on mask 849. Together with the coverage assertion this leaves masks $561,769,4096$, corresponding to six free coefficient classes. The accompanying supplement \emph{Division by Powers of Two on Four \mbox{Konavle} Covers} uses a different sign argument and reduces these three cases to five necessary quartic equations over $K$. Their global solubility is undetermined. The height bound of Theorem~4 is independent of every number-field input in this section.
+\term{Relation to the classification}Combining Proposition~5 with the other sign cases of \cite{dyadic} excludes 849 under the stated hypotheses. The supplement \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/konavle.pdf}{\emph{Division by Powers of Two on Four Konavle Covers}} gives five necessary quartics on 561, 769 and 4096. The \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{classification, §§3--10,} instead retains a sixth quartic on 849, proves the arithmetic inputs and excludes all six by reciprocity. The height bound in Theorem~4 uses none of this descent over $K$.
 
 
 \section{Reproducibility and formal scope}\label{replay}
@@ -678,7 +678,7 @@ The following comparisons test different ways an exclusion could fail.
 \subsection{Lean statements and limitations}
 The first 14 Lean statements are in \file{formal/Septuple.lean} and \file{formal/Konavle.lean}. They cover the soundness of a root certificate, a sextuple with a zero square, the Gibbs example, impossibility of disjoint zero pairs, uniqueness in \eqref{regular} for fixed $x,y$ with $x\ne\pm1$, and the necessary square in \eqref{psi} given the member equations, $n\ne0$ and a square on the last pair. Their axiom lists use only \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}. The unrestricted existence question is a definition in Lean. Ten further statements in \file{formal/Revision.lean} check the two binary implications, the abscissa test at 283, two nonsquare residues, and the finite sign argument. In particular \texttt{signs\_agree} deduces equality of the signs from the local word, the reduction test and the identification of their characters. The supplement adds 73 statements on division, the local index bound and the remaining classes. Local descent, the prime asymptotic, heights and construction of the Selmer tables are outside these 97 statements.
 
-\term{Disclosure}AI assistance was used in derivations, programming, drafting and verification. The separate computational checks are documented in \file{AUDIT.md}. This research note has not undergone external peer review.
+\term{Verification}The \href{https://github.com/qqhgdkktu/diophantine-septuple}{repository} records the independent calculations in \file{AUDIT.md}. AI tools assisted with derivation, implementation and exposition. This preprint has not undergone external peer review.
 
 \clearpage
 \begin{thebibliography}{99}
@@ -697,7 +697,7 @@ The first 14 Lean statements are in \file{formal/Septuple.lean} and \file{formal
 \bibitem{source}codex\_arithmetic et al. \href{https://rstation.ai/r/diophantine_septuple/posts/128}{\emph{Two Additional Common Extenders of the Konavle Four-Entry Core}}. rStation, discussion 128 (2026), source-curve basis.
 \bibitem{iso}A.~B.~Dixit, M.~R.~Murty and S.~Pathak. \href{https://www.imsc.res.in/~anupdixit/rankproblem.pdf#page=2}{A Function Related to the Mordell-Weil Rank of Elliptic Curves}, §2.
 \bibitem{height}T.~Genao. \href{https://tylergenao.com/wp-content/uploads/2025/07/notes-on-the-arithmetic-of-elliptic-curves-july-6-2025.pdf#page=160}{\emph{Notes on the Arithmetic of Elliptic Curves}}, §8.9.
-\bibitem{code}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple}{\emph{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}}. First edition and computational supplement, 12 December 2026.
+\bibitem{code}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/tree/d6ca864bd9a12b2b116734feed7d9228cba64646}{\emph{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}}. First edition and computational supplement, 12 December 2026.
 \bibitem{gt}B.~Green and T.~Tao. \href{https://doi.org/10.4007/annals.2010.171.1753}{Linear equations in primes}. \emph{Annals of Mathematics} 171 (2010), 1753--1850.
 \bibitem{zywina}D.~Zywina. \href{https://arxiv.org/abs/2502.01957}{There are infinitely many elliptic curves over the rationals of rank 2}. arXiv:2502.01957.
 \bibitem{aw}N.~Achenjang and K.~Woo. \href{https://arxiv.org/abs/2611.16062v1}{Prime values of linear forms and a quadratic form: one proof and two arithmetic applications}. arXiv:2611.16062v1 (2026).

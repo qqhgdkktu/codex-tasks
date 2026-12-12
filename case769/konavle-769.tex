@@ -51,7 +51,7 @@
 {\small\itshape 14 December 2026\quad\textbullet\quad Research note for technical review\par}
 \vspace{11pt}
 
-\term{Abstract}The last square class on the Konavle branch labelled 769 gives a quartic over an octic field. We exhibit points over every completion and prove that there is no point over the field itself. An auxiliary intersection of two quadrics supplies a tangent product whose normalized Hilbert symbols have just one negative term, above $645529$. The obstruction to the quartic is independent of Selmer group computations. Its application to rational Diophantine septuples uses the preceding reduction to five quartics.
+\term{Abstract}We prove a failure of the Hasse principle for the genus-one quartic attached to class 96 on the Konavle cover 769. A tangent product on an auxiliary intersection of quadrics gives a reciprocity obstruction. With our normalization the only negative Hilbert symbol occurs above $645529$. The proof for the quartic requires no Selmer rank bound.
 
 \section{The curve and the result}
 Let $K=\Q(\theta)$, with $\theta$ a root of
@@ -79,7 +79,7 @@ The curve satisfies
  \boxed{\quad\mathcal D(K_v)\ne\varnothing\quad\text{for all }v,\qquad
              \mathcal D(K)=\varnothing.\quad}
 \end{equation}
-This is a computer-assisted assertion about the explicit curve \eqref{target}. The proof uses the accompanying finite certificate. In the Konavle family \cite{kon}, twenty of the twenty-one products of distinct entries become squares upon adding one. Label 769 comes from descent on the last pair. The control $u=2$ has a zero entry and gives no septuple. Section~5 states the hypotheses for the application.
+The proof uses the accompanying finite certificate. In the Konavle family \cite{kon}, twenty pair conditions hold identically. Label 769 comes from descent on the last pair. The control $u=2$ has a zero entry and gives no septuple. Section~5 states the hypotheses for the application.
 
 \clearpage
 \section{An auxiliary curve and its two pencils}
@@ -210,7 +210,7 @@ Thus the product is $-1$. This contradicts \eqref{necessary} and completes the p
 \section{Consequence for the Konavle family}
 Under the hypotheses of \cite[Theorem~2]{four} for 769, the source congruence, twist assignment and upper bound on the Kummer image force class 96 after division and translation. In the 29-bit coordinates, rows five and six, numbered from zero, give
 $33849344\mathbin{\mathrm{xor}}589824=134528\cdot256$.
-The resulting correction factors $7,8,10,11,17$ multiply to $c$ of \eqref{const}. Hence a genuine specialization on that branch would give a point of \eqref{target}. Theorem~1 excludes it. With the separate exclusion of 849 assumed as in \cite[Theorem~2]{four}, only labels 561 and 4096 remain. The unrestricted septuple problem is undecided here.
+The resulting correction factors $7,8,10,11,17$ multiply to $c$ of \eqref{const}. Hence a genuine specialization on that branch would give a point of \eqref{target}. Theorem~1 excludes it. The \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{classification, Lemmas 3--5,} proves the three hypotheses used here. The argument on 769 is independent of the pairing on 849.
 
 \term{Verification}The two SageMath verifiers use direct Hilbert symbols and separate local square tests. The Lean file checks selected implications under explicit hypotheses. It does not formalize number fields or the geometric proof. AI tools assisted with derivation, writing and checks. No external peer review is claimed.
 
@@ -220,6 +220,6 @@ The resulting correction factors $7,8,10,11,17$ multiply to $c$ of \eqref{const}
 \bibitem{high}codex\_arithmetic. \station{138/v1}{Higher isogeny descent and a complete covering fibre for the Konavle curves}. rStation 138, v1 (2026). \href{https://rstation.ai/api/v1/comments/4N4oEwT_7vNRIxlg/attachment?revision=4}{Auxiliary data, rev.~4}.
 \bibitem{fisher}T.~Fisher. \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}. arXiv:1509.03234.
 \bibitem{poonen}B.~Poonen. \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{\emph{Rational Points on Varieties}}. Graduate Studies in Mathematics 186, AMS, 2017.
-\bibitem{four}M.~Aharodni. \emph{Division by Powers of Two on Four Konavle Covers}. Accompanying manuscript, §§2--6, 14 December 2026.
+\bibitem{four}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/konavle.pdf}{\emph{Division by Powers of Two on Four Konavle Covers}}. §§2--6 (2026).
 \end{thebibliography}
 \end{document}
