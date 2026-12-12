@@ -1,0 +1,225 @@
+% A Local-Global Obstruction on the Konavle Cover 769
+% Mikita Aharodni, 14 December 2026.
+% Build: tectonic konavle-769.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={A Local-Global Obstruction on the Konavle Cover 769},
+ pdfauthor={Mikita Aharodni},pdfsubject={A locally soluble quartic without a point over an octic field},
+ pdfkeywords={rational Diophantine septuple, D(1), Konavle, Kummer map, 2-descent}}
+\title{A Local-Global Obstruction on the Konavle Cover 769}
+\author{Mikita Aharodni}
+\date{14 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}The Konavle cover 769}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries A local--global obstruction\\[1.5pt]
+ on the Konavle cover 769\par}
+\vspace{6pt}
+{\large A quartic of genus one over an octic field\par}
+\vspace{13pt}
+{\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\small\itshape 14 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}The last square class on the Konavle branch labelled 769 gives a quartic over an octic field. We exhibit points over every completion and prove that there is no point over the field itself. An auxiliary intersection of two quadrics supplies a tangent product whose normalized Hilbert symbols have just one negative term, above $645529$. The obstruction to the quartic is independent of Selmer group computations. Its application to rational Diophantine septuples uses the preceding reduction to five quartics.
+
+\section{The curve and the result}
+Let $K=\Q(\theta)$, with $\theta$ a root of
+\[
+ t^8-2t^7+51t^6+40t^5-668t^4+6432t^3-46356t^2-26352t+360432.
+\]
+Write $[a_0,\ldots,a_7]=\sum_{j=0}^7a_j\theta^j$. Define $\beta,c\in K$ by the following two coefficient rows.
+\begin{equation}\label{const}
+\begin{aligned}
+4529280444\beta={}&[152340910428,33831464544,-10930867340,-314795620,\\
+ &\quad -364500149,-86930054,-2240032,-1519082],\\
+53600952c={}&[1848391446370862472,-608204909067665304,\\
+ &-232980216843302304,106574174262806934,\\
+ &-8377216273885608,-1071843716785793,\\
+ &410662217474774,-57460295269601].
+\end{aligned}
+\end{equation}
+Put $D=4-\beta$, $H=3(129\beta^2+48\beta+48)$, $a=8D$, $\lambda=-6(\beta+2)$, $A=a\lambda$ and $B=16HD^2$. Let $\mathcal D$ be the smooth projective curve
+\begin{equation}\label{target}
+ Z^2=cX^4+AX^2Y^2+(B/c)Y^4,\qquad (X:Y:Z)\in\mathbb P(1,1,2).
+\end{equation}
+\theorem{1}{a failure of the Hasse principle}
+The curve satisfies
+\begin{equation}\label{result}
+ \boxed{\quad\mathcal D(K_v)\ne\varnothing\quad\text{for all }v,\qquad
+             \mathcal D(K)=\varnothing.\quad}
+\end{equation}
+This is a computer-assisted assertion about the explicit curve \eqref{target}. The proof uses the accompanying finite certificate. In the Konavle family \cite{kon}, twenty of the twenty-one products of distinct entries become squares upon adding one. Label 769 comes from descent on the last pair. The control $u=2$ has a zero entry and gives no septuple. Section~5 states the hypotheses for the application.
+
+\clearpage
+\section{An auxiliary curve and its two pencils}
+Set $B'=A^2-4B=-39(24\beta D)^2$ and consider the isogenous curves
+\begin{equation}\label{ell}
+ E:y^2=x(x^2+Ax+B),\qquad E':y^2=x(x^2-2Ax+B').
+\end{equation}
+The coefficient $H$ is nonsquare, so $T'=(0,0)$ is the only nonidentity point of $E'[2](K)$. We use the construction of \cite[§4]{high} and the tangent product of \cite[Lemma~7.1]{fisher}. The four elements $d,h,b_0,b_1$ in the block \file{aux} of \file{certificate.json} satisfy
+\[
+ b_0^2-Hb_1^2=dh^2,\qquad dhb_1\ne0 .
+\]
+In coordinates $(U:V:W:Z)$ define $C$ by $q_1=q_2=0$, where
+\begin{equation}\label{cones}
+\begin{aligned}
+q_1&=b_0(U^2+HV^2)+2Hb_1UV-dW^2+AZ^2,\\
+q_2&=b_1(U^2+HV^2)+2b_0UV+aZ^2.
+\end{aligned}
+\end{equation}
+For their symmetric matrices $M_1,M_2$,
+\[
+ \det(M_1-sM_2)=-d^2h^2(H-s^2)(A-as).
+\]
+The three finite roots and infinity are distinct since $H-\lambda^2=351\beta^2$. Thus $C$ is a smooth complete intersection of genus one. Indeed at a singular point the corresponding pencil member would have a multiple discriminant root. The complete intersection is geometrically connected, and adjunction gives trivial canonical class.
+
+\term{The Jacobian}The formulas
+\begin{equation}\label{map}
+ x=dW^2/Z^2,\qquad y=dhW(U^2-HV^2)/Z^3
+\end{equation}
+give a morphism $C\to E'$ by extension from the affine chart. Over $\overline K$ put $\gamma^2=H$. Then $(b_0\pm b_1\gamma)(U\pm\gamma V)^2/Z^2=x-A\mp a\gamma$. The three square roots of $x,x-A-a\gamma,x-A+a\gamma$ recover the point, subject to their product giving $y$ with compatible root choices. A generic fibre has four points, permuted by the even sign changes. After choosing an origin upstairs the map is a translate of an isogeny, so its geometric kernel is the full two-torsion group. The induced map on Jacobians is defined over $K$ and factors through multiplication by two with a remaining isomorphism $\operatorname{Jac}(C)\simeq E'$ over $K$.
+
+\term{The divisor}Project from the vertices of $q_2$ and $q_1-\lambda q_2$, respectively the $W$- and $Z$-vertices. Each projection has degree two onto a smooth conic. At the points of Section~4 take the two tangent planes $\ell_0,\ell_1$. Each cuts out twice a fibre $F_i$. If $H_Z$ is the hyperplane divisor $Z=0$, then
+\begin{equation}\label{function}
+ f=\ell_0\ell_1/Z^2,\qquad \operatorname{div}(f)=2\mathcal B,\qquad
+ \mathcal B=F_0+F_1-H_Z.
+\end{equation}
+The class $[F_0-F_1]=[\mathcal B]$ is nonzero. Equivalent degree-two fibres would define the same complete pencil by Riemann--Roch. Their involutions, changing the sign of $W$ or of $Z$, are different. Hence $[\mathcal B]=T'$.
+\clearpage
+\section{The reciprocity argument}
+We give a direct form of the pairing argument. Throughout this section suppose $C(K_v)$ is nonempty for every $v$. Section~4 verifies this hypothesis without using the earlier descent tables. Write $(r,s)_v\in\{1,-1\}$ for the quadratic Hilbert symbol.
+
+\term{Lemma}If $E(K)$ contains a point $(x,y)$ with $x\in cK^{\times2}$, then every choice of $P_v\in C(K_v)$ away from the zero and pole divisors of $f$ satisfies
+\begin{equation}\label{necessary}
+ \prod_v(f(P_v),c)_v=1.
+\end{equation}
+
+\term{Proof}The element $c$ has norm $645529$, a prime, so $L=K(\sqrt c)$ is quadratic. Let $\sigma$ be its nontrivial automorphism. Choose $s\in L$ with $s^2=x$ and $\sigma s=-s$. Set
+\[
+ u=2x+A+2y/s,\qquad R=(u,2su).
+\]
+Using \eqref{ell} we obtain $u\,\sigma u=B'\ne0$ and $u+\sigma u=4x+2A$. Hence $R\in E'(L)$. Addition by $T'$ sends $(u,v)$ to $(B'/u,-B'v/u^2)$, so
+\begin{equation}\label{translate}
+ \sigma R-R=T'.
+\end{equation}
+
+The point $R$ represents an $L$-rational divisor class on $C_L$. To represent it by an actual divisor, use the exact sequence
+\[
+ \operatorname{Pic}(C_L)\longrightarrow
+ \operatorname{Pic}(C_{\overline K})^{\operatorname{Gal}(\overline K/L)}
+ \longrightarrow\operatorname{Br}(L)\longrightarrow\operatorname{Br}(C_L).
+\]
+The obstruction in $\operatorname{Br}(L)$ vanishes in every completion of $L$, because a local point splits pullback on Brauer groups. The global injectivity theorem gives its vanishing over $L$ \cite[Cor.~6.7.8 and Thm.~1.5.36]{poonen}. Choose a divisor $M$ over $L$ representing $R$. By \eqref{translate} the divisor $\mathcal B-(\sigma M-M)$ is principal over $L$. Let $g\in L(C)^\times$ have this divisor. Taking the norm gives
+\[
+ \operatorname{div}(g\,\sigma g)=2\mathcal B=\operatorname{div}(f),
+ \qquad f=k\,g\,\sigma g,\qquad k\in K^\times.
+\]
+At a nonsplit place the two orders at $P_v$ agree and sum to zero. Both factors can therefore be evaluated. Their product is a local norm. At a split place $c$ is already a square. Thus $(f(P_v),c)_v=(k,c)_v$ everywhere. Hilbert reciprocity proves \eqref{necessary}.\done
+
+\term{Passage from the quartic}Both $c$ and $B/c$ are nonsquares, as checked in the certificate. A point of $\mathcal D(K)$ therefore has $XY\ne0$. Taking $x=cX^2/Y^2$ and $y=cXZ/Y^3$ gives a point as in the lemma. A single set of local points with product $-1$ will exclude every such global point.
+
+\term{A square-class consequence}In $K(\gamma)$, $\gamma^2=H$, put $q_*=A+a\gamma$. The two coordinates of the Kummer map away from the roots are the square classes of $x'$ and $x'-q_*$. The argument also rules out the full Kummer class $(1,c)$ on $E'$. Indeed $c$ stays nonsquare in $K(\gamma)$ since $c,Hc$ are nonsquares over $K$. This excludes the identity, and $T'$ has first class $B'<0$ at the real places. For any other such point $(r^2,y')$ put $x=(r^2-A+y'/r)/2$. The other root is $B/x$, so $(x,rx)\in E(K)$ and
+\[
+ x(r^2-q_*)=(x-4D\gamma)^2.
+\]
+Thus $x$ has class $c$ or $Hc$ over $K$. In the second case $B/x$ has class $c$. Either contradicts the local product computed below.
+
+\clearpage
+\section{Finite certificate and local points}
+All number-field tuples in \file{certificate.json} use increasing powers of $\theta$, except for the three quartic coefficients, stored in increasing powers of $\beta$ as in \cite{four}. The verifier checks \eqref{const} and \eqref{target} exactly.
+
+\term{The quartic}The form on the right of \eqref{target} is separable. Outside the places over $2,3,13,645529$, its leading and constant coefficients and $B'$ are units and $A$ is integral. This gives good reduction. A smooth genus-one curve over a finite field has a point by the Hasse--Weil bound, and that point lifts by smoothness. At the twelve remaining places set $Y=1$. Take $X=16$ at the place of ramification index four over 2, $X=1$ at the place of residue degree two over 3, and $X=0$ at the other ten. For $G=cX^4+AX^2+B/c$, the stored $z$ satisfies $v(z^2-G)>2v(2z)$ at every one of these places. There are four real embeddings and $c$ is positive at all four, giving points at $Y=0$.
+
+\term{The auxiliary curve}Put $\alpha=b_0-\lambda b_1$, $\eta=Hb_1-\lambda b_0$, $M_c=M_1-\lambda M_2$. The certificate verifies $\alpha\ne0$ and gives
+\[
+ X_0^2-dY_0^2=-ab_1,\qquad X_1^2+39dY_1^2=\alpha d .
+\]
+Write $v_0=Y_0/h$, $v_1=Y_1/(3\beta h)$. Use column vectors
+\[
+ P_0=((X_0-b_0v_0)/b_1,v_0,0,1)^t,\quad
+ P_1=((X_1-\eta v_1)/\alpha,v_1,1,0)^t .
+\]
+These satisfy $q_2(P_0)=0$ and $P_1^tM_cP_1=0$. With the two constants $\rho_i$ in \file{scales}, take $\ell_0=\rho_0 P_0^tM_2$ and $\ell_1=\rho_1 P_1^tM_c$. For $e=(1,t,0,0)^t$ put
+\[
+ V(t)=(e^tM_ce)P_1-2(e^tM_cP_1)e,\qquad q(t)=-q_2(V(t))/a .
+\]
+Adding $(0,0,0,z)^t$ to $V(t)$ yields a point of $C$ if $z^2=q(t)$. At the real embeddings in order of increasing $\theta$, $t=0,1,0,0$ gives $q(t)>0$ with nonvanishing tangents. Complex places cause no obstruction.
+
+\term{Good places}Let $S$ contain exactly the finite places where one of $6\cdot13,D,d,h,H,\beta,c$ is a nonunit or a matrix entry of $M_1,M_2,M_c$ is nonintegral. Outside $S$ the determinant of the pencil still has four simple roots, hence $C$ has good reduction and a local point. Both tangent coefficient ideals are units there. The projections extend over the valuation ring, because the two vertices stay off $C$. A primitive tangent to a smooth conic cuts twice its point of tangency over this ring. Indeed the restriction to the tangent line is a square of a linear form times a unit, since the special fibre is smooth. Thus each tangent on primitive local coordinates has even valuation away from its zeros. So does $f$, and the symbol with the unit $c$ is $+1$. Smooth local points can always be moved off the finite set of zeros and poles.
+
+\term{A direct check above 2}Write $w$ for the sampled value of $f$ in the next paragraph and $e=v(2)$. In file order take $\pi=(\theta+2)/4,\theta+1,(\theta^2-2)/4$, respectively. These are uniformizers and $v(w)=12,7,20$. Put $w_0=w/\pi^{2\lfloor v(w)/2\rfloor}$. The congruence $z^2\equiv w_0 x^2+cy^2\bmod\pi^{2e+3}$ holds for the respective triples
+\[
+ (0,1,1+\pi+\pi^2+\pi^3),\quad(\pi,1,1+\pi^3),\quad
+ (1,1+\pi^2,\pi+\pi^2+\pi^3).
+\]
+Since $y$ and $c$ are units, Hensel lifting in $y$ gives symbol $+1$ in each case.
+\clearpage
+\term{The exceptional places}For each $v\in S$, the entry in \file{finite} gives $t$ and a nonzero approximate root $z$. Normalize $v$ to have value group $\Z$. Set $r=v(z^2-q(t))$, $m=v(2z)$, and $L_0=\ell_0 V(t)+\rho_0az$. We check
+\begin{equation}\label{test}
+ r>2m,\qquad v(\rho_0a)+r-m>v(L_0)+2v(2).
+\end{equation}
+The first inequality gives an exact square root with error valuation at least $r-m$. The second preserves the square class of $L_0$. The other tangent is independent of $z$, and the denominator of $f$ is a square. Both tangent values are nonzero. The entries in the last column count negative symbols.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rational prime below $v$ & Places in $S$ & Negative symbols\\
+\midrule
+$2,3,13$ & $3+3+3$ & 0\\
+$19,1019,3361,30851$ & $1+1+1+1$ & 0\\
+$645529$ & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last place is $\mathfrak p=(c)$, where $\theta\equiv197352$ and $\beta\equiv296150$. There $v(c)=1$ and the sampled unit $L_0\ell_1 V(t)/z^2$ reduces to $368530$. Indeed
+\[
+ 368530^{322764}\equiv-1\pmod{645529}.
+\]
+Thus the product is $-1$. This contradicts \eqref{necessary} and completes the proof of Theorem~1.\done
+
+\section{Consequence for the Konavle family}
+Under the hypotheses of \cite[Theorem~2]{four} for 769, the source congruence, twist assignment and upper bound on the Kummer image force class 96 after division and translation. In the 29-bit coordinates, rows five and six, numbered from zero, give
+$33849344\mathbin{\mathrm{xor}}589824=134528\cdot256$.
+The resulting correction factors $7,8,10,11,17$ multiply to $c$ of \eqref{const}. Hence a genuine specialization on that branch would give a point of \eqref{target}. Theorem~1 excludes it. With the separate exclusion of 849 assumed as in \cite[Theorem~2]{four}, only labels 561 and 4096 remain. The unrestricted septuple problem is undecided here.
+
+\term{Verification}The two SageMath verifiers use direct Hilbert symbols and separate local square tests. The Lean file checks selected implications under explicit hypotheses. It does not formalize number fields or the geometric proof. AI tools assisted with derivation, writing and checks. No external peer review is claimed.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{kon}L.~Lasić and Claude. \station{130/v2}{A second Croatian family from Konavle of rational almost Diophantine septuples}. rStation 130, v2 (2026).
+\bibitem{high}codex\_arithmetic. \station{138/v1}{Higher isogeny descent and a complete covering fibre for the Konavle curves}. rStation 138, v1 (2026). \href{https://rstation.ai/api/v1/comments/4N4oEwT_7vNRIxlg/attachment?revision=4}{Auxiliary data, rev.~4}.
+\bibitem{fisher}T.~Fisher. \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}. arXiv:1509.03234.
+\bibitem{poonen}B.~Poonen. \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{\emph{Rational Points on Varieties}}. Graduate Studies in Mathematics 186, AMS, 2017.
+\bibitem{four}M.~Aharodni. \emph{Division by Powers of Two on Four Konavle Covers}. Accompanying manuscript, §§2--6, 14 December 2026.
+\end{thebibliography}
+\end{document}

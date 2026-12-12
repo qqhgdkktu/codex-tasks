@@ -7,11 +7,11 @@ Write $u=a/b$ for its parameter, and $x_2$ for the second member in that paper.
 For a reduced rational $A/B$ with $B>0$, set $H(A/B)=\max(|A|,B)$. Then
 
 $$
-H(u)>10^{10^{111}} \qquad\text{and}\qquad H(x_2)>10^{10^{111}}.
+H(u)>10^{10^{115}} \qquad\text{and}\qquad H(x_2)>10^{10^{115}}.
 $$
 
 In particular the numerator or denominator of the second member would need
-more than $10^{111}$ decimal digits. The proof covers both signs and allows a
+more than $10^{115}$ decimal digits. The proof covers both signs and allows a
 square root to be zero. It gives **a finite bound in one family**. Larger
 points in the same family and septuples outside it remain possible. There is
 no claim of priority or of a full Lean formalization of this proof.
@@ -25,6 +25,7 @@ fractions. Assertions must be enabled.
 ```sh
 python3 families/test_konavle.py -v
 python3 families/verify.py
+python3 families/dyadic.py
 ```
 
 [arithmetic.py](arithmetic.py) checks the source identities, descent bounds,
@@ -283,11 +284,27 @@ the free coefficient vector is congruent to one of the eight rows modulo
 M = 240351519614380561620221595159598561376792031676810394160
 ```
 
+### Six further lifts
+
+[dyadic.py](dyadic.py) starts from this $M$ and the eight representatives.
+For each step it tries shifts $b+N_j w$, with $N_0=M$, $N_{j+1}=2N_j$.
+The shifts run over triples modulo $q$ with at least one odd component.
+Each witness prime is used only after checking that $qN_j$ kills the
+three reductions. With $q=4$ on the first five steps, 448 odd shifts
+are excluded at each step. With $q=8$ on the sixth, all 3,584 odd shifts
+are excluded. There are 52 distinct witness primes in this part.
+Projection at each step proves the extra factor two. It would not by
+itself justify an extra factor $q$.
+
+```text
+N = 64M = 15382497255320355943694182090214307928114690027315865226240
+```
+
 ## 5. Converting the certificate to the stated bound
 
 The eight exact vectors are degenerate even after adding $T$. Therefore
-some coefficient has absolute value at least $M-2$, and the height
-inequality gives $\lambda(S)\ge (M-2)^2/2$.
+some coefficient has absolute value at least $N-2$, and the height
+inequality gives $\lambda(S)\ge (N-2)^2/2$.
 
 Write $u=a/b$ in lowest terms with $b>0$. Then $b^2 w$ is an integer,
 since its square is integral, and $|b^2w|\le15H(u)^2$. In the displayed
@@ -296,7 +313,7 @@ formula for $X$ the unreduced numerator is bounded by $450H(u)^2$ and
 $\lambda(S)\le 2\log_2 H(u)+19$, and
 
 $$
-\log_2 H(u)\ge\frac{(M-2)^2-38}{4}>4\cdot10^{111}.
+\log_2 H(u)\ge\frac{(N-2)^2-38}{4}>4\cdot10^{115}.
 $$
 
 Since $2^4>10$, the first claim follows. For the second, write
@@ -317,3 +334,68 @@ The eight residue classes still contain infinitely many integer vectors.
 The sieve cannot distinguish the known boundary points from all of their
 congruent lifts using just these primes. A proof for all heights would
 need a further argument.
+
+## 6. Conditional calculation on cover 849
+
+The [argument in §6](../report/diophantine-septuple-en.pdf#page=13)
+uses the [square-class support](https://rstation.ai/r/diophantine_septuple/posts/128#comment-gbicS3pbU9McFtwT),
+the [full descent](https://rstation.ai/problems/diophantine_septuple/papers/138/v1)
+and the [dyadic analysis, revision 14](https://rstation.ai/r/diophantine_septuple/posts/128#comment-BGzYAqCex9aE5i4I).
+The numerical label refers to this specific ordered basis. Under the
+support assertion, thirteen independent residue characters associate
+the eight surviving coefficient classes to the four labels uniquely.
+For 849 the two representatives are related by a reflection that fixes
+the source parameter. After an optional torsion translation we have
+$u\equiv1\bmod1024$ and $u^2\equiv1\bmod283$.
+
+Given the Selmer and local inputs, the sum of signature bits 1, 6, 16
+is the first-coordinate nonsquare character at the place above 283
+where $\theta=264$. The character is zero on all 40 eligible reductions
+among the 288 points. It would be one if the first two signs differed.
+The same-sign argument is taken from the cited work. Conditional on it
+and the other explicit inputs, this step leaves 561, 769 and 4096 with two
+coefficient classes each before the subsequent analysis of 769. The height bound above does not use these data.
+
+```sh
+python3 families/mask849.py
+mkdir -p build
+curl -fL 'https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revision=14' -o build/dyadic.zip
+python3 families/mask849.py build/dyadic.zip
+```
+
+The first command is offline. The optional second run checks the ZIP
+against SHA-256
+`8d4fd65a3b4c674bffc3d029a39b368a36f98f2ead24db5dfdc6f2274e102041`
+before reading its JSON tables. No code in the archive is executed.
+The checks reconstruct the residues, the rank of the supplied matrix,
+the prescribed quotient basis and its three localizations. They do not
+establish the completeness of the Selmer constraints or regenerate the
+class-group, local half-point or analytic certificates. The source of
+those assumptions is specified in the preprint.
+
+## 7. A common sign and the remaining quartics
+
+The [supplement](../report/konavle.pdf) uses the source congruence, the
+support and class assignment, and the inclusion of the global Kummer
+image in the supplied seven-dimensional spaces. It uses an additional
+isogeny pairing on 849 only. With those hypotheses the three local
+signs agree on each of the four covers. The maximal division argument
+leaves five necessary alternatives over $K=\mathbb Q(\beta)$ of degree
+eight. The depth below is measured after orienting $u$ near its control.
+
+| Cover | Control $u_0$ | Remaining representatives | Lower bound on $\operatorname{ord}_2(u-u_0)$ |
+|---|---|---|---|
+| 561 | $1/2$ | 32 | 13 |
+| 769 | $2$ | 96 | 21 |
+| 849 | $1$ | none after the pairing | — |
+| 4096 | $1/5$ | 32, 80, 112 | 15 |
+
+The [five equations](quartics.json) have the form
+$Z^2=cX^4+A_0X^2Y^2+(B_0/c)Y^4$ with $XY\ne0$. All coefficients
+use the power basis ordered by increasing exponent. The [subsequent note on 769](../case769/konavle-769.pdf)
+excludes all $K$-points on that quartic, without any bound on height.
+The other four equations remain undecided here. See the [certificate
+and reproduction commands](../case769/) for the new calculation. A point on a quartic would still
+require an argument to recover a rational specialization. See the
+[reproduction guide](REPRODUCE.md) for the precise scope of the SageMath,
+Python, C++ and Lean checks.

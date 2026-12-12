@@ -1,4 +1,79 @@
-# Independent audit of the rational Diophantine septuple calculations
+# Verification of the rational Diophantine septuple calculations
+
+## Second edition, draft dated 14 December 2026
+
+The revision date identifies the manuscript. The checks below were run on 12 December 2026.
+
+The general existence problem remains open. This section distinguishes
+the checks on the revision from the archived first-edition review below.
+
+* [Prime specializations](obstruction/prime_patterns.py) reproduce counts
+  1, 9, 198 and 7,489 for the four cutoffs. The two split-descent programs
+  agree on all 7,489 examples, with subclass counts 2,561, 2,440 and
+  2,488. The analytic input in the proof of Theorem 3A is the theorem of
+  Green and Tao. The convex-region estimate for the additional square
+  family plays no part in this asymptotic.
+* [Six additional lifts](families/dyadic.py) use 52 distinct primes.
+  They exclude 448 odd shifts on each of five steps and 3,584 on the
+  last. The new modulus is 64 times the prior one. The resulting lower
+  bound on the number of digits of the numerator or denominator of the
+  second member is now $10^{115}$ in this family.
+* [Cover 849](families/mask849.py) was checked both with the printed
+  numbers and with the pinned JSON data. The 29-column constraint
+  matrix has rank 21. The seven vectors and the supplied trivial relation
+  span its kernel. The local torsion preimage is 0, 1, 72 and 73.
+  Independent affine addition and the doubled abscissa formula both
+  give 40 eligible points out of 288. The repeated division in §6.3
+  accounts for all local points killed by four. Merely allowing the
+  points killed by two in that step would not suffice.
+* [SageMath 10.10](families/REPRODUCE.md) gave rank 3, torsion order 2
+  and saturation index 1 on the rational source. Its group computations
+  at 33 cover–place pairs gave the same ten lists at each pair as the
+  elementary reduction code. An [exhaustive scan](independent/konavle/scan.cpp)
+  examined 26,307,329 abscissas in these reductions, counting a place
+  again when used for another cover. There were 26,292,320 points
+  including the points at infinity. Six further reductions were checked
+  separately by direct multiplication and differential addition.
+* A fresh run of the support and descent programs gave the same six
+  records, including bases and constraint matrices, as the pinned
+  dyadic data. Exact Hilbert symbols and a separate square test in the
+  quadratic algebra gave the same four cosets for each label. The latter
+  check reuses the base local arithmetic. The [field check](independent/konavle/field.py)
+  verifies the irreducibility test at 83, all 15 quartic coefficients
+  and the word and pairing row for 849.
+* The [supplement](report/konavle.pdf) assumes the stated source congruence,
+  assignment of classes, global upper spaces and, for 849, the pairing
+  obstruction. Matching computations do not prove completeness of the
+  descent. The supplement gives five necessary quartics. The subsequent
+  [note on 769](case769/konavle-769.pdf) excludes its quartic unconditionally.
+  For a septuple the reduction retains its stated hypotheses, including
+  the separate pairing condition on 849. This leaves one equation on
+  561 and three on 4096.
+* The [769 audit](case769/AUDIT.md) covers the conic points, the two
+  implementations of the local arithmetic and seven negative controls.
+  All 14 new [Lean results](case769/Obstruction.lean) were checked.
+  The [report](case769/lean-audit.txt) repeats 29 of the earlier statements.
+  The two audits cover 111 distinct statements.
+* [Lean](formal/) checks 97 statements in six files. The 73 added
+  statements include the control of torsion, global sign, local depth
+  implication and conditional residual classification. The formalization
+  does not construct the number fields or certify the large searches,
+  descent, rank and infinitude arguments or solubility of the quartics.
+* The revision has 18 A4 pages in each main PDF. The separate notes
+  have 3, 9 and 5 pages. The main editable Word file
+  contains 47 native math objects and 14 reference notes. The [check
+  script](report/check_manuscripts.py) verifies the two moduli, selected
+  numerical columns, prime counts, Gibbs example, census and 25 Russian
+  versus 24 English link targets. Rendered pages were inspected. These
+  checks concern the draft, which has not undergone external peer review.
+
+---
+
+# First-edition audit, retained for provenance
+
+The rest of this file applies to the [first edition](https://github.com/qqhgdkktu/diophantine-septuple/tree/d6ca864bd9a12b2b116734feed7d9228cba64646).
+Its counts of Lean statements, links and digits refer to those files.
+
 
 **Verdict.** The checks below agree with the reported partial results.
 They give neither seven distinct nonzero rationals satisfying all 21

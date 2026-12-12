@@ -24,7 +24,7 @@ def main():
     print(version.strip())
     if not re.search(r'version 4\.36\.0\b',version):
         sys.exit('Use Lean 4.36.0 (see lean-toolchain).')
-    for file in ('Septuple.lean','Konavle.lean'):
+    for file in ('Septuple.lean','Konavle.lean','Revision.lean','Division.lean','Odd.lean','Residual.lean'):
         code=(ROOT/file).read_text()
         if re.search(r'\b(sorry|axiom|admit|native_decide|unsafe|implemented_by)\b',code):
             sys.exit(f'Unexpected declaration or placeholder in {file}.')

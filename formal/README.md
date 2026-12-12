@@ -30,9 +30,49 @@ Here `d` is the affine parameter denoted by $w$ in the Russian preprint.
 The last three results do not assert that all seven entries are defined,
 nonzero or distinct.
 
-The script compiles both files, checks coverage by `#print axioms` and
+| Name in [Revision.lean](Revision.lean) | What the kernel checks |
+|---|---|
+| `four_primes`, `norm_prime` | Two implications between binary equations used in Theorem 3A and Proposition 3B. Derivation of the equations from the local arithmetic is external. |
+| `all_abscissas`, `odd_character`, `nonsquares` | The projective doubling test for all 283 finite abscissas and the two Euler-criterion calculations for 50 and 229. |
+| `torsion_preimage` | The preimage of the 16 local torsion words among 128 given words consists of 0, 1, 72 and 73. |
+| `functional_agrees`, `local_parity` | The 283 character computed from the eight residues agrees with the sum of three local bits. The local word has parity equal to the difference of the two signs. |
+| `reduced_bit`, `signs_agree` | For an eligible reduced abscissa or infinity, compatibility of the supplied local and character data implies that the first two signs agree. |
+
+The supplied binary columns and the interpretation of the reduction as a
+Kummer character are hypotheses of the mathematical argument. No theorem
+constructs the Selmer group or proves the external dyadic disk estimates.
+
+### Supplement on four Konavle covers
+
+| File and number of theorems | Scope |
+|---|---|
+| [Division.lean](Division.lean) (13) | `saturated` and `four_torsion` control the ambiguity when taking halves twice. `two_divisions` retains the local torsion term. |
+| [Odd.lean](Odd.lean) (31) | Under the reduction tests, `global_2048` proves divisibility by 2,048 up to one sign. `local_agreement` uses the obstruction to divisibility of twice the control point. `coefficient_congruence` also assumes the specified global two-torsion. |
+| [Residual.lean](Residual.lean) (29) | `no_ninth` uses the local index and depth hypotheses. `four_cosets` checks the four preimage tables. `maximal_division`, `residual_class` and `filtered_class` pass to a global class under the stated map, disk and pairing hypotheses. |
+
+The list in `filtered_class` is empty on 849 and contains 32 on 561,
+96 on 769 and 32, 80, 112 on 4096. The condition `filter849` imposes
+a pairing hypothesis only on 849. These theorems concern abstract
+abelian groups and given finite data. The arithmetic realization of the
+maps, the quartic equations and the last six places in §7 of the
+[supplement](../report/konavle.pdf) are outside the formal proof.
+See [arithmetic checks](../families/REPRODUCE.md) for the corresponding
+computations.
+
+The script compiles all six files, checks coverage by `#print axioms` and
 rejects dependencies outside propositional extensionality (`propext`),
 quotient soundness (`Quot.sound`) and classical choice (`Classical.choice`).
 It also checks the present source files for placeholders and unexpected
 diagnostics. The [large enumerations and rank and height arguments](../AUDIT.md)
-are outside these 14 theorems.
+are outside these 97 theorems.
+
+### Supplement on 769
+
+Run `python3 case769/check_lean.py` at the repository root. It recompiles
+[Residual.lean](Residual.lean) and [Obstruction.lean](../case769/Obstruction.lean).
+The [second audit](../case769/lean-audit.txt) repeats 29 statements and
+adds 14. This yields 111 distinct statements in seven files. The theorem
+`exclude769` assumes `represents` and the reciprocity input in `LocalData`.
+The theorem `remaining_cases` also assumes `filter849`. Neither result
+formalizes the construction of the auxiliary curve or the computation of
+Hilbert symbols. See [the note](../case769/konavle-769.pdf) for those steps.

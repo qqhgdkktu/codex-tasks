@@ -1,16 +1,36 @@
 # Does a rational Diophantine septuple exist?
 
-**The question remains open.** We exclude a rational Diophantine 7-tuple with six entries of height at most 5,000 and a seventh of height at most $10^{12}$. The unrestricted problem has neither a witness nor an impossibility proof here.
+**The existence of a rational Diophantine 7-tuple remains open.** For infinitely many ratios $q$ in every open interval above 1, the four numbers $a,a+h,a+qh,a+(q+1)h$ cannot form even a Diophantine quadruple. The exclusion holds for every rational starting point $a$ and every rational step $h\ne0$. It places no height restriction on their entries. A hypothetical septuple need not contain four entries of this form.
 
-[English preprint (PDF)](report/diophantine-septuple-en.pdf) · [LaTeX](report/diophantine-septuple-en.tex) · [Russian PDF](report/diophantine-septuple.pdf) · [Word in Russian](report/diophantine-septuple.docx?raw=1) · [Lean 4 proofs](formal/) · [Independent checks](AUDIT.md) · [По-русски](#по-русски)
+[English preprint (PDF)](report/diophantine-septuple-en.pdf) · [LaTeX](report/diophantine-septuple-en.tex) · [Russian PDF](report/diophantine-septuple.pdf) · [Word in Russian](report/diophantine-septuple.docx?raw=1) · [Konavle supplement](report/konavle.pdf) · [Short note on prime ratios](report/prime-ratios.pdf) · [Lean 4 proofs](formal/) · [Independent checks](AUDIT.md) · [По-русски](#по-русски)
+
+**Konavle cover 769.** The quartic attached to word 96 has points over every completion of its degree-eight field and no point over the field itself. This is a failure of the Hasse principle. The [proof](case769/konavle-769.pdf) and [finite certificate](case769/certificate.json) establish this statement independently of the earlier descent tables. The application to septuples uses the hypotheses below.
+
+[Note on 769](case769/) · [English PDF](case769/konavle-769.pdf) · [Русский PDF](case769/konavle-769-ru.pdf) · [Word](case769/konavle-769-ru.docx?raw=1) · [SageMath checks](case769/verification.txt) · [Lean 4](case769/Obstruction.lean) · [Standalone archive](case769/konavle-769.zip?raw=1)
 
 ## Height bounds and rank obstructions for rational Diophantine septuples
 
 **Mikita Aharodni**
 
-*12 December 2026 • Research note for technical review*
+*14 December 2026 • Second edition, draft for technical review*
 
-**Abstract.** We enumerate all 72 rational Diophantine sextuples of height at most 5,000, including mixed signs. No two share more than one entry. A separate extension search gives the bound above. For septuples containing both $-1$ and $1$, at least two further entries must have height greater than $10^{14}$. A rank argument excludes 1,146 specified four-term patterns at every scale. In the [Konavle family of Lasić and Claude](https://rstation.ai/problems/diophantine_septuple/papers/130/v2), a Mordell–Weil sieve forces the height of the second entry of a genuine septuple to exceed $10^{10^{111}}$. The last bound is finite and applies only to that family.
+**Abstract.** We give a rank obstruction for four entries with equal outer gaps. A descent for four linear forms in primes gives an explicit dense family of forbidden ratios. Another criterion produces infinitely many maximal quadruples for each qualifying square ratio. We also enumerate the 72 signed sextuples of height at most 5,000. In the Konavle family the height of the second entry of a genuine septuple must exceed $10^{10^{115}}$. Under explicit descent hypotheses the supplement reduces a genuine Konavle specialization to a point on one of five quartics over a field of degree eight. The subsequent note on 769 excludes one of these five quartics.
+
+The [first edition](https://github.com/qqhgdkktu/diophantine-septuple/tree/d6ca864bd9a12b2b116734feed7d9228cba64646) is the published baseline. The second edition and its supplements are drafts for discussion. The date above identifies the intended revision. The calculations and file checks were performed on 12 December 2026.
+
+### Rank zero and prime values
+
+For $q>1$, consider $E_q:y^2=x(x+1)(x+q^2)$. If $E_q$ has rank zero, no sextuple can contain the indicated four-term pattern. For nonsquare $q$ even the quadruple is impossible. The square case and its extra conditions are in [Theorem 3, §§4.1–4.3](report/diophantine-septuple-en.pdf#page=4).
+
+Take positive primes $P,Q,R,S$ with $R=2P-Q$, $3S=2P+Q$ and residues $5,5,5,13$ modulo 24 respectively. Then $q=2P/Q$ has the required rank zero. For example $P=29$, $Q=53$, $R=5$, $S=37$ give $q=58/53$. For any fixed $1<A<B$, the number of these ratios in $(A,B)$ of height at most $X$ is asymptotic to
+
+$$
+\frac{3}{256}\left(\frac1A-\frac1B\right)
+\prod_{p\ \mathrm{prime},\,p\ge5}\frac{p^2(p-3)}{(p-1)^3}
+\frac{X^2}{(\log X)^4}.
+$$
+
+The [proof on page 8](report/diophantine-septuple-en.pdf#page=8) uses the linear equations theorem of [Green and Tao](https://doi.org/10.4007/annals.2010.171.1753). It counts this subfamily alone. The [finite check](obstruction/prime_patterns.py) finds 7,489 ratios over the entire half-line at $X=100000$.
 
 ### Problem and conventions
 
@@ -33,7 +53,14 @@ Write $H(A/B)=\max(|A|,B)$ in lowest terms with $B>0$. We use the multiplicative
 | Any six entries with $H\le 5000$ | No seventh of height at most $10^{12}$. The 72 sets form 36 classes under simultaneous negation. | [Extension argument](height/README.md#extending-one-sextuple), [36 results](height/extensions-1e12.txt) |
 | A fixed pair $-1,1$ | Among 3,183,158 further entries of height at most $10^{14}$, all 2,198 compatible triples satisfy $x+y+z+xyz=0$. Four mutually compatible entries cannot occur there. | [Parametrization and sieve](anchors/), [compressed graph](anchors/edges-10000000.txt) |
 | Equal outer gaps $a,a+h,a+qh,a+(q+1)h$ | For 1,146 of the 3,043 reduced ratios $q=m/n$, $1\le n<m\le100$, no such four entries can occur in a five-element set. No restriction on rational $a$ or nonzero $h$. | [Split 2-descent](obstruction/), [excluded ratios](obstruction/shapes.csv) |
-| Konavle family only | Both $H(u)$ and $H(x_2)$ exceed $10^{10^{111}}$ for a hypothetical solution. At least one integer in the reduced fraction for $x_2$ would have more than $10^{111}$ decimal digits. | [Proof](families/), [736 primes](families/primes.json), [direct replay](independent/) |
+| Theorem 3A | A dense family of impossible quadruples. The two descent programs certify rank zero on the 7,489 small examples. | [Prime specializations](obstruction/prime_patterns.py), [Lean implications](formal/Revision.lean) |
+| Proposition 3B | For each admissible square ratio there are infinitely many quadruples, all maximal. Infinitude of the ratios themselves uses a separate analytic input. | [Square case, p. 9](report/diophantine-septuple-en.pdf#page=9) |
+| Konavle family only | Both $H(u)$ and $H(x_2)$ exceed $10^{10^{115}}$ for a hypothetical solution. At least one integer in the reduced fraction for $x_2$ would have more than $10^{115}$ decimal digits. | [Proof](families/), [initial 736 primes](families/primes.json), [six more lifts](families/dyadic.py) |
+| Konavle cover 849, conditional | Opposite first two signs are excluded under the stated Selmer and local hypotheses. The supplement gives a second route to excluding 849 using an isogeny pairing. | [Precise assumptions](families/README.md#6-conditional-calculation-on-cover-849), [finite replay](families/mask849.py) |
+| Four Konavle covers, conditional | All three local signs agree. The initial reduction gives five necessary quartics, one each for 561 and 769 and three for 4096. | [Proof](report/konavle.pdf), [exact coefficients](families/quartics.json), [SageMath and independent checks](families/REPRODUCE.md) |
+| Konavle 769 | The quartic for word 96 has no point over its field. The global product of the normalized local symbols is −1. | [Proof](case769/konavle-769.pdf), [two computations](case769/AUDIT.md), [source](case769/konavle-769.tex) |
+
+For the application to a septuple on 769 we use the source congruence, twist assignment and upper bound for the Kummer image from [Theorem 2 of the four-cover supplement](report/konavle.pdf). With the separate pairing assumption for 849, **four necessary quartics remain**. They have word 32 for 561 and words 32, 80 and 112 for 4096. A point on one of them need not give a septuple.
 
 The hypotheses in this table are **separate**. We have no proof that every hypothetical septuple would satisfy any of these additional hypotheses. The finite height restrictions leave arbitrarily large candidates.
 
@@ -59,7 +86,7 @@ python3 check.py candidate.json                       # supply your own file
 
 ## Formal scope and reproduction
 
-[Septuple.lean](formal/Septuple.lean) defines the open proposition `Septuple.OpenProblem`. The proved statements cover the root certificate, a sextuple with a zero radicand, the Gibbs example, the impossibility of two disjoint zero pairs, and the uniqueness of a regular third entry when $x\ne\pm1$. [Konavle.lean](formal/Konavle.lean) proves that if $n\ne 0$ and the last edge is a rational square, the defining equations imply that $\Psi(u^2)$ is a square. [Axiom report](formal/axioms.txt).
+[Septuple.lean](formal/Septuple.lean) defines the open proposition `Septuple.OpenProblem`. The proved statements cover the root certificate, a sextuple with a zero radicand, the Gibbs example, the impossibility of two disjoint zero pairs, and the uniqueness of a regular third entry when $x\ne\pm1$. [Konavle.lean](formal/Konavle.lean) proves that if $n\ne 0$ and the last edge is a rational square, the defining equations imply that $\Psi(u^2)$ is a square. [Revision.lean](formal/Revision.lean) adds the two binary rank implications, a reduction at 283 and the conditional sign implication. [Division.lean](formal/Division.lean) treats the ambiguity in two successive divisions. [Odd.lean](formal/Odd.lean) proves the common sign implication under the finite reduction tests. [Residual.lean](formal/Residual.lean) proves the conditional classification of the remaining classes. The [main axiom report](formal/axioms.txt) covers 97 statements. The [note on 769](case769/Obstruction.lean) adds 14, bringing the total to 111 distinct statements. The [second report](case769/lean-audit.txt) includes the 29 imported statements from Residual.lean and the 14 new ones. The geometry and local symbols are external to Lean.
 
 Lean does **not** certify the large searches, elliptic-curve descent, height comparison or Mordell–Weil sieve. Those arguments combine mathematical proofs with executable finite checks. The [independent implementations](independent/) check the basis, the local rank bounds, the lifting calculation and the [search for seventh entries](independent/extensions.py).
 
@@ -68,29 +95,41 @@ From the repository root, use Python 3.10 or later with assertions enabled, a C+
 ```sh
 python3 -m unittest discover -s tests -v
 python3 formal/audit.py
+python3 case769/check_lean.py
 python3 height/check.py
 python3 height/extension_tests.py
 python3 anchors/check.py --edges anchors/edges-10000000.txt
 python3 obstruction/check.py -v
+python3 obstruction/prime_patterns.py
 python3 families/test_konavle.py -v
 python3 families/verify.py
+python3 families/dyadic.py
+python3 families/mask849.py
 ```
+
+With SageMath 10.10 available in Python, run `python case769/verify.py`, `python case769/independent.py` and `python case769/negative.py`. The [instructions for 769](case769/README.md) include an optional comparison with the source archives.
 
 The commands above validate the stored census and graph and rerun the family sieve. **Full regeneration** of the large census, all extension searches and the graph is documented separately in [height/](height/README.md#reproduction) and [anchors/](anchors/README.md#reproduce-from-the-repository-root). The [audit](AUDIT.md) records which runs were repeated and which checks used a second implementation.
 
+The command `python3 families/mask849.py` checks the finite tables for that label. The [optional replay](families/README.md#6-conditional-calculation-on-cover-849) reads their source data from the pinned revision of the external archive. For the four covers see the [separate reproduction guide](families/REPRODUCE.md). It distinguishes new calculations in SageMath from a replay of the supplied descent code.
+
 ## Prior work
+
+[Dujella’s bibliography of Diophantine tuples](https://dujella.github.io/ref.html) lists the earlier search of Rathbun at [no. 536](https://dujella.github.io/ref.html#536), Lasić’s Croatian Olive construction at [no. 625](https://dujella.github.io/ref.html#625) and this preprint at [no. 629](https://dujella.github.io/ref.html#629). For the higher descent method see [Fisher, Lemma 7.1](https://arxiv.org/abs/1509.03234) and [rStation paper 138, §4](https://rstation.ai/problems/diophantine_septuple/papers/138/v1).
 
 * Dujella, Kazalicki, Mikić and Szikszai proved [infinitely many rational Diophantine sextuples exist](https://doi.org/10.1093/imrn/rnv376). [Dujella’s survey, §§5.1–5.2](https://dujella.github.io/ratio.html), gives completion formulas and Gibbs’s almost septuples.
 * [rStation paper 9, Table 1](https://rstation.ai/problems/diophantine_septuple/papers/9) reports the all-sign census below height 2,000 and much stronger extension bounds on certain subsets. We reproduce its eight rows. Seventeen of our 36 sextuple classes lie outside both of the small-subset thresholds of its Theorems 2 and 3.
 * [Croatian Olive](https://rstation.ai/problems/diophantine_septuple/papers/125) gives infinitely many almost septuples. [Paper 128](https://rstation.ai/problems/diophantine_septuple/papers/128) reports a computer-assisted exclusion of that first family. We have not rerun its entire proof. Our height bound concerns [the second family, Konavle](https://rstation.ai/problems/diophantine_septuple/papers/130/v2). See also [the source-curve discussion](https://rstation.ai/r/diophantine_septuple/posts/128) and [descent on its elliptic covers](https://rstation.ai/problems/diophantine_septuple/papers/137).
 * For a zero radicand see [the unit-pair discussion](https://rstation.ai/r/diophantine_septuple/posts/1), [the sextuple in paper 75, equation 15](https://rstation.ai/problems/diophantine_septuple/papers/75) and [the rank criterion in paper 153](https://rstation.ai/problems/diophantine_septuple/papers/153/v1).
 
-The [manuscript source and figures](report/) accompany the computational files. This is a research preprint with AI-assisted derivations, programming and verification. The material makes no claim of priority or external peer review. For a precise citation, use [the citation metadata](CITATION.cff) and the commit identifier of the version examined.
+The [manuscript source and figures](report/) accompany the computational files. This is a research preprint with AI-assisted derivations, programming and verification. The material makes no claim of priority or external peer review. For a precise citation, use [the citation metadata](CITATION.cff) and the full Git commit identifier. The [file digests](report/SHA256SUMS) and [769 digests](case769/SHA256SUMS) record the distributed versions.
 
 ## По-русски
 
 **Mikita Aharodni. О высоте и структуре рациональных диофантовых семёрок.**
 
-**Существует ли рациональная диофантова семёрка?** Общего ответа пока нет. Если шесть чисел имеют высоту не больше 5 000, то высота седьмого должна превышать 10¹². Ограничения для пары −1, 1 и семейства Konavle требуют дополнительных условий.
+**Существует ли рациональная диофантова семёрка?** Общего ответа пока нет. Во второй редакции доказано, что в любом интервале выше единицы есть бесконечно много отношений, исключающих четвёрку с равными крайними промежутками. См. теорему 3А и приложение Г. Для семейства Konavle усилена нижняя граница высоты. Вывод для накрытия 849 в приложении Д зависит от указанных там внешних вычислений. В [дополнении](report/konavle.pdf) при явных гипотезах исключены смешанные знаки на четырёх накрытиях. Из [пяти необходимых уравнений](families/quartics.json) исключено уравнение для 769. У него есть решения во всех пополнениях поля K, но нет решения над самим K. Перенос этого вывода на семейство Konavle использует предпосылки спуска. С учётом отдельной предпосылки для 849 остаются четыре уравнения на ветвях 561 и 4096. Наличие точки на одном из них само по себе не даёт семёрку.
+
+[Доказательство для 769](case769/konavle-769-ru.pdf) · [Word](case769/konavle-769-ru.docx?raw=1) · [Программы и данные](case769/) · [Проверка в Lean](case769/lean-audit.txt)
 
 [Препринт в PDF](report/diophantine-septuple.pdf) · [Редактируемый Word](report/diophantine-septuple.docx?raw=1) · [Проверка кандидата](check.py) · [Доказательства в Lean](formal/) · [Границы независимой проверки](AUDIT.md) · [Рисунок к примеру Гиббса](report/gibbs-ru.svg)

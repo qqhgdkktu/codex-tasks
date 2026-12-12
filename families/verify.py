@@ -163,8 +163,9 @@ def verify():
     assert (M-2)**2 - 38 > 16 * 10**111
     assert 4*10**111 - 5 > 10**111
     print(f"Verified {len(used)} primes. M={M}")
-    print("Within the Konavle family only: a genuine septuple requires")
+    print("Initial certificate only. In the Konavle family a genuine septuple requires")
     print("both H(u) and H(x_2) greater than 10^(10^111).")
+    print("Run python3 families/dyadic.py for the six additional steps in the second edition.")
 
 
 if __name__ == "__main__":

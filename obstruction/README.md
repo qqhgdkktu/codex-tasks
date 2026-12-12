@@ -4,7 +4,29 @@ Let a rational Diophantine set have distinct nonzero entries and require every
 off-diagonal product plus one to be a rational square. Signs are unrestricted,
 and zero is a square.
 
-**Result.** In any such set with at least five entries, four of its members
+**General result.** For $q>1$, if $E_q:y^2=x(x+1)(x+q^2)$ has
+rank zero, then a pattern $a,a+h,a+qh,a+(q+1)h$ with $h\ne0$ cannot be part
+of any sextuple. If $q$ is nonsquare it cannot even form a quadruple.
+If $q=w^2$ with $w>0$, there are infinitely many quadruples. They are all
+maximal if $1+q$ is nonsquare, or if $w$ is nonsquare and $E_w$ has rank
+zero. See [Theorem 3](../report/diophantine-septuple-en.pdf#page=4).
+
+**Infinite family.** Theorem 3A on page 8 treats $q=2P/Q$ with four
+simultaneously prime linear forms. It gives an asymptotic in every fixed
+interval strictly above one. Proposition 3B treats square ratios, e.g.
+$q=(335/109)^2$. Infinitely many maximal quadruples for each admissible
+ratio follow by the conic construction. Infinitude of those square ratios
+uses the convex-region extension discussed by
+[Achenjang and Woo, p. 38](https://arxiv.org/pdf/2611.16062v1#page=38).
+This analytic input is separate from Theorem 3A.
+
+Run `python3 obstruction/prime_patterns.py` at the repository root.
+It checks both descent programs on the prime families, verifies the
+local factor counts through 97, and checks the four height cutoffs
+100, 1,000, 10,000 and 100,000. The expected counts for Theorem 3A are
+1, 9, 198 and 7,489. The finite computations are not a proof of density.
+
+**Finite corollary.** In any such set with at least five entries, four of its members
 cannot have the form
 
 $$
