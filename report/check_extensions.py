@@ -112,7 +112,11 @@ def check_links():
         documents.extend((ROOT / folder).rglob("*.md"))
     count = 0
     for doc in documents:
-        for href in re.findall(r"\]\(([^ )\n]+)", doc.read_text()):
+        text = doc.read_text()
+        for number, line in enumerate(text.splitlines(), 1):
+            links = re.findall(r"\[([^\]]+)\]\(([^ )]+)\)", line)
+            assert len(links) == len(set(links)), (doc, number, "duplicate link")
+        for href in re.findall(r"\]\(([^ )\n]+)", text):
             url = urlsplit(href)
             if not url.scheme and url.path:
                 path = (doc.parent / unquote(url.path)).resolve()

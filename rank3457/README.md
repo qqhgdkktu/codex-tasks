@@ -11,7 +11,7 @@ $$
 
 This condition holds at every height. It is divisibility in the Jacobian. It does not impose divisibility of the numerator by 4096.
 
-[Preprint](descent.pdf) · [LaTeX](descent.tex) · [По-русски](RESULT-RU.md) · [Audit](AUDIT.md) · [Audit](AUDIT.md) · [Run record](logs/summary.log) · [Lean 4](formal/Masks.lean) · [Checksums](SHA256SUMS)
+[Preprint](descent.pdf) · [LaTeX](descent.tex) · [По-русски](RESULT-RU.md) · [Audit](AUDIT.md) · [Run record](logs/summary.log) · [Lean 4](formal/Masks.lean) · [Checksums](SHA256SUMS)
 
 ## Proof and limitations
 
