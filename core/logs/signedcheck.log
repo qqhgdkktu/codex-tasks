@@ -1,0 +1,3 @@
+Counter({'triples': 469560, 'vertices': 150635, 'edges': 89845, 'seeds': 7421, 'triangles': 736, 'four': 345, 'target': 344, 'clean_representations': 146, 'disjoint': 1})
+recovered rows 62 with representations avoiding all four targets 43
+recovered with disjoint seed set [('AS086', '123')]

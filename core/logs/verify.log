@@ -1,0 +1,6 @@
+additional independent directions {1: 341, 2: 96, 3: 11}
+ranks {3: 25, 4: 360, 5: 450, 6: 85}
+removals {'halve': 2, 'independent': 771, 'recover': 1067}
+halves [('AS037', '124', 3), ('AS077', '346', 7)]
+AS086 integral recoveries [('123', 6), ('127', 6), ('137', 6), ('237', 6)]
+coefficient norms for recovery witnesses {2: 869, 3: 157, 4: 32, 5: 5, 6: 4}

@@ -1,0 +1,4 @@
+selection {'all': 87760, 'eligible': 49080, 'nonbank': 47805, 'unused': 46259, 'large': 46259, 'distinct': 46256}
+census selection by (global, local) R5 {(0, 0): 961, (1, 0): 7864, (1, 1): 14845, (2, 0): 1934, (2, 1): 10212, (3, 0): 1044, (3, 1): 9396}
+graphs 46256 source rows 4302 totals {'chart_new': 86936, 'vertices': 3316426, 'pairs': 139692937, 'edges': 1772765, 'triangles': 46263, 'eligible': 46257, 'strict': 11803, 'outside': 0, 'near': 0, 'septuple': 0, 'zero_spokes': 8, 'zero_edges': 3}
+admissible bank graphs {'raw': 5482, 'vertices': 50261, 'edges': 32847, 'triangles': 184, 'near': 92, 'septuple': 0, 'strict': 15}

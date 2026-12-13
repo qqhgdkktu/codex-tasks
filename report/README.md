@@ -2,6 +2,8 @@
 
 **Mikita Aharodni** · 14 December 2026 · [Verification](../AUDIT.md) · [На русском](#дополнения-на-русском)
 
+This index covers the seven papers on Konavle and rank obstructions. The [eight papers on extensions](../README.md#extensions-of-rational-diophantine-tuples) include the 66 exclusions and the open case S3457.
+
 ## Two principal results
 
 1. [*Rational points on the Konavle curve of almost Diophantine septuples*](../konavle/konavle-exclusion.pdf) ([LaTeX](../konavle/konavle-exclusion.tex), 11 pp.). Theorem 1 lists all 32 rational affine triples on the two square equations. Each is degenerate. The proof concerns the family of [Lasić and Claude](https://rstation.ai/problems/diophantine_septuple/papers/130/v2).

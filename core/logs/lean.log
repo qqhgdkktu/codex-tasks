@@ -1,0 +1,57 @@
+CommonTriple.fifth_expansion (a b c d z : Rat) :
+  (CommonTriple.e₁ a b c d + z - CommonTriple.e₄ a b c d * z) ^ 2 -
+      4 *
+        (1 + CommonTriple.e₂ a b c d + z * CommonTriple.e₁ a b c d + CommonTriple.e₄ a b c d +
+          z * CommonTriple.e₃ a b c d) =
+    CommonTriple.reg a b c d + (1 - CommonTriple.e₄ a b c d) ^ 2 * z ^ 2 - 2 * CommonTriple.half a b c d * z
+'CommonTriple.fifth_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.discriminant (a b c d : Rat) :
+  (2 * CommonTriple.half a b c d) ^ 2 - 4 * (1 - CommonTriple.e₄ a b c d) ^ 2 * CommonTriple.reg a b c d =
+    16 * (1 + a * b) * (1 + a * c) * (1 + a * d) * (1 + b * c) * (1 + b * d) * (1 + c * d)
+'CommonTriple.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.reciprocal (a b c d x y : Rat)
+  (hs : (1 - CommonTriple.e₄ a b c d) ^ 2 * (x + y) = 2 * CommonTriple.half a b c d)
+  (hp : (1 - CommonTriple.e₄ a b c d) ^ 2 * (x * y) = CommonTriple.reg a b c d) :
+  (1 - CommonTriple.e₄ a b c d) ^ 2 * (1 + a * x) * (1 + a * y) =
+    ((1 + a * b) * (1 + a * c) + a * (d - a) * (1 + b * c)) ^ 2
+'CommonTriple.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.fourth_difference (a b c d : Rat) :
+  CommonTriple.reg a b c d = (a - c + (b - d)) ^ 2 - 4 * (1 + a * b) * (1 + c * d)
+'CommonTriple.fourth_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.leading_matching (a b c d : Rat) : 1 - a * b * c * d = 1 + a * b - a * b * (1 + c * d)
+'CommonTriple.leading_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.residual_formula (r s l q Z : Int) :
+  (s - l) ^ 2 + 2 * (s + l) + 2 * q * Z * (s + l) - (r ^ 2 + 2 * r + 2 * q * Z * r) - (r - 2 * l + 2 + 2 * q * Z) =
+    3 - r ^ 2 + s ^ 2 + (l - 1) ^ 2 - 2 * s * (l - 1) + 6 * (l - 1) - 3 * r + 2 * q * Z * (s + l - r - 1)
+'CommonTriple.residual_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.residual_substitution (R S L H Z : Int) :
+  3 - (3 * R) ^ 2 + (3 * S) ^ 2 + (3 * L) ^ 2 - 2 * (3 * S) * (3 * L) + 6 * (3 * L) - 3 * (3 * R) +
+      2 * (3 * H) * Z * (3 * S + 3 * L - 3 * R) =
+    3 + 9 * (-R ^ 2 + S ^ 2 + L ^ 2 - 2 * S * L + 2 * L - R + 2 * H * Z * (S + L - R))
+'CommonTriple.residual_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.impossible_residue (n : Int) : (3 + 9 * n) % 9 ≠ 0
+'CommonTriple.impossible_residue' depends on axioms: [propext, Quot.sound]
+CommonTriple.three_poles (r s w : Int) (u : (r - s) % 3 = 0) (v : (w - 2 * r) % 3 = 0)
+  (h : (w + 2 * r) % 3 = 0 ∨ (w + 2 * s) % 3 = 0 ∨ (w - 2 * (s - r)) % 3 = 0) : r % 3 = 0
+'CommonTriple.three_poles' depends on axioms: [propext, Quot.sound]
+CommonTriple.four_residues (a b c d : Int) (ab : a % 3 ≠ b % 3) (ac : a % 3 ≠ c % 3) (ad : a % 3 ≠ d % 3)
+  (bc : b % 3 ≠ c % 3) (bd : b % 3 ≠ d % 3) (cd : c % 3 ≠ d % 3) : False
+'CommonTriple.four_residues' depends on axioms: [propext, Quot.sound]
+CommonTriple.slope_left (a b t : Rat) :
+  (CommonTriple.u a b t + 2 * (a * t - b)) ^ 2 = CommonTriple.u a b t ^ 2 + a * CommonTriple.v a b t
+'CommonTriple.slope_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.slope_right (a b t : Rat) :
+  (CommonTriple.u a b t + 2 * t * (a * t - b)) ^ 2 = CommonTriple.u a b t ^ 2 + b * CommonTriple.v a b t
+'CommonTriple.slope_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.curve_projection (a b c z r s h : Rat) (hr : r ^ 2 = 1 + a * z) (hs : s ^ 2 = 1 + b * z)
+  (hh : h ^ 2 = 1 + c * z) :
+  (a * b * c * r * s * h) ^ 2 = (a * b * c * z + b * c) * (a * b * c * z + c * a) * (a * b * c * z + a * b)
+'CommonTriple.curve_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.local_four (a b c x : Rat) :
+  CommonTriple.reg a b c x = (a + b + c + 2 * a * b * c - x) ^ 2 - 4 * (1 + a * b) * (1 + a * c) * (1 + b * c)
+'CommonTriple.local_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonTriple.local_five (a b c x y : Rat) :
+  CommonTriple.reg a b c x + (1 - CommonTriple.e₄ a b c x) ^ 2 * y ^ 2 - 2 * CommonTriple.half a b c x * y =
+    (a + b + c + 2 * a * b * c - x - y + a * b * c * x * y) ^ 2 -
+      4 * (1 + a * b) * (1 + a * c) * (1 + b * c) * (1 + x * y)
+'CommonTriple.local_five' depends on axioms: [propext, Classical.choice, Quot.sound]

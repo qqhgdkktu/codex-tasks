@@ -1,0 +1,10 @@
+SHA-256 d10995b7a9c7158d4530970ab25bce1da10957dc8c75fff2da132891b2ac6496
+Exact matches for all 66 labelled inputs and the two orbit identities
+regular fifth multiplicity [(0, 85), (1, 2191), (2, 1068), (3, 1044)]
+distinct anchors 733 orbit records 1044
+multiplicity per triple [(1, 642), (2, 27), (3, 13), (4, 12), (5, 17), (6, 8), (7, 2), (8, 6), (10, 1), (11, 4), (12, 1)]
+Excluded rows with three regular five-subsets S0720 S1190 S1553 S1557 S2652 S2688 S3098 S3522 S4014 S4045
+Odd multiples through 11 [(3, 681), (5, 31), (7, 11), (9, 8), (11, 8)] total 739
+Rank at least two for 80 anchor triples covering 271 sextuples. Remaining triples 653
+Rank at least two for 26326 omissions from 4388 rows. Largest prime 137
+Omissions with a branch point instead of the second class [('S4133', 1), ('S4133', 6)]

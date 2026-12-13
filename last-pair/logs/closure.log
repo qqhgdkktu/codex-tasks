@@ -1,0 +1,8 @@
+{'Gibbs candidate count 1': 6, 'Gibbs candidate count 2': 27101, 'Gibbs extra': 116, 'Gibbs valid': 594, 'canonical fives': 27107, 'distinct bases 3': 105049, 'distinct bases 4': 75240, 'extensions from 1': 2, 'extensions from 2': 1095, 'extensions from 3': 26176, 'extensions from 4': 37835, 'fives with some generated extension': 26710, 'fives with two generated extensions': 90, 'paired extensions available': 92, 'product one': 1, 'routes from 1': 135523, 'routes from 2': 537789, 'routes from 3': 486699, 'routes from 4': 218877, 'signed fives': 54214, 'zero in 3': 10, 'zero in 4': 12}
+sextuples reached up to sign 4479 unreached failing bases 0
+new signed values from canonical bases 0 distinct magnitudes 0
+zero in 3 3/80 -132/125 -80/3 -> -153439/6000
+zero in 4 3/80 -132/125 -155/48 -80/3 -> -76/15
+product one 33/280 77/270 384/385 2625/88 -> 179282364800/39748864347
+all rules together 4485 of 4485 sextuples reached up to sign
+types per (base,extension): [('-', 110), ('2,45', 2), ('3', 12), ('3,45', 1019), ('3,45,6', 34), ('3,6', 5), ('45', 25173), ('45,6', 444), ('6', 111)]

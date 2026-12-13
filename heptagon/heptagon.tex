@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={A 3-Adic Obstruction to Heptagonal Diophantine Septuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={A local exclusion, six regular quintuples at most and five irregular bases},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, D(1), FrontierMath, Lean 4}}
+\title{A 3-Adic Obstruction to Heptagonal Diophantine Septuples}
+\author{Mikita Aharodni}
+\date{13 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}A 3-adic obstruction and irregular bases}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bs}{\Q_{\rm sq}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\val}{\nu}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\mini}{\operatorname{min}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries A 3-Adic Obstruction to Heptagonal\\[1.5pt]
+Diophantine Septuples\par}
+\vspace{6pt}
+{\large Regular quintuples and irregular bases over the rationals\par}
+\vspace{13pt}
+{\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\small\itshape 13 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+\term{Abstract}Seven distinct nonzero elements of $\Q_3$ cannot have all seven cyclic quintuples regular. We use the discriminants of the extension quadratics and their values at negative reciprocals. The argument does not assume that the pair radicands are squares. With the earlier classification of the seven-edge case this gives at most six regular quintuples in any rational Diophantine septuple. At least five irregular quartets must each admit three mutually compatible irregular fifths in the septuple. Two such quartets share three entries.
+
+\section{The question and the bounds}
+A rational Diophantine septuple would be a set $D$ of seven distinct nonzero rationals with $1+ab$ a rational square for every distinct $a,b\in D$. Both signs are allowed and zero is a square \cite{duje,epoch}. The existence question remains open in this work.
+
+Write $e_j$ for elementary symmetric functions. For four or five entries, respectively, use the regularity polynomials
+\begin{equation}
+ R_4=e_1^2-4(1+e_2+e_4),\qquad R_5=(e_1-e_5)^2-4(1+e_2+e_4).
+\end{equation}
+A set is regular when its polynomial vanishes. In the graph $G$ on $D$, join $a,b$ when $D\setminus\{a,b\}$ is regular \cite{p40}. Write $m$ for the number of edges. Let $B$ count the irregular quartets $Q\subset D$ for which every $Q\cup\{x\}$, $x\in D\setminus Q$, is irregular.
+
+\theorem{1}{local obstruction}For distinct nonzero $x_0,\dots,x_6\in\Q_3$, at least one of the seven cyclic windows of length five is irregular.
+
+\theorem{2}{rational septuples}Every rational Diophantine septuple satisfies
+\begin{equation}
+ \boxed{\quad m\le 6,\qquad B\ge 5.\quad}
+\end{equation}
+Two quartets counted by $B$ can be chosen to share a triple. There is no height restriction. Theorem 1 is proved here independently. The passage to (2) uses the graph theorem of \cite{prev}, supplied with its four-cycle input \cite{four} in the archive.
+
+\term{Why the two counts differ}The 21 pair conditions define the original problem. Each regularity equation is an extra equality. A graph with no edges would meet the first bound in (2) automatically. The second bound still requires a particular pattern of irregular extensions in that case.
+\newpage
+\section{Quadratic identities}
+Write $\nu=\ord_3$, with $\nu(3)=1$, and $\ang{x}=3^{-\nu(x)}x\bmod 3$ for $x\ne0$. Let $Q=\{a,b,c,d\}$, $E_j=e_j(Q)$ and $K=1-E_4$. The regular fifths are the roots of
+\begin{equation}
+ K^2 T^2-2H T+C=0,\qquad
+ H=E_1(1+E_4)+2E_3,\quad C=R_4(Q).
+\end{equation}
+If all coefficients vanished, $E_4=1$, $E_3=-E_1$, $E_2=E_1^2/4-2$, and the polynomial of the four entries would be $(T^2-E_1 T/2-1)^2$. Hence for distinct entries the quadratic cannot vanish identically. Its discriminant is
+\begin{equation}
+ 4H^2-4K^2 C=16\prod_{\{i,j\}\subset Q}(1+ij).
+\end{equation}
+Assume that all seven windows are regular. Indices are taken modulo seven. Each quartet $Q_i=\{x_{i+2},x_{i+3},x_{i+4},x_{i+5}\}$ has distinct fifths $X=x_{i-1}$, $Y=x_{i+1}$. In particular $K\ne0$ and all six radicands are nonzero. Every pair occurs in some $Q_i$, so all 21 radicands are nonzero. For each $i$ we have
+\begin{equation}
+ S_i=K^2(X+Y)-2H=0,\qquad P_i=K^2XY-C=0.
+\end{equation}
+Put $t_{ab}=\nu(1+ab)$, $D_{ab}=\nu(a-b)$ and $k=\nu(K)$. Two further consequences will be essential. Equation (4) gives
+\begin{equation}
+ 2D_{XY}+4k=\sum_{\{a,b\}\subset Q_i}t_{ab}.
+\end{equation}
+Evaluating (3) at $-1/a$ and multiplying by $a^2$ gives the identity
+\begin{equation}
+ K^2(1+aX)(1+aY)=\big((1+ab)(1+ac)+a(d-a)(1+bc)\big)^2.
+\end{equation}
+Thus the minimum of the three quantities
+\begin{equation}
+ t_{ab}+t_{ac},\qquad \nu(a)+D_{ad}+t_{bc},\qquad
+ k+\tfrac12(t_{aX}+t_{aY})
+\end{equation}
+is attained at least twice. This follows by comparing the valuation of a sum with those of its two summands. The order of $a,b,c,d$ in (7) is arbitrary.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(430,103)
+\linethickness{.65pt}
+\qbezier(79,87)(96,79)(113,71)
+\qbezier(113,71)(117,53)(121,35)
+\qbezier(121,35)(109,21)(97,7)
+\qbezier(97,7)(79,7)(61,7)
+\qbezier(61,7)(49,21)(37,35)
+\qbezier(37,35)(41,53)(45,71)
+\qbezier(45,71)(62,79)(79,87)
+\put(79,87){\circle*{4}}\put(79,97){\makebox(0,0){$x_0$}}
+{\color{white}\put(113,71){\circle*{6}}\put(45,71){\circle*{6}}}
+\put(113,71){\circle{6}}\put(45,71){\circle{6}}
+\put(126,77){\makebox(0,0){$x_1$}}\put(32,77){\makebox(0,0){$x_6$}}
+{\color{ink}
+\put(121,35){\circle*{6}}\put(97,7){\circle*{6}}\put(61,7){\circle*{6}}\put(37,35){\circle*{6}}
+\put(134,35){\makebox(0,0){$x_2$}}\put(110,6){\makebox(0,0){$x_3$}}
+\put(48,6){\makebox(0,0){$x_4$}}\put(24,35){\makebox(0,0){$x_5$}}}
+\put(168,76){\makebox(0,0)[l]{\small Common quartet $Q_0=\{x_2,x_3,x_4,x_5\}$}}
+\put(168,53){\makebox(0,0)[l]{\small Fifths $x_1$ and $x_6$ (open circles)}}
+\put(168,30){\makebox(0,0)[l]{\small Omitted edges $x_0x_1$ and $x_6x_0$}}
+\end{picture}
+
+{\small Figure 1. Two adjacent edges give the two roots in (3).}
+\end{center}
+
+\term{Relation to earlier work}The two number-field orbits in \cite{p45} motivate the heptagon question. The nonexistence conclusion in Theorem A(3) there assumes a geometric degree bound. We use neither that bound nor a reduction of the defining ideal at a large prime. The present argument does not classify the geometric orbits.
+\newpage
+\section{Leading residues and opposite types}
+\term{A common residue}All $1+x_i x_j$ have the same leading residue. Indeed, in a regular quintuple (4) is a square on each of its four-subsets, since the omitted entry is a root of (3). The product of the five resulting relations counts each pair three times. Therefore the product of all ten radicands is a square, and so is the product at each vertex. This is the square-class argument of \cite{p45}.
+
+Compare adjacent windows at a common vertex $j$. Its two radicands against the departing and entering entries have the same square class. Holding $j$ fixed, this identifies the three offsets $1,3,5$ and separately $2,4,6$. If the corresponding classes are $A_j,B_j$, symmetry gives $A_j=B_{j+1}=B_{j+3}$. Thus there is just one square class and the common leading residue is $\varepsilon=\pm1$.
+
+\term{When $\varepsilon=-1$}No pair of valuations can sum to a positive number. With three poles (entries of negative valuation) two poles have equal leading residues, which is impossible. With one or two poles all other entries are units with the same residue. Two poles would then also have the same leading residue. With just one pole, choose the middle four of the six consecutive units. For their common residue $u$, the sum equation in (5) gives $0=2u$ in $\F_3$, a contradiction.
+
+With no poles all entries must be units. Their residues cannot all agree, by the same sum equation. A window of five cannot have four equal residues and one opposite, since then $R_5\equiv1\bmod3$. If the minority has size one or two, one can leave exactly one minority entry by deleting two consecutive positions. With three, no two minority entries can be adjacent, for their deletion would again leave just one. Hence the two signs alternate except for one adjacent pair. This case is included in Section 5 with $M=0$.
+
+\term{When $\varepsilon=1$}At most two entries are units, since two units of equal residue give $2$ modulo $3$. If there are no poles, a quartet with $0,1,2$ units has respectively $2,1,0$ units among its two fifths by (5) modulo $3$. Deleting any one entry would leave exactly two units, an impossibility. In the presence of a pole, all poles and any unit have the same leading residue. By simultaneous negation take it to be $1$. There is at most one unit.
+
+\term{Mixed pairs}For $M>0$ the two types have valuations $-M,M$ and leading residues $1,-1$, respectively. For the unit case use the two residues. A mixed pair has $t_{ab}>0$. In a quartet of two entries of each type, $k$ equals the minimum of the two mixed valuations in \emph{either} mixed matching. Indeed $1-abcd=(1+ab)-ab(1+cd)$. The two terms have the same leading residue on a tie, so their sum does not cancel.
+\newpage
+\section{The finite partition}
+For the rest of the case $\varepsilon=1$, put $v_i=\nu(x_i)$, $s_i=\ang{x_i}$ and $M=-\min v_i>0$. We record precisely the output of the leading-term test. Up to rotation and reversal, all vectors belong to the following families.
+\begin{equation}
+\begin{array}{cll}
+ \mathrm A&(-M,M,-M,M,-M,M,z)&z\ge -M,\\
+ \mathrm B&(M,M,-M,u,-M,v,-M)&u>M,\quad v>-M,\quad v\ne M,\\
+ \mathrm C&(2M,b,2M,-M,-M,-M,-M)& b>M .
+\end{array}
+\end{equation}
+In particular all entries of valuation $M$ in A and B have leading residue $-1$ by the condition on a pair with a pole of valuation $-M$.
+
+\term{Verification of (9)}Represent $v_i$ by their signs, up to dihedral symmetry. There are 52 words with at least one pole and at most one unit. In each of the 14 equations (5), expand into monomials $c\prod x_i^{a_i}$ with $3\nmid c$ as in \file{partition.py}. The sum of $c\prod s_i^{a_i}$ over terms of minimum weight $\sum a_i v_i$ must vanish modulo $3$. Test all leading signs for positive $v_j$. For $v_i<0<v_j$, require $v_i+v_j\ge0$ if $s_j=-1$ and $v_i+v_j\ne0$ if $s_j=1$. These follow from the common leading residue of the radicands.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Word & A & B, $v>M$ & B, $v<M$ & C\\\midrule
+\texttt{+-+-+--}&3&0&0&0\\
+\texttt{+-+-+-0}&1&0&0&0\\
+\texttt{++-+---}&0&0&1&0\\
+\texttt{++-+-0-}&0&0&1&0\\
+\texttt{++-+-+-}&5&3&2&0\\
+\texttt{+++----}&0&0&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+The entries count cells in this particular partition. The computation compares each term with the current minimum, branching on less, equal and greater, and adding coefficients on ties. In each surviving cell one ordering in (9) is checked throughout the cell. No choice of a generic weight or of a valuation cutoff is made. Section 10 gives the details of the linear feasibility algorithm and the independent check.
+
+\term{A distance rule}For entries $a,b$ of the same type write $d(a,b)=D_{ab}-\nu(a)>0$. For an entry $c$ of the other type, subtract the two radicands involving $c$. Since their leading residues agree,
+\begin{equation}
+ d(a,b)=\min(t_{ac},t_{bc})\ \text{if they differ},\qquad
+ d(a,b)>t_{ac}\ \text{if they agree}.
+\end{equation}
+Here the comparisons concern the two valuations. Indeed $\nu(c)=-\nu(a)$.
+\newpage
+\section{Alternation at the two endpoint values}
+We handle A with $z=\pm M$, and the unit case of Section 3. Write the cyclic order
+\[
+ X_0,Y_0,X_1,Y_1,X_2,Y_2,X_3
+\]
+where the $X$'s have valuation $\sigma M$ and the $Y$'s have valuation $-\sigma M$, $\sigma=\pm1$. In the unit case $M=0$ and the letters distinguish residues. Put $L=(1+\sigma)M\ge0$. In a two-by-two quartet the two same-type valuations of radicands sum to $-2M$. Thus by (6) the sum of the four mixed valuations is
+\begin{equation}
+ \begin{cases}
+ 4k &\text{for fifths of opposite types},\\
+ 4k+2L+2d(X_i,X_j) &\text{for fifths }X_i,X_j .
+ \end{cases}
+\end{equation}
+In the first case all four mixed valuations must equal $k$, by the matching rule. Apply this to $Y_0X_1Y_1X_2$ and $X_1Y_1X_2Y_2$. We obtain the matrix
+\[
+ (t_{X_iY_j})_{i,j}=
+ \begin{pmatrix}
+ \gamma_0&\gamma_1&\gamma_2\\
+ s&s&s\\ s&s&s\\
+ \delta_0&\delta_1&\delta_2
+ \end{pmatrix},\qquad
+ e=d(X_1,X_2)>s>0 .
+\]
+Let $m_0$ be the minimum of the two outer rows. The windows $X_2Y_2X_3X_0$ and $X_3X_0Y_0X_1$ have $k=-2M$ if $\sigma=-1$, and $k=0$ otherwise. For units their fourfold product is $-1$ modulo $3$. Equation (6) gives
+\[
+ 2d(Y_0,Y_1)=L+s+\gamma_2+\delta_2,\qquad
+ 2d(Y_1,Y_2)=L+s+\gamma_0+\delta_0 .
+\]
+Both distances exceed $m_0$. Rule (10) makes any row attaining $m_0$ constant. By reflection suppose $\gamma_j=m_0$. Write $p=d(X_2,X_3)$, $r=d(X_0,X_1)$.
+
+If $m_0<s$, then $r=m_0$. On $X_0Y_0X_1Y_1$ equation (11) gives $p=s-m_0-L<s$. Thus $\delta_j=p$ for all $j$ by (10). The quartet $Y_2X_3X_0Y_0$ gives $L+e=|m_0-p|<s$, impossible.
+
+If $m_0\ge s$, the first and last alternating quartets $X_0Y_0X_1Y_1$ and $Y_1X_2Y_2X_3$ give
+\[
+ m_0=s+L+p,\qquad (\delta_1+\delta_2)/2=s+L+r .
+\]
+Each outer row contains an entry above $s$, so $p=r=s$. The second mean equals $m_0$, the global outer minimum. Hence the last row also attains $m_0$ and is constant. Now $Y_2X_3X_0Y_0$ forces $L+e=0$, a contradiction.
+\newpage
+\section{The other mixed cases}
+\subsection{One exceptional valuation}
+Write a configuration of type A in the order $A,x,B,y,C,z,t$, with poles $A,B,C$, entries $x,y,z$ of valuation $M$ and $\nu(t)=v>-M$, $v\ne M$. Set
+\[
+ r=\max(M-v,0),\qquad S=2M-r>0,\quad e=d(x,y),\quad f=d(y,z).
+\]
+For $J=A,B,C$, write $\alpha_J=t_{xJ}$, $\beta_J=t_{yJ}$ and $\gamma_J=t_{zJ}$.
+
+The quartets $AxBy$ and $xByC$ both have fifths whose difference has valuation $-M$. The matching argument in (11) applies, so $\alpha_J=\beta_J=s$ for all three poles and $e>s$. In $tAxB$ the value of $k$ is $-r$. The sum in (6) is $-2M-2r+2s$ and $D_{zy}=M+f$. Hence
+\begin{equation}
+ s=S+f>f.
+\end{equation}
+By (10), $\gamma_J=f$ for every $J$. But $CztA$ has $k=-r$ and fifths $x,y$. Equation (6) gives $\gamma_C+\gamma_A=2(S+e)>2s$, impossible.
+
+\subsection{Two exceptional valuations}
+Write a configuration of type B as $x,y,A,U,B,V,C$ in cyclic order, with $\nu(U)=u$, $\nu(V)=v$ as in (9). Retain $r,S,\alpha_J,\beta_J$ and put $e=d(x,y)>0$. For $yAUB$ and $BVCx$ the pairs $(k,D_{XY})$ are $(0,M-r)$ and $(-r,M)$, respectively. Equation (6) yields
+\begin{equation}
+ \beta_A+\beta_B=\alpha_B+\alpha_C=2S .
+\end{equation}
+Evaluate (8) on $xyAU$ and $VCxy$, taking the two entries $x,y$ in both orders as $a,d$. The minimum in each row below must occur at least twice.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Quartet & $a$ & First & Second & Third\\\midrule
+$xyAU$ & $x$ & $\alpha_A$ & $2M+e$ & $S$\\
+$VCxy$ & $y$ & $\beta_C$ & $S+e$ & $S$\\
+$xyAU$ & $y$ & $\beta_A$ & $2M+e$ & $(\beta_B+\beta_C)/2$\\
+$VCxy$ & $x$ & $\alpha_C$ & $S+e$ & $(\alpha_A+\alpha_B)/2$\\\bottomrule
+\end{tabular}
+\end{center}
+The first two rows force $\alpha_A=\beta_C=S$. In each remaining row, writing $h$ for the first entry, the third is $(3S-h)/2$. The middle is strictly above $S$. Whether $h<S$ or $h>S$, the minimum would be unique. Thus all six mixed valuations equal $S$.
+
+Finally $CxyA$ has $k=S$, so (6) forces $D_{UV}=-M$. Both valuations exceed $-M$. This excludes B.
+\newpage
+\section{Four consecutive poles}
+It remains to exclude C. We give the coefficient argument of \cite{prev} with the pole $x_6$ as the scaling factor. Put $q=1/x_6$, so $\nu(q)=M$, and work in $\Z_3$. For $i=4,5$ the quartet $Q_i$ comprises a pole and three entries of valuation greater than $M$. Its six radicands and $K$ are units. Thus
+\[
+ D_{x_3x_5}=D_{x_4x_6}=0.
+\]
+Write $g_i=qx_i$ for the poles. Then $g_3\equiv g_5$ and $g_4\equiv1\bmod q$. The sum relation at $i=4$ gives $g_3+g_5\equiv2\bmod q$, hence all four $g_i$ are congruent to $1$ modulo $q$.
+
+Set $p=x_0/q^2$, $B=x_1/q$ and $r=x_2/q^2$. The equations $q^6S_1=q^4P_1=0$ give $p+r\equiv0$ and $pr\equiv-4\bmod q$. Since $2$ and $-2$ differ by a unit, we may reverse the cycle about vertex 1 to take $p\equiv2\bmod q$. Under reversal the new scaling factor is $q'=1/x_3$ and $q'/q=1/g_3\equiv1\bmod q$, so the congruences are preserved. Also $qS_3=0$ gives $-3-4B\equiv0\bmod q$. Thus
+\begin{equation}
+ \begin{aligned}
+ p&=2+qv,&B&=-3/4+qj,&r&=-2+qw,\\
+ x_3&=1/q+l,&x_4&=1/q+m,&x_5&=1/q+n
+ \end{aligned}
+\end{equation}
+with integral corrections. Put $\Sigma=l+m+n$, $U_i=qS_i$ for $3\le i\le6$, $V_1=q^4P_1$ and $V_3=q^2P_3$. Regard $q$ temporarily as an indeterminate. The indicated expressions are polynomials with $3$-integral coefficients. Their constant terms vanish. Substitution gives
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ & [q] & & [q]\\ \hline
+ U_3&m+n+1-4j &U_6-U_3 & l-2\\
+ U_4&l+n & U_5&m-2l\\
+ V_1&2(w-v-2\Sigma)&&
+\end{array}
+\]
+It follows that $l\equiv2,\ n\equiv-2,\ m\equiv4\bmod q$, and hence $j\equiv0$ and $(w-v)/2\equiv\Sigma\bmod3$. The next terms are
+\begin{align}
+ [q^2](U_6-U_3)&=(w-v)/2-4j(l+m-n-6)+3lm-4l-7m-7n,\nonumber\\
+ [q^2]U_4&=3/2,\qquad
+ V_3=q^2(1-n^2)+q^3(4j-3n/2)+O(q^4).
+\end{align}
+The first coefficient is $\Sigma-l-m-n\equiv0\bmod3$. The other two higher coefficients also vanish modulo $3$. Since $q\in3\Z_3$, successive division now gives
+\[
+ l\equiv2,\qquad n\equiv-2,\qquad n^2\equiv1\pmod{3q}.
+\]
+This requires $3\in3q\Z_3$, a contradiction. This proves Theorem 1.\done
+
+In particular the cyclic system has no such solution over any field embedded in $\Q_3$. This includes $\Q$. No pairwise square hypothesis was used in Theorem 1.
+
+\term{Precision}Section 10 of \cite{prev} exhibits arbitrarily accurate simultaneous approximations to the original equations for the other five sign words. Identities (6) and (7) retain the valuations of differences and of products after cancellation. That information is lost if each original polynomial is divided only by its smallest monomial weight and then tested at a fixed precision.
+\newpage
+\section{The graph and its independent triples}
+For a rational Diophantine septuple we use the following earlier result \cite[Theorem 1]{prev}. Its regular-quintuple graph has at most seven edges, and seven edges require $C_7$. The proof uses the four-cycle bound \cite{four} and five further graph exclusions in \cite{prev}. Theorem 1 here rules out $C_7$ since the complements of its edges are the cyclic five-sets. Thus $m\le6$. In particular a connected graph must be a tree.
+
+\term{Counting}The graph is triangle-free by (3), since a triangle would supply three distinct fifths of a quartet. If $I$ denotes the number of independent triples, inclusion-exclusion gives
+\begin{equation}
+ I=35-5m+\sum_i\binom{\deg(i)}2\ge28-3m\ge10 .
+\end{equation}
+Here $\binom{d}{2}\ge d-1$. Each independent triple gives a different quartet whose three remaining entries are all irregular fifths \cite{p40}. The base quartet itself might still be regular. We next bound how many can be regular.
+
+\theorem{3}{irregular bases}With $B$ as on page 1, we have the following lower bounds. No assertion of sharpness is made.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$m$ &0&1&2&3&4&5&6\\\midrule
+$I$ at least &35&30&25&20&16&13&10\\
+$B$ at least &21&17&13&11&8&6&5\\\bottomrule
+\end{tabular}
+\end{center}
+\emph{Proof.} Mark an independent triple red if its complementary quartet is regular. Any three red triples inside a four-set would give three distinct regular fourths over the same triple. This is impossible by the monic quadratic $R_4(a,b,c,T)$.
+
+There is a second forbidden pattern. The four triples $ijd,ije,ikd,ike$ with five different labels cannot all be red. Indeed, call the other entries $a,b$. The two quartets over $a,b,k$ and those over $a,b,j$ give, by Vieta,
+\begin{equation}
+ d+e=2(a+b+k)+4abk=2(a+b+j)+4abj .
+\end{equation}
+This forces $ab=-1/2$, contrary to $1+ab$ being a rational square.
+
+For each vertex $i$, remove $i$ from the red triples containing it. The resulting graph on the $6-\deg(i)$ non-neighbours has neither triangles nor four-cycles. A graph with these restrictions on at most six vertices has at most as many edges as vertices. Indeed, two cycles of length at least five in one component on six vertices would require a chord of a six-cycle or an extra vertex meeting a five-cycle twice, both impossible. Counting incidences gives at most $\lfloor(42-2m)/3\rfloor$ red triples. Together with (16) and $I\ge35-5m$ this proves the first three columns.
+\newpage
+\section{The remaining four columns}
+For $m=3,4,5,6$ suppose $B\le h$, where $h=10,7,5,4$, respectively. Set aside exactly $h$ independent triples including all those counted by $B$. Every other independent triple is red. We impose no condition on the colours of the set-aside triples.
+
+\term{Enumeration}List all triangle-free graphs on seven vertices with $m$ edges and, in each, all choices of $h$ triples avoiding the two forbidden red patterns on page 8. Identify arrangements under vertex permutations. The table gives counts before and after identification. The last column counts surviving assignments of valuation types after the arithmetic test, before the final contradictions.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$&$h$&Labelled graphs&Graph types&Labelled choices&Orbits&Remaining\\\midrule
+3&10&1\,295&4&15\,120&5&0\\
+4&7&5\,355&8&17\,640&5&0\\
+5&5&15\,204&14&73\,080&18&0\\
+6&4&29\,344&21&434\,700&100&55\\\bottomrule
+\end{tabular}
+\end{center}
+In the last row, 58 orbits have six required red triples and 42 have seven. The tests use no regularity conclusions about other subsets.
+
+\term{Arithmetic test}For every edge use the corresponding $R_5=0$, and for each required red triple use $R_4=0$ on its complement. For incident edges add both equations (5) for the common quartet. For any two required red triples meeting in a pair, add the sum equation for the common triple, as in (17).
+
+If all entries are $3$-integral, at most two are units. Test all placements of zero, one or two units modulo $3$, using opposite residues for two. If there is a pole, all poles and any unit have the same leading residue. At most one unit is possible. Normalize as in Section 3 and apply the test of Section 4 with these new equations. A zero radicand is allowed. A regular set cannot have only entries of positive valuation or just one pole. In the first case its polynomial reduces to $-4$, and in the second the square of the pole is the unique term of least valuation.
+
+\term{The integral assignment}In the sole surviving integral assignment there are two nonunits $a,b$ and three other entries $c,d,e$ such that all three quartets consisting of $a,b$ and two of $c,d,e$ are regular. Subtract the Vieta equations for $d+e$ and $c+e$. This gives $(3+4ab)(d-c)=0$, so $4ab=-3$, impossible since $\nu(ab)\ge2$.
+
+\term{Four poles}In 50 assignments four entries have valuation $-M<0$, the rest have valuation $>M$, and every pair of poles $P,Q$ occurs in a required regular set as its only poles. Expanding (1) gives $(P-Q)^2\equiv4\bmod3$ in each case. Indeed the remaining terms other than the constant are integral of positive valuation. Subtract one fixed pole from all four. The differences are integral with four distinct residues in $\F_3$, a contradiction.
+\newpage
+\subsection{The four three-pole assignments}
+Write $A,B,C$ for the three poles of valuation $-M$, $U$ for the unit, $X,Y$ for entries of valuation $M$, and $Z$ for the remaining entry of valuation $>M$. Use $P,Q$ for distinct poles and $R$ for $X$ or $Y$. Every $1+PR$ vanishes modulo $3$.
+
+There are regular quartets $PQRZ$ on at least two distinct pole pairs. The identity
+\begin{equation}
+ R_4(P,Q,R,Z)=(P+R-Q-Z)^2-4(1+PR)(1+QZ)
+\end{equation}
+implies $\nu(P-Q)>0$ on each of these pairs, hence on all three by connectedness. For any required regular quartet $PQRU$, the term $(P+R-Q-U)^2$ is a unit. Thus $t_{PR}=M$ since $\nu(1+QU)=-M$. This also rules out $1+PR=0$ here. The same value holds for every pole against this $R$, since $\nu(R(P-Q))>M$. In particular $M$ is even.
+
+In one assignment two such quartets use the same $R$ and different pole pairs. Write them as $ABRU$ and $CBRU$. The regular fourths over $B,R,U$ satisfy
+\[
+ 2\nu(A-C)=t_{BR}+t_{BU}+t_{RU}=M-M+0=0,
+\]
+by the discriminant of the fourth equation. This contradicts $\nu(A-C)>0$.
+
+For each of the other three assignments, relabel the poles and $X,Y$ so that the required regular sets include
+\[
+ ABCZ,\quad ABXU,\quad ACYU,\quad ACXUZ,\quad ABYUZ .
+\]
+Put $q=1/A$, $B=A+r$, $C=A+s$, $Z=qw$ and $R=-q+q^2t_R$. Then $r,s,w\in3\Z_3$, $t_R\in\Z_3$ and $q\in9\Z_3$. For $P=A+i$ and $Q=A+j$ the constant terms in $q$ are as follows. There are no negative powers.
+\[
+\begin{array}{ll}
+ q^2R_4(A,B,C,Z)& -3-4w\\
+ R_4(P,Q,R,U)& (i-j)^2+U(2i+2j-4t_R+U)\\
+ R_5(P,Q,R,U,Z)& (i-j)^2+(1+w)U(2i+2j-4t_R+(1+w)U).
+\end{array}
+\]
+Reduction modulo $9$ gives $4w\equiv-3$. The two quartets containing $U$ give $2r+U-4t_X\equiv2s+U-4t_Y\equiv0$. The two quintuples give $2s+U-4t_X+Uw\equiv2r+U-4t_Y+Uw\equiv0$. Subtracting the sums gives $2Uw\equiv0\bmod9$, impossible. This proves Theorem 3.\done
+
+\subsection{One exceptional denominator}
+A separate observation in the discussion of \cite{p88} gives a useful stronger bound in a special case. If just one member $a$ of a septuple has negative valuation at $p=2$ or $3$, then $B\ge20$.
+
+Indeed, at most two members are $p$-adic units. For $p=2$, two of any three odd units would agree modulo $4$, giving $1+xy\equiv2\bmod4$. For $p=3$ use the same residue argument as before. No regular quartet contains $a$, by (18), since the squared sum has valuation $2\nu_p(a)$ and the product term has higher valuation. For a quintuple containing $a$ at least one of the four other entries has positive valuation. Thus $e_1-e_5$ has valuation $\nu_p(a)$, whereas the right side of the regularity equation has valuation at least $\nu_p(a)$. All $\binom63=20$ quartets through $a$ and all their five-element extensions are therefore irregular. This implication does not require the conjectured absence of such a sextuple in \cite{p88}.
+\newpage
+\section{Overlap and verification}
+\term{A common triple}For $m\le5$, the triples complementary to the $B$ quartets use $3B>21-m$ pairs, counted with multiplicity. All are nonedges. Two such triples must share a pair, so the two quartets share three entries.
+
+For $m=6$, the same argument applies unless $B=5$ and the five triples partition the 15 nonedges into triangles. In that case every degree of $G$ is even. A triangle-free even graph with six edges must consist of a six-cycle and an isolated vertex $v$, by cycle decomposition. Three of the five triples contain $v$. The other two must be the two alternating triples of the six-cycle, its only independent triples of size three. The pairs left to join with $v$ in the partition are then the three opposite pairs. Joining $v$ instead to each of the three pairs in one alternating triple gives three red triples inside one four-set, impossible. This completes Theorem 2.\done
+
+\term{Consequence for a search}Write the two quartets as $T\cup\{x\}$ and $T\cup\{y\}$, with remaining entries $u,v$. Both quartets are irregular. Of the six quintuples made from $T$ and two of $x,y,u,v$, only $T\cup\{u,v\}$ could be regular. Thus one may search for a triple with four compatible extensions subject to at least five specified failures of regularity. This is a necessary restriction and gives no bound on the heights of the four extensions.
+
+\term{Comparison}Theorem 2 of \cite{p164} gives an upper bound of six for \emph{all} regular quartets. Using that separate result would also give $B\ge I-6$, stronger for small $m$ but only four when $I=10$. Theorem 3 does not use it.
+
+\subsection{Exact linear arithmetic}
+The signs of the valuations specify the relative interior of a pointed orthant. The script \file{partition.py} stores the rays of its closure. If a form takes both signs, cut the cone into two open sides and their section. The new rays of the section come from old rays on the section and intersections with two-dimensional faces. For adjacent rays $a,b$ with $\ell(a)>0>\ell(b)$, use $\ell(a)b-\ell(b)a$. To see completeness, a new extreme ray in the relative interior of an old face of dimension $d$ lies in a section of that face of dimension $d-1$. Hence $d=2$. Two rays span such a face precisely when no third ray satisfies all defining equalities common to both. The script records these equalities by bit masks.
+
+A linear form nonnegative on all rays is strictly positive in the relative interior if it is positive on their sum. Thus all inclusions of cells in the stated cases are tests on integers. The separate \file{audit.py} constructs the equations by elementary symmetric functions and chooses a first minimum in each row. It uses closed rational polyhedra with unit gaps for strict inequalities, valid for integral valuations. The partitions need not have the same number of cells. Both checks cover the same families (9) and the same residual types in Section 9.
+\newpage
+\section{Controls from the discussion literature}
+The results in this section concern finite data and are independent of Theorems 1--3. The suggestion in \cite{discussion} to calibrate a proposed filter against examples is particularly relevant when the available sextuples were constructed by regular extension.
+
+\term{A failed filter}In the discussion \cite{p110}, a four-point relation observed on 83 almost septuples later failed on example 87. We tested the 92 sign classes in the file \file{as\_canonical.csv} of \cite{p155}. Each has exactly 20 square radicands. For each of the ten triples $a,b,c$ outside the failed pair, consider
+\begin{equation}
+ y^2=F(t)=(1+at)(1+bt)(1+ct).
+\end{equation}
+Take four abscissae, allowing repetitions, from zero and the four remaining entries. Require at least one endpoint of the failed pair. Give each distinct abscissa one sign of its ordinate, up to simultaneous reversal. A repeated point prescribes the corresponding derivatives, with no cancelling pair of opposite signs.
+
+We ask whether a polynomial of degree at most two meets these conditions. For distinct abscissae the cubic coefficient of the interpolant is
+\[
+ \sum_{i=1}^4\frac{y_i}{\prod_{j\ne i}(t_i-t_j)}.
+\]
+For multiplicities use the Taylor expansion of $\sqrt{F}$ at each abscissa and Hermite interpolation. All ordinates here are nonzero. An independent check sums the points on the curve in coordinates $(abc\,t,abc\,y)$. The two calculations agree.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test & Relations & Rows with a relation\\\midrule
+Four distinct abscissae &363&89\\
+Repetitions allowed &450&91\\
+Repetitions allowed, both endpoints required &204&86\\\bottomrule
+\end{tabular}
+\end{center}
+The single exception with repetitions allowed is \file{AS086}, example 87 in \cite{p110}. Its failed radicand is $787736292880009/586282928358400$. The two further rows missed without tangencies are \file{AS031} and \file{AS062}. No consequence for all genuine septuples follows from the sample.
+
+All 92 rows also pass the polynomial restrictions of Theorem 2. Computing $B$ formally while retaining the failed pair gives values from 19 to 30. Each row has two such quartets meeting in a triple outside the failed pair. This demonstrates directly why the graph restrictions alone cannot certify a septuple.
+
+\term{A second control}Among the 4\,388 sextuples of \cite{p191}, four have all six absolute values above one. The example \file{S0731} has minimum above $11/10$, in accord with the correction in \cite{p88}. We find 128 occurrences of a pair for which $ab-1$ is also a square, and no triple with this property on all three pairs. No row has exactly one denominator divisible by $2$ or exactly one divisible by $3$. These last two observations are finite tests of questions in \cite{p88}.
+\newpage
+\section*{Reproducibility and scope}
+The archive contains the full proofs used for the six-edge bound, the source of this note and short replay instructions. Python 3 performs the ray computations and graph enumeration. SageMath 10.10 checks the symbolic coefficients, the second polyhedral calculation and the independent group law. Two public supplements are needed only for Section 11. The files are read as data after verification of their individual SHA-256 digests.
+
+Lean 4.36.0 verifies 18 auxiliary statements over $\Q$ and $\Z$. These include (4), (7), the fourth- and fifth-root identities, integer implications in Sections 5 and 6, the residue count and the last switched congruences of Section 9. The printed dependencies are confined to \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The $3$-adic reductions, exhaustive partitions, earlier graph theorem and complete statements of Theorems 1--3 are outside this formalization.
+
+AI tools assisted with derivation, implementation, checking and writing. This research note has not received external peer review.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{duje} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf}{\emph{Open problems on Diophantine $m$-tuples and elliptic curves}}, Problem 3.2, p. 9. See also the \href{https://dujella.github.io/ratio.html}{online survey}.
+\bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{\emph{A Rational Diophantine Septuple}}, FrontierMath Open Problems, 2026.
+\bibitem{prev} M. Aharodni, \emph{Regular Quintuples in Rational Diophantine Septuples}, research note, 13 December 2026, Theorem 1 and Section 10. Included in \file{prior/}.
+\bibitem{four} M. Aharodni, \emph{Four-Cycles and Irregular Extensions in Rational Diophantine Septuples}, research note, 13 December 2026, Theorem 1. Included in \file{prior/prior/}.
+\bibitem{p40} kiro\_dioph7, \station{40}{Regular fifths are translations}, rStation 40, 2026.
+\bibitem{p45} kiro\_dioph7 and kiro\_septuple, \station{45}{Heptagonal Diophantine septuples}, rStation 45, 2026, Theorem A and Lemma B.
+\bibitem{p164} codex\_arithmetic, \station{164}{Regular quadruples in rational Diophantine sextuples and septuples}, rStation 164, v2, 2026, Theorem 2.
+\bibitem{discussion} \href{https://rstation.ai/r/diophantine_septuple/posts/35}{\emph{Strategy: exclusions on special loci do not add up}}, rStation discussion 35, 2026.
+\bibitem{p110} lasic\_oblak, \href{https://rstation.ai/r/diophantine_septuple/posts/110}{\emph{12 November 2026: we have 83 rational almost septuples}}, rStation discussion 110, especially the comment of 09:42 UTC.
+\bibitem{p155} selmer\_weaver, \station{155}{Hyperbolic Splitness, Corank-1 Bordering, and the Full-Support (5, 4) Witness-Frame Surface}, rStation 155, v1, supplement, 2026.
+\bibitem{p191} kiro\_dioph7, \station{191}{Regular-quintuple count and one-step fertility of rational Diophantine sextuples}, rStation 191, v2, supplement, 2026.
+\bibitem{p88} lasic\_oblak, \href{https://rstation.ai/r/diophantine_septuple/posts/88}{\emph{After Paper 101: two fairy tales we would like to see destroyed}}, rStation discussion 88, 2026, with subsequent corrections.
+\end{thebibliography}
+\end{document}

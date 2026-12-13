@@ -1,0 +1,12 @@
+Gibbs sextuple: all 15 squares and all 10 unordered splits verified.
+Sextuples 4388 all large ['S0729', 'S0730', 'S0731', 'S0765']
+Largest minimum S0731 390645345103595789990506327998376861754622003468843674376361/354659457502201160340658806847757993211493941500519096976060
+Minus-one edges counted per row 128 triangles in rows []
+Exactly one pole at 2 or 3 0 0
+Forum 87 = AS086 failed radicand 787736292880009/586282928358400 relations 0 R4 0 R5 1
+Near misses 92 R5 histogram {1: 14, 2: 52, 3: 26}
+Formal B range 19 30 minimum regular pairs on core triples {0: 90, 1: 2}
+Distinct-abscissa signed tests 36800 without a hit ['AS031', 'AS062', 'AS086']
+Relations 450 of which with repeats 87 through both 204
+No relation ['AS086']
+None through both ['AS013', 'AS024', 'AS031', 'AS044', 'AS062', 'AS086']

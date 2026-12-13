@@ -1,0 +1,8 @@
+Selmer dimension 7 independent classes, torsion order 16 [(61, 2896), (67, 4576)]
+Macaulay 101 1
+positive-character mask 5 finite global [-1, -1, -1, -1] min margin 66 negative at h=0 [2, 11, 29, 41, 89, 137, 193, 271, 421, 467, 607, 617, 4049, 11789, 1657871, 3053329, 9902567]
+S4133 five-factor model: rank one, pairing of eps_1 and eps_2 -1
+S4133 residues [0, 12] at 139. Order 30. Norm 29. Obstruction 101. Direction (69,61).
+S4133 p 127 curve counts 116 16238 Jacobian order 14720 point orders {0: 920}
+S4133 p 139 curve counts 120 19478 Jacobian order 16800 point orders {0: 30, 12: 150}
+Verified the rank and local data excluding S4133 independently of height.

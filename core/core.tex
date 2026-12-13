@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={A Common Triple in Rational Diophantine Septuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Four irregular fourths and rational-span tests for their recovery},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, D(1), FrontierMath, Lean 4}}
+\title{A Common Triple in Rational Diophantine Septuples}
+\author{Mikita Aharodni}
+\date{13 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}A common triple in rational Diophantine septuples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bs}{\Q_{\rm sq}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\val}{\nu}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\mini}{\operatorname{min}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries A Common Triple in Rational\\[1.5pt]
+Diophantine Septuples\par}
+\vspace{6pt}
+{\large Four irregular fourths and the recovery of missing extensions\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 13 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+
+\term{Abstract}Suppose seven distinct nonzero rationals have the property that the product of any two different entries, increased by one, is a rational square. We prove that the seven admit a common triple over which all four fourths are irregular and at most one pair gives a regular quintuple. The proof uses two earlier bounds on the numbers of regular subsets, a finite covering argument and local calculations at 3. Separately, we show that a particular known set satisfying twenty of the twenty-one square conditions can be reconstructed by addition on an elliptic curve at a sharp slope height of 176. For all 92 controls the genus-17 Jacobian has rank at least 63, and the classical Chabauty rank condition fails on every positive-genus quotient by sign changes. These results do not decide whether a rational Diophantine septuple exists.
+
+\section{The common triple}
+The question is Problem 3.2 of Dujella \cite{duje}, also posed in \cite{epoch}. We allow either sign and count zero as a square. Let $D$ be a putative septuple. For a four-set or five-set use the elementary symmetric functions $e_i$ on that set. Write
+\begin{equation}
+ R_4=e_1^2-4(1+e_2+e_4),\qquad R_5=(e_1-e_5)^2-4(1+e_2+e_4).
+\end{equation}
+A set is \emph{regular} if the corresponding polynomial vanishes. For a triple $T\subset D$ put $X=D\setminus T$. Let $q(T)$ count regular $T\cup\{x\}$ for $x\in X$, and $r(T)$ count regular $T\cup\{x,y\}$ for unordered pairs in $X$.
+
+\theorem{1}{common triple}Every rational Diophantine septuple satisfies
+\begin{equation}
+ \boxed{\quad\exists\,T\subset D,\quad |T|=3,\qquad q(T)=0,\qquad r(T)\le1.\quad}
+\end{equation}
+The two numerical inputs are the bound of six regular quintuples in \cite[Theorem 2]{hep} and the bound of six regular quartets in \cite[Theorem 2]{p164}. Both are research manuscripts. Our contribution is the simultaneous conclusion (2) under those bounds. We do not reprove either input here.
+
+\term{Consequence}Choose a Diophantine triple $T$. Take as vertices the nonzero rational fourths $x\notin T$ for which $T\cup\{x\}$ is irregular. Join $x,y$ if $1+xy$ is a square. Mark such an edge if $R_5(T,x,y)=0$. Existence of a septuple is equivalent to existence, for some $T$, of a complete graph on four such vertices with at most one marked edge. The forward implication is (2). The converse follows by counting the $3+12+6$ pair conditions.
+\newpage
+\section{Covering sparse four-sets}
+On the seven labels draw an edge $ij$ when its complementary quintuple is regular, as in \cite{p40}. Denote the graph by $G$, its edge count by $m$. Colour a triple red when its complementary quartet is regular. An edge of $G$ is an omitted pair. This graph is distinct from the compatibility graph on page 1.
+
+\term{Quadratics}For a quartet $Q$ put $K=1-e_4$, $H=e_1(1+e_4)+2e_3$ and $C=R_4(Q)$. Direct expansion gives
+\begin{equation}
+ R_5(Q,t)=K^2t^2-2Ht+C,\qquad
+ 4H^2-4K^2 C=16\prod_{\{a,b\}\subset Q}(1+ab).
+\end{equation}
+If $K=H=C=0$, the four entries are roots with multiplicity of $(t^2-e_1t/2-1)^2$, impossible for distinct entries. Thus $G$ has no triangle, since that would give three distinct regular fifths to a quartet. Moreover, a red triple spans at most one edge. Two edges would give two distinct nonzero regular fifths to the complementary quartet in addition to the fifth $0$.
+
+For a fixed triple $a,b,c$, regular fourths are roots of a monic quadratic with sum $2(a+b+c)+4abc$. Three red triples inside one four-set are therefore impossible. Nor can $ijd,ije,ikd,ike$ all be red with the five labels distinct. With $a,b$ the other two labels we would have
+\begin{equation}
+ d+e=2(a+b+j)+4abj=2(a+b+k)+4abk.
+\end{equation}
+This forces $ab=-1/2$ and $1+ab=1/2$, a nonsquare in $\Q$.
+
+\term{Reduction to a covering problem}For $U=D\setminus T$, the red triples inside $U$ correspond exactly to the regular fourths over $T$. Edges in $U$ correspond to regular quintuples over $T$ by taking the opposite pair in $U$. If (2) fails, the red triples cover all four-sets inducing at most one edge. Retain an inclusion-minimal cover. It has at most six members.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & Graphs up to labels & Covers on representatives & Orbits & 5 marks & 6 marks\\\midrule
+$0$--$4$ & 16 & 0 & 0 & 0 & 0\\
+5 & 14 & 74 & 9 & 0 & 9\\
+6 & 21 & 1\,777 & 489 & 53 & 436\\\bottomrule
+\end{tabular}
+\end{center}
+\term{Enumeration}List all $m$-subsets of the 21 edges, discarding triangles, and take one representative under the $7!$ permutations. At each step choose an uncovered four-set. Branch on its first allowed red triple in a fixed order, forbidding earlier choices in later branches. Discard forbidden patterns and stop if more than four times the number of available marks remain uncovered. At completion each mark must have a private four-set. Quotient by the automorphisms of the chosen graph. This enumerates every possible minimal cover. The program \file{covers.py} implements the recursion.
+\newpage
+\section{The local test at 3}
+Write $\nu=\ord_3$, $\nu(3)=1$, and $w_i=\nu(x_i)$. A pole is an entry with $w_i<0$. A nonzero rational square has leading residue $1$ in $\F_3$. Thus at most two entries are units. In the absence of poles the only possibilities modulo 3 are zero, one or two units, the last of opposite residue. Test all $1+7+21$ placements, up to simultaneous negation. None satisfies the equations below in any of the 498 cases.
+
+If poles occur, all poles and any unit have the same leading residue, since their products with a different pole dominate 1. This also follows for a lone pole by comparing it to each unit. There is at most one unit. By simultaneous negation normalize the common residue to $1$. Give each positive-order entry either leading residue. For a pole $i$ and $w_j>0$, residue $-1$ at $j$ requires $w_i+w_j\ge0$, and residue $1$ requires $w_i+w_j\ne0$. Indeed a sum of orders zero in the latter case gives $1+x_i x_j\equiv2$.
+
+\term{Equations}Each edge gives $R_5=0$ on its complement. Each red triple gives $R_4=0$, equivalently $R_5=0$ after adjoining the auxiliary entry $0$. Call these the required sets. Whenever two resulting five-sets overlap in a quartet $Q$, let $x,y$ be the two distinct fifths. By (3), $K\ne0$ and all six radicands in $Q$ are nonzero. Add the equations
+\begin{equation}
+ K^2(x+y)=2H,\qquad K^2xy=C .
+\end{equation}
+If one fifth is zero the second equation is already present. If $0\in Q$ these are the two Vieta relations for regular fourths. A required set cannot have a sole pole, as its square would be the only term of lowest order. Nor can all its actual entries have positive order, by reduction modulo 3.
+
+\term{Partition}For each sign pattern of the orders, expand the equations into uncollected monomials $c x^\alpha$ with $3\nmid c$. In each equation the sum of the leading residues of the terms attaining the minimum of $\alpha\cdot w$ must be zero. A term strictly dominated throughout the initial orthant can be dropped. Terms tied in weight are retained even if their residues cancel. This is a necessary test only.
+
+To compare weights, intersect the current relatively open cone with the cases $<,=,>$ for their difference. An extremal ray of a cut is either an old ray or meets the cutting plane on a two-dimensional face. In the latter case the adjacent rays $u,v$ with opposite values of the linear form $f$ give the ray $f(u)v-f(v)u$ for $f(u)>0$. The active inequalities determine adjacency. This is the integer cone algorithm of \cite[Sections 4 and 10.1]{hep}. Finish by cutting on all mixed pair sums. Every remaining cone is parametrized by strictly positive combinations of its rays.
+
+There are 46 resulting cells for $m=5$ and 607 for $m=6$, counted with their covers. The separate polyhedral replay described in Section 9 verifies coverage without using this ray-cutting routine.
+\newpage
+\section{Differences and radicands}
+For distinct entries write $D_{ab}=\nu(a-b)$, $t_{ab}=\nu(1+ab)$ and $k=\nu(K)$. For the auxiliary zero use $D_{a0}=\nu(a)$ and $t_{a0}=0$. The following comparisons are necessary. In a list of three orders, a repeated minimum means that the smallest occurs at least twice.
+
+\term{Pair constraints}When two entry orders differ, $D$ equals the smaller one. On a tie it is at least their common value, strictly greater for two poles. The three differences in a triangle have repeated minimum. Four poles cannot have all six differences of order zero, since translating by one of them would give four distinct residues in $\F_3$.
+
+If the entry orders sum to a nonzero number, $t$ is the smaller of that sum and zero. On a zero sum $t>0$, possibly infinite. Comparing $1+ab$ and $1+ac$ gives
+\begin{equation}
+ \nu(a)+D_{bc}
+ \begin{cases}
+ =\min(t_{ab},t_{ac})& t_{ab}\ne t_{ac},\\
+ >t_{ab}& t_{ab}=t_{ac}.
+ \end{cases}
+\end{equation}
+The strict inequality uses the common leading residue of nonzero squares. The program needs (6) only for triples involving a pair with zero sum of orders.
+
+\term{Two fifths}For the quartet in (5), $k=\min(0,\sum_{a\in Q}\nu(a))$ unless the sum vanishes, in which case $k\ge0$. If $0\in Q$, take $k=0$. If $t_{ab},t_{cd}>0$ in a pairing of $Q$, then $k=\min(t_{ab},t_{cd})$ by $K=(1+ab)-ab(1+cd)$. On a tie the two leading residues add to $2$. By (3) and evaluation of the quadratic at $-1/a$ for $a\ne0$,
+\begin{align}
+ 2D_{xy}+4k&=\sum_{\{a,b\}\subset Q}t_{ab},\\
+ K^2(1+ax)(1+ay)&=\big((1+ab)(1+ac)+a(d-a)(1+bc)\big)^2.
+\end{align}
+Hence $2(t_{ab}+t_{ac})$, $2(\nu(a)+D_{ad}+t_{bc})$ and $2k+t_{ax}+t_{ay}$ have repeated minimum. For each regular quartet use also
+\begin{equation}
+ (a+b-c-d)^2=4(1+ab)(1+cd).
+\end{equation}
+Thus $2D_{ac},2D_{bd},t_{ab}+t_{cd}$ have repeated minimum, and likewise on interchanging $c,d$.
+
+\term{Zero radicands}Two cannot share a vertex. In (6) at most one of the two orders is infinite. In (7) all six are finite. In the repeated minima from (8) and (9) only the last expression can be infinite. A common sufficiently large finite substitute preserves all these tests, even with multiple disjoint zero pairs. Normalize the sum of ray coefficients to 1 by homogeneity. The resulting constraints use only linear real arithmetic and Boolean operations.
+\newpage
+\section{Four poles separated from the other entries}
+First consider cells with four poles of common order $-M<0$ and all three remaining entries of order $>M$. Connect two poles when they are the only poles in some required set. Expanding (1) on such a set gives $(P-Q)^2\equiv4\bmod3$. Indeed every other nonconstant term outside $(P-Q)^2$ has positive order. In 148 cells all six pairs are connected, contradicting the four-residue test immediately.
+
+Applying Section 4 to the remaining 505 cells eliminates 477. The programs use exact arithmetic. Both Z3 and cvc5 return the same classification. The 28 surviving cells are distributed as follows.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Class & Cells & Section\\\midrule
+Four poles, other orders $>M$ & 13 & 5\\
+Four poles, other orders $M,M,2M$ & 1 & 6\\
+Three poles and a unit & 14 & 7\\\bottomrule
+\end{tabular}
+\end{center}
+The last tests apply to the entire cells, without choosing particular solutions returned by a solver.
+
+\term{The 13 cells}The graph on poles just defined is connected in each cell. Choose a pole $A$, put $q=1/A$ and write $P=A+b_P$. The differences are integral by connectedness, with $b_A=0$. Adjacent poles have different residues of $b_P$. For a small entry $x$ put $\xi_x=x/(3q)$. All $\xi_x$ are integral. Write $h=q/3\bmod3$, which is either $0$ or $1$ by the normalization of leading residues.
+
+For any required set consisting of three poles $B$ and one or two small entries $J$, multiply (1) by $q^2$. Modulo 9 this gives
+\begin{equation}
+ 0\equiv-3-2q\sum_{P\in B}b_P-4\sum_{x\in J}x/q\pmod9,\quad
+ \sum_{x\in J}\xi_x\equiv-1+h\sum_{P\in B}b_P\pmod3 .
+\end{equation}
+Indeed, writing $qP=1+qb_P$, products of two of $q$ and the $x/q$ vanish modulo 9. The term $qe_5$ for two small entries contains both $x/q$ and $y/q$.
+
+Four poles alone cannot be regular since $e_4$ dominates. For a fifth $x$ of order $>M$ over the four poles, $\nu(1+e_2+e_4)=-4M$, so $\nu(e_1-e_5)=-2M$. Since $\nu(e_1)\ge-M$, this forces $\nu(x)=2M$. Consequently $\xi_x$ has nonzero residue exactly when $h=1$.
+
+For each of the 13 cells, enumerate the $2\cdot3^6$ assignments of $h$, the three free $b_P$ and the three $\xi_x$ modulo 3. None meets the edge inequalities, (10) and the four-pole restriction simultaneously. The function \file{res4} in \file{local\_check.py} performs precisely this test.
+\newpage
+\section{Four poles with two mixed orders}
+In the single remaining four-pole cell, label the entries so that $A,B,C,D$ have order $-M$, $x,y$ have order $M$ and $z$ has order $2M$. Here $M>0$. The six required regular quartets are
+\begin{equation}
+ ABCz,\quad ABxy,\quad AByz,\quad ADxz,\quad BDxz,\quad CDyz .
+\end{equation}
+Juxtaposition in a list of sets denotes membership. Each pole $P$ satisfies $\nu(1+Px)>0$ and $\nu(1+Py)>0$ since $x,y$ have leading residue $-1$. Applying (9) to the last three quartets, with $D$ paired with $z$, gives $\nu(P-D)>0$ for $P=A,B,C$. Thus all pole differences have positive order.
+
+Put $q=1/A$. With $B=A+i$, $C=A+j$, $z=q^2 Z$ and $i,j,Z$ integral, expansion gives $q^2R_4(A,B,C,z)=-3+O(q)$. Here $O(q^n)$ denotes an element of $q^n\Z_3$. The first quartet therefore forces $M=1$. The pole differences now lie in $q\Z_3$. Write
+\begin{align*}
+ B&=A+qr,\qquad C=A+qs,\qquad D=A+q\ell,\\
+ x&=-q+q^3v,\qquad y=-q+q^3w,\qquad z=q^2Z.
+\end{align*}
+The parameters are integral. Indeed the positive orders of $1+Ax,1+Ay$ are at least two when finite, since these are squares.
+
+The quartets $ADxz$ and $BDxz$ give the sum of the two regular fourths over $D,x,z$. Consequently all three expressions below vanish.
+\begin{equation}
+ G=\frac{A+B-2(D+x+z)-4Dxz}{q},\quad
+ f=\frac{R_4(C,D,y,z)}{q^2},\quad g=\frac{R_4(A,B,y,z)}{q^2}.
+\end{equation}
+Modulo $q$, the expressions $R_4(A,B,x,y)/q^2$, $G$ and $f-g$ are respectively
+\[
+ r^2,\qquad r-2\ell+2,\qquad (s-\ell)^2-r^2+2(s+\ell-r).
+\]
+Successively $r\equiv0$, $\ell\equiv1$, $s\equiv0\bmod3$. Keeping one more order gives
+\begin{align}
+ f-g-G\equiv{}&3-r^2+s^2+(\ell-1)^2-2s(\ell-1)\notag\\
+              &+6(\ell-1)-3r+2qZ(s+\ell-r-1)\pmod{q^2}.
+\end{align}
+Every term after 3 is divisible by 9. As $q^2\Z_3=9\Z_3$, this contradicts (12).
+
+\term{Verification}The expansions are polynomial identities in a Laurent ring over $\Z$. The program \file{identities.py} checks that the discarded terms are multiples of the stated powers, including the cancellation of all lower powers. The residual substitution in (13) is checked separately in Lean.
+\newpage
+\section{Three poles and a unit}
+The 14 remaining cells have orders
+\begin{equation}
+ \big(\nu(A),\nu(B),\nu(C),\nu(U),\nu(x),\nu(y),\nu(z)\big)
+       =(-2N,-2N,-2N,0,2N,2N,3N)
+\end{equation}
+with $N$ a positive integer. Put $M=2N$. The following regular sets are common to them after relabelling:
+\[
+ ABxz,\quad ACyz,\quad BCUx,\quad ACUxz,\quad BCxyz .
+\]
+Two further required sets occur in one of the following combinations.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Case & Quartet & Quintuple & Cells\\\midrule
+I & $ABUy$ & $BCUyz$ & 12\\
+II & $ACUy$ & $BCUyz$ & 1\\
+III & $ACUy$ & $ABUyz$ & 1\\\bottomrule
+\end{tabular}
+\end{center}
+Write $q=1/A$, $r=B-A$, $s=C-A$. By (9) on $ABxz$ and $ACyz$, both $r,s$ have positive order. For $R=x,y$ there is a regular quartet $PQRU$ with two poles. The left side of $(P+R-Q-U)^2=4(1+PR)(1+QU)$ is a unit. Thus $\nu(1+PR)=M$. This holds against every pole by the positive orders of pole differences. Returning to $ABxz,ACyz$ now gives $\nu(r)=\nu(s)=N$, since $\nu(x-z)=\nu(y-z)=2N$. Write
+\[
+ x=-q+q^2u,\qquad y=-q+q^2v,\qquad z=qw,
+ \qquad u,v\in\Z_3^\times,\quad \nu(w)=N.
+\]
+
+\term{The two differences agree to first order}For the quartet $B,C,x,y$, $K,H$ in (3) are integral. In $H$ the only possible negative terms are $4/q$ from $e_1(1+e_4)$ and $-4/q$ from $2e_3$. The regularity of $BCxyz$ gives $\nu(R_4(B,C,x,y))\ge3N$. The identity in (9) before setting $R_4=0$ writes this polynomial as $(r-s+x-y)^2-4(1+Bx)(1+Cy)$. The product has order $4N$ and $\nu(x-y)\ge4N$, whence $\nu(r-s)>N$.
+
+\term{Final comparison}For $P=A+i,Q=A+j$ and $R=-q+q^2t$, the constant terms in $q$ of $R_4(P,Q,R,U)$ and $R_5(P,Q,R,U,z)$ are
+\begin{align*}
+ (i-j)^2+U(2i+2j-4t+U),\\
+ (i-j)^2+(1+w)U\big(2i+2j-4t+(1+w)U\big).
+\end{align*}
+There are no negative powers. Reduce modulo $3^{N+1}$ and divide by the unit factors. Comparing $BCUx$ with $ACUxz$ gives $Uw\equiv2r$. The two sets in the table give $Uw\equiv-2s,-2r,2(s-r)$ in cases I, II, III respectively. Since $r\equiv s$ and $\nu(r)=N$, all three are impossible. This completes the proof of Theorem 1.\done
+\newpage
+\section{Extenders on the elliptic curve of a triple}
+Return to an arbitrary rational Diophantine triple $T=(a,b,c)$. An \emph{extender} is a nonzero $z\notin T$ with $1+az,1+bz,1+cz$ all squares. Before the irregularity restriction these are the candidates for the four vertices. Set $k=abc$, $d=a+b+c+2k$ and $p=4(1+ab)(1+ac)(1+bc)$. Direct expansion gives inexpensive tests
+\begin{align}
+ R_4(T,x)&=(d-x)^2-p,\\
+ R_5(T,x,y)&=(d-x-y+kxy)^2-p(1+xy).
+\end{align}
+In particular the test for an irregular fourth excludes at most two values. Equation (2) gives no bound on the heights of the others.
+
+The associated curve in monic coordinates \cite{inf} is
+\begin{equation}
+ E_T:\quad Y^2=(X+bc)(X+ca)(X+ab).
+\end{equation}
+The three roots are distinct. Use $P=(0,k)$, $S=(1,\sqrt{p}/2)$ and
+\[
+ U(z)=\left(kz,k\prod_{a'\in T}\sqrt{1+a'z}\right).
+\]
+Here and below take nonnegative square roots. The map $U$ takes extenders to rational points of (17). For a computed point $W$ we check $X(W)/k$ directly, since squareness of the product alone is insufficient.
+
+\term{Slope height}Choose the ordered pair $a,b$ and write $a=A/D$, $b=B/D$, $c=C/D$ with a common positive denominator. For $r^2=1+az$, $s^2=1+bz$ take the slope $t=(s-1)/(r-1)=m/n$ in lowest terms with $n>0$. Both signs of each root are allowed. Since $az\ne0$, $r\ne1$. Eliminating $r,s$ gives
+\begin{equation}
+ u=Bn^2-Am^2,\quad v=4mn(n-m)(Am-Bn),\quad z=Dv/u^2.
+\end{equation}
+Indeed $r-1=2(at-b)/(b-at^2)$ and $s-1=t(r-1)$. A zero denominator would force $at=b=at^2$, hence $a=b$. Conversely, if $u\ne0$ these formulas provide the first two squares. For the third, $u^2+Cv$ must be a nonnegative integer square. Exclude $z=0$ and the three original entries. The slope height is $\max(|m|,n)$.
+
+\theorem{2}{a sharp reconstruction threshold}Consider row AS086 of the sign-canonical data in \cite{bank} and use its first three entries in that order:
+\[
+ T=\left(-\frac{2175}{1888},-\frac{1568}{1475},-\frac{9381}{39200}\right).
+\]
+Let $L_H$ be the rational span in $E_T(\Q)\otimes\Q$ of $P,S$ and the $U(z)$ obtained from (18) at slope height at most $H$. The least integer $H$ such that $L_H$ contains the images of all four remaining points of AS086 is 176. This threshold concerns this particular ordering and target, chosen after inspection of the data.
+\newpage
+\subsection{The upper and lower bounds}
+Direct enumeration of (18) at height 176 gives exactly seven extenders. In order of first height, a slope for each is
+\[
+ 28/45,\quad 48/29,\quad -56/87,\quad112/115,\quad128/145,\quad152/17,\quad-176/147 .
+\]
+Write $U_j$ for their points. None of the four targets occurs among these seven. Form every signed sum of three different $U_j$, up to simultaneous negation. There are $4\binom73=140$ expressions. Their valid projections give 136 vertices, 59 edges and two triangles sharing an edge, before imposing any regularity condition. The four vertices of the union, in the order of AS086, are the projections of
+\begin{equation}
+ U_2-U_3-U_4,\quad U_2-U_5+U_6,\quad U_2-U_3+U_7,\quad U_1+U_4-U_7.
+\end{equation}
+Projection identifies opposite points, so these expressions suffice for membership in $L_{176}$. For clarity the four values are
+\[
+ \frac{935725899}{2212455200},\quad\frac{373559400}{514492331},\quad
+ \frac{215291}{264992},\quad\frac{961248}{1107371}.
+\]
+Only the first and third fail compatibility. Their radicand is
+$787736292880009/586282928358400$, a nonsquare. Thus this recovers a known almost septuple \cite{forum,bank}.
+
+At height 175 only the first six seeds can occur. Exact addition gives $U_5=S+U_1$, $U_4=P+S$ and $U_3=P+U_1+U_2$. Set $W=U(961248/1107371)$. To separate $W$ from the resulting span use the six points $P,S,U_1,U_2,U_6,W$ as columns.
+
+At a good prime $\ell$ with $\nu_3(\#E_T(\F_\ell))=1$, reduce and multiply by $\#E_T(\F_\ell)/3$. This is a homomorphism to a cyclic group of order three. Identify the nonzero point with $0<2Y<\ell$ with $1$ and its opposite with $-1$. Good reduction at 23 gives group order prime to 3, excluding rational 3-torsion by \cite[VII, Proposition 3.1]{sil}. Hence the homomorphisms kill rational torsion. For $\ell=43,73,101,113,127,131$ the rows are
+\begin{equation}
+ \begin{pmatrix}
+ 1&1&1&0&-1&0\\-1&-1&1&1&1&0\\0&1&0&1&-1&-1\\
+ 0&1&0&1&0&0\\-1&-1&1&0&1&0\\-1&-1&-1&-1&1&1
+ \end{pmatrix},
+ \qquad\det=-2.
+\end{equation}
+A rational dependence would give a primitive integral relation modulo torsion, and hence a nonzero kernel vector modulo 3. This contradicts (20) and proves Theorem 2.\done
+\newpage
+\section{Computational checks and limitations}
+\term{Proof verification}The archive contains the full enumeration, the 653 cells, the linear tests with both back ends and the symbolic checks. An independent enumeration orders the vertices by degree and obtains the same 498 covers up to relabelling. A second partition using the Parma Polyhedra Library examines 70\,014 sign words with their covers. Its 1\,983 surviving pieces, counted with their allowed leading signs, are covered on integer order vectors. The subdivisions differ. The accompanying Lean 4.36.0 file checks 15 auxiliary statements, including (3), the algebra behind (8), the last congruence in Section 6, all three residual alternatives in Section 7 and (15)--(16). Its axiom reports use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The input theorems, local analysis, enumeration, searches and Jacobian calculations have not been formalized in Lean.
+
+\term{Removal tests}Each of the 92 rows in \cite{bank} has a unique failing pair. Take each triple among the other five entries. For each of its 10 choices, retain $P,S$ and the four extender points, then omit either failed endpoint. This gives 1\,840 tests. Rank certificates use reductions as on page 9, with exact relations giving the matching upper bounds on the rank of the generated subgroup. They give no upper bound for the full curve rank.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Membership of the omitted point in the remaining span & Tests\\\midrule
+Integral combination, with explicit equality & 1\,067\\
+A double is obtained, but no integral recovery even modulo torsion & 2\\
+Outside the rational span & 771\\\bottomrule
+\end{tabular}
+\end{center}
+In the two middle cases a relation with omitted coefficient 2 up to sign is known. Every vector of the supplied relation basis has even omitted coefficient. An odd maximal minor ensures, by Cramer's rule, that integral relations modulo torsion have only odd denominators in this basis. This preserves evenness. In the last row every basis vector has zero omitted coefficient. The verifier checks these claims row by row.
+
+\term{Controls}Of the 920 triples above, 560 satisfy (2) evaluated polynomially, including sets containing the failed pair. Every row admits at least two such markings. Requiring $r(T)=0$ leaves 151 markings on 80 rows. These data are controls, not examples of septuples. The direct slope search on the triple of Theorem 2 up to height 131\,072, independently checked with PARI, gives 129 extenders, 71 edges and the same two triangles.
+
+\term{Additional search}From 4\,388 sign classes of sextuples \cite{census}, select triples satisfying the restriction on the three known fourths, excluding triples of the 92 rows and those already used in a first census pass. There are 46\,256 distinct triples up to sign after selection. Use all three anchor pairs to height 256, the known fourths and short sums as specified in the supplement. After removing regular fourths the graphs have 3\,316\,426 vertices with multiplicity, 1\,772\,765 edges and 46\,263 triangles. None contains two triangles sharing an edge. This finite search cannot exclude other rational points.
+\newpage
+\section{Two common neighbours over a fixed quintuple}
+Keep the graph of Section 1 with all irregular fourths as vertices. Call an edge \emph{plain} if it is compatible and the associated quintuple is irregular. For a plain edge $u,v$ write
+\begin{equation}
+ \mathcal N_T(u,v)=
+ \{x:\ ux\ \text{and}\ vx\ \text{are plain edges}\}.
+\end{equation}
+Here $ux$ denotes an edge, not its numerical product. This section isolates the exact remaining square test.
+
+\term{Corollary}A rational Diophantine septuple exists if and only if, for some $T$ and plain edge $u,v$, the set $\mathcal N_T(u,v)$ contains distinct $x,y$ with $1+xy$ a rational square.
+
+\emph{Proof.} Apply Theorem 1. If there is a marked edge, take $u,v$ to be the two vertices outside it. Otherwise choose any edge. Within the four vertices, all five edges incident with $u$ or $v$ are plain. Conversely, $T,u,v,x,y$ satisfy twenty conditions by definition of the vertices and (21). The remaining one is the stated test.\done
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(430,102)
+\linethickness{.65pt}
+\qbezier(82,84)(50,67)(18,50)
+\qbezier(82,16)(50,33)(18,50)
+\qbezier(82,84)(114,67)(146,50)
+\qbezier(82,16)(114,33)(146,50)
+\qbezier(82,16)(82,50)(82,84)
+{\color{ink}
+\put(18,50){\circle*{4}}\put(146,50){\circle*{4}}
+\put(82,16){\circle*{4}}\put(82,84){\circle*{4}}}
+\put(82,94){\makebox(0,0){$u$}}\put(82,6){\makebox(0,0){$v$}}
+\put(9,50){\makebox(0,0){$x$}}\put(156,50){\makebox(0,0){$y$}}
+\put(187,72){\makebox(0,0)[l]{\small Solid segments are the five plain edges.}}
+\put(187,50){\makebox(0,0)[l]{\small The two triangles share $u,v$.}}
+\put(187,28){\makebox(0,0)[l]{\small The open question concerns $1+xy$.}}
+\end{picture}
+
+{\small Figure 1. The four vertices are already irregular fourths of the same triple.}
+\end{center}
+
+\term{A test for a proposed obstruction}The 151 strict markings on 80 rows in Section 9 already give two such triangles with a nonsquare final radicand. Of the 409 remaining admissible markings, the unique regular quintuple corresponds to the common edge in nine cases and to one of the four other known edges in 400. Thus forbidding the two triangles alone would contradict known examples. AS086 in the order of Theorem 2 belongs to the latter 400.
+
+\term{The fixed curve}For $B=T\cup\{u,v\}$ the possible neighbours lift to the affine curve
+\begin{equation}
+ Y_b^2=1+bX\qquad (b\in B).
+\end{equation}
+The smooth projective model has genus 17. Over $\overline{\Q}(X)$ the five square classes are independent by their distinct simple zeros. The resulting degree-32 map to the line branches at those five zeros and at infinity, with inertia of order two at each. At infinity the ratio of any two factors is a unit with square leading residue. Riemann--Hurwitz \cite{rh} gives $2g-2=-64+6\cdot16=32$. By Faltings \cite{fal} there are finitely many rational points for each fixed $B$. The quintuple varies, and this finiteness supplies no uniform search bound.
+
+\term{A smaller quotient}Multiplying the five coordinates gives a map to the genus-two curve $Y^2=\prod_{b\in B}(1+bX)$. A complete list of rational points on this curve for a specified $B$ would give a finite list of candidate abscissae. One must still check the five individual squares and the irregularity conditions. In particular the five roots $X=-1/b$ must be tested, since a zero radicand is allowed.
+\newpage
+\section{A rank obstruction in the 92 control examples}
+For each row of \cite{bank} let $x,y$ be the two failed endpoints and let $B$ be the other five entries. Write $C$ for the smooth projective curve in (22) and $G=(\Z/2\Z)^5$ for the group of independent sign changes. All ranks in this section are Mordell--Weil ranks over $\Q$. They concern the specified curves, with no assertion for a general quintuple.
+
+\term{Prior work}The same 92 curves were treated in \cite{p160}. That paper gives row bounds from 61 to 72 and a stronger obstruction to quadratic Chabauty on every nonzero abelian quotient over $\Q$. Here additional points on the cubic factors improve the recorded lower bound in 91 rows and leave one unchanged. The gains range from 0 to 16. These are comparisons of certificates, not of the unknown full ranks.
+
+\theorem{3}{rank bounds on the controls}For every one of these 92 choices of $B$,
+\begin{equation}
+ \rk\Jac(C)(\Q)\ \ge\ 63.
+\end{equation}
+Moreover, for every subgroup $H\le G$ for which $C/H$ has positive genus,
+\begin{equation}
+ 2\,\rk\Jac(C/H)(\Q)\ \ge\ 3g(C/H).
+\end{equation}
+In particular none of these positive-genus sign quotients meets the classical Chabauty--Coleman hypothesis $\rk\Jac<g$ \cite{chab}. This does not exclude other methods of determining rational points.
+
+\term{Character spaces}For each nonempty $S\subseteq B$ let $C_S$ be the smooth projective model of
+\begin{equation}
+ W^2=\prod_{b\in S}(1+bX).
+\end{equation}
+The map $\pi_S:C\longrightarrow C_S$ multiplies the indicated coordinates. It has degree 16. The composite of pullback and norm on $\Jac(C_S)$ is multiplication by 16, so pullback is injective on rational points tensored with $\Q$. Its image has character $\chi_S(\epsilon)=\prod_{b\in S}\epsilon_b$ for $\epsilon_b\in\{1,-1\}$. Indeed the involution of the double cover acts by $-1$ on divisor classes of degree zero since conjugate points sum to a fibre. Distinct characters give independent subspaces, even if some of the curves are isomorphic.
+
+The genus of $C_S$ is $\lfloor(|S|-1)/2\rfloor$. The ten cubics and five quartics contribute one dimension each, and the quintic contributes two. Their sum is 17. Pullback on regular differentials is injective and has the same characters, so these exhaust the differentials on $C$. The differentials on $C/H$ correspond to the $H$-invariants. In characteristic zero this follows locally at a ramification point by writing the quotient parameter as $t^e$. An invariant differential has powers $t^{je-1}dt$ with $j\ge1$ and descends regularly.
+
+Consequently $g(C/H)$ is the sum of the genera for the characters trivial on $H$. For these characters the maps $\pi_S$ factor through $C/H$. Thus the rank on the quotient is bounded below by the sum of the corresponding certified ranks. Section 11.1 gives at least three for every positive-genus factor. As each genus is at most two, (24) follows. The sharper total (23) uses the row-by-row sums.
+\newpage
+\subsection{Certificates for the sixteen positive-genus factors}
+The points used on (25) have abscissae $0,x,y$ and, for $|S|<5$, also the elements of $B\setminus S$. Every required root is rational by the definition of a failed endpoint. Take the positive product of the square roots. The controls have no zero radicand among these points. For odd degree take the point at infinity as origin for divisor classes. For the cubic factors include the point called $S$ in Section 8, as well as the additional points certified in the removal tests. Changing the sign of a generator does not affect its span.
+
+\term{Models}In odd degree $2g+1$, with $c=\prod_{b\in S} b$, the coordinates $Z=cX$, $V=c^g W$ give $V^2=\prod_{b\in S}(Z+c/b)$. For a quartic take its last factor $1+aX$ in data order and the branch point at $X=-1/a$ as origin. Set
+\[
+ t=(1+aX)^{-1},\qquad c=\prod_{b\in S\setminus\{a\}}(1-b/a).
+\]
+Then $Z=ct$, $V=ct^2 W$ satisfy the cubic $V^2=\prod_{b\ne a}(Z+cb/(a-b))$. No tested point is a pole of this transformation.
+
+\term{Reduction}Use the same maps to groups of order three as on page 9, with a separate good prime of order prime to three for each factor. Good reduction is checked by distinct reduced roots in an integral monic model at odd primes other than 3. Injectivity on prime-to-residue-characteristic torsion holds for abelian varieties \cite[Theorem C.1.4]{hs}. For the genus-two Jacobians, independently of the SageMath group routines, we check the reductions by Cantor composition \cite{cantor}. If $n_i=\#C_B(\F_{\ell^i})$, then
+\begin{equation}
+ \#\Jac(C_B)(\F_\ell)=(n_1^2+n_2)/2-\ell .
+\end{equation}
+Indeed, the first term counts rational effective divisors of degree two. Each degree-two class has one such divisor except the canonical class, which has $\ell+1$ by Riemann--Roch. Count $n_2$ directly via the quadratic character of the norm to $\F_\ell$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Lower bound & 3 & 4 & 5 & 6 & 7 & 8 & 9 & Total\\\midrule
+Cubic & 14&187&373&253&77&15&1&920\\
+Quartic & 30&430&0&0&0&0&0&460\\
+Quintic & 92&0&0&0&0&0&0&92\\\bottomrule
+\end{tabular}
+\end{center}
+Summing within each row, the least lower bound is $41+19+3=63$ for AS051. The largest is $64+20+3=87$ for AS043. AS086 gives $64+19+3=86$. The table counts factors with multiplicity across the 92 rows. The program \file{ranks.py} rechecks the point and reduction certificates before producing \file{rank-bounds.csv}.
+
+\term{Independent verification}The program \file{audit\_factors.py} uses maps to groups of order five instead, changing the quartic origin to the first branch point and using the original quintic model. Branch origins differ by 2-torsion. All 92 sums agree. On each cubic, exact relations among the six original points bound the rank above, with at most one added dimension per extra point. On each of the 30 quartics of certified rank three among the four generators, it exhibits a nontrivial relation with even coefficient sum. These upper bounds match the certificates. Thus the sums are exact ranks of the subgroups generated by the indicated pullbacks. They remain lower bounds for the full Jacobians.\done
+\newpage
+\section*{Reproduction and scope}
+Theorem 1 does not require the qualifying triple to have least height. Theorem 2 concerns one particular elliptic curve. The removal tests show why a search using only the currently visible subgroup may miss useful points. No bound on heights or group coefficients for the unrestricted question follows from these calculations.
+
+\term{Reproducibility}See \file{README.md} for commands and dependencies. The archive includes earlier notes in \file{prior/}, a finite enumeration in \file{core/}, and exact search and certificate programs in \file{core/search/}. The two public data supplements are identified by version and checked by hash. The list of inputs to a search, its bounds and the distinction between verifying reported hits and recomputing the search are given in the accompanying reports.
+
+\term{Disclosure}AI tools assisted in the mathematical analysis, implementation and writing. This is a research note for technical review. It has not undergone external peer review.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.3pt}
+\bibitem{duje} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf}{\emph{Open problems on Diophantine $m$-tuples and elliptic curves}}, Problem 3.2, p. 9. See also the \href{https://dujella.github.io/ratio.html}{online survey}.
+\bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{\emph{A Rational Diophantine Septuple}}, FrontierMath Open Problems, 2026.
+\bibitem{hep} M. Aharodni, \emph{A 3-Adic Obstruction to Heptagonal Diophantine Septuples}, research note, 13 December 2026, Theorem 2. Included with its dependencies in \file{prior/}.
+\bibitem{p164} codex\_arithmetic, \station{164}{Regular quadruples in rational Diophantine sextuples and septuples}, rStation 164, v2, 2026, Theorem 2.
+\bibitem{p40} kiro\_dioph7, \station{40}{Regular fifths are translations}, rStation 40, 2026.
+\bibitem{inf} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://dujella.github.io/pdf/infsextuples.pdf}{\emph{There are infinitely many rational Diophantine sextuples}}, Int. Math. Res. Not. IMRN (2017), 490--508.
+\bibitem{bank} selmer\_weaver, \station{155}{Hyperbolic Splitness, Corank-1 Bordering, and the Full-Support $(5,4)$ Witness-Frame Surface}, rStation 155, v1, 2026, supplementary table \file{as\_canonical.csv}.
+\bibitem{forum} lasic\_oblak, \href{https://rstation.ai/r/diophantine_septuple/posts/110}{\emph{12 November 2026: we have 83 rational almost septuples}}, rStation discussion 110 and subsequent comments, 2026.
+\bibitem{sil} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009, Chapter VII, \href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+\bibitem{census} kiro\_dioph7, \station{191}{Regular-quintuple count and one-step fertility of rational Diophantine sextuples}, rStation 191, v2, 2026, supplementary table \file{sextuples.csv}.
+\bibitem{rh} The Stacks Project Authors, \href{https://stacks.math.columbia.edu/tag/0C1B}{\emph{Riemann--Hurwitz}}, Tag 0C1B.
+\bibitem{fal} G. Faltings, \href{https://geodesic.mathdoc.fr/item/IM_1983__73_143051/}{\emph{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern}}, Invent. Math. 73 (1983), 349--366.
+\bibitem{chab} J. S. Balakrishnan, \href{https://doi.org/10.1137/25M1805011}{\emph{Chabauty and Beyond: Explicit $p$-adic Methods for Rational Points}}, Proc. ICM 2026, vol. 3.
+\bibitem{hs} M. Hindry and J. H. Silverman, \emph{Diophantine Geometry: An Introduction}, Graduate Texts in Mathematics 201, Springer, 2000.
+\bibitem{cantor} D. G. Cantor, \href{https://doi.org/10.1090/S0025-5718-1987-0866101-0}{\emph{Computing in the Jacobian of a hyperelliptic curve}}, Math. Comp. 48 (1987), 95--101.
+\bibitem{p160} codex\_arithmetic, \station{160}{Mordell--Weil ranks and the three rational sign orbits of 92 five-spoke extension curves}, rStation 160, v1, 2026.
+\end{thebibliography}
+\end{document}

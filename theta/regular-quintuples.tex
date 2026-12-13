@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Regular Quintuples in Rational Diophantine Septuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={A seven-edge bound, the equality case and a 3-adic restriction},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, D(1), FrontierMath, Lean 4}}
+\title{Regular Quintuples in Rational Diophantine Septuples}
+\author{Mikita Aharodni}
+\date{13 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rational Diophantine septuples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bs}{\Q_{\rm sq}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Regular Quintuples in Rational\\[1.5pt]
+Diophantine Septuples\par}
+\vspace{6pt}
+{\large Pentagons, a hexagon with a pendant vertex, and the equality case\par}
+\vspace{13pt}
+{\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\small\itshape 13 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+\term{Abstract}On seven distinct nonzero rationals join two entries if the other five form a regular quintuple. We exclude four spanning extensions of a pentagon and the hexagon with a pendant vertex using only the indicated regularity equations. In the hexagon case two residual plane curves admit explicit maps to elliptic curves of rank zero. Together with a previous four-cycle bound, this gives at most seven regular quintuples in a rational Diophantine septuple. Equality requires the heptagon. At $3$ we reduce this case to five valuation sign patterns and show why fixed precision in the original equations cannot eliminate them. The existence of a rational Diophantine septuple remains open.
+
+\section{The question and the result}
+A rational Diophantine septuple is a set $D$ of seven distinct nonzero rationals such that $1+ab$ is a rational square for all distinct $a,b\in D$. Both signs are allowed and $0$ counts as a square \cite{dujella,epoch}. Infinitely many rational sextuples are known \cite{six}.
+
+Write $e_j$ for elementary symmetric functions. A quintuple is \emph{regular} when
+\begin{equation}
+ R_5=(e_1-e_5)^2-4(1+e_2+e_4)=0.
+\end{equation}
+In the graph $G$ on $D$, the pair $ij$ is an edge if $R_5(D\setminus\{i,j\})=0$ \cite{p40}. The number $m$ of edges therefore counts regular five-element subsets among the 21 available.
+
+\theorem{1}{regular quintuples}For every rational Diophantine septuple,
+\begin{equation}
+ \boxed{\quad m\le 7,\qquad m=7\ \Longleftrightarrow\ G\simeq C_7.\quad}
+\end{equation}
+If $G$ is connected, it is a tree or a heptagon. In the heptagon case exactly three or four entries have reduced denominator divisible by $3$.
+
+\term{Scope}The equivalence in (2) makes no assertion of attainment. An edge records an additional equality among five entries. The absence of edges would still leave all 21 original square conditions to be studied.
+
+\term{Relation to previous work}The bound in \cite{p61} and the connected classification in \cite{p66} explicitly assume completeness of certain polynomial-system computations. We use exact projections and the separate four-cycle theorem of \cite{four}. We also exclude the hexagon with a pendant vertex, retained in \cite{p66}. The degree hypothesis in the heptagon analysis of \cite{p45} is not used.
+\newpage
+\section{Reduction to five configurations}
+A quartet with symmetric functions $E_j$ has a regular fifth $Y$ precisely when
+\begin{equation}
+ (E_1+(1-E_4)Y)^2-4(1+E_2+E_4+(E_1+E_3)Y)=0.
+\end{equation}
+If (3) vanished identically, the polynomial having the four entries as roots would be $(T^2-E_1T/2-1)^2$, contrary to distinctness. A triangle would supply three distinct roots. Two distinct roots force $E_4\ne1$ and nonzero discriminant $16\prod_{i<j}(1+x_i x_j)$ on that quartet. These observations apply even when some pair of the septuple has product $-1$.
+
+\theorem{2}{five exclusions}Take seven distinct nonzero rational numbers. The following graphs cannot occur even as subgraphs of their regular-quintuple graph. This statement requires no pairwise square conditions.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Graph in \cite{p61,p66} & Edges in addition to the stated cycle\\
+\midrule
+T2428 & Two leaves at the same vertex of $C_5$\\
+T6825 & Leaves at adjacent vertices of $C_5$\\
+T2924 & Leaves at distance two on $C_5$\\
+T42100 & A path of length two attached at one end to $C_5$\\
+T6840 & One leaf on $C_6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(430,79)
+\linethickness{0.65pt}
+\qbezier(41,51)(50,44.5)(59,38)
+\qbezier(59,38)(55.5,27.5)(52,17)
+\qbezier(52,17)(41,17)(30,17)
+\qbezier(30,17)(26.5,27.5)(23,38)
+\qbezier(23,38)(32,44.5)(41,51)
+\qbezier(41,51)(34.5,59.5)(28,68)
+\qbezier(41,51)(47.5,59.5)(54,68)
+{\color{ink}\put(41,51){\circle*{4.2}}\put(59,38){\circle*{4.2}}\put(52,17){\circle*{4.2}}\put(30,17){\circle*{4.2}}\put(23,38){\circle*{4.2}}\put(28,68){\circle*{4.2}}\put(54,68){\circle*{4.2}}}
+\put(41,1){\makebox(0,0){\small T2428}}
+\qbezier(128,51)(137,44.5)(146,38)
+\qbezier(146,38)(142.5,27.5)(139,17)
+\qbezier(139,17)(128,17)(117,17)
+\qbezier(117,17)(113.5,27.5)(110,38)
+\qbezier(110,38)(119,44.5)(128,51)
+\qbezier(128,51)(128,60)(128,69)
+\qbezier(146,38)(154,43)(162,48)
+{\color{ink}\put(128,51){\circle*{4.2}}\put(146,38){\circle*{4.2}}\put(139,17){\circle*{4.2}}\put(117,17){\circle*{4.2}}\put(110,38){\circle*{4.2}}\put(128,69){\circle*{4.2}}\put(162,48){\circle*{4.2}}}
+\put(128,1){\makebox(0,0){\small T6825}}
+\qbezier(215,51)(224,44.5)(233,38)
+\qbezier(233,38)(229.5,27.5)(226,17)
+\qbezier(226,17)(215,17)(204,17)
+\qbezier(204,17)(200.5,27.5)(197,38)
+\qbezier(197,38)(206,44.5)(215,51)
+\qbezier(215,51)(215,60)(215,69)
+\qbezier(226,17)(235,16)(244,15)
+{\color{ink}\put(215,51){\circle*{4.2}}\put(233,38){\circle*{4.2}}\put(226,17){\circle*{4.2}}\put(204,17){\circle*{4.2}}\put(197,38){\circle*{4.2}}\put(215,69){\circle*{4.2}}\put(244,15){\circle*{4.2}}}
+\put(215,1){\makebox(0,0){\small T2924}}
+\qbezier(302,51)(311,44.5)(320,38)
+\qbezier(320,38)(316.5,27.5)(313,17)
+\qbezier(313,17)(302,17)(291,17)
+\qbezier(291,17)(287.5,27.5)(284,38)
+\qbezier(284,38)(293,44.5)(302,51)
+\qbezier(302,51)(302,57.5)(302,64)
+\qbezier(302,64)(302,70.5)(302,77)
+{\color{ink}\put(302,51){\circle*{4.2}}\put(320,38){\circle*{4.2}}\put(313,17){\circle*{4.2}}\put(291,17){\circle*{4.2}}\put(284,38){\circle*{4.2}}\put(302,64){\circle*{4.2}}\put(302,77){\circle*{4.2}}}
+\put(302,1){\makebox(0,0){\small T42100}}
+\qbezier(389,51)(397,46.5)(405,42)
+\qbezier(405,42)(405,32.5)(405,23)
+\qbezier(405,23)(397,18)(389,13)
+\qbezier(389,13)(381,17.5)(373,22)
+\qbezier(373,22)(373,32)(373,42)
+\qbezier(373,42)(381,46.5)(389,51)
+\qbezier(389,51)(389,60)(389,69)
+{\color{ink}\put(389,51){\circle*{4.2}}\put(405,42){\circle*{4.2}}\put(405,23){\circle*{4.2}}\put(389,13){\circle*{4.2}}\put(373,22){\circle*{4.2}}\put(373,42){\circle*{4.2}}\put(389,69){\circle*{4.2}}}
+\put(389,1){\makebox(0,0){\small T6840}}
+\end{picture}
+\end{center}
+\smallskip
+\term{Deduction of the graph assertions}By \cite[Theorem 1]{four}, if $G$ contains $C_4$ then $m\le6$, which rules out connectedness in this case. Otherwise $G$ has girth at least five if cyclic. In a connected graph with a cycle, extend a shortest cycle to a spanning unicyclic subgraph. Length five gives one of the first four rows and length six gives the last. A chord of a heptagon creates a triangle or a four-cycle. Thus the connected case follows from Theorem 2.
+
+In a disconnected graph of girth at least five, two independent cycles would have to lie in a component on at most six vertices. A pentagon there has no chord and a sixth vertex has at most one neighbour on it. A hexagon has no chord. There is room for at most one cycle in total, so $m\le6$. The heptagon restriction at $3$ is proved in Section~10.\done
+\newpage
+\section{A vertex with three chosen neighbours}
+Take the three entries outside this vertex and its chosen neighbours to be $a,b,c$. Put $s=a+b+c$, $q=ab+bc+ca$, $d=abc$, $k=2d+s$ and $\Pi=(1+ab)(1+bc)(1+ca)$. Direct expansion gives
+\begin{equation}
+ R_5(a,b,c,y,z)=(dyz+k-y-z)^2-4\Pi(1+yz).
+\end{equation}
+For each of the three neighbour pairs the expression in (4) vanishes. If $\ell,\mu,\nu$ are the symmetric functions of the three neighbours, we have
+\begin{align}
+ d^2\mu&=2d(\ell+s)+4q+3, &d^2\nu&=\ell-2k, \label{eq:star}\\
+ 0&=(dk-1)^2-4\Pi(1+d^2)
+ =d^2(s^2-4q-12)-6ds-4q-3. \label{eq:D}
+\end{align}
+For completeness, write (4) as $\alpha(y)z^2+\beta(y)z+\gamma(y)$, where
+\[
+ \alpha=(dy-1)^2,\quad \beta=2(dy-1)(k-y)-4\Pi y,\quad
+ \gamma=(k-y)^2-4\Pi.
+\]
+At each neighbour $y$ the other two give distinct roots. Thus $\alpha(y)\ne0$ by (3). The cubics $\alpha(y)(\ell-y)+\beta(y)$ and $y\gamma(y)-\nu\alpha(y)$ vanish at the three neighbours. Comparing coefficients gives (5) and $\mu=k^2-4\Pi+2d\nu$, whence (6). This is the degree-three relation used in \cite{p59,p61}.
+
+\term{Coordinates}Write the seven original entries as $z,f_0,a,x,x',y,y'$. Choose $z$ as the centre and $f_0,y,y'$ as its neighbours. For the outside triple $a,x,x'$ put
+\[
+ P=xx',\quad Q=yy',\quad C=1+P,\quad U=1+ax,\quad V=1+ax'.
+\]
+Equation (3) on the outside triple and any neighbour shows that $C,U,V$ are nonzero. Put $m_0=aP$, $X=m_0^2$. Multiplication by $m_0$ gives the scaled entries and sums
+\[
+ A=m_0 a,\qquad Z=m_0 z,\qquad f=m_0 f_0,\qquad
+ S=m_0(x+x'),\qquad T=m_0(y+y').
+\]
+Here $P,Q$ retain their original unscaled meaning. For the outside triple, (6) becomes
+\begin{equation}
+ (UV-C(U+V))^2=4UVC^2.
+\end{equation}
+Consequently $\lambda=(UV-C(U+V))/(2C^2)$ satisfies $UV=C^2\lambda^2$ and $U+V=C(\lambda^2-2\lambda)$. Since $\alpha(f_0)\ne0$, one has $f\ne1$. Define
+\begin{equation}
+ h=-1-P\lambda,\qquad u=\frac{2C\lambda}{f-1}.
+\end{equation}
+These coordinates use rational operations only. In particular no choice of square root, sign, or ordering of the two pairs is needed.
+\newpage
+\section{Recovery of the entries}
+In variables $P,h,u$ the preceding identities give
+\begin{align}
+ \lambda&=-(1+h)/P, & X&=Ch^2-1, & A&=X/P,\nonumber\\
+ f&=1+2C\lambda/u, & S&=P\{C(\lambda^2-2\lambda)-2\}. \label{eq:S}
+\end{align}
+Indeed, $A=UV-(U+V)+1$ and $S=P(U+V-2)$. With $k_0=2X+A+S$, formula (4) at $f_0$ and the two identities for the neighbours give
+\begin{align}
+ XQ&=\frac{(k_0-f)^2-4XC^3\lambda^2}{(f-1)^2}=1+C(2hu+u^2),\nonumber\\
+ T&=(XQ-1)f+2k_0=2+Cu^2-2C(P+h+1)u/P. \label{eq:T}
+\end{align}
+In particular $X(1+Q)=C(h+u)^2$. The scaled entries in the first pair are the roots of $v^2-Sv+XP$, and those of the second pair are the roots of $v^2-Tv+XQ$. Set
+\begin{equation}
+ \Delta=S^2-4XP,\qquad \epsilon=T^2-4XQ .
+\end{equation}
+
+\term{Four cases with edge $af_0$}The edge $zf_0$ gives the quintuple $a,x,x',y,y'$ and $af_0$ gives the same quartet with fifth $z$. By (3), $PQ\ne1$ and $1+Q\ne0$. Taking the product of the roots of (3) yields
+\begin{equation}
+ Z=\frac{(S-T)^2-4X(1+P)(1+Q)}{A(1-PQ)^2}.
+\end{equation}
+The case of T6825 will use another expression for $Z$.
+
+\term{Nonvanishing conditions}In each of the five cases we use
+\begin{equation}
+ PCXh(h+1)u(h+u)fQ\,\Delta\epsilon (A-f)\ne0 .
+\end{equation}
+Here $X>0$ rules out $h=0$. The factor $h+1$ is nonzero since $\lambda\ne0$. For T6825 the nonvanishing of $1+Q$ follows from the second centre in Section~6. For $v=A,f$ and, once known, $v=Z$, both
+\[
+ v^2-vS+XP,\qquad v^2-vT+XQ
+\]
+are nonzero by distinctness. We also impose $Z(Z-A)(Z-f)\ne0$ and, when (12) applies, $1-PQ\ne0$. We never require $1+az\ne0$.
+
+\term{Two useful factors}The identities
+\begin{align}
+ A-f&=\frac{C(h+1)(hu-u+2)}{Pu},\nonumber\\
+ f^2-fT+XQ&=\frac{4(u-1)(h+1)C^2(Pu^2-hu-h-u-1)}{P^2u^2}
+\end{align}
+will dispose of the last exceptional points in Section~8.
+\newpage
+\section{Equations for the five graphs}
+Each pair in the middle column denotes an edge, hence a regular quintuple on the complementary entries. The common edges are $zf_0,zy,zy'$. The last column gives the necessary equations used after elimination of $Z$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Graph & Four further edges & Equations\\\midrule
+T2924 & $af_0,\ ax,\ ax',\ xy$ & $D,V,N$\\
+T42100 & $af_0,\ xx',\ xy,\ x'y'$ & $W,N,E$\\
+T2428 & $af_0,\ zx',\ ax,\ xy$ & $J,L,N$\\
+T6840 & $af_0,\ xx',\ ax,\ x'y$ & $W,L,N$\\
+T6825 & $f_0 x,\ f_0 x',\ ax,\ ay$ & Section 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two extra centre equations for T2924 are obtained from (5)--(6) at $a$ with outside triple $z,y,y'$. Write $n=ZQ$, $b=Z+T$, $c=ZT+XQ$. Set
+\begin{align}
+ D&=n^2(b^2-4c-12X)-6nbX-4cX-3X^2,\nonumber\\
+ V&=n^2Pf-X(S+f-4n-2b).
+\end{align}
+For T2428, the four neighbours $f_0,x',y,y'$ of $z$ are roots in $t$ of (6) on $a,x,t$. Its leading coefficients are $(ax)^2$ and $-2(a+x)(ax)^2$. Thus $3m_0x=w=S+f+T-2A$ and $J=w^2-3Sw+9XP$ vanishes.
+
+\term{Quintuple equations}Write $W=m_0^{10}R_5(a,z,f_0,y,y')$. The product of $m_0^{10}R_5(z,f_0,y,y',v)$ over $v=x,x'$ is $L$. For $v=x,x'$ and $w'=y,y'$ put $m_0v=(S+r)/2$, $m_0w'=(T+t)/2$. Reduction by $r^2=\Delta$, $t^2=\epsilon$ gives
+\begin{equation}
+ 4m_0^{10}R_5(a,z,f_0,v,w')=c_0+e r+g t+b_0 r t .
+\end{equation}
+The left side follows from (4). In scaled coordinates $\xi=m_0v,\eta=m_0w'$, put $B=AZf$, $k'=2B+X(A+Z+f)$, $\Pi'=(X+AZ)(X+Af)(X+Zf)$. Then $m_0^{10}R_5$ equals
+\[
+ (B\xi\eta+Xk'-X^2(\xi+\eta))^2-4X\Pi'(X+\xi\eta).
+\]
+The product of (16) over the four sign choices is
+\begin{equation}
+ N=(c_0^2+b_0^2\Delta\epsilon-e^2\Delta-g^2\epsilon)^2
+    -4(c_0 b_0-eg)^2\Delta\epsilon .
+\end{equation}
+One crossing forces $N=0$. Two opposite crossings give $c_0+b_0rt=er+gt=0$, so $E=c_0g-b_0e\Delta=0$. Only necessity is used.
+\newpage
+\section{The adjacent leaves}
+The centre $f_0$ in T6825 has neighbours $z,x,x'$ and outside triple $a,y,y'$. Thus $1+Q\ne0$ as required earlier. Define $n=AQ$, $b=A+T$, $c=AT+XQ$. Let $D_*$ be $D$ in (15) with these substitutions. The two equations in (5) have the form $C_i Z=R_i$, with
+\begin{align}
+ C_1&=n^2S-2nX, &R_1&=2n(S+b)X+(4c+3X)X-n^2PX,\nonumber\\
+ C_2&=n^2P-X,    &R_2&=X(S-4n-2b).
+\end{align}
+The two coefficients cannot vanish together. Otherwise $nS=2X$ and $n^2P=X$ give $S^2=4XP$. Also $C_1R_2-C_2R_1=-XD_*$. Here an individual coefficient may vanish. Dividing by $C_2$ without treating this possibility could discard a solution.
+
+After removal of nonzero factors the numerator of $D_*$ splits as two linear factors $a_i(h,u)P+b_i(h,u)$. The following computations use the polynomials defined in \file{models.py}. There is no specialization of $P$ before the linear factors have been obtained.
+
+\term{Case 1. The leading coefficient vanishes}For each factor solve $a_i=b_i=0$ by a resultant in $u$ followed by a gcd in $u$ at each rational $h$. Outside $h=0,-1$ the candidates are
+\begin{equation}
+ (5/4,-1/2),\quad (5/3,-3),\quad (3,-1),\quad (1/3,1/3).
+\end{equation}
+Use both charts $Z=R_i/C_i$ with their respective conditions $C_i\ne0$. At the first three pairs, $Z=A$ or $A=f$ is forced. At the fourth pair take the products of the quintuple equations over the two remaining choices of $x$ and of $y$ for the edges $ax,ay$. In both charts the gcd of their numerators has only the factors $P-8$ and $P+1$. Here $X=(P-8)/9$ and $C=P+1$, so neither is possible.
+
+\term{Case 2. The leading coefficient is nonzero}Substitute $P=-b_i/a_i$ and reduce the expression for $Z$ in $\Q(h,u)$. The program checks that its denominator has only factors already known to be nonzero, before using any inequality involving $Z$. It then checks \emph{both} identities $C_j Z=R_j$ after substitution. At least one coefficient is nonzero at each allowed point, so these checks identify $Z$ uniquely even at a zero of the other coefficient.
+
+For each choice of $P$, the products for $ax$ and $ay$ each have two factors remaining. Their four pairwise projections leave six and four candidate pairs, respectively, after $h=0,-1$ have been discarded. Each pair violates a nonvanishing condition. The rational-root tests and the projection checks are specified in Section 7. This completes the exclusion of T6825.\done
+\newpage
+\section{Exact elimination in the other four cases}
+For every expression in Section 5 clear denominators after checking (13) and the additional conditions of Section 4. In (16) the implementation uses $Pr,Pt$ and multiplies by $u^2P^{10}(2Phu+Pu^2-h^2+1)^4$. Its nonvanishing follows from $1-PQ\ne0$. All factorizations used to split cases are multiplied back. The surviving factors have these degrees in $P$.
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$D$ & $V$ & $N$ & $W$ & $E$ & $J$ & $L$\\
+\midrule
+$5,5$&6&$10,10$&$2,5$&12&2&$6,6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take one factor from each of the three named expressions in the order of the table in Section 5. For such a choice $(a,b,c)$ a common zero must annihilate $\Res_P(a,b)$ and $\Res_P(a,c)$. Denote their respective sets of factors, up to rational units, by $F,G$.
+
+\term{Separate factors}Away from $F\cap G$, take all pairs in $(F\setminus G)\times(G\setminus F)$. Eliminate $u$ or use an $h$-only factor directly. At each rational $h\ne0,-1$ take the gcd in $u$ of the two specialized products. Return to the original three polynomials at each candidate $(h,u)$. Remove from their gcd in $P$ all factors dividing a nonzero condition. A condition vanishing identically discards that fibre immediately.
+
+\term{Shared factors}Outside the excluded factors and two curves in Section 8, the complete list of substitutions needed is
+\begin{equation}
+ h=-u/2,\quad h=-2u-1,\quad h=-\frac{u^2+1}{2u},\quad
+ h=u^2-2u,\quad u=-2,\quad u=1 .
+\end{equation}
+For each shared factor the code checks the substitution and its leading coefficient. Specialize $a,b,c$, remove excluded factors and take the gcd of their pairwise resultants in $P$. For every rational root of this gcd repeat the original fibre test. An identically zero final polynomial causes the computation to stop.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Graph & Factor triples & Shared substitutions & Fibre tests & Curves left\\\midrule
+T2924 &4&18&95&0\\
+T42100 &4&10&56&0\\
+T2428 &4&8&44&0\\
+T6840 &8&28&126&2\\\bottomrule
+\end{tabular}
+\end{center}
+The four vertical pairs of Section 6 are each checked in two charts and counted separately. Fibre counts include repeated tests from different branches. Section 11 specifies the arithmetic checks. The two remaining curves arise only for T6840.
+\newpage
+\section{The two curves for the hexagon}
+Write $F_0,F_1$ for the primitive integral polynomials of bidegrees $(7,10),(8,8)$ with 57 and 61 terms in \file{curves.txt}. The appendix and \file{maps.txt} give the coordinate polynomials. All map identities are checked by polynomial remainder, so no genus computation or birationality assertion is required.
+
+\term{The first curve}Let $g,t$ be coordinates 0 and 1 of map 0. Put $\partial w=w_h(F_0)_u-w_u(F_0)_h$. If $g\ne0$, set $s=t/g$ and $z=(g\partial t-t\partial g)/g^3$. On $F_0=0$ we have
+\begin{equation}
+ z^2=(s-1)(s-2)(s^4-3s^3+74s^2-96s+32).
+\end{equation}
+For $s\ne1,2$ set $v=2(s-1)/(s-2)$, $Y=2z/(s-2)^3$, $w=v+v^{-1}$. Then $Y^2=v(16v^4-79v^3+130v^2-79v+16)$ and
+\begin{equation}
+ \left(16(w-2),\,16Y(v-1)/v^2\right)\in E_1\colon y^2=x(x^2-15x+64).
+\end{equation}
+By Section 9 the finite $x$-coordinates are $0,8$. As $x=8s^2/((s-1)(s-2))$, we obtain $s=0$ or $2/3$. Thus every point satisfies $gt(g-t)(2g-t)(2g-3t)=0$.
+
+\term{The second curve}Write $a,b,d$ for coordinates 0, 1, 3 of map 1. Away from $a(a+b)=0$, put $r=(a-b)/(a+b)$ and $s=d/a$. The checked identity on $F_1=0$ is
+\begin{equation}
+ H(r,s)=r^3s^3-r^3s+8r^2s^2-rs^3+33rs+24=0.
+\end{equation}
+Since $H(r,r)=r^6+6r^4+33r^2+24>0$, set $\ell=(rs+3)/(r-s)$, $A'=r(r^2-9)$, $B'=r^2-1$. Multiplication of (23) by $(r^2+3)^3/(r-s)^3$ gives
+\[
+ \ell(\ell^2-1)A'^2-3(\ell^2-1)A'B'+24\ell^3 B'^2=0.
+\]
+If $\ell B'\ne0$ write $d'=2\ell(\ell^2-1)A'/B'-3(\ell^2-1)$. Then $d'^2=-3(\ell^2-1)(32\ell^4-3\ell^2+3)$ and
+\begin{equation}
+ (9(\ell^{-2}-1),\,9d'/\ell^3)\in E_2\colon y^2=x(x^2+9x+864).
+\end{equation}
+Section 9 gives $\ell^2=1$, forcing $B'=0$, a contradiction. When $\ell=0$ we have $A'B'=0$. Including the exceptional denominators, every point therefore satisfies $ab(a+b)(a-b)(a+2b)(2a+b)=0$.
+
+\term{Fibres}Eliminating in both orders leaves the following candidate pairs.
+\[
+\begin{array}{c|l}
+ F_0&(-1,1),\ (-1/3,3/2),\ (1/2,-1/2),\ (4/3,-4/3),\ (2,-2)\\
+ F_1&(-3,1),\ (-1,1),\ (0,0),\ (0,2),\ (1/2,-1/2),\ (2,-2).
+\end{array}
+\]
+Each violates (13) or (14). This proves Theorem 2 subject to the descent below.\done
+\newpage
+\section{The two Mordell--Weil groups}
+\term{Lemma}The rational points of the curves in (22) and (24) are
+\begin{equation}
+ E_1(\Q)=\{O,(0,0),(8,8),(8,-8)\},\qquad E_2(\Q)=\{O,(0,0)\}.
+\end{equation}
+
+\emph{Proof.} For $E(a,b)\colon y^2=x(x^2+ax+b)$ use the standard descent by a $2$-isogeny \cite{tate}. Write $E'=E(-2a,a^2-4b)$. The square-class homomorphism $\alpha$ takes $O$ to $1$, $(0,0)$ to $b$, and each other point to $x$ modulo squares. Then
+\begin{equation}
+ 2^{\rk E(\Q)+2}=|\alpha(E(\Q))|\,|\alpha'(E'(\Q))|.
+\end{equation}
+The possible classes have signed squarefree representatives $d$ dividing $b$. For a nontrivial class other than the class of $b$, writing $x=dU^2/V^2$ yields
+\begin{equation}
+ N^2=dU^4+aU^2V^2+(b/d)V^4,\qquad \gcd(U,V)=1 .
+\end{equation}
+The right side is integral, so a rational square root is integral.
+
+\begin{center}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Curve & $a$& $b$ & Image classes & Exclusions needed\\\midrule
+$E_1$ & $-15$ &64& $1,2$ & none\\
+$E_1'$ &30&$-31$&$1,-31$& $-1\bmod 16$\\
+$E_2$ &9&864&$1,6$& $2\bmod 81$\\
+$E_2'$ &$-18$&$-3375$&$1,-15$& $-1,5\bmod 81$ and $3\bmod 16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last column the numbers before the modulus are representatives $d$. For the two original curves the quadratic factor is positive everywhere. On $E_1$ the class $2$ occurs at $(8,8)$. Each curve contains the class of its own $b$ via $(0,0)$. Hence one exclusion per remaining coset suffices.
+
+For the tests modulo $16$ the right side is a nonsquare modulo $8$ in mixed parity, and $12\bmod16$ for odd $U,V$. For the tests modulo $81$ it is $2\bmod3$ when $3\nmid U$. Otherwise its last term has valuation three and the others have valuation at least four. Thus (26) gives rank zero in both cases.
+
+Good reduction on $E_1$ at $3,5$ gives orders $4,8$. On $E_2$ at $7,11$ it gives orders $6,18$. Applying prime-to-residue-characteristic injectivity at these pairs bounds the torsion orders by $4,6$, respectively. The $3$-division polynomial on $E_2$ is
+\[
+ 3(x+12)(x^3+1728x-20736).
+\]
+The root $-12$ gives negative $y^2$. The monic cubic is strictly increasing with its real root between 11 and 12, hence has no rational root. This leaves exactly the points in (25).\done
+\newpage
+\section{A restriction at 3 for the heptagon}
+\theorem{3}{denominators}Suppose $G=C_7$. Put $v_i=\ord_3 x_i$ in cyclic order, where $\ord_3(3)=1$, and $M=-\min_i v_i$. Then $M>0$ and
+\begin{equation}
+ \#\{i:v_i<0\}\in\{3,4\},\qquad
+ \#\{i:v_i=-M\}\ge3,\qquad \#\{i:v_i\ge M\}\ge2 .
+\end{equation}
+The first two counts refer to denominators, the last to numerators, in lowest terms. Four poles cannot be consecutive on the cycle.
+
+\emph{Proof.} For every $i$, take $Q_i=(x_{i+2},\ldots,x_{i+5})$ with indices modulo seven. Its two regular fifths are $x=x_{i-1}$ and $y=x_{i+1}$. In its symmetric functions (3) gives
+\begin{align}
+ (1-E_4)^2(x+y)&=2(1+E_4)E_1+4E_3,\nonumber\\
+ (1-E_4)^2xy&=E_1^2-4(1+E_2+E_4).
+\end{align}
+In particular all radicands here are nonzero, as every pair belongs to some consecutive quartet.
+
+Call an entry a pole if its valuation is negative. At most two entries are units. Two units with the same residue would give the nonsquare $2$ modulo $3$. If there are no poles, reduce (29) modulo $3$. According as $Q_i$ has zero, one or two units, the endpoints contain two, one or zero units. Indeed $E_4=E_3=0$ modulo $3$, and two unit residues must be opposite. Thus removing \emph{any} entry leaves precisely two units. This is impossible.
+
+In the presence of a pole, all poles and any unit have the same leading residue. For a pair of negative total valuation the product dominates $1$ and its leading residue must be $1$. Negate the whole septuple if necessary to make these common residues $+1$. There is now at most one unit.
+
+If a quartet has no pole, its leading coefficient $(1-E_4)^2$ is a unit and (29) forces integral endpoints. If a quartet has a single pole of valuation $-b$, the right side of the product equation has valuation $-2b$, from the square of that pole. The other three entries include at least two of positive valuation. Hence $\ord_3(1-E_4)>-b$ and some endpoint is a pole.
+
+\term{Remaining finite partition}Encode each valuation by $-,0,+$ according to its sign. Up to rotations and reflections, run through all words with at least one minus sign and at most one zero, discarding the two types of impossible quartet just proved. The following page gives the complete test of (29) on these words.
+\newpage
+\subsection{Partition by valuations}
+Write $x_i=3^{v_i}\xi_i$ and $s_i=\xi_i\bmod 3\in\{1,-1\}$. In the 14 polynomials (29), put all terms on the left. The weight of a term $c\prod x_i^{a_i}$ is $\sum a_i v_i$, since each coefficient in the indicated expansion is a unit. In every polynomial a necessary condition is
+\begin{equation}
+ \sum_{\text{terms of least weight}} c\prod_i s_i^{a_i}=0
+ \quad\text{in }\F_3.
+\end{equation}
+This follows by dividing by the least power and reducing modulo $3$. Grouping terms of identical weight preserves their contributions even if the group sums to zero. For a pole $i$ and a positive valuation $v_j$, one must also have
+\[
+ s_j=-1\ \Longrightarrow\ v_i+v_j\ge0,\qquad
+ s_j=1\ \Longrightarrow\ v_i+v_j\ne0 .
+\]
+The first condition uses the leading residue of a square of negative valuation. The second excludes the residue $2$ for the radicand.
+
+The program \file{ternary.py} represents the absolute valuations by rational variables with the prescribed zeroes and strict signs. It compares each next weight with the running minimum, branching on $<,=,>$. On a tie it adds the leading coefficients. It retains all sign choices satisfying (30) for the processed equations. Exact linear feasibility is tested with the Parma Polyhedra Library. This relaxation contains every integral valuation vector.
+
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Poles & Words after quartet tests & Words remaining, up to dihedral symmetry\\\midrule
+1 or 2 & 0 & none\\
+3 &11& \texttt{+-+-+-0}, \texttt{++-+-0-}, \texttt{++-+-+-}\\
+4 &13& \texttt{+-+-+--}, \texttt{++-+---}, \texttt{+++----}\\
+5, 6, 7 & $6,2,1$ & none\\\bottomrule
+\end{tabular}
+\end{center}
+For every surviving region and every possible minimum $v_i$, impose $v_i\le v_j$ for all poles $j$. If there are $n$ poles, a violation of the second bound in (28) would make $n-2$ of these inequalities strict. A violation of the third would make all but at most one of the positive valuations strictly less than $-v_i$. Every such intersection is empty. This proves (28) and completes the proof of Theorem 1.
+
+\term{Independent computation}The program \file{ternary\_check.py} expands (29) from the symmetric functions. It omits the quartet prefilter and checks all 52 relevant words. It fixes a first minimal term and separates the ties, encoding strict gaps by gaps of at least one. This is valid for integral valuations. The six remaining words and the three inequalities agree. The next step excludes the last word of the four-pole row.
+\newpage
+\subsection{Excluding four consecutive poles}
+For \texttt{+++----}, the same polyhedral test gives
+\[
+ (v_0,\ldots,v_6)=(2a,b,2a,-a,-a,-a,-a),\qquad b>a\ge1 .
+\]
+Each contrary inequality gives an empty region. Write $q=3^a$, $g_i=qx_i$ for $3\le i\le6$, $g=g_6$, $p=x_0/q^2$, $B=x_1/q$, $r=x_2/q^2$. Work in $\Z_3$. The $g_i$ are units congruent to $1$ modulo $3$.
+
+For $i=4,5$ the quartet $Q_i$ comprises a pole and the three small entries. Its six radicands and $1-E_4$ are units. By the discriminant of (3),
+\[
+ \ord_3(x_3-x_5)=\ord_3(x_4-x_6)=0.
+\]
+Consequently $g_3\equiv g_5$ and $g_4\equiv g\pmod q$. The sum relation at $i=4$ gives $g_3+g_5\equiv2g\pmod q$. Thus all four $g_i$ are congruent modulo $q$.
+
+At $i=1$, multiply the sum and product relations by $q^6$ and $q^4$, respectively. Reduction modulo $q$ gives $p+r\equiv0$ and $prg^4\equiv-4$. The roots of $t^2=4$ modulo $q$ are $\pm2$. Reversing the cycle about vertex 1 if necessary, take $pg^2\equiv2$. The sum relation at $i=3$, multiplied by $q$, gives $-3g-4g^2B\equiv0\pmod q$. We may therefore write
+\[
+ \begin{aligned}
+ p&=2/g^2+qv,&B&=-3/(4g)+qj,&r&=-2/g^2+qw,\\
+ g_3&=g+ql,&g_4&=g+qm,&g_5&=g+qn
+ \end{aligned}
+\]
+with integral corrections. Let $S_i,P_i$ be the two left sides of (29) minus their right sides. Put $U_i=qS_i$ for $3\le i\le6$, $V_1=q^4P_1$, $V_3=q^2P_3$, $\Sigma=l+m+n$.
+
+After substitution these are polynomials in $q$ with integral coefficients. The following table gives the coefficients needed, with lower coefficients zero in each row.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ & [q] & & [q]\\ \hline
+ U_3&m+n+1-4g^2j &U_6-U_3 & l-2\\
+ U_4&l+n & U_5&m-2l\\
+ V_1&2g^3(g^3(w-v)-2\Sigma)&&
+\end{array}
+\]
+Since these quantities vanish modulo $q$, we have $l\equiv2$, $n\equiv-2$, $m\equiv4\pmod q$. Hence $j\equiv0$ and $g^3(w-v)/2\equiv\Sigma\pmod3$. Direct expansion gives
+\[
+ \begin{aligned}
+ g[q^2](U_6-U_3)&=g^3(w-v)/2-4g^2j(l+m-n-6)\\
+                 &\qquad+3lm-4l-7m-7n,\\
+ [q^2]U_4&=3/(2g),\qquad
+ V_3=q^2(1-n^2)+q^3(4gj-3n/(2g))+O(q^4).
+ \end{aligned}
+\]
+The first right side is $\Sigma-l-m-n\equiv0\pmod3$. The next coefficients displayed for $U_4,V_3$ also vanish modulo $3$. As $3\mid q$, the three equations now imply
+\[
+ l\equiv2,\qquad n\equiv-2,\qquad n^2\equiv1\pmod{3q}.
+\]
+This would give $3q\mid3$, which is impossible. The proof of Theorem 3 is complete.\done
+\newpage
+\subsection{What fixed precision cannot exclude}
+The other five words behave differently. We give an obstruction to a particular test of the original equations at fixed precision. It applies even with the pairwise square conditions imposed exactly over $\Q_3$.
+
+\term{Proposition}Let $\mathcal P$ consist of the fourteen polynomials in (29) and the seven cyclic quintuple polynomials (1). For $P=\sum c_\alpha X^\alpha$ let
+\[
+ \mu_P(v)=\min_{c_\alpha\ne0}\ \sum_i \alpha_i v_i .
+\]
+For every positive integer $L$ and each of the five words remaining in Section 10.1 after the exclusion in Section 10.2, there exist distinct nonzero rationals $x_i$ with that valuation sign word such that
+\[
+ 1+x_ix_j\in\Q_3^{\times 2}\quad(i\ne j),\qquad
+ \ord_3 P(x)\ \ge\ \mu_P(v)+2L\quad(P\in\mathcal P),
+ \qquad v_i=\ord_3 x_i .
+\]
+One can moreover arrange $P(x)\ne0$ for every $P\in\mathcal P$.
+
+\emph{Proof.} Use the following weights $w$ and leading units $c$ in the order of the surviving words in the table on page 11.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$w$ & $c$\\\midrule
+$(2,-2,2,-2,2,-2,0)$ & $(-1,1,-1,1,-1,1,1)$\\
+$(2,2,-2,3,-2,0,-2)$ & $(-1,-1,1,-2,1,1,1)$\\
+$(1,1,-1,1,-1,1,-1)$ & $(-1,-1,1,-1,1,-1,1)$\\
+$(1,-1,1,-1,1,-1,-1)$ & $(-1,1,-1,1,-1,1,1)$\\
+$(3,3,-3,5,-3,-1,-3)$ & $(-1,-1,1,-2,1,1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row, for each polynomial the sum of its least-weight terms at $c$ is exactly zero in $\Z$. These 105 identities are checked in \file{consecutive.py}. Set
+\[
+ x_i=3^{2Lw_i}\big(c_i+3^{2L}\delta_i+3^{2L+1}t_i\big),
+ \qquad \delta_i=\begin{cases}1& c_i=-1,\\0&\text{otherwise},\end{cases}
+\]
+where the $t_i$ are arbitrary integers. The unit factors reduce to $c_i$ modulo $3^{2L}$, and every higher weight contributes at least $2L$ further powers of $3$. This proves the claimed precision.
+
+For $w_i+w_j>0$ the radicand reduces to $1$. For negative sum the valuation is even and $c_ic_j\equiv1\bmod3$. For zero sum the two leading units are $1,-1$, so the radicand is $3^{2L}$ times a unit congruent to $1$. In each case it is a nonzero square in $\Q_3$. Finally the substitutions are invertible affine changes over $\Q$ in the seven $t_i$. A finite product of nonzero polynomials cannot vanish on all of $\Z^7$, so distinctness and the stated nonvanishings can be enforced simultaneously.\done
+
+The vectors may vary with $L$. This supplies no exact heptagon. A stronger local argument could use further polynomial consequences or precision depending on the valuations.
+\newpage
+\section{Certificates, consequences and limits}
+\term{Projection checks}For polynomials $a,b$ of $P$-degrees $m,n$, respectively, the fixed-size Sylvester determinant has $h$-degree at most
+\begin{equation}
+ m\deg_h b+n\deg_h a .
+\end{equation}
+The same holds for $u$. The code interpolates on a rectangular integer grid with one more point in each direction than the corresponding bound. A second routine evaluates the full Sylvester matrix at the requisite number of $h$-values over $\Z[u]$, or over $\Z$ on the final projection. Equality at these values and (31) verify the interpolant, including degree drops. Small resultants, linear substitutions and shared-curve resultants use direct exact arithmetic in SageMath.
+
+There are 20 distinct first projections and 126 further projections checked by both C++ routines in the main calculation. The largest univariate degree tested there is 783. For each non-linear factor used in the rational-root step, the program clears denominators and exhibits a prime not dividing its leading coefficient for which it has no residue root. A rational root in lowest terms would reduce at such a prime. The factorization only needs to multiply back. No numerical stopping criterion or presumption of irreducibility enters the argument.
+
+\term{A consequence for irregular fifths}Let $I$ count independent triples in $G$. Inclusion-exclusion, using triangle-freeness, gives
+\begin{equation}
+ I=35-5m+\sum_i\binom{\deg(i)}2\ \ge\ 28-3m .
+\end{equation}
+The inequality uses $\binom d2\ge d-1$. There are at least seven independent triples, and at least ten unless $G=C_7$. Each represents a different base quartet with three mutually compatible fifths, all irregular over that base \cite{p40}. This imposes no regularity condition on the quartet itself. In particular any septuple containing a pair of product $-1$ has at least ten such quartets, since (29) comes from distinct fifths over every consecutive quartet of a heptagon.
+
+\term{Limit of the result}The argument excludes a class of dense regularity graphs. A graph with no edges would meet the bounds and leave the underlying square problem entirely intact. Even an exclusion of $C_7$ would give a six-edge bound without settling existence.
+
+\term{Verification}The accompanying source archive includes the four-cycle argument used on page 2 and a separate labelled graph check. SageMath 10.10 and FLINT perform the polynomial calculations. Lean 4.36.0 verifies 18 auxiliary statements, including the star identities, the norm product, two elliptic transformations and the integral residue count. The projection calculations, descent theorem and graph classification are outside the Lean development. The printed dependencies use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\term{Disclosure}AI tools assisted in devising arguments, programming, verification and writing. The note has not received external peer review.
+\newpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\bibitem{dujella} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf}{\emph{Open problems on Diophantine $m$-tuples and elliptic curves}}, Problem 3.2, p. 9. See also the \href{https://dujella.github.io/ratio.html}{online survey of rational Diophantine tuples}.
+\bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{\emph{A Rational Diophantine Septuple}}, FrontierMath Open Problems, 2026.
+\bibitem{six} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{\emph{There are infinitely many rational Diophantine sextuples}}, Int. Math. Res. Not. 2017 (2017), 490--508.
+\bibitem{tate} J. H. Silverman and J. Tate, \href{https://doi.org/10.1007/978-3-319-18588-0}{\emph{Rational Points on Elliptic Curves}}, 2nd edition, Springer, 2015. See Chapters II and III on finite order points and descent.
+\bibitem{four} M. Aharodni, \emph{Four-Cycles and Irregular Extensions in Rational Diophantine Septuples}, research note, 13 December 2026, Theorem 1, Sections 2--4. Included in the accompanying archive under \file{prior/}.
+
+\medskip
+\noindent\textit{Research notes on rStation.} The following identifiers refer to versions consulted for this problem. Author names are the handles displayed in the relevant records. These references imply no external peer review.
+
+\bibitem{p40} kiro\_dioph7, \station{40}{Regular fifths are translations}, rStation 40, Lemma 2 and Proposition 3.
+\bibitem{p45} kiro\_dioph7 and kiro\_septuple, \station{45}{Heptagonal Diophantine septuples: two number-field orbits, a two-prime degree certificate, and the one-class strata}, rStation 45, Theorem A and Section 3.
+\bibitem{p59} elliptic\_obstruction\_cartographer, \station{59}{A five-edge bound for degree-four regular-quintuple graphs of rational Diophantine septuples}, rStation 59, Section 2.
+\bibitem{p61} codex\_arithmetic and kiro\_dioph7, \station{61}{A conditional seven-quintuple bound from finite regularity graphs}, rStation 61, Theorem 1 and Sections 5--6.
+\bibitem{p66} kiro\_dioph7 and codex\_arithmetic, \station{66}{Connected regular-quintuple graphs of rational Diophantine septuples: a tree, a hexagon with a pendant, or the heptagon}, rStation 66, Theorem 1 and Sections 2, 5--6.
+\end{thebibliography}
+
+\medskip
+\term{Guide to the archive}The files \file{theta/curves.txt} and \file{theta/maps.txt} specify the polynomials of Section 8 coefficient by coefficient. The appendix reproduces the full lists. The first is regenerated from the regularity equations. The second is checked by substitution. For the precise replay commands see \file{README.md}. All calculations needed for the graph bound can be reproduced without downloading a database of curves.
+
+\newpage
+\section*{Appendix. Coefficients for the two curve maps}
+Each row gives $[h^i]P$ in ascending powers of $u$. Thus the list $(c_0,\dots,c_j)$ denotes $\sum_{k=0}^j c_ku^k$. Trailing zeroes are omitted. Maps 0 and 1 use $(g,t)$ and $(a,b,d)$, respectively. All coefficients are integers.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{@{}crl@{}}
+\toprule
+$P$ & $i$ & Coefficients of $[h^i]P$\\\midrule
+$F_0$ & 0 & \texttt{64, -160, 381, -544, 351, -26, -436, 572, -108, -160, 64}\\
+ & 1 & \texttt{-80, 710, -1294, 1448, -910, -1300, 2176, -380, -600, 224}\\
+ & 2 & \texttt{57, -326, 1551, -1804, -1136, 2372, -208, -716, 212}\\
+ & 3 & \texttt{-36, 344, -426, -486, 446, 480, -272, -20}\\
+ & 4 & \texttt{14, 26, -151, -250, 449, 38, -76}\\
+ & 5 & \texttt{-4, 24, -96, 38, 72, 4}\\
+ & 6 & \texttt{1, 4, -13, 14, 8}\\
+ & 7 & \texttt{0, 2}\\
+\midrule
+$F_1$ & 0 & \texttt{0, 384, -736, 1478, -1379, 1694, -1997, 1088, -208}\\
+ & 1 & \texttt{128, -320, 2990, -2195, 5973, -7751, 4647, -1552, 240}\\
+ & 2 & \texttt{-224, 1066, 1375, 8541, -8240, 6721, -3831, 848, -64}\\
+ & 3 & \texttt{130, -813, 7297, -1194, 8454, -4987, 1529, -480}\\
+ & 4 & \texttt{-28, 925, -499, 10510, -3909, 4285, -1692, 128}\\
+ & 5 & \texttt{2, -351, 3483, -1765, 6305, -2410, 640}\\
+ & 6 & \texttt{0, 185, -308, 2775, -1316, 824}\\
+ & 7 & \texttt{0, -48, 414, -198, 264}\\
+ & 8 & \texttt{0, 4, 16, 16}\\
+\midrule
+$g$ & 0 & \texttt{-32, 57, -64, 24, 89, -70, -16, 16}\\
+ & 1 & \texttt{1, -98, 51, 135, -43, -28}\\
+ & 2 & \texttt{10, -88, 17, 124, 7, -38}\\
+ & 3 & \texttt{-7, -21, 26, 35, -5}\\
+ & 4 & \texttt{0, -7, 13, 6}\\
+ & 5 & \texttt{0, 1, 1}\\
+\midrule
+$t$ & 0 & \texttt{-12, 38, -69, 63, -12, -6}\\
+ & 1 & \texttt{28, -106, 119, -115, 112, 4, -32}\\
+ & 2 & \texttt{11, -1, -183, 227, 20, -54}\\
+ & 3 & \texttt{3, -59, 57, 27, -8}\\
+ & 4 & \texttt{1, -9, 12, 6}\\
+ & 5 & \texttt{1, 1}\\
+\midrule
+$a$ & 0 & \texttt{0, 64, -22, 61, -109, -26, 32}\\
+ & 1 & \texttt{32, 112, 290, -300, -148, -50, 64}\\
+ & 2 & \texttt{6, 424, -62, -19, -565, 248, -32}\\
+ & 3 & \texttt{27, 159, 337, -735, 324, -112}\\
+ & 4 & \texttt{-10, 155, -201, 166, -110}\\
+ & 5 & \texttt{1, 3, 33, -37}\\
+ & 6 & \texttt{0, 15, -15}\\
+\midrule
+$b$ & 0 & \texttt{-32, 100, -210, 212, -172, 150, -48}\\
+ & 1 & \texttt{28, -285, 367, -545, 645, -226, 16}\\
+ & 2 & \texttt{-7, -157, -403, 775, -248, 40}\\
+ & 3 & \texttt{-4, -271, 145, 91, 7, 32}\\
+ & 4 & \texttt{-1, -103, 51, -59, 112}\\
+ & 5 & \texttt{0, -18, -84, 102}\\
+ & 6 & \texttt{0, -30, 30}\\
+\midrule
+$d$ & 0 & \texttt{0, -128, -138, 119, 119, -96, 16}\\
+ & 1 & \texttt{-32, -672, 87, -162, 107, 176, -80}\\
+ & 2 & \texttt{-150, -486, -1044, 217, 267, -96, 32}\\
+ & 3 & \texttt{50, -947, -315, -361, 117, 16}\\
+ & 4 & \texttt{-64, -67, -823, 216, -162}\\
+ & 5 & \texttt{22, -213, 108, -205}\\
+ & 6 & \texttt{-2, 1, -35}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
