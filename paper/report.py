@@ -1,4 +1,4 @@
-"""Generate the Russian research note. Usage: python paper/report.py OUTDIR."""
+"""Generate the Russian research note. Usage: python paper/report.py OUTDIR [--parity]."""
 from pathlib import Path
 from datetime import datetime, timezone
 import re, subprocess, sys, tempfile, os
@@ -16,6 +16,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor
 
+parity='--parity' in sys.argv[2:]
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
 root=Path(__file__).resolve().parents[1]
 repo='https://github.com/qqhgdkktu/depolarizing-threshold'
@@ -62,6 +63,10 @@ pr.created=pr.modified=datetime.now(timezone.utc)
 pr.author=author;pr.last_modified_by=author;pr.comments='';pr.title='Квантовая пропускная способность кубитного деполяризующего канала'
 pr.subject='Кубитный канал без вспомогательной связи. Задача C11'
 pr.keywords='qubit depolarizing channel, quantum capacity, C11, coherent information, Lean 4'
+if parity:
+    pr.title='Три использования деполяризующего канала. Точный порог при фиксированной чётности'
+    pr.subject='Квадратичный критерий и нижняя граница порога неассистированной пропускной способности'
+    pr.keywords='qubit depolarizing channel, quantum capacity, C11, parity, Lean 4'
 def make(tag,**attrs):
     o=O(tag)
     for k,v in attrs.items():o.set(qn('w:'+k),str(v))
@@ -87,7 +92,7 @@ def border(p,side,color,width,space):
 head=sec.header.paragraphs[0]
 head.paragraph_format.tab_stops.clear_all()
 head.paragraph_format.tab_stops.add_tab_stop(Mm(160),Tabs.RIGHT)
-head.add_run('Пропускная способность деполяризующего канала').font.color.rgb=RGBColor.from_string(navy)
+head.add_run('Три использования деполяризующего канала' if parity else 'Пропускная способность деполяризующего канала').font.color.rgb=RGBColor.from_string(navy)
 doc.styles['Header'].paragraph_format.tab_stops.clear_all()
 head.add_run().add_tab();head.add_run(author)
 border(head,'bottom','222222',4,1)
@@ -120,6 +125,14 @@ def par(text,ref=None,style='Normal'):
     if style=='Normal':p.alignment=Align.JUSTIFY
     for part in re.split(r'(\*\*.*?\*\*)',text):
         if part.startswith('**'):p.add_run(part[2:-2]).bold=True
+        elif part and parity:
+            for fragment in re.split(r'([qs][ₐᵦₚ])',part):
+                if not fragment: continue
+                if re.fullmatch(r'[qs][ₐᵦₚ]',fragment):
+                    p.add_run(fragment[0])
+                    p.add_run({'ₐ':'A','ᵦ':'B','ₚ':'p'}[fragment[1]]).font.subscript=True
+                else:
+                    p.add_run(fragment)
         elif part:p.add_run(part)
     if ref: cite(p,*ref)
     return p
@@ -144,7 +157,7 @@ def eq(s,boxed=False):
     if boxed:
         p._p.getparent().remove(p._p)
         t=doc.add_table(rows=1,cols=3);t.autofit=False
-        for i,w in enumerate((60,40,60)):
+        for i,w in enumerate((17,126,17) if parity else (60,40,60)):
             t.columns[i].width=Mm(w);t.cell(0,i).width=Mm(w)
         center=t.cell(0,1)
         br=O('w:tcBorders')
@@ -159,13 +172,15 @@ def eq(s,boxed=False):
             q.paragraph_format.space_after=Pt(3)
         p._p.append(m)
     offset=0
-    for match in re.finditer(r'([A-Za-z0-9α-ωΑ-ΩℓΔσ)\]])([_^])\{([^}]+)\}',s):
+    for match in re.finditer(r'([A-Za-z0-9α-ωΑ-ΩℓΔσ𝒜∑)\]])([_^])\{([^}]+)\}',s):
         if match.start()>offset:m.append(mrun(s[offset:match.start()]))
         sym,mode,label=match.groups();typ='sub' if mode=='_' else 'sup'
         q=O('m:s'+typ.capitalize());e=O('m:e');e.append(mrun(sym));q.append(e)
         x=O('m:'+typ);x.append(mrun(label));q.append(x);m.append(q)
         offset=match.end()
     if offset<len(s):m.append(mrun(s[offset:]))
+    if parity and any(mark in ''.join(n.text or '' for n in m.iter(qn('m:t'))) for mark in ('_{','^{','{','}')):
+        raise ValueError(f'Unprocessed math in {s}')
     if not boxed:p.add_run('\t('+str(equations)+')')
 def table(rows,widths):
     widths=[w*160/25.4/sum(widths) for w in widths]
@@ -182,7 +197,7 @@ def table(rows,widths):
             cell.width=Inches(w)
             p=cell.paragraphs[0];p.paragraph_format.space_before=Pt(4);p.paragraph_format.space_after=Pt(4)
             p.paragraph_format.line_spacing=1.03;p.alignment=Align.LEFT
-            if j==1:p.alignment=Align.RIGHT
+            if j==1 or (parity and len(widths)==4 and j==3):p.alignment=Align.RIGHT
             r=p.add_run(txt);r.font.size=Pt(11);r.bold=i==0
             if i==0:cell._tc.get_or_add_tcPr().append(make('w:shd',fill='E8EFF2'))
 def figure(low):
@@ -217,5 +232,6 @@ henry=('K. Henry, «Improved Lower Bounds…»','https://zenodo.org/records/2499
 lsd=('I. Devetak, «The private classical capacity and quantum capacity of a quantum channel»','https://arxiv.org/abs/quant-ph/0304127',', раздел о теореме кодирования.')
 def source(filename,title,where=''):
     return title,repo+'/blob/main/'+filename,where or '.'
-exec((Path(__file__).parent/'text_ru.py').read_text())
-doc.save(out/'depolarizing-threshold.docx')
+textfile='parity_ru.py' if parity else 'text_ru.py'
+exec((Path(__file__).parent/textfile).read_text())
+doc.save(out/('three-use-parity.docx' if parity else 'depolarizing-threshold.docx'))

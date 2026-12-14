@@ -1,12 +1,19 @@
 # What is the exact quantum capacity threshold of the qubit depolarizing channel?
 
-**The exact threshold remains open.** The computer-assisted bound is **0.2085 < q∗ ≤ 1/4**. We study the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, [Open Quantum Problems C11](https://openquantumproblems.com/p/C11). The paper gives an explicit block length for the lower bound. Lean 4 verifies the algebraic criterion behind the upper bound at one quarter.
+**The exact threshold remains open.** For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the new bound is **0.22139222157712458061741315580171 < q∗ ≤ 1/4**. Here q is the total probability of a Pauli error. The lower bound uses the analytical transfer in the preprints of [Dave Goel](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu](https://zenodo.org/records/25136214).
 
-**Mikita Aharodni** · 12 December 2026 · Research note for technical review
+**Mikita Aharodni** · 14 December 2026 · Research notes for technical review · [По-русски](#по-русски)
 
-**Direct calculation.** At total Pauli error probability $`q=0.2085`$, an independently computed interval for decoded coherent information lies strictly above zero. The [finite-block argument](notes/finite.md) gives $`Q(D_q)>5\cdot10^{-467}`$ qubits per channel use. Here $`M=10^{240}`$ is a sufficient block length. This proves existence at a very small rate and gives no practical code specification.
+At about 22.1392% independent Pauli noise, an integer calculation still certifies a transition sufficient for positive capacity. At 25% the capacity is zero by the cloning converse. The gap between these two statements is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
 
-[English preprint](reports/depolarizing-threshold-en.pdf) · [Preprint PDF, Russian](reports/depolarizing-threshold.pdf) · [Editable Word, Russian](reports/depolarizing-threshold.docx?raw=true) · [English proof](notes/spectrum.md) · [Lean 4](formal/Cloner.lean) · [Verification report](AUDIT.md) · [По-русски](#по-русски)
+**The exact result concerns a restricted test.** On three uses, suppose the first vector has definite parity in some local basis. The second vector and the output operator can range over the full space allowed by the test. The threshold for this class has algebraic degree **174**. We isolate its unique crossing in an interval of width **10⁻³²**. This width and degree apply only to the restricted threshold. Lean 4 verifies the lower witness arithmetic. The global polynomial optimization, the interval calculations and the passage to capacity have separate proofs and checks.
+
+| Research note | English | Русский | Verification |
+|---|---|---|---|
+| 14 Dec · [The Parity Threshold for Three Uses of the Qubit Depolarizing Channel](paper/parity.tex) | [PDF](reports/three-use-parity-en.pdf) | [PDF](reports/three-use-parity.pdf) · [Word](reports/three-use-parity.docx?raw=true) | [Lean](formal/Transition.lean) · [Audit](PARITY-AUDIT.md) |
+| 12 Dec · [Positivity of the Quantum Capacity of the Qubit Depolarizing Channel](paper/preprint.tex) | [PDF](reports/depolarizing-threshold-en.pdf) | [PDF](reports/depolarizing-threshold.pdf) · [Word](reports/depolarizing-threshold.docx?raw=true) | [Spectral proof](notes/spectrum.md) · [Audit](AUDIT.md) |
+
+[Reproduce the results](#reproduction) · [Source and document builds](paper/README.md) · [Lean statements](#lean-statements-and-scope) · [Citations](CITATION.bib)
 
 ## Problem and normalization
 
@@ -21,7 +28,7 @@ D_q(\rho)=(1-q)\rho+\frac q3(X\rho X+Y\rho Y+Z\rho Z)
 q_*=\sup\{q\in[0,3/4]:Q(D_q)>0\}.
 ```
 
-In plain terms, how much independent noise can quantum error correction tolerate while still transmitting at a positive rate? At $`q=1/4`$ two receivers can have identical marginal channels. A successful quantum decoder for both would violate the no-cloning bound. For $`q<1/4`$ this obstruction disappears. Its disappearance does not supply a code. A positive coherent-information witness answers the question on only one side. Positivity at a finite length persists in a neighborhood by continuity. Postprocessing supplies all smaller noise levels.
+In plain terms, how much independent noise can quantum error correction tolerate while still transmitting at a positive rate? At $`q=1/4`$ two receivers can have identical marginal channels. A successful quantum decoder for both would violate the no-cloning bound. For $`q<1/4`$ this obstruction disappears. Its disappearance does not supply a code. A positive coherent-information witness answers the question on only one side. Positivity at a finite length persists in a neighborhood by continuity. Postprocessing supplies all smaller noise levels. The full Pauli parameter also permits q between 3/4 and 1. This remaining segment is entanglement breaking. At q = 1, measuring a uniformly random Pauli axis and preparing the opposite eigenstate gives multiplier −1/3. Convex mixing with the completely mixed output at q = 3/4 covers the segment.
 
 | Parameter | Meaning | At the zero-capacity upper bound |
 |---|---|---:|
@@ -30,7 +37,38 @@ In plain terms, how much independent noise can quantum error correction tolerate
 | $`1-t`$ | Weight of replacement by the maximally mixed state | $`1/3`$ |
 | $`t`$ | Bloch-vector shrinkage | $`2/3`$ |
 
-## Main arguments and evidence
+## The three-use parity threshold
+
+For orthonormal inputs u and v, let T be three independent uses of the channel. The test seeks an output matrix Z with
+
+~~~math
+2|\operatorname{Tr}(ZC)|^2>\operatorname{Tr}[\rho(ZZ^\dagger+Z^\dagger Z)],
+\quad \rho=T(uu^\dagger),\quad C=T(vu^\dagger).
+~~~
+
+The three-use test is a sufficient condition for a possibly much longer code. It gives no practical rate or block length at this endpoint. The lower witness improves the total error probability in [Goel, §6.6](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L849-L886) by about 1.58 × 10⁻⁹. The optimization also establishes where this entire family stops.
+
+~~~math
+\begin{aligned}
+q_A&=0.22139222157712458061741315580171,\\
+q_A &< q_{\rm par} < q_A + 10^{-32}, \qquad q_{\rm par}\leq q_*.
+\end{aligned}
+~~~
+
+1. **Existence.** The [integer witness](audit/transition.py) uses two rays and an 8 by 8 matrix. The [Lean proof](formal/Transition.lean) recomputes both integer sums. The [Pauli calculation](audit/pauli.py) gives the same sign and independently reproduces Goel’s earlier tilted pair.
+2. **Optimality within the class.** Local phases, flips and permutations reduce the problem to four ordered nonnegative amplitudes. Two [homogeneous determinants](audit/parity.py) exclude all but a small neighborhood. [Interval bounds on the Hessian](audit/curvature.py) prove that the three largest amplitudes coincide at the crossing.
+3. **Exact value.** The [degree-87 polynomial H](evidence/H.txt) is given in ascending powers with one integer per line. Its unique root s in the corresponding squared visibility interval gives the threshold by the formula below. [Elimination](audit/algebraic.py) and an [independent determinant check](audit/orbits.py) establish the degree.
+4. **Inner repetition codes.** Near this crossing the channel restricted to the two length-m repetition words is antidegradable exactly for m ≥ 13. The [rational comparisons](audit/check_repetition.py) and [extension proof](paper/repetition.tex) apply to this encoding restriction. They give no general converse for shorter blocks or other encoders.
+
+~~~math
+q_{\rm par}=\frac34(1-\sqrt{s}),\quad
+H(s)=0,\quad
+\left(1-\tfrac43(q_A+10^{-32})\right)^2<s<\left(1-\tfrac43q_A\right)^2.
+~~~
+
+## An explicit finite block at q = 0.2085
+
+The 12 December preprint gives a complementary result. A direct spectral calculation and an analytic error estimate yield a rate above 5 × 10⁻⁴⁶⁷ qubits per channel use with a sufficient block length of 10²⁴⁰. This rate applies at 0.2085 only. The new lower witness uses a different proof.
 
 1. **[A lower spectrum and one scalar trace deficit](notes/spectrum.md).** Construct the receiver and joint states in three residue sectors. Certify lower eigenvalue lists by Gram residuals, Ritz comparison and Weyl bounds. Charge all remaining trace, including the overflow flag, to an entropy error interval. The approximate eigensolver supplies a candidate basis only.
 2. **[A finite block from a limiting sign](notes/finite.md).** Project to common output levels and forget the spin label before taking entropies. Centering cancels the first-order fluctuations. This yields a trace-distance estimate $`10^{10}/M`$ in the stated parameter rectangle. The [coding theorem](https://arxiv.org/abs/quant-ph/0304127) then converts a block sign into a rate.
@@ -57,11 +95,14 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+python audit/certificate.py
 python audit/check.py
 python audit/bounds.py
 python -m audit.repeats
 python audit/lean.py
 ~~~
+
+For the new result alone, run **python audit/transition.py** for the lower sign with the standard library, or **python audit/certificate.py** for the full nine calculations with python-flint. The latter rebuilds both determinant polynomials in two bases. The [verification report](PARITY-AUDIT.md) lists each calculation and its inputs. To check the six new declarations alone run **lean -j1 formal/Transition.lean**.
 
 The [test suite](tests) includes small Kraus sums for both convolution paths, a dense one-to-six-qubit spin calculation, 12,840 exact spin coefficients up to nine sites, normalization, mutation tests and Bell projection identities. The [rational ledger](audit/check.py) runs on the Python standard library alone. Install the version of Lean in [lean-toolchain](lean-toolchain) and place its binaries on PATH. The formalization uses only the bundled standard library.
 
@@ -91,12 +132,13 @@ This command verifies the archive digest, its manifest and the transcribed field
 
 | File | Checked in Lean | Outside Lean |
 |---|---|---|
+| [Transition.lean](formal/Transition.lean) | Visibility, orthogonal input rays, channel entry sums, strict transition and two rational margin bounds at the new endpoint | Channel interpretation, Gaussian extraction, parity optimum, capacity |
 | [Cloner.lean](formal/Cloner.lean) | Two marginals, real Gram extension iff $`4q\ge1`$ for $`q\le1`$, Bell monogamy, single-site identities | Choi correspondence, coding and asymptotic arguments |
 | [Transfer.lean](formal/Transfer.lean) | Normalization, simulations, scalar bounds and implication from the polynomial estimates | Analytic continuation, quadrature and the spectral inputs |
 | [Entropy.lean](formal/Entropy.lean) | Aggregation of pointwise entropy errors over matched lower spectra, scalar sign at 0.2085 under explicit hypotheses | Eigenvalue matching, logarithms, numerical deficits |
 | [Rate.lean](formal/Rate.lean) | Arithmetic and ordered-ring implication of supplied spectral, continuity, processing and coding inequalities | Proof of the operator and entropy hypotheses |
 
-The [audit driver](audit/lean.py) checks the coverage of all 32 named theorems, compares kernel elaboration output to the committed transcripts and permits only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. None of the Lean statements asserts the exact capacity threshold.
+The [audit driver](audit/lean.py) checks the coverage of all 38 named theorems, compares kernel elaboration output to the committed transcripts and permits only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. None of the Lean statements asserts the exact capacity threshold.
 
 ## Literature and attribution
 
@@ -105,10 +147,15 @@ The [audit driver](audit/lean.py) checks the coverage of all 32 named theorems, 
 * [Ahmed et al., Theorems 2 and 6](https://arxiv.org/pdf/2609.39747v3#page=4) prove the symmetric-to-Gaussian limit and report a numerical witness at 0.2029161.
 * [Henry, Theorem 3.1](https://zenodo.org/records/24990550) reports the mod-3 Fock–Gaussian comb at 0.2072. Our direct calculation uses the same input with a different receiver cutoff. [Patel](https://zenodo.org/records/25025347) reports 0.20745 at a specified block length.
 * [Yu's finite calculation](https://zenodo.org/records/25074176) gives the finite-spin formula. [Yu's decoded-limit calculation](https://zenodo.org/records/25074864) reports 0.20835. At $`3(1-1/\sqrt{2})/4`$ the Gaussian limiting channel itself admits a symmetric extension by the [Gaussian channel criterion](https://arxiv.org/pdf/1904.02692#page=3). That limitation applies only to positive-limit witnesses.
+* [Yu, Lemma 1](https://zenodo.org/records/25136214) treats the Gaussian positivity problem. [Goel, §§2–3 and 6](https://zenodo.org/records/25162753) gives the quadratic criterion and a three-use witness at 0.22139222. Both are preprints. The validity of the capacity implication depends on the transfer argument.
 * [Universal cloning](https://arxiv.org/abs/quant-ph/9705038) and [antidegradable qubit channels](https://arxiv.org/abs/1712.03399) supply context for the upper bound.
 
-Artificial intelligence assisted the derivation, implementation, checks and writing. No peer review or priority is claimed. [Audit scope](AUDIT.md) and [document build](paper/README.md) are included. See the [BibTeX entry](CITATION.bib), [citation metadata](CITATION.cff) and [file digests](SHA256SUMS). The [archived computation and preprints](https://github.com/qqhgdkktu/depolarizing-threshold/tree/ed970b2983c2821b191a800a50ff1f408cdfde5d) identify the exact revision used for the numerical results.
+Artificial intelligence assisted the derivation, implementation, checks and writing. No peer review or priority is claimed. [Audit scope](AUDIT.md) and [document build](paper/README.md) are included. See the [BibTeX entry](CITATION.bib), [citation metadata](CITATION.cff) and [file digests](SHA256SUMS). The [original archived computation and preprints](https://github.com/qqhgdkktu/depolarizing-threshold/tree/ed970b2983c2821b191a800a50ff1f408cdfde5d) identify the exact revision used for the December 12 spectral results.
 
 ## По-русски
 
-[Препринт в PDF](reports/depolarizing-threshold.pdf) и [редактируемая версия Word](reports/depolarizing-threshold.docx?raw=true) содержат постановку задачи, доказательства, численные интервалы, ограничения и библиографию. Точный порог неизвестен. Доказанная с помощью интервальных вычислений нижняя граница составляет 0,2085. При суммарной вероятности ошибки 1/4 пропускная способность уже равна нулю. Формальное доказательство в Lean охватывает критерий двух одинаковых выходов и часть оценок. Спектральные интервалы проверяются отдельной программой.
+**Точный порог для общего канала неизвестен.** При суммарной вероятности ошибки Паули q = 0,22139222157712458061741315580171 получен строгий знак в критерии положительности пропускной способности. Переход к положительной скорости опирается на аналитические результаты Юя и Гоэла. При q = 1/4 пропускная способность равна нулю.
+
+В [новом препринте](reports/three-use-parity.pdf) найден точный порог трёхкубитного критерия при фиксированной чётности первого вектора в локальном базисе. Степень 174 и интервал ширины 10⁻³² относятся только к этому классу. Доступны [редактируемый Word](reports/three-use-parity.docx?raw=true), [английский PDF](reports/three-use-parity-en.pdf), [Lean](formal/Transition.lean) и [протокол проверки](PARITY-AUDIT.md).
+
+В [первой работе](reports/depolarizing-threshold.pdf) получена явная оценка скорости и длины блока при q = 0,2085. Сохранены [Word](reports/depolarizing-threshold.docx?raw=true), [английский текст](reports/depolarizing-threshold-en.pdf) и [проверенная версия от 12 декабря](https://github.com/qqhgdkktu/depolarizing-threshold/tree/f43a872b1b9c20f501797c670a5201db5098c95c). Обе работы подготовлены с участием ИИ. Внешнего рецензирования не было.

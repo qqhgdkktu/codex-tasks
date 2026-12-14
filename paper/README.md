@@ -21,3 +21,17 @@ mkdir -p build
 tectonic --outdir build paper/preprint.tex
 cp build/preprint.pdf build/depolarizing-threshold-en.pdf
 ~~~
+
+## Three-use parity threshold, 14 December
+
+The follow-up manuscript is [parity.tex](parity.tex), with [repetition.tex](repetition.tex) included in the same directory. The Russian text is [parity_ru.py](parity_ru.py). The documents use the same page setup and dependencies as above.
+
+~~~sh
+mkdir -p build
+tectonic --outdir build paper/parity.tex
+cp build/parity.pdf build/three-use-parity-en.pdf
+python paper/report.py build --parity
+soffice --headless --convert-to pdf --outdir build build/three-use-parity.docx
+~~~
+
+The editable Word file contains 27 numbered Office Math equations, two data tables and 19 native reference notes. For the calculation, see the [reproduction commands](../README.md#reproduction) and [certificate inventory](../PARITY-AUDIT.md).

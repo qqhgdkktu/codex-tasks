@@ -42,5 +42,5 @@ if __name__=='__main__':
     print(version.strip())
     if 'version 4.36.0,' not in version:
         sys.exit('Use Lean v4.36.0 (see lean-toolchain).')
-    total=sum(verify(name) for name in ['Cloner','Transfer','Entropy','Rate'])
+    total=sum(verify(name) for name in ['Cloner','Transfer','Entropy','Rate','Transition'])
     print('Audited',total,'declarations.')
