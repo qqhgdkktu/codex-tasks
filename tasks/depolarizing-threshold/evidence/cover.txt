@@ -1,0 +1,13 @@
+Cap 0 leaves 5970 pairs 13228 certified 11322 depth 14 mass 3932160/262144
+Band 1 leaves 5800 pairs 12888 certified 11030 depth 14 mass 3932160/262144
+Band 2 leaves 4578 pairs 10391 certified 8884 depth 13 mass 3932160/262144
+Band 3 leaves 3952 pairs 9200 certified 7853 depth 11 mass 3932160/262144
+Band 4 leaves 3600 pairs 8474 certified 7235 depth 11 mass 3932160/262144
+Band 5 leaves 3272 pairs 7831 certified 6683 depth 11 mass 3932160/262144
+Band 6 leaves 3119 pairs 7475 certified 6378 depth 10 mass 3932160/262144
+Band 7 leaves 3283 pairs 7772 certified 6635 depth 10 mass 3932160/262144
+Band 8 leaves 3317 pairs 7847 certified 6699 depth 10 mass 3932160/262144
+Band 9 leaves 3273 pairs 7761 certified 6624 depth 10 mass 3932160/262144
+Band 10 leaves 3178 pairs 7564 certified 6454 depth 10 mass 3932160/262144
+Band 11 leaves 2709 pairs 6551 certified 5587 depth 10 mass 3932160/262144
+180 nodes. leaves 46051 pairs 106982 certified 91384 depth 14 mass 47185920/262144

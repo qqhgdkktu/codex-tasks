@@ -1,0 +1,26 @@
+q=521/2500, binomial translations, 752 bits, cut=1e-202
+difference 0
+difference 200
+difference 400
+difference 600
+difference 800
+difference 1000
+difference 1200
+difference 1400
+difference 1600
+dimension=540, factor rank=292, residual<=[5.61958e-202 +/- 4.38e-208]
+dimension=292, retained=287, gram<=[3.45372e-225 +/- 1.20e-231], residual<=[5.71516e-226 +/- 8.0e-235]
+dimension=1080, factor rank=297, residual<=[1.65456e-201 +/- 4.78e-207]
+dimension=297, retained=292, gram<=[3.46079e-225 +/- 3.60e-231], residual<=[1.42407e-225 +/- 1.67e-231]
+dimension=540, factor rank=292, residual<=[4.87147e-202 +/- 3.46e-208]
+dimension=292, retained=287, gram<=[3.38150e-225 +/- 2.53e-231], residual<=[1.70740e-225 +/- 2.78e-232]
+dimension=1080, factor rank=297, residual<=[5.51466e-202 +/- 3.13e-208]
+dimension=297, retained=291, gram<=[3.44770e-225 +/- 3.05e-231], residual<=[1.23592e-225 +/- 2.50e-231]
+dimension=540, factor rank=292, residual<=[3.03230e-202 +/- 3.54e-209]
+dimension=292, retained=287, gram<=[3.49422e-225 +/- 1.10e-231], residual<=[1.91650e-225 +/- 1.28e-231]
+dimension=1080, factor rank=296, residual<=[2.49980e-201 +/- 2.56e-207]
+dimension=296, retained=291, gram<=[3.46288e-225 +/- 3.98e-231], residual<=[4.71187e-226 +/- 2.07e-232]
+trace deficit <= [5.7634865e-199 +/- 8.13e-208]
+trace deficit <= [1.6461558e-198 +/- 2.91e-206]
+{"flint": "0.9.0", "precision": 752, "q": "521/2500", "lower": "[6.375674967866280970771e-189 +/- 1.37e-211]", "upper": "[6.375676457525112715666e-189 +/- 4.55e-211]"}
+Seconds: 1207.1

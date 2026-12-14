@@ -1,0 +1,17 @@
+Channel formed.
+dimension=288, factor rank=162, residual<=[2.12241e-112 +/- 7.07e-119]
+dimension=162, retained=158, gram<=[1.07477e-122 +/- 4.12e-128], residual<=[1.51165e-134 +/- 2.96e-140]
+dimension=576, factor rank=168, residual<=[1.61764e-111 +/- 6.20e-118]
+dimension=168, retained=163, gram<=[3.86659e-121 +/- 1.71e-127], residual<=[2.50969e-134 +/- 3e-144]
+dimension=288, factor rank=162, residual<=[1.98502e-112 +/- 2.51e-118]
+dimension=162, retained=157, gram<=[1.59272e-125 +/- 3.05e-132], residual<=[5.42749e-134 +/- 2.56e-140]
+dimension=576, factor rank=168, residual<=[3.41100e-112 +/- 4.99e-118]
+dimension=168, retained=162, gram<=[1.69121e-125 +/- 4.63e-131], residual<=[4.15519e-134 +/- 1.31e-140]
+dimension=288, factor rank=162, residual<=[3.34854e-112 +/- 1.55e-118]
+dimension=162, retained=157, gram<=[2.17543e-125 +/- 3.67e-131], residual<=[2.49548e-134 +/- 4.69e-140]
+dimension=576, factor rank=168, residual<=[9.92217e-112 +/- 3.95e-118]
+dimension=168, retained=163, gram<=[9.06646e-123 +/- 3.10e-129], residual<=[2.95806e-134 +/- 1.49e-140]
+trace deficit <= [2.9346682e-109 +/- 1.19e-117]
+trace deficit <= [7.0519687e-109 +/- 4.46e-117]
+{"flint": "0.9.0", "precision": 448, "q": "259/1250", "Ic": "[6.339168321e-96 +/- 7.31e-106]", "positive": true}
+Seconds: 191.0

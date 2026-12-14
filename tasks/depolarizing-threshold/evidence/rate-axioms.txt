@@ -1,0 +1,6 @@
+'Depolarizing.Rate.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Rate.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Rate.error_constants' does not depend on any axioms
+'Depolarizing.Rate.rate2072' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Rate.rate2084' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Rate.rate2085' depends on axioms: [propext, Classical.choice, Quot.sound]

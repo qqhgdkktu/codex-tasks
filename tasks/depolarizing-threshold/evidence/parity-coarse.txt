@@ -1,0 +1,10 @@
+q = 221392221577124581/1000000000000000000  t = 528607778422875419/750000000000000000
+Anchor: 32 + 31 positive leading minors
+Grid: 6545 triples, 1239 determinant pairs by symmetry
+Both polynomial evaluations agree at four additional inputs.
+same terms 5984 negative 0 sha256 044c905cb15c35c4fb4cdeeb8c6e9e93dc011c1dd83a877b14a5c45d856b5daf
+opposite terms 6545 negative 220 sha256 649b739f4587deb2933e546f316ccce2f2a2eb6d380ba7128efa09508393606b
+ordered terms 6545 negative 5 sha256 daee5c42d24ca93871af5a467eacb0fd4141f661a6d712058cc0973fc78846f5
+large-c terms 6545 negative 0 sha256 093f8a68cbff57399f9e838a324a94fb5b7826c66d1992b13c8c6d5829899cc0
+small-c terms 6545 negative 2 sha256 4854efeae391f5a3d38daf9c1b9d2437f3a91c8c250dd8b729178b4350a3daa6
+Two positive quadratic forms. All four pure powers are untouched.

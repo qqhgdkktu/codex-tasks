@@ -1,0 +1,4 @@
+Independent direct computational orbits and Bareiss determinant agree exactly.
+P degrees (10, 10) terms 117
+Leading coefficient in r verified.
+Discriminant verified by integer Sylvester determinants at 181 points for degree <=180.

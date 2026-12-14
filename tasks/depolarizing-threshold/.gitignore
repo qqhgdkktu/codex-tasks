@@ -1,0 +1,10 @@
+.work/
+.venv/
+__pycache__/
+*.pyc
+.lake/
+*.olean
+*.ilean
+.DS_Store
+~$*
+mu800_supplement.zip

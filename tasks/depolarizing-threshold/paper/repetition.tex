@@ -1,0 +1,105 @@
+\section{Antidegradability of the repetition restriction}
+\label{sec:repetition}
+Let $\mathcal R_{m,t}$ encode $|s\rangle$ as $|s^m\rangle$ for $s=0,1$
+and then apply $\mathcal D_q^{\otimes m}$, where $t=1-4q/3$.
+The receiver retains all $m$ outputs. We ask whether this channel admits a
+joint channel with two identical marginals, equivalently whether it is
+antidegradable \cite[Lemma~5]{myhr}. The extension is on the full output
+side of the Choi state. In the related postselection problem
+of Khatri and L\"utkenhaus \cite[Eq.~(1)]{khatri}, the extension is on
+the filtered side.
+
+Write $a=(1+t)/2$, $b=(1-t)/2$, $A=0^m$, $B=1^m$, and let $\bar c$
+be the complement of a binary string $c$ of length $m$. Set
+$P(c)=a^{m-|c|}b^{|c|}$, where $|c|$ is the Hamming weight.
+The diagonal output laws are $P(c)$ and $P(\bar c)$, while
+$|0\rangle\langle1|$ maps to $t^m|A\rangle\langle B|$.
+
+\begin{proposition}\label{prop:rep}
+For $0<t<1$, $\mathcal R_{m,t}$ is antidegradable if and only if
+\begin{equation}\label{eq:repext}
+ t^m\le F_m(t):=\max\left\{\sum_c\sqrt{x_c x_{\bar c}}\,\middle|\,
+ 0\le x_c\le P(c),\quad \sum_c x_c=a^m\right\}.
+\end{equation}
+For $0.7048\le t\le0.705$ this holds exactly for $m\ge13$.
+\end{proposition}
+\begin{proof}
+Average a joint channel $J$ over output exchange and simultaneous bit
+flips on the input and both outputs. Write
+$J_{ij}=J(|i\rangle\langle j|)$ and
+$x_c=\langle A,c|J_{00}|A,c\rangle$. The two marginals give the
+constraints in \eqref{eq:repext}. The bit flip gives
+$\langle B,c|J_{11}|B,c\rangle=x_{\bar c}$. Positivity of the Choi
+matrix bounds $|\langle A,c|J_{01}|B,c\rangle|$ by
+$\sqrt{x_c x_{\bar c}}$. Summing gives necessity.
+
+Conversely, put $d_s=s^m$, $x_{s,c}=x_{c\oplus d_s}$ and use one
+Kraus operator per string,
+\begin{equation}
+ K_c|s\rangle=\sqrt{x_{s,c}}
+ \begin{cases}
+ |d_s,c\rangle+|c,d_s\rangle,& c\ne d_s,\\
+ |c,c\rangle,&c=d_s .
+ \end{cases}
+\end{equation}
+For each $s$ and $c\ne d_s$ add the separate Kraus operator
+$\sqrt{P(c\oplus d_s)-x_{s,c}}\,|c,c\rangle\langle s|$.
+Either marginal assigns $\sum_c x_{s,c}=a^m$ to $d_s$ and the required
+probability to every other string. Its image of $|0\rangle\langle1|$
+is $|A\rangle\langle B|\sum_c\sqrt{x_c x_{\bar c}}$, including the terms
+$c=A,B$. These marginal identities imply trace preservation. Randomly
+applying a phase flip to the input reduces the coefficient to $t^m$
+whenever \eqref{eq:repext} holds.
+
+To evaluate the maximum, if $\sum_c\min(P(c),P(\bar c))\ge a^m$, scale
+these minima to have sum $a^m$. They attain the arithmetic--geometric
+mean bound $F_m(t)\le a^m$. Otherwise choose $r>1$ so that
+\begin{equation}\label{eq:repoptimizer}
+ x_c=\min\{P(c),rP(\bar c)\},\qquad \sum_c x_c=a^m .
+\end{equation}
+Such $r$ exists by continuity. The concave objective has derivative
+$\sqrt{x_{\bar c}/x_c}$ in coordinate $c$. This equals $1/\sqrt r$
+on the free coordinates and is at least $1/\sqrt r$ on those at their
+upper bounds. The supporting plane therefore proves optimality.
+
+For the finite checks write $P_j=a^{m-j}b^j$ and $n_j=\binom mj$.
+The free weights in \eqref{eq:repoptimizer} are $j<k$ since
+$P_j/P_{m-j}$ decreases. Define
+\begin{equation}
+ G=a^m-\sum_{j=k}^m n_jP_j,\qquad
+ H=\sum_{j<k}n_jP_{m-j},\qquad L=\sum_{j=k}^{m-k}n_j.
+\end{equation}
+Then $r=G/H$ and $F_m(t)=2\sqrt{GH}+L\sqrt{(ab)^m}$ by pairing
+complements. The script \texttt{check\_repetition.py} checks the bounds
+on each coordinate and compares the two radicals with $t^m$ by squaring
+only nonnegative quantities. For $m=1,\ldots,12$ at $t=881/1250$ the
+sign of $F_m(t)-t^m$ is negative. For $m=13,\ldots,25$ at $t=141/200$
+it is positive. The corresponding values of $k$ in increasing order are
+\[
+ (1,1,1,1,2,2,2,3,3,3,4,4)\quad\text{and}\quad
+ (4,5,5,6,6,6,7,7,7,8,8,8,9).
+\]
+Decreasing $t$ amounts to additional depolarization on both outputs of
+an extension. Admissible lengths are closed under addition by preceding
+two extended channels with $|s\rangle\mapsto|s,s\rangle$. Induction by
+adding $13$ covers every $m\ge13$.
+\end{proof}
+
+Consequently, any outer code using only repetition blocks of lengths
+at least $13$ has zero quantum capacity for $0\le t\le0.705$.
+The tensor product of their joint channels supplies the two marginals
+even for entangled outer inputs. Failure of antidegradability at smaller
+lengths does not imply positive capacity.
+
+The limiting boundary also follows from \eqref{eq:repext}.
+Put $h=2\sqrt{ab}=\sqrt{1-t^2}$. For $1/\sqrt2\le t<1$,
+$F_m(t)<\sum_c\sqrt{P(c)P(\bar c)}=h^m\le t^m$, since $a^m<1$
+and $P$ has full support. For $2/3<t<1/\sqrt2$, choose $\epsilon>0$
+with $h(a/b)^\epsilon<a$. Set $x_c=P(c)$ on
+$\bigl||c|-m/2\bigr|\le\epsilon m$. Their total mass is at most
+$[h(a/b)^\epsilon]^m$, so the remaining coordinates can fill the budget.
+These central strings alone contribute
+$h^m\Pr\{|U-m/2|\le\epsilon m\}$ for $U\sim\operatorname{Bin}(m,1/2)$.
+The probability tends to one and $h>t$, proving antidegradability for
+all sufficiently large $m$. For $0\le t\le2/3$ it follows already from
+the one-use cloning extension.

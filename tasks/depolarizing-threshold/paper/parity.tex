@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=21mm,bottom=26mm,headheight=14pt,headsep=18pt,footskip=33pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{1B405B}
+\newcommand{\authorname}{Mikita Aharodni}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}Three-use tests for the depolarizing channel}
+\fancyhead[R]{\small\authorname}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The parity threshold for three uses of the qubit depolarizing channel},pdfauthor={Mikita Aharodni},pdfsubject={A degree-174 threshold for a restricted test and a capacity lower bound}}
+\setlength{\emergencystretch}{2em}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\IC}{I_{\mathrm c}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\dist}{\tfrac12\|\cdot\|_1}
+\newcommand{\repo}{https://github.com/qqhgdkktu/depolarizing-threshold}
+\newcommand{\qlo}{0.22139222157712458061741315580171}
+\newcommand{\qhi}{0.22139222157712458061741315580172}
+\newcommand{\qp}{q_{\rm par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+\vspace*{-10pt}
+{\color{navy}\rule{\linewidth}{0.6pt}}\par
+\vspace{6pt}
+{\LARGE\bfseries The Parity Threshold for Three Uses\\of the Qubit Depolarizing Channel\par}
+\vspace{2pt}
+{\large An algebraic optimum for a quadratic test and a lower bound on capacity\par}
+\vspace{6pt}
+\textbf{\authorname}\par
+{\small\itshape 14 December 2026\quad $\bullet$\quad Research note for technical review\par}
+\vspace{6pt}
+\textbf{Abstract.}
+How far can a three-qubit transition certify positive quantum capacity?
+We optimize Goel's quadratic test over all first vectors of definite parity in a local product basis.
+The second vector and the output observable are unrestricted subject to the test.
+The threshold in this class is algebraic of degree 174. Its extremal first vector has three equal amplitudes.
+An integer witness gives a slightly larger lower bound on the unrestricted capacity threshold than the previously reported $0.22139222$.
+A separate extension argument excludes all sufficiently long inner repetition blocks near the crossing.
+The exact unrestricted threshold remains open.
+
+\begin{theorem}[Computer-assisted]\label{main}
+Let $q$ denote total Pauli error, let $q_*$ be the supremum of the noise levels with positive unassisted quantum capacity, and let $\qp$ denote the supremum for strict violation in the three-use parity class defined below. Put
+\begin{equation}\label{mainbounds}
+ \boxed{q_A=\qlo < \qp \le q_* \le \tfrac14}\, .
+\end{equation}
+Then $\qp<q_B=q_A+10^{-32}$ and $[\mathbb Q(\qp):\mathbb Q]=174$.
+At $\qp$ the nontrivial equality case has, up to local unitaries, permutation and normalization, first vector
+\begin{equation}\label{eq:ray}
+ |001\rangle+|010\rangle+|100\rangle+z_*|111\rangle,
+ \qquad |z_*-0.09639629766787|<2\cdot10^{-12}.
+\end{equation}
+\end{theorem}
+The capacity implication uses the transfer of Goel \cite[Secs.~2--3]{goel} and the Gaussian lemma of Yu \cite[Lemma~1]{yu}. The finite optimization and degree calculation are independent of this implication. Three uses specify the test. The transmission code can require many more.
+
+\section{Noise parameter and transition test}
+For a qubit operator $A$ write
+\begin{equation}
+ \D_q(A)=(1-q)A+\tfrac q3\sum_{P=X,Y,Z}PAP
+     =tA+(1-t)\tr(A)I/2,\qquad t=1-4q/3.
+\end{equation}
+We take $0\le q\le 3/4$. The channel is memoryless. Encoding and decoding are arbitrary, with no side channel, feedback or prior shared entanglement. Shor and Smolin \cite[Eq.~(2), pp.~3, 7]{shor} use fidelity $1-q$ for this question \cite{c11}. At $q=1/4$ a universal cloner gives a two-receiver extension \cite{bruss}. Applying a reliable decoder at both outputs would violate no-cloning. Larger $q$ in our interval follows by additional depolarization.
+
+For $T=\D_q^{\otimes3}$, orthonormal $u,v\in\mathbb C^8$ and any complex output matrix $Z$, define
+\begin{equation}\label{eq:test}
+ \rho=T(uu^\dagger),\quad C=T(vu^\dagger),\quad
+ g=\tr(ZC),\quad a=\tr(\rho ZZ^\dagger),\quad b=\tr(\rho Z^\dagger Z).
+\end{equation}
+The test succeeds if $2|g|^2>a+b$. We require only that $u$ be an eigenvector of a tensor product of three traceless qubit reflections. By covariance under local unitaries we can use $Z_{\rm Pauli}^{\otimes3}$, so $u$ has either even or odd Hamming parity. No assumption of permutation symmetry is made.
+
+Writing $\Phi=T^*$, a violation at fixed $u$ is equivalent to negativity of the Hermitian form
+\begin{equation}\label{eq:form}
+ {\cal A}_u(Z)=
+ \langle u,\Phi(ZZ^\dagger+Z^\dagger Z)u\rangle-2\|\Phi(Z)^\dagger u\|^2 .
+\end{equation}
+Indeed, $|g|\le\|\Phi(Z)^\dagger u\|$. Subtracting $\tr(\rho Z)I$ preserves the form, and for this centered matrix the vector $\Phi(Z)^\dagger u$ is orthogonal to $u$. Its normalization attains the bound. Formula \eqref{eq:form} also works for an unnormalized $u$ by homogeneity. Positivity of the form persists at larger $q$ for this same $u$. Pull back $Z$ through the additional channel and apply the unital Schwarz inequality to both products. This proves monotonicity of the restricted test.
+
+\subsection{The capacity implication}
+Here we state explicitly the external step used in \eqref{mainbounds}. Center $Z$ and rotate its phase so $g>0$. By Schwarz $a\ge g^2$, hence $d=a-b>0$. Goel combines two blocks using the input letters $u\otimes u$ and $(v\otimes u+i u\otimes v)/\sqrt2$ and the observable $(Z\otimes I-iI\otimes Z)/\sqrt{2d}$. The second moment without conjugation and the unwanted conjugate transition cancel. The Gaussian gain and noise in vacuum units are
+\begin{equation}
+ \tau=g^2/d,\qquad y=(a+b-g^2)/d,\qquad |1-\tau|\le y<\tau .
+\end{equation}
+Indeed $d[y-(1-\tau)]=2b$, $d[y-(\tau-1)]=2(a-g^2)$ and $d(\tau-y)=2g^2-a-b$.
+
+Yu's lemma supplies a rank-two input of positive coherent information. Goel's transfer uses symmetric words in the two letters and a trace-preserving receiver constructed by truncated Weyl inversion. The reference has dimension two, so conditional entropy continuity \cite[Lemma~2]{winter} permits first an output cutoff, then an input cutoff, and finally a finite number of pairs preserving the strict sign. Data processing and the coding theorem \cite{devetak} give $Q(\D_q)>0$. We rely on these recent preprints for the analytic transfer. We obtain no numerical rate at $q_A$.
+
+\section{A rational violation}
+The earlier finite-length analysis \cite{first} gave an explicit rate at $q=0.2085$. Yu \cite{yu} reaches $q<3(1-1/\sqrt2)/4$ through the one-mode limit. Goel's three-use pair \cite[Secs.~6.5--6.6]{goel} goes further. Optimizing over $Z$ amounts to solving $\rho W+W\rho=C$ with $W=Z^\dagger$. Indeed the maximum of $|g|^2/(a+b)$ is the quadratic form of the inverse Sylvester map on $C$, by weighted Cauchy--Schwarz. This map is invertible for $0<t<1$ since $\rho$ contains a strictly positive completely mixed term.
+For Goel's two real rays of amplitudes $(52,52,52,5)$ on $001,010,100,111$ and $(-5,72,72,72)$ on $000,011,101,110$, an independent rational solve at $q=0.22139222$ gives the reported margin in $(2576179,2576180)\,10^{-15}$ over $1/2$.
+
+To locate a candidate we varied the two exceptional amplitudes and solved for a zero margin and two vanishing first derivatives. All subsequent signs use the specified data directly. In binary order put $n=10^{20}$ and
+\begin{equation}\label{eq:uv}
+\begin{split}
+ U&=(0,n,n,0,n,0,0,9639629766787056267)^T,\\
+ V&=(-6970330861598078667,0,0,n,0,n,n,0)^T .
+\end{split}
+\end{equation}
+The following ten entries specify the integer $W$ by simultaneous bit permutations of rows and columns. Entries whose row and column have the same parity vanish.
+\begin{center}\small
+\begin{tabular}{@{}cr@{\hspace{14mm}}cr@{}}
+\toprule
+$(i,j)$&$W_{ij}$&$(i,j)$&$W_{ij}$\\ \midrule
+$(0,1)$&$-2161264190416513214$&$(0,7)$&$-152984424090422560$\\
+$(1,0)$&$9848256803990269848$&$(1,3)$&$-659383067471277588$\\
+$(1,6)$&$-1284563142508705450$&$(3,1)$&$40592135614820624634$\\
+$(3,4)$&$-6250132504505424813$&$(3,7)$&$4151803711411078242$\\
+$(7,0)$&$-5464787312263889110$&$(7,3)$&$41892278603551283602$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $t=p/d$ reduced, let $\sigma=(2d)^3$ and $L=\sigma T$. Each bit mask $h=1,2,4$ replaces an entry $M_{ij}$ by $(d+p)M_{ij}+(d-p)M_{i\oplus h,j\oplus h}$ if the selected bits agree, and by $2pM_{ij}$ otherwise. The three successive operations give $L$. Put
+\begin{equation}
+ G=\tr(W^T L(VU^T)),\qquad H=\tr((W^TW+WW^T)L(UU^T)).
+\end{equation}
+For $Z=W^T$ and the normalized rays of \eqref{eq:uv}, $\|U\|^2$ cancels. At $q_A$ integer multiplication gives
+\begin{equation}\label{eq:strict}
+ 1.5532\cdot10^{-32}
+ <\frac{G^2}{\sigma\|V\|^2H}-\frac12
+ <1.5533\cdot10^{-32}.
+\end{equation}
+Lean checks \eqref{eq:strict} after clearing denominators. Continuity gives a strict lower bound on the supremum. The increment over $0.22139222$ is approximately $1.5771\cdot10^{-9}$ in total error probability. The more substantial question is whether any other parity vector can improve it.
+
+\section{Reduction to two homogeneous determinants}\label{sec:det}
+A local bit flip exchanges parities. The four odd words $1,2,4,7$ are affinely independent in $\mathbb R^3$. The matrix with rows $(1,b_1,b_2,b_3)$ for these words has absolute determinant two. Thus a global phase and three local diagonal phases remove all four phases, including arbitrary choices on zero entries. Even bit flips act transitively on the four words, and site permutations give the full stabilizer of $111$. Together these operations realize $S_4$.
+
+For a real odd $u$ put $B=L(uu^T)$ and $K(X)=BX+XB$. Let $F$ have the eight columns $\operatorname{vec} L(e_j u^T)$ in the matrix-unit basis. For complex $W=Z^\dagger$, $\sigma^2{\cal A}_u(Z)$ has Hermitian matrix
+\begin{equation}\label{eq:A}
+ A=\sigma K-2FF^T .
+\end{equation}
+Indeed the squared norm in \eqref{eq:form} is a sum of squares of the eight transition functionals. The two cost terms give $K$. The matrix $A$ is real symmetric. The real and imaginary parts of $W$ contribute separately, so arbitrary real $W$ suffice. No symmetry of $W$ is imposed.
+
+The channel preserves the parity of $\wt(i\oplus j)$ for a matrix entry $(i,j)$. Opposite-parity entries give a block of size 32 involving the four even columns of $F$. Same-parity entries give a block of size 32 with the other columns. The latter annihilates $I$ since $F^T\operatorname{vec} I=\sigma u$. Delete coordinate $(0,0)$ there to represent the form modulo scalar matrices. The resulting matrices of sizes 32 and 31 have positive leading minors at $u=e_1$ and $q=q_A$.
+
+Their determinants are homogeneous symmetric polynomials of degrees 32 and 31 in the four squared amplitudes. To see this, each entry in \eqref{eq:A} is quadratic in $u$. Individual sign changes are local phases, so conjugation preserves both determinants. The deleted cofactor is independent of the chosen diagonal coordinate. The adjugate is proportional to $\operatorname{vec}(I)\operatorname{vec}(I)^T$ at corank one and vanishes at higher corank. This also proves invariance under the bit flips that move the deleted coordinate. The asserted symmetry and degrees follow.
+
+\subsection{Reconstruction and exterior positivity}
+At $q_A$ we set the four amplitudes to $(1,i,j,k)$, with $i,j,k\ge0$ integers and $i+j+k\le32$. There are 6,545 triples and 1,239 determinant pairs up to permutations of the last three coordinates. For degree 31 use the smaller index set. The tensor Newton basis on the square nodes $0,1,4,\ldots$ is triangular on these lower sets, with nonzero diagonal. Mixed divided differences followed by conversion to powers therefore recover the polynomials exactly. Homogeneity restores the first variable. We divide by positive integer content.
+
+All 5,984 coefficients of the degree-31 determinant are positive. Denote the degree-32 polynomial by $P_0$. Order its arguments decreasingly and write
+\begin{equation}\label{eq:order}
+ P(a,b,c,d)=P_0(a+b+c+d,b+c+d,c+d,d),\qquad a,b,c,d\ge0 .
+\end{equation}
+Here $a,b,c,d$ are gaps between squared amplitudes, unrelated to the moments in Section~1. Set
+\[
+ R_-=106.61660615079,\quad R_+=106.61660615082,\quad
+ \epsilon=1.2\cdot10^{-10}.
+\]
+The following counts are exact. Each row has 6,545 nonzero coefficients. Unlisted variables are unchanged. New variables range over the nonnegative orthant.
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Region or polynomial & Substitution into $P$ & Negative terms\\ \midrule
+Original $P_0$ & before ordering &220\\
+Ordered $P$ & identity &5\\
+$c\ge R_+d$ & $c=C+R_+D,\ d=D$ &0\\
+$c\le R_-d$ & $c=C,\ d=D+C/R_-$ &4\\
+$c\ge R_-d,\ a\ge\epsilon d$ & $c=C+R_-D,\ a=A+\epsilon D,\ d=D$ &0\\
+$c\ge R_-d,\ b\ge\epsilon d$ & $c=C+R_-D,\ b=B+\epsilon D,\ d=D$ &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the row with four exceptions, write $w=a$ or $b$, and $k=0,1$. Let $X<0$, $A_w>0$ and $S_k>0$ be the coefficients of $wC^{31-k}D^k$, $w^2 C^{30}$ and $C^{32-2k}D^{2k}$. Exact comparison gives $X^2<A_w S_k$ for every pair. With $r_0=C$, $r_1=D$, group these terms as
+\begin{equation}
+ C^{30}\left(A_w w^2/2 + X w r_k + S_k r_k^2/2\right).
+\end{equation}
+Each quadratic is positive definite. The four groups spend the positive coefficients exactly once. For $C>0$ the terms with $k=0$ give strict positivity. For $C=0$ the untouched pure powers suffice away from the origin.
+
+Each of the four closed regions contains $(a,b,c,d)=(1,0,0,0)$ and is convex. Along the segment to this point the amplitudes can be chosen as continuous nonnegative square roots. The determinants never vanish, so inertia gives positive definiteness throughout the exterior. Section~1 propagates nonnegativity to $q\ge q_A$. In fact it becomes strict modulo scalars for $q>q_A$ because the additional depolarizing map is invertible on nonscalar directions for $t>0$. The endpoint $t=0$ follows directly.
+
+\section{The remaining neighborhood}\label{sec:local}
+The complement has $d>0$, $R_-<c/d<R_+$ and $a/d,b/d<\epsilon$. Normalize the three largest amplitudes to have mean one. The odd amplitudes become
+\begin{equation}\label{eq:box}
+ (x,y,3-x-y,z),\qquad |x-1|,|y-1|,|z-z_c|\le\delta,\quad
+ z_c=0.09639629766787,\quad \delta=2\cdot10^{-12}.
+\end{equation}
+Indeed, before normalization their squares divided by $d$ are between $l=1+R_-$ and $h_0=1+R_++2\epsilon$. Thus $x,y$ lie between $\sqrt{l/h_0}$ and $\sqrt{h_0/l}$, and $z$ between $1/\sqrt{h_0}$ and $1/\sqrt l$. Squaring rational endpoints verifies the inclusion.
+
+We now work with the unscaled form \eqref{eq:form}. Here we expand $Z$ itself. Passing from $W=Z^\dagger$ to $Z$ preserves definiteness and is just transposition on the real subspace. Use the real Pauli basis
+$P_i=X^{\alpha_i}Z_{\rm Pauli}^{\beta_i}$, where $i=8\alpha_i+\beta_i$ encodes two bit masks, and the powers denote tensor products over the selected sites. Take the 32 indices for which $\wt(\alpha_i)$ is odd.
+Writing $k=i\oplus j$, $w_i=\wt(\alpha_i\lor\beta_i)$, $\lambda=(-1)^{\beta_k\cdot\alpha_j}$ and $\mu=(-1)^{\beta_j\cdot\alpha_k}$, the matrix is
+\begin{equation}\label{eq:pauli}
+ {\cal M}_{ij}=\langle u,P_k u\rangle
+ \left[(\lambda+\mu)t^{w_k}-2\lambda t^{w_i+w_j}\right].
+\end{equation}
+This follows by multiplying $P_iP_j^T=\lambda P_k$ and $P_j^TP_i=\mu P_k$ and using $\Phi(P_i)=t^{w_i}P_i$. We retain the sum of the three single-$X$ coefficients as first coordinate. In the original basis replace the columns for $X_2,X_3$ by $X_2-X_1,X_3-X_1$ and keep $X_1$ first. In these coordinates write
+\begin{equation}\label{eq:s}
+ M=\begin{pmatrix}m&f^T\\ f&B\end{pmatrix},\qquad
+ w=\binom{1}{-B^{-1}f},\qquad h=w^TMw=m-f^TB^{-1}f .
+\end{equation}
+When $B\succ0$, $h$ is the minimum under the unit-sum constraint and controls the sign of the whole block. This normalization is invariant under site permutations.
+
+\begin{lemma}[Local estimates]\label{lem:local}
+On the full product of \eqref{eq:box} and $q_A\le q\le q_B$,
+\begin{equation}\label{eq:strong}
+ B\succ0,\qquad 20<h_q<21,\qquad \nabla^2_{x,y,z}h\succ 0.03 I .
+\end{equation}
+At $x=y=1$, $z=z_0=0.0963962976678705626686338$ the following bounds hold at the two ends.
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$q$ & $h$ & $|h_z|$\\ \midrule
+$q_A$ & $(-2,-1)\cdot10^{-31}$ & $<10^{-26}$\\
+$q_B$ & $(1,2)\cdot10^{-32}$ & $<10^{-26}$\\ \bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+These are interval inequalities. For $i,j$ among $x,y,z$ let $v_i$ be $M_i w$ with its first coordinate removed. Differentiating $Mw=(h,0,\ldots,0)^T$ gives
+\begin{equation}
+ h_q=w^TM_qw,\quad h_i=w^TM_iw,\quad
+ h_{ij}=w^TM_{ij}w-2v_i^TB^{-1}v_j .
+\end{equation}
+Here subscripts on $M$ denote derivatives. The dependence on $u$ is quadratic, so polarization gives both derivatives exactly. For $q$ differentiate each $t^j$ by $-4jt^{j-1}/3$ for $j>0$. The program \code{curvature.py} encloses these expressions in 224-bit Arb arithmetic with outward rounding. It checks all leading minors of $B$ and of the shifted Hessian, using $(CB)^{-1}C$ for the inverse with $C$ enclosing the inverse midpoint. It then evaluates the two probes separately. The independent computation in \code{coordinates.py} uses matrix units, a sum constraint on 24 entries, right preconditioning and 256 bits. Both calculations enclose the entire box.
+\end{proof}
+
+\subsection{Existence and uniqueness of the crossing}
+At fixed $z$ the derivatives in $x,y$ vanish at $(1,1)$ because of permutation symmetry on the plane of constant sum. Strong convexity gives the unique minimum there. Put $f_q(z)=h(q,1,1,z)$. Its minimum on the closed interval in \eqref{eq:box} is continuous in $q$ and grows by at least $20\Delta q$ for a positive increment $\Delta q$. At $q_A$ the probe is negative. At $q_B$ the minimum is bounded below by
+\[
+ 10^{-32}-(10^{-26})^2/(2\cdot0.03)>0.
+\]
+At either boundary of the $z$ interval, $|z-z_0|>10^{-12}$. The tangent lower bound at $q_A$ is $-2\cdot10^{-31}-10^{-26}|z-z_0|+0.015|z-z_0|^2>0$ there. Thus the unique zero of the minimum occurs at an interior $z_*$. Combining the exterior proof, the local criterion and monotonicity gives exactly $\qp$. In the stated box the pair $(\qp,z_*)$ is the unique solution of
+\begin{equation}\label{eq:stationary}
+ \det M(q,1,1,z)=0,\qquad \partial_z\det M(q,1,1,z)=0
+\end{equation}
+since $\det M=h\det B$ and $B\succ0$. This also proves uniqueness of the extremal first ray up to the stated equivalences. The scalar null direction has been removed throughout.
+
+\section{Algebraic degree}\label{sec:degree}
+At $x=y=1$ the unique constrained minimizer is invariant under $S_3$. The 32 Pauli labels in \eqref{eq:pauli} have ten orbits, indexed by the three weights of $\alpha,\beta,\alpha\land\beta$. Let $D_{10}$ be the determinant obtained by summing entries of \eqref{eq:pauli} over each pair of orbits, with the single-$X$ orbit first. Its first coordinate fixes the sum constraint to three times that coordinate. The lower block is positive definite in the box. Its Schur complement is $9h$, so $D_{10}$ and its $z$ derivative vanish at the crossing.
+
+Write $s=t^2$ and $r=z^2$. Expansion by minors gives
+\begin{equation}\label{eq:poly}
+ D_{10}=26873856(s-1)^6 P(s,r),\qquad
+ \deg_s P=\deg_r P=10 .
+\end{equation}
+Here $P$ denotes the two-variable polynomial defined by \eqref{eq:poly}, distinct from the ordered determinant in \eqref{eq:order}. It has 117 nonzero coefficients. Its leading coefficient in $r$ is $(2s-1)(3s+1)(8s^3-3s-1)(s-1)^2$. This is nonzero for $0.49<s<0.50$, which contains the full squared visibility interval. Since $z_*>0$, the critical $r$ is a repeated root. An exact polynomial calculation gives
+\begin{equation}\label{eq:disc}
+\begin{split}
+ \operatorname{disc}_r P={}&2^{204}3^9s^{66}(s-1)^{12}(s+1)^6(2s-1)^2\\
+ &{}\cdot(3s+1)(232s^2-117s+13)^2 H(s),
+\end{split}
+\end{equation}
+with $H$ primitive of degree 87. Every explicit factor preceding $H$ is nonzero there. Equations \eqref{eq:pauli}, \eqref{eq:poly} and \eqref{eq:disc} define $H$ without a rounded fit.
+
+The calculation in \code{algebraic.py} verifies the exact divisions. For an independent check \code{orbits.py} expands the channel over common bit flips and computes the matrix-unit orbit determinant by fraction-free elimination. With its normalization it is $8^{10}D_{10}$. It also verifies the discriminant by $19\times19$ Sylvester determinants at $s=2,\ldots,182$. After division by the nonzero leading coefficient with the resultant sign, these 181 evaluations suffice because the discriminant is homogeneous of degree 18 in coefficients of degree at most ten.
+
+Let $s_j=(1-4q_j/3)^2$ for $j=A,B$. After substituting $s=(s_B+s_A y)/(1+y)$ and clearing denominators, $H$ has one coefficient sign change and opposite endpoint signs. Thus it has exactly one root $s_*$ in $(s_B,s_A)$. Modulo 47 its degree is still 87. Exact polynomial arithmetic over $\mathbb F_{47}$ gives
+\begin{equation}
+ X^{47^{87}}\equiv X\pmod H,\qquad
+ \gcd(H,X^{47^j}-X)=1\quad(j=3,29).
+\end{equation}
+Every irreducible factor therefore has degree dividing 87 and dividing neither 3 nor 29. As $87=3\cdot29$, $H$ is irreducible over $\mathbb F_{47}$ and hence over $\mathbb Q$. Moreover
+\begin{equation}
+ {\rm N}_{\mathbb Q(s_*)/\mathbb Q}(s_*)=
+ -H(0)/{\rm lc}(H)=-44984533/29481303810392064<0 .
+\end{equation}
+A square has nonnegative norm. Thus adjoining the positive square root doubles the degree. This proves Theorem~\ref{main} and yields the exact restricted threshold $\qp=3(1-\sqrt{s_*})/4$.
+
+\input{repetition.tex}
+
+\section{Interpretation and verification}
+In the transition test the observable compares a coherent change in the output with two quadratic noise terms. The parity restriction determines how far this comparison can go on three uses. A larger strict violation threshold requires a first ray outside this local parity class or a different block length. Neither the algebraic degree nor the interval of width $10^{-32}$ applies to the unrestricted threshold. The repetition result concerns a separate encoding restriction. It applies also to two product words in a common local basis with at least 13 different positions, since identical positions supply a fixed output state.
+
+The \href{\repo}{accompanying repository} contains the integer witness, determinant programs, interval checks, algebraic elimination, test suite and transcripts. The second determinant calculation uses Pauli coordinates and inverse Vandermonde weights. It recovers exactly the same primitive polynomials. As a separate integer-only check, \code{parity.py --coarse} verifies nonviolation for all parity rays at $q=0.221392221577124581$. This check does not use local curvature.
+
+\textbf{Scope of verification.} Lean 4.36.0 recomputes the scaled channel entries needed in \eqref{eq:strict}, both sums and the strict rational bounds. The determinant and interval certificates, the extension argument, the analytic transfer and the quantum coding theorem are outside that formalization. AI tools assisted with derivation, implementation, checking and writing. This preprint has not undergone external peer review.
+
+\small\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{c11} Open Quantum Problems, \href{https://openquantumproblems.com/p/C11}{C11, Quantum capacity of the qubit depolarizing channel}. See also \href{https://pubphys.com/problems/qi-quantum-shannon-theory-depolarizing-capacity-threshold}{PubPhys, Noise threshold for positive quantum capacity of the depolarizing channel}.
+\bibitem{shor} P. W. Shor and J. A. Smolin, Quantum error-correcting codes need not completely reveal the error syndrome (1996). \href{https://arxiv.org/abs/quant-ph/9604006v2}{arXiv:quant-ph/9604006v2}.
+\bibitem{bruss} D. Bru{\ss}, D. P. DiVincenzo, A. Ekert, C. A. Fuchs, C. Macchiavello and J. A. Smolin, Optimal universal and state-dependent quantum cloning, Phys.\ Rev.\ A \textbf{57}, 2368--2378 (1998). \href{https://arxiv.org/abs/quant-ph/9705038}{arXiv:quant-ph/9705038}.
+\bibitem{goel} D. Goel, A Universal Quadratic Criterion and Three-Use Witness Prove Positive Depolarizing Capacity and Dimension-Free Distillation, preprint v1.04 (2026). \href{https://doi.org/10.5281/zenodo.25162753}{doi:10.5281/zenodo.25162753}. \href{https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex}{Source, revision a2293a9}.
+\bibitem{yu} Y. Yu, The qubit depolarizing channel has positive quantum capacity whenever its Bloch contraction exceeds $1/\sqrt2$, preprint (2026). \href{https://doi.org/10.5281/zenodo.25136214}{doi:10.5281/zenodo.25136214}.
+\bibitem{winter} A. Winter, Tight uniform continuity bounds for quantum entropies, Commun. Math. Phys. \textbf{347}, 291--313 (2016). \href{https://arxiv.org/abs/1507.07775}{arXiv:1507.07775}.
+\bibitem{devetak} I. Devetak, The private classical capacity and quantum capacity of a quantum channel, IEEE Trans.\ Inf.\ Theory \textbf{51}, 44--55 (2005). \href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{first} M. Aharodni, Positivity of the Quantum Capacity of the Qubit Depolarizing Channel, technical preprint, 12 December 2026. \href{\repo/blob/f43a872b1b9c20f501797c670a5201db5098c95c/reports/depolarizing-threshold-en.pdf}{Revision f43a872}.
+\bibitem{myhr}
+G.~O.~Myhr and N.~L\"utkenhaus, Spectrum conditions for symmetric extendible states,
+\emph{Phys. Rev. A} \textbf{79}, 062307 (2009).
+\href{https://arxiv.org/abs/0812.3667}{arXiv:0812.3667}.
+\bibitem{khatri}
+S.~Khatri and N.~L\"utkenhaus, Numerical evidence for bound secrecy from two-way
+post-processing in quantum key distribution, \emph{Phys. Rev. A} \textbf{95},
+042320 (2017). \href{https://arxiv.org/abs/1612.07734}{arXiv:1612.07734}.
+\end{thebibliography}
+\end{document}

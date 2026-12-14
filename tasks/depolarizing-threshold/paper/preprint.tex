@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=21mm,bottom=26mm,headheight=14pt,headsep=18pt,footskip=33pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{1B405B}
+\newcommand{\authorname}{Mikita Aharodni}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}Quantum capacity of the qubit depolarizing channel}
+\fancyhead[R]{\small\authorname}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Positivity of the quantum capacity of the qubit depolarizing channel},pdfauthor={Mikita Aharodni},pdfsubject={Unassisted quantum capacity and finite symmetric codes}}
+\setlength{\emergencystretch}{2em}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\IC}{I_{\mathrm c}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\dist}{\tfrac12\|\cdot\|_1}
+\newcommand{\best}{0.2085}
+\newcommand{\blockn}{240}
+\newcommand{\rate}{5\cdot 10^{-467}}
+\newcommand{\repo}{https://github.com/qqhgdkktu/depolarizing-threshold}
+\begin{document}
+\thispagestyle{plain}
+\vspace*{-10pt}
+{\color{navy}\rule{\linewidth}{0.6pt}}\par
+\vspace{6pt}
+{\LARGE\bfseries Positivity of the Quantum Capacity\\of the Qubit Depolarizing Channel\par}
+\vspace{2pt}
+{\large A spectral bound and an explicit finite qubit block\par}
+\vspace{6pt}
+\textbf{\authorname}\par
+{\small\itshape 12 December 2026\quad $\bullet$\quad Research note for technical review\par}
+\vspace{6pt}
+\textbf{Abstract.}
+We study the total Pauli error probability below which the memoryless qubit depolarizing channel can transmit quantum information without assistance. Our lower bound uses two superpositions of Dicke states supported on distinct residue classes modulo three. We enclose the entropy of each decoded state from a list of eigenvalue lower bounds and a single trace deficit. A finite-length estimate follows by erasing the spin label after aligning the decoded sectors. First-order fluctuations then cancel, giving a trace-distance error of order $1/M$ for fixed cutoffs. The exact threshold remains open.
+
+\begin{theorem}[Computer-assisted bound]\label{th:main}
+Let $q$ be the total probability of a nonidentity Pauli error, with each error equally likely. Write $q_*$ for the supremum of $q\in[0,3/4]$ with positive unassisted quantum capacity. At $q=\best$, the input in Table~\ref{tab:values} on $M=10^{\blockn}$ qubits gives $Q(\mathcal D_q)>\rate$ qubits per channel use. Together with the cloning converse this implies
+\begin{equation}\label{eq:main}
+ \boxed{\best < q_* \le 1/4}\, .
+\end{equation}
+\end{theorem}
+The lower inequality is strict because a positive finite-block sign persists under a small increase in $q$ by continuity. A channel at smaller noise can simulate one at larger noise by further depolarization, since the nonnegative multipliers multiply. The rate in Theorem~\ref{th:main} is an existence bound. No practical block length or optimality of the input is inferred.
+
+\section{Question and normalization}
+For $0\le q\le 3/4$ and a qubit density operator $\rho$, the channel of problem C11 \cite{c11} is
+\begin{equation}
+ \D_q(\rho)=(1-q)\rho+\tfrac q3(X\rho X+Y\rho Y+Z\rho Z)
+ =t\rho+(1-t)I/2,\qquad t=1-4q/3.
+\end{equation}
+For a purification with reference $R$, write $\IC=S(B)-S(RB)$ at the output $B$, in bits. For a fixed $M$-qubit input $\rho_M$ the coding theorem gives \cite{devetak}
+\begin{equation}\label{eq:coding}
+ Q(\D_q)\ \ge\ M^{-1}\IC(\rho_M,\D_q^{\otimes M}).
+\end{equation}
+Classical communication, feedback and preshared entanglement are excluded.
+
+The hashing expression $1-h_2(q)-q\log_2 3$ crosses zero near $0.18929$. Shor and Smolin asked for the least channel fidelity compatible with a positive rate \cite[p.~7]{shor}. In their convention $f=1-q$. Degenerate codes improve on hashing \cite{shor}. The value $0.064966$ in \cite{ganesan} denotes an error probability per Pauli, hence $q=0.194898$. Ahmed et al.\ \cite{ahmed} proved the Gaussian limit and gave a numerical witness at $0.2029161$. Henry \cite{henry} reported $0.2072$ with high-precision arithmetic. Patel \cite{patel} and Yu \cite{yu} reported bounds at $0.20745$ and $0.20835$. We use their common symmetric setting and evaluate the matrices directly from the amplitudes. The independent computation below does not import their spectral data.
+
+\section{The upper endpoint}
+For $i=0,1$ let
+\begin{equation}
+ \sqrt6\,V\ket i=2\ket{ii,i}+(\ket{01}+\ket{10})\ket{1-i}.
+\end{equation}
+The two images are orthonormal. Tracing out the third qubit gives a joint output with each marginal equal to $\D_{1/4}$, as is verified on the four matrix units. This is the universal cloning construction \cite{bruss}. For $q\ge1/4$ in our domain add depolarization of multiplier $3t/2$ at each output.
+
+Applying any encoder once, this device at every site and the same decoder at the two receivers would give identical effective channels. For logical dimension $K$, let $P,Z$ test maximal entanglement of the reference with the respective receivers. The two isometric embeddings of the unused system into the Bell subspaces have cross contraction $I/K$. Thus $\|P+Z\|=1+1/K$, for example by taking the Gram matrix of the pair of embeddings. The common entanglement fidelity is at most $(1+1/K)/2$, ruling out reliable transmission. Conversely the normalized Choi state of $\D_q$ has Bell overlap $1-q$, so a joint extension is impossible below $1/4$. This converse to extendibility does not establish a positive rate.
+
+\section{Input and decoded channel}
+Let $\ket{M;n}$ be the normalized sum of all computational basis vectors of weight $n$ on $M$ qubits. Embed the first $N$ Fock levels by $\ket n\mapsto\ket{M;n}$. The purified input has the form
+\begin{equation}\label{eq:comb}
+ \ket\Psi=\sum_{i=0}^1\sqrt{p_i}\ket i_R\ket{\psi_i},\qquad
+ \langle n|\psi_i\rangle=
+ \frac{e^{-(n-\mu)^2/(2\mu c^2)}}{\sqrt{Z_i}}
+ \mathbf1_{\{0\le n<N,\ n\equiv i\pmod3\}} .
+\end{equation}
+Here $p_0=p$, $p_1=1-p$ and each $Z_i$ normalizes its own vector. Our $c$ is the amplitude-width parameter of Henry. In the probability-width convention of Yu the corresponding parameter is $c/\sqrt2$.
+
+For $0<t<1$, put $r=(1-t)/(1+t)$, $a=1-r$ and $T=ta$. For fixed excitation cutoff the symmetric channel converges in coherent information to $\G_t$, pure loss of transmissivity $T$ followed by quantum-limited amplification of gain $1/a$ \cite[Theorem 6]{ahmed}. The number-basis transition amplitudes are
+\begin{equation}
+ L_{kn}=\sqrt{\binom nk T^k(1-T)^{n-k}},\qquad
+ A_{jk}=\sqrt{\binom jk a^{k+1}r^{j-k}} .
+\end{equation}
+The Kraus labels are $n-k$ and $j-k$. Keep the levels $0\le j<D$, erase coherences with the complement and map its trace to one orthogonal flag. Denote the coherent information of this decoded channel by $F_D$. Processing at the output only lowers coherent information.
+
+For computational detail let $b_n=\sqrt{n!}\sqrt{p_i}\langle n|\psi_i\rangle$ on the two classes and zero otherwise. For offset $d\ge0$, row $(i,j)$ and column $(i',j+d)$ the entry of the retained joint state can be nonzero only if $i'\equiv i+d\pmod3$. It then equals
+\begin{align}
+ &\sqrt{j!(j+d)!}
+ \sum_{k=0}^{\min(j,N-d-1)}
+ \frac{r^{j-k}}{(j-k)!}\frac{a(Ta)^{k+d/2}}{k!(k+d)!}
+ \sum_{\substack{k\le n<N-d\\n\equiv i\ (3)}}
+ b_nb_{n+d}\frac{(1-T)^{n-k}}{(n-k)!}. \label{eq:entries}
+\end{align}
+This follows by multiplying the two loss and two amplifier amplitudes with equal Kraus labels. Both sums are finite. The inner convolution can be evaluated by multiplying polynomials after reversing the input diagonal. The three sectors have fixed $j-i$ modulo three for $RB$ and fixed $j$ modulo three for $B$. There is no assumption of independence between the two marginal calculations.
+
+\section{A spectral certificate with a trace deficit}
+\begin{lemma}\label{lem:ritz}
+Let $M_0$ be a positive semidefinite real sector, let $A$ be a candidate thin factor and suppose $\|M_0-AA^{\mathsf T}\|_F\le e$. Set $C=A^{\mathsf T}A$. For any real matrix $V$ of candidate orthonormal columns, put $H=V^{\mathsf T}CV$. Suppose
+\begin{equation}
+ \|V^{\mathsf T}V-I\|_F\le\delta,\qquad
+ \|H-\operatorname{diag}H\|_F\le s .
+\end{equation}
+After decreasing rearrangement and zero padding, the numbers
+\begin{equation}
+ l_i=\max\{0,(H_{ii}-s)/(1+\delta)-e\}
+\end{equation}
+bound the corresponding eigenvalues of $M_0$ from below. One may also work directly with $C=M_0$ and $e=0$.
+\end{lemma}
+\begin{proof}
+Weyl's inequality bounds the ordered eigenvalues of $H$ below by its ordered diagonal minus $s$. Since $VV^{\mathsf T}\preceq(1+\delta)I$, the nonzero spectrum of $H$ is that of $C^{1/2}VV^{\mathsf T}C^{1/2}\preceq(1+\delta)C$. Use the common positive spectrum of $C$ and $AA^{\mathsf T}$ and apply Weyl once more. Entrywise downward rounding before sorting preserves the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:entropy}
+Let $l_i$ be nonnegative lower bounds matched to the spectrum of a density matrix of dimension $d\ge2$. Include zeros for every missing direction, including the flag. If $1-\sum_i l_i\le\Delta<0.1$, then, for $g(x)=-x\log_2 x$ and $g(0)=0$,
+\begin{equation}
+ \left| S-\sum_i g(l_i)\right|\le\Delta\log_2(d/\Delta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0\le x\le x+y\le1$ integration of $g'\ge-1/\ln2$ and scalar subadditivity give $-y/\ln2\le g(x+y)-g(x)\le g(y)$. The increments sum to the trace deficit. Concavity gives the upper estimate, which is increasing in the given range and covers the lower error too. At zero take the continuous limit.
+\end{proof}
+
+The implementation constructs candidate factors by pivoted Cholesky on midpoints. Candidate eigenvectors of the smaller matrix undergo polar refinement. All three residuals are recomputed by ball arithmetic, independently of those heuristics. The final Gram test is made on exactly the matrix used in $H$. A failed refinement aborts the run. The two entropy enclosures use the full dimensions $D+1$ and $2(D+1)$.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$q$ & $\mu$ & $c$ & $p$ & $(N,D)$ & bits & $F_D$ enclosed in\\
+\midrule
+$0.2055$ & 210 & $1.52$ & $0.525$ & $(454,453)$ & 256 & $[3.63,3.64]\cdot10^{-44}$\\
+$0.2072$ & 410 & $1.40$ & $0.525$ & $(861,864)$ & 448 & $[6.33,6.34]\cdot10^{-96}$\\
+$0.2084$ & 800 & $0.975\sqrt2$ & $0.5$ & $(1888,1620)$ & 736 & $[6.37,6.38]\cdot10^{-189}$\\
+$0.2085$ & 960 & $0.970\sqrt2$ & $0.5$ & $(2100,1950)$ & 864 & $[7.15,7.16]\cdot10^{-227}$\\
+\bottomrule
+\end{tabular}
+\caption{Outward-rounded intervals. The precision column gives the requested Arb precision. Output cutoffs count retained levels before the flag.}\label{tab:values}
+\end{table}
+
+At $q=0.2072$ the trace deficits are below $3\cdot10^{-109}$ and $8\cdot10^{-109}$ for $B$ and $RB$, respectively. We obtain $(6.339168321\pm0.000000000731)10^{-96}$ bits using the same input as \cite[Theorem 3.1]{henry} with a different output cutoff. At $q=0.2084$ we retain the input and cutoff of \cite{yu} and change the noise. The two deficits are below $6.21\cdot10^{-198}$ and $9.94\cdot10^{-198}$, respectively. At $q=0.2085$ we vary both the center and the width. The trace deficits are below $8.18\cdot10^{-239}$ and $2.10\cdot10^{-238}$. The joint and marginal matrices in Table~\ref{tab:values} are generated by \eqref{eq:entries}. The retained entries are checked against direct Kraus sums for small examples.
+
+\section{Quantitative transfer to finitely many qubits}
+Let $\Lambda_D$ retain the first $D$ levels and send the rest to a single flag. On the qubit side measure the Schur spin $s/2$, trace out its multiplicity space, identify its levels $j<D$ with the same output basis for all $s$, and apply the same flag rule. Missing levels are padded with zeros. Finally discard $s$. Denote this receiver by $\mathcal R_{M,D}$.
+
+\begin{theorem}\label{th:finite}
+Suppose $N,D\le2100$, $M\ge10^{109}$, and the closed square of radius $0.03$ about $(t,r)$ in the maximum norm lies in $(0.69,0.76)\times(0.13,0.20)$. For any purified input supported on $0\le n<N$, the decoded qubit output (with the reference retained) and the corresponding decoded Gaussian output satisfy
+\begin{equation}
+ \tfrac12\|\rho^{RB}_{M,D}-\rho^{RB}_{\infty,D}\|_1 \le 10^{10}/M .
+\end{equation}
+\end{theorem}
+The numerical constants favor a uniform estimate over a small sufficient length. Forgetting the spin permits a centered Taylor expansion before entropy is evaluated.
+
+\subsection{The retained substate}
+We derive the spin formula in the normalization needed below, cf.\ \cite[Theorem 4.5]{finite}. Write $\lambda=(1+t)/2$, $\nu=1-\lambda$, so $r=\nu/\lambda$. Draw $K\sim\bin(M,\nu)$ and put $s=M-2K$. For negative $s$ the retained contribution is zero. Otherwise draw $\ell\mid s\sim\bin(s,r)$, and set $P=s-\ell$. Given $s,\ell$, define
+\begin{align}
+ W_M\ket n&=\sum_{b,v}\sqrt{c_M H J}\ket{j,b,v}, \quad
+ u=n-b,\quad j=u+v,\quad c_M=\frac{s+1}{M-K+1},\\
+ H&=\frac{\binom Pu\binom{M-P}b}{\binom Mn},\qquad
+ J=\frac{\binom Pu\binom\ell v}{\binom sj}.
+\end{align}
+Here $0\le b\le n$, $v\ge0$, $j\le s$ and $j<D$, with zero for invalid numerator indices. For an operator $W$ let $\sigma(W)$ denote the unnormalized positive operator obtained by applying $I_R\otimes W$ to the purification and tracing out $b,v$.
+
+To see that the retained state is $\ee \sigma(W_M)$, first take the input $\ket z^{\otimes M}$ with $\|z\|=1$. The output is $B_z^{\otimes M}$ with $B_z=t\ket z\langle z|+\nu I$. By the two-row Schur--Weyl decomposition, the $(M-K,K)$ block of this tensor power acts on each copy as
+\begin{equation}
+ (\lambda\nu)^K\left.B_z^{\otimes s}\right|_{\mathrm{Sym}^s}
+\end{equation}
+because the representation has a determinant factor to power $K$. Its multiplicity is $\binom MK-\binom M{K-1}=\binom MK c_M$. Expand the $s$ factors. The $\ell$ identity placements give equal compressions to the symmetric subspace. The scalar left after extracting the multiplicity factor $c_M$ is
+\begin{equation}
+ \binom MK(\lambda\nu)^K\binom s\ell t^{s-\ell}\nu^\ell
+ =\binom MK\nu^K\lambda^{M-K}\binom s\ell(1-r)^{s-\ell}r^\ell .
+\end{equation}
+The remaining map traces out $M-P$ sites, tensors with $I^{\otimes\ell}$, then compresses onto $\mathrm{Sym}^s$. The identity extends by linearity: projectors onto tensor powers span the operators on $\mathrm{Sym}^M$, as follows by equating the coefficients of $w^n\bar w^m$ for the unnormalized vector $(\ket0+w\ket1)^{\otimes M}$. Splitting a Dicke vector across the two groups of sites gives $\sqrt H$ for the trace map and $\sqrt J$ for the compression. This proves the claimed formula including coherences. Before the cutoff the trace multiplier of the compression map on $\mathrm{Sym}^P$ is $(s+1)/(P+1)$ by unitary covariance, irreducibility and evaluation on identity. In particular $\|\sigma(W_M)\|_1\le M+1$.
+
+\subsection{Two uniform comparisons}
+Let $X=s/M$ and set $Y=\ell/s$ for $s\ge M/2$, $Y=r$ otherwise. This convention is for the deviation only. With $\Delta=(X-t,Y-r)$ the binomial laws give
+\begin{equation}
+ \ee\Delta=0,\quad\ee\Delta_1^2\le M^{-1},\quad
+ \ee\Delta_2^2\le(2M)^{-1},\quad
+ \ee\|\Delta\|_1^2\le3/M.
+\end{equation}
+Hoeffding's inequality, conditioning on $s$ for the second variable, yields
+$\Pr(\|\Delta\|_\infty>0.03)\le4e^{-M/10000}\le M^{-2}$.
+On the complementary event set $x=X$, $y=Y$. Replace the three factors of $W_M$ by
+\begin{equation}
+ c_0=\frac{2x}{1+x},\qquad
+ H_0=\binom nb U^u(1-U)^b,\quad U=x(1-y),\qquad
+ J_0=\binom jv(1-y)^u y^v .
+\end{equation}
+Write $W(x,y)$ for this operator with $j<D$. At the center $c_0=a$, $U=T$, so the retained output is exactly that of the limiting channel. Columns have disjoint support since $n=j+b-v$. The sum of $J_0$ over unrestricted $v$ is $1/(1-y)$ by the negative-binomial series. Thus $\|W(x,y)\|^2\le c_0/(1-y)<2$ in operator norm.
+
+For a hypergeometric probability with $k$ successes among $w$ draws out of $L$ positions containing $A$ successes, the ratio to the binomial probability with parameter $A/L$ equals
+\begin{equation}
+ \frac{\prod_{i=0}^{k-1}(1-i/A)
+        \prod_{i=0}^{w-k-1}(1-i/(L-A))}
+      {\prod_{i=0}^{w-1}(1-i/L)} .
+\end{equation}
+For $H$ and $J$ each of $L,A,L-A$ is at least $0.08M$, and $w<2100$. Each numerator and denominator is in $[1-3\cdot10^7/M,1]$ by summing the deficits of the factors. Also $1\le c_M/c_0\le1+2/M$. Thus the amplitude ratio differs from one by at most $10^8/M$. Disjoint support gives $\|W_M-W\|\le2\cdot10^8/M$. Taking differences of the two outer products and tracing out the environment gives
+\begin{equation}
+ \|\sigma(W_M)-\sigma(W)\|_1\le(\|W_M\|+\|W\|)\|W_M-W\|<10^9/M .
+\end{equation}
+
+Write $A(x,y)=\sigma(W(x,y))$. Up to a constant the logarithm of each nonzero amplitude is
+\begin{equation}
+ \tfrac12\left(\ln c_0+u\ln U+b\ln(1-U)+u\ln(1-y)+v\ln y\right).
+\end{equation}
+Its first partial derivatives have modulus below $12000$, second ones below $10^5$. Indeed the first and second partial derivatives of $\ln U,\ln(1-U)$ are bounded by 3 and 12 on $0.55<U<0.662$, using $|\partial U|,|\partial^2U|\le1$. For the last two logs use 8 and 60, and for $\ln c_0$ use 2 and 4. Recall $u+b=n<2100$, $u+v=j<2100$. Derivative columns still have disjoint support. The operator norms of first and second derivatives are at most $\sqrt2\cdot12000$ and $\sqrt2(12000^2+10^5)$. Differentiation of the outer product therefore gives
+\begin{equation}
+ \|\partial_i A\|_1\le48000,\qquad
+ \|\partial_i\partial_j A\|_1\le2(4\cdot12000^2+2\cdot10^5)<2\cdot10^9.
+\end{equation}
+Subtract $A(t,r)+DA(t,r)\Delta$ from the exact random operator on every event. The affine term has expectation $A(t,r)$. On the good event the norm of the remainder is at most $10^9/M+10^9\|\Delta\|_1^2$. Outside, the crude bound $M+1+2+3\cdot48000<2M$ suffices. Averaging proves
+\begin{equation}
+ \|\ee \sigma(W_M)-A(t,r)\|_1\le6\cdot10^9/M.
+\end{equation}
+The flag difference is minus the partial trace of this difference, since both channels preserve the reference. Including it at most doubles the trace norm, proving Theorem~\ref{th:finite}.
+
+\subsection{Proof of Theorem~\ref{th:main}}
+In the applications $D\le1950$, so both full dimensions are below $2^{12}$. At $M=10^{k+10}$ the trace distance is at most $\epsilon=10^{-k}$. By entropy continuity \cite{aud} and the binary entropy bound $h_2(\epsilon)\le\epsilon(\log_2(1/\epsilon)+2)$, the change in coherent information costs at most
+\begin{equation}
+ 2(12\epsilon+h_2(\epsilon))\le 2(12+4k+2)10^{-k}.
+\end{equation}
+The inputs at $q=0.2072$ and $q=0.2084$ meet the rectangle condition by substitution. For the former take $k=99$. The cost is below $10^{-96}$ and $F_D>6\cdot10^{-96}$. Thus $Q(\D_{0.2072})>5\cdot10^{-205}$. For the latter use $t=1354/1875$ and $k=193$. The cost is below $10^{-189}$ and $F_D>6\cdot10^{-189}$. The coherent information of the original qubit block is at least that of the decoder by data processing. Equation~\eqref{eq:coding} gives
+\begin{equation}
+ Q(\D_{0.2084})>5\cdot10^{-392}.
+\end{equation}
+Finally, at $q=417/2000=0.2085$, $t=361/500$ and $r=139/861$ also satisfy the rectangle condition. Set $k=230$ and $M=10^{240}$. The lower endpoint in Table~\ref{tab:values} exceeds $7\cdot10^{-227}$. The error is at most $1868\cdot10^{-230}$. Thus
+\begin{equation}
+ \IC(\rho_M,\D_{0.2085}^{\otimes M})>5\cdot10^{-227},
+ \qquad Q(\D_{0.2085})>5\cdot10^{-467}.
+\end{equation}
+Each spectral enclosure already accounts for the flag.
+\hfill$\square$
+
+\section{Scope and reproducibility}
+The positive-limit method has an intrinsic restriction. In units in which vacuum covariance is $I$, the limiting channel sends $V$ to $tV+(1/t-t)I$. For $1/2\le t\le1/\sqrt2$, amplify with gain $2t$, split equally with vacuum, and add independent classical displacements of covariance $(1/t-2t)I$. Each marginal is precisely the required Gaussian channel, including on non-Gaussian inputs, by the Gaussian action on characteristic functions \cite{lami}. For $0<t<1/2$ use a passive split to two fractions $t$ and add the missing noise. Weak monotonicity on the two equal marginals gives nonpositive coherent information for any number of copies. Hence $3(1-1/\sqrt2)/4\simeq0.219669914$ limits strictly positive Gaussian witnesses of this form. A zero limit is compatible with positive finite-block values. This argument yields no upper bound below $1/4$ on the qubit threshold.
+
+The source, input parameters, run logs, tests and supplementary proofs are at
+\begin{center}\url{https://github.com/qqhgdkktu/depolarizing-threshold}.\end{center}
+Run \texttt{python audit/bounds.py --rerun 2085} with Python 3.12 and \texttt{python-flint} 0.9.0. Other cases use their four decimal digits. The trusted numerical base includes the runtime and FLINT's ball arithmetic. The driver regenerates the matrices and checks the printed ball against Table~\ref{tab:values} by rational arithmetic. A second construction at $q=0.2084$ uses two binomial translations and a reversed basis. It shares the low-rank routines with the primary computation. Small-block tests include 12,840 exact spin coefficients for up to nine sites. The separate two-point extrapolation in the supplement assumes two historical spectra and is not used in Theorem~\ref{th:main}.
+
+Run \texttt{python audit/lean.py} with Lean 4.36.0 on the path. Lean checks the finite real Gram extension criterion, Bell inequalities, aggregation of local entropy errors and scalar rate implications, all under the stated hypotheses. It does not formalize the entropy enclosures, the finite channel analysis, the coding theorem or the exact threshold.
+
+\paragraph{Disclosure.}
+Artificial intelligence assisted the derivation, implementation, checks and writing. The supplementary audit describes the extent of the repeat calculations. This preprint has not been peer reviewed.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{c11} Open Quantum Problems, \href{https://openquantumproblems.com/p/C11}{C11, Quantum capacity of the qubit depolarizing channel}. See also \href{https://pubphys.com/problems/qi-quantum-shannon-theory-depolarizing-capacity-threshold}{PubPhys, Noise threshold for positive quantum capacity of the depolarizing channel}.
+\bibitem{devetak} I. Devetak, The private classical capacity and quantum capacity of a quantum channel, IEEE Trans.\ Inf.\ Theory \textbf{51}, 44--55 (2005). \href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{shor} P. W. Shor and J. A. Smolin, Quantum error-correcting codes need not completely reveal the error syndrome (1996). \href{https://arxiv.org/abs/quant-ph/9604006v2}{arXiv:quant-ph/9604006v2}.
+\bibitem{ganesan} H. S. Ganesan, Infinity Machine: a self-improving AI agent for research (2026), Appendix A.1. \href{https://arxiv.org/pdf/2610.35579v1\#page=27}{arXiv:2610.35579v1}.
+\bibitem{ahmed} R. G. Ahmed, S. Bhalerao, S. Lee, F. Leditzky, D. Leung, L. Schaeffer and G. Smith, A depolarizing choir sings in Gaussian harmony (2026), Theorems 2 and 6. \href{https://arxiv.org/abs/2609.39747v3}{arXiv:2609.39747v3}.
+\bibitem{henry} K. Henry, Improved lower bounds on the quantum capacity threshold of the qubit depolarizing channel (2026). \href{https://doi.org/10.5281/zenodo.24990550}{doi:10.5281/zenodo.24990550}.
+\bibitem{patel} R. Patel, Certified positive quantum capacity of the single-qubit depolarizing channel at total Pauli error rate $p=4149/20000=0.20745$ (2026). \href{https://doi.org/10.5281/zenodo.25025347}{doi:10.5281/zenodo.25025347}.
+\bibitem{yu} Y. Yu, Positive quantum capacity of the qubit depolarizing channel for $p\le0.20835$ (2026). \href{https://doi.org/10.5281/zenodo.25074864}{doi:10.5281/zenodo.25074864}.
+\bibitem{bruss} D. Bru{\ss}, D. P. DiVincenzo, A. Ekert, C. A. Fuchs, C. Macchiavello and J. A. Smolin, Optimal universal and state-dependent quantum cloning, Phys.\ Rev.\ A \textbf{57}, 2368--2378 (1998). \href{https://arxiv.org/abs/quant-ph/9705038}{arXiv:quant-ph/9705038}.
+\bibitem{finite} Y. Yu, The quantum capacity of the qubit depolarizing channel is positive for $p\le0.2061$: a finite-block certificate (2026). \href{https://doi.org/10.5281/zenodo.25074176}{doi:10.5281/zenodo.25074176}.
+\bibitem{aud} K. M. R. Audenaert, A sharp Fannes-type inequality for the von Neumann entropy (2006). \href{https://arxiv.org/abs/quant-ph/0610146}{arXiv:quant-ph/0610146}.
+\bibitem{lami} L. Lami, S. Khatri, G. Adesso and M. M. Wilde, Extendibility of bosonic Gaussian states (2019), Eq.~(11). \href{https://arxiv.org/abs/1904.02692}{arXiv:1904.02692}.
+\end{thebibliography}
+\end{document}

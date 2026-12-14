@@ -1,0 +1,6 @@
+'Depolarizing.Transition.visibility' does not depend on any axioms
+'Depolarizing.Transition.rays' depends on axioms: [propext]
+'Depolarizing.Transition.gain_value' depends on axioms: [propext]
+'Depolarizing.Transition.cost_value' depends on axioms: [propext]
+'Depolarizing.Transition.strict_transition' depends on axioms: [propext]
+'Depolarizing.Transition.margin_bounds' depends on axioms: [propext]

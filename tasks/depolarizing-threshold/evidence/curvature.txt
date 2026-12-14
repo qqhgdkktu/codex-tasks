@@ -1,0 +1,5 @@
+Exterior complement maps inside the chart.
+Full box: 31 positive leading minors of B, 20 < h_q < 21, Hessian > 0.03 I
+Lower: -2e-31 < h < -1e-31
+Upper: 1e-32 < h < 2e-32
+At both endpoints |h_z| < 1e-26 at the probe.

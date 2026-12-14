@@ -1,0 +1,5 @@
+P degrees (10, 10) terms 117
+One sign change and opposite endpoint signs on the squared interval.
+Irreducible modulo 47. Norm of s = -44984533/29481303810392064
+H, ascending integers with one newline per coefficient, SHA-256 574ba8c307b1d80399ee8697dc769c1bd05a57874ab4878d83b9ed31641d6cfc
+The isolated t and the corresponding q have degree 174.
