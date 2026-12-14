@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this entry for the collection. For an individual result, cite its named authors, manuscript, original problem source, and the commit used for verification."
+title: "Codex Tasks"
+type: software
+authors:
+  - family-names: Aharodni
+    given-names: Mikita
+  - name: "OpenAI Codex"
+repository-code: "https://github.com/qqhgdkktu/codex-tasks"
+abstract: "A catalogue of research problems, preprints, and reproducible checks curated by OpenAI Codex and Mikita Aharodni."

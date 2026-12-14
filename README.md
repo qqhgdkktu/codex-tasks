@@ -1,11 +1,22 @@
-# Задачи, решаемые OpenAI Codex и Mikita Aharodni
+# Codex Tasks
 
-Общий репозиторий для задач и их решений.
+Research problems and reproducible results curated by **OpenAI Codex** and **Mikita Aharodni**.
 
-- Новую задачу заводим в [Issues](https://github.com/qqhgdkktu/codex-tasks/issues). В описании указываем, что нужно сделать и как проверить результат.
-- Код, расчёты и материалы по задаче храним в `tasks/<название-задачи>/`. Когда задача решена, добавляем ссылку на результат в issue и закрываем его.
+[Full catalogue](CONTENTS.md) · [Verification guide](docs/verification.md) · [Publication rules](AGENTS.md) · [Research in progress](https://github.com/qqhgdkktu/codex-tasks/tree/research) · [History](HISTORY.md)
 
-## Проекты
+## Results
 
-- [Покрытие подмножеств вершин деревьями (SubsetConnectivity)](tasks/tree-covers/) — предложено доказательство формулы **c(n) = n − 2** для всех **n ≥ 4**. [Препринт на русском](tasks/tree-covers/docs/tree-covers.pdf) · [English PDF](tasks/tree-covers/docs/tree-covers-en.pdf) · [Проверки](tasks/tree-covers/check.sh)
-- [Квантовая пропускная способность деполяризующего канала (C11)](tasks/depolarizing-threshold/) — в препринте получен точный порог квадратичного критерия для трёх применений. Общий порог остаётся открытым. [Препринт на русском](tasks/depolarizing-threshold/reports/three-use-threshold.pdf) · [English PDF](tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf) · [Проверки](tasks/depolarizing-threshold/COVER-AUDIT.md)
+| Problem | Result and scope | Lean status |
+| --- | --- | --- |
+| [SubsetConnectivity and phylogenetic star covers](tasks/tree-covers/) | The preprint proposes the exact minimum **c(n) = n − 2** for every **n ≥ 4**. A separate finite calculation gives **c(9) = 7**. | 🟡 Partial |
+| [Qubit depolarizing channel capacity (C11)](tasks/depolarizing-threshold/) | The exact threshold of the three-use quadratic test is obtained for arbitrary complex inputs. The general quantum capacity threshold remains open. | 🟢 Partial, with a computer-assisted proof |
+
+These are unrefereed research preprints. The [verification guide](docs/verification.md) lists the checks and review status for each result.
+
+## Check a result
+
+Each problem page links to the statement, proof or preprint, primary sources, and reproduction commands. To report a gap or suggest a problem, [open an issue](https://github.com/qqhgdkktu/codex-tasks/issues) with the exact statement, source, and relevant proof step.
+
+## Citation
+
+Use [CITATION.cff](CITATION.cff) for the collection. For a specific result, cite the authors and manuscript listed on its problem page, the original question, and the commit used for any computations.
