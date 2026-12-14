@@ -4,7 +4,7 @@
 
 **Does a rational Diophantine septuple exist? The question remains open.** A septuple would consist of seven distinct nonzero rationals $a_i$ with $1+a_i a_j$ a rational square for $i<j$. Both signs and a zero square are allowed. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath problem](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
 
-[Русское изложение](RESULT-RU.md) · [Grid proof](GRID.md) · [Affine classes](CLASSES.md) · [Checks](#reproduction) · [Tracking issue](https://github.com/qqhgdkktu/codex-tasks/issues/1)
+[Русское изложение](RESULT-RU.md) · [Grid proof](GRID.md) · [Affine classes](CLASSES.md) · [Checks](#reproduction) · [Tracking issue](https://github.com/qqhgdkktu/mathematical-proofs/issues/1)
 
 **Abstract.** We associate a marked elliptic curve to three distinct pair products, with zero permitted as an additional label. A point on this curve has finite order precisely when three reciprocal square roots, or their squares, satisfy an additive relation. Consequently any septuple would give at least 120 triples with an infinite-order point. For an extension of S3457 the count would be exactly 1,539 out of 1,540. We also exclude all seven-element configurations on a common rational grid of span at most 80 steps including the origin, and exhibit 71 affine classes of six points admitting no common nonconstant affine map to rational squares. The latter two conclusions use finite computations. No claim of priority or external peer review is made.
 

@@ -1,24 +1,78 @@
-# Codex Tasks
+# Mathematical Proofs · Research branch
 
-Research problems and reproducible results curated by **OpenAI Codex** and **Mikita Aharodni**.
+[Return to the published catalogue](https://github.com/qqhgdkktu/mathematical-proofs)
 
-[Full catalogue](CONTENTS.md) · [Verification guide](docs/verification.md) · [Publication rules](AGENTS.md) · [Research in progress](https://github.com/qqhgdkktu/codex-tasks/tree/research) · [History](HISTORY.md)
+Preprints by [Mikita Aharodni](https://mikitaaharodni.com/research/), curated with **OpenAI Codex**. Each problem page links the original question to a written argument, computational checks and the precise scope of formal verification in Lean 4. These preprints are unrefereed.
+
+[Research catalogue](CONTENTS.md) · [English papers](#english-papers) · [Verification guide](docs/verification.md) · [Research in progress](#research-in-progress) · [CSL-JSON](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json)
 
 ## Results
 
-| Problem | Result and scope | Lean status |
+| Problem | Result and scope | Verification |
 | --- | --- | --- |
-| [SubsetConnectivity and phylogenetic star covers](tasks/tree-covers/) | The preprint proposes the exact minimum **c(n) = n − 2** for every **n ≥ 4**. A separate finite calculation gives **c(9) = 7**. | 🟡 Partial |
-| [Qubit depolarizing channel capacity (C11)](tasks/depolarizing-threshold/) | The exact threshold of the three-use quadratic test is obtained for arbitrary complex inputs. The general quantum capacity threshold remains open. | 🟢 Partial, with a computer-assisted proof |
-| [Rational Diophantine septuples](tasks/diophantine-septuple/) | The Konavle equations have **32 rational affine solutions**, all degenerate. **66 fixed sextuples** are excluded in the papers and [six more](tasks/diophantine-septuple/affine/CLASSES.md) in a working note. [S3457](tasks/diophantine-septuple/torsion3457/) and the general question remain open. | 🟢 Partial, with computer-assisted proofs |
-| [Gyárfás–Lehel tree packing](tasks/gyarfas-lehel/) | A proposed construction packs a largest caterpillar with at least one leaf at each spine vertex together with all smaller paths. | ⬜ None |
+| [SubsetConnectivity and phylogenetic star covers](tasks/tree-covers/) | The [proposed proof](tasks/tree-covers/proof/proof.md) gives a minimum of **c(n) = n − 2** spanning trees for n ≥ 4. Every nonempty vertex subset must induce a connected subgraph in at least one tree. For shortest cherry-picking sequences, see [Kollmann, Murakami and Suzuki, §7](https://arxiv.org/abs/2608.19916v2). | 🟡 [Partial Lean proof](tasks/tree-covers/lean/) · [Finite check of c(9) = 7](tasks/tree-covers/checks/independent.md) |
+| [Qubit depolarizing channel capacity (C11)](tasks/depolarizing-threshold/) | For three uses and arbitrary complex inputs, the [quadratic test](tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf) has threshold **q₃ ≈ 0.22139222157712458** in total Pauli error probability. The general quantum capacity threshold remains open. [Open Quantum Problems C11](https://openquantumproblems.com/p/C11) | 🟢 [Partial Lean proof](tasks/depolarizing-threshold/README.md#lean-statements-and-scope) · [Computer-assisted proof](tasks/depolarizing-threshold/COVER-AUDIT.md) |
+| [Rational Diophantine septuples (FrontierMath)](tasks/diophantine-septuple/) | The [Konavle equations](tasks/diophantine-septuple/konavle/konavle-exclusion.pdf) yield **32 rational affine solutions**, all degenerate. The [extension papers](tasks/diophantine-septuple/unbounded/extensions.pdf) exclude **66 fixed sextuples** at all heights. S3457 and [Dujella’s general D(1)-septuple problem](https://dujella.github.io/pdf/open2.pdf#page=9) remain open. | 🟢 [Partial Lean proofs](tasks/diophantine-septuple/formal/) · [SageMath and other checks](tasks/diophantine-septuple/AUDIT.md) |
 
-These are unrefereed research preprints. The [verification guide](docs/verification.md) lists the checks and review status for each result.
+## Research in progress
 
-## Check a result
+The [research branch](https://github.com/qqhgdkktu/mathematical-proofs/tree/research) holds working papers and candidate arguments.
 
-Each problem page links to the statement, proof or preprint, primary sources, and reproduction commands. To report a gap or suggest a problem, [open an issue](https://github.com/qqhgdkktu/codex-tasks/issues) with the exact statement, source, and relevant proof step.
+- **Gyárfás–Lehel tree packing.** A proposed construction packs a caterpillar with paths of all smaller orders when the spine has at least two vertices and each carries at least one leaf. The general tree packing conjecture remains open. ⬜ No Lean formalization. [Argument and finite checks](tasks/gyarfas-lehel/)
+- **Rational Diophantine 7-tuples.** The [product triples and affine obstructions note](https://github.com/qqhgdkktu/mathematical-proofs/tree/research/tasks/diophantine-septuple/affine/) adds six fixed exclusions to the 66 above. The [S3457 study](https://github.com/qqhgdkktu/mathematical-proofs/tree/research/tasks/diophantine-septuple/torsion3457/) gives necessary conditions for a seventh entry. [Open question](https://github.com/qqhgdkktu/mathematical-proofs/issues/1)
 
-## Citation
+## English papers
 
-Use [CITATION.cff](CITATION.cff) for the collection. For a specific result, cite the authors and manuscript listed on its problem page, the original question, and the commit used for any computations.
+Each title opens the PDF. The TeX links give the source as plain text. The [catalogue](CONTENTS.md) links to the original questions, Russian editions and verification records.
+
+### Graph theory and quantum information
+
+| Paper | Source |
+| --- | --- |
+| [The Minimum Number of Trees Covering Every Vertex Subset](tasks/tree-covers/docs/tree-covers-en.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/docs/tree-covers-en.tex) |
+| [The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel](tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/paper/unrestricted.tex) |
+| [The Parity Threshold for Three Uses of the Qubit Depolarizing Channel](tasks/depolarizing-threshold/reports/three-use-parity-en.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/paper/parity.tex) |
+| [Positivity of the Quantum Capacity of the Qubit Depolarizing Channel](tasks/depolarizing-threshold/reports/depolarizing-threshold-en.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/paper/preprint.tex) |
+
+<details>
+<summary><strong>Rational Diophantine septuples · Konavle and rank obstructions</strong></summary>
+
+| Paper | Source |
+| --- | --- |
+| [Rational points on the Konavle curve of almost Diophantine septuples](tasks/diophantine-septuple/konavle/konavle-exclusion.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/konavle/konavle-exclusion.tex) |
+| [Division by Powers of Two on Four Konavle Covers](tasks/diophantine-septuple/report/konavle.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/konavle.tex) |
+| [A quartic with unit leading coefficient on the Konavle cover 561](tasks/diophantine-septuple/case561/konavle-561.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case561/konavle-561.tex) |
+| [A local–global obstruction on the Konavle cover 769](tasks/diophantine-septuple/case769/konavle-769.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case769/konavle-769.tex) |
+| [Three failures of the Hasse principle on the Konavle cover 4096](tasks/diophantine-septuple/case4096/konavle-4096.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case4096/konavle-4096.tex) |
+| [Height Bounds and Rank Obstructions for Rational Diophantine Septuples](tasks/diophantine-septuple/report/diophantine-septuple-en.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/diophantine-septuple-en.tex) |
+| [A Dense Family of Forbidden Ratios for Rational Diophantine Quadruples](tasks/diophantine-septuple/report/prime-ratios.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/prime-ratios.tex) |
+
+</details>
+
+<details>
+<summary><strong>Rational Diophantine septuples · Regular quintuples and extensions</strong></summary>
+
+| Paper | Source |
+| --- | --- |
+| [An Antipodal Quintuple and Restrictions on Rational Diophantine Septuples](tasks/diophantine-septuple/general/antipodal.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/general/antipodal.tex) |
+| [Four-Cycles and Irregular Extensions in Rational Diophantine Septuples](tasks/diophantine-septuple/irregular/four-cycles.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/irregular/four-cycles.tex) |
+| [Regular Quintuples in Rational Diophantine Septuples](tasks/diophantine-septuple/theta/regular-quintuples.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/theta/regular-quintuples.tex) |
+| [A 3-Adic Obstruction to Heptagonal Diophantine Septuples](tasks/diophantine-septuple/heptagon/heptagon.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/heptagon/heptagon.tex) |
+| [A Common Triple in Rational Diophantine Septuples](tasks/diophantine-septuple/core/core.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/core/core.tex) |
+| [A Numerator Bound for a Seventh Rational Diophantine Entry](tasks/diophantine-septuple/last-pair/last-pair.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/last-pair/last-pair.tex) |
+| [Local and global obstructions to extending rational Diophantine sextuples](tasks/diophantine-septuple/unbounded/extensions.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/unbounded/extensions.tex) |
+| [A divisibility condition on the Jacobian of a rational Diophantine sextuple](tasks/diophantine-septuple/rank3457/descent.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/rank3457/descent.tex) |
+
+</details>
+
+### Working paper
+
+| Paper | Source |
+| --- | --- |
+| [Torsion and elliptic orbits for the rational Diophantine sextuple S3457](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/torsion3457/orbits.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/torsion3457/orbits.tex) |
+
+## Citation and review
+
+The [CSL-JSON bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) gives the author, date, abstract and direct PDF link for each English paper. Cite the individual paper and the original problem source. For computations, include the commit you checked. For the collection, use [CITATION.cff](CITATION.cff).
+
+[Report a proof gap or suggest a problem](https://github.com/qqhgdkktu/mathematical-proofs/issues) · [Publication rules](AGENTS.md) · [History](HISTORY.md)

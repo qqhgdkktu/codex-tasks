@@ -90,7 +90,7 @@ For a reduced fraction $m/n$ with $n>0$, write $H(m/n)=\max(|m|,n)$.
 
 ## Verification
 
-In this collection, enter `tasks/diophantine-septuple/` first. All references to the repository root in the original reproduction instructions refer to this directory. The [original release](https://github.com/qqhgdkktu/diophantine-septuple/tree/59bbab22958ae0c933cf16f8a082bf19eed4e585) preserves the links printed in the papers. [Issue 1](https://github.com/qqhgdkktu/codex-tasks/issues/1) tracks the open question.
+In this collection, enter `tasks/diophantine-septuple/` first. All references to the repository root in the original reproduction instructions refer to this directory. The [original release](https://github.com/qqhgdkktu/diophantine-septuple/tree/59bbab22958ae0c933cf16f8a082bf19eed4e585) preserves the links printed in the papers. [Issue 1](https://github.com/qqhgdkktu/mathematical-proofs/issues/1) tracks the open question.
 
 Run the following with Python 3.10 or later. The first example is [Gibbs’s almost septuple](https://dujella.github.io/ratio.html). Only the pair of entries 6 and 7 fails.
 

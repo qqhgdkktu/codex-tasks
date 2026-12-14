@@ -6,8 +6,8 @@ authors:
   - family-names: Aharodni
     given-names: Mikita
 date-released: "2026-12-14"
-repository-code: "https://github.com/qqhgdkktu/codex-tasks"
-url: "https://github.com/qqhgdkktu/codex-tasks/tree/main/tasks/depolarizing-threshold"
+repository-code: "https://github.com/qqhgdkktu/mathematical-proofs"
+url: "https://github.com/qqhgdkktu/mathematical-proofs/tree/main/tasks/depolarizing-threshold"
 keywords:
   - qubit depolarizing channel
   - quantum capacity
@@ -26,4 +26,4 @@ preferred-citation:
   year: 2026
   month: 12
   notes: "Research note for technical review, 14 December 2026."
-  url: "https://github.com/qqhgdkktu/codex-tasks/blob/main/tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf"
+  url: "https://github.com/qqhgdkktu/mathematical-proofs/blob/main/tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf"

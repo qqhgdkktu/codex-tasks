@@ -1,10 +1,29 @@
 cff-version: 1.2.0
 message: "Cite this entry for the collection. For an individual result, cite its named authors, manuscript, original problem source, and the commit used for verification."
-title: "Codex Tasks"
+title: "Mathematical Proofs"
 type: software
 authors:
   - family-names: Aharodni
     given-names: Mikita
   - name: "OpenAI Codex"
-repository-code: "https://github.com/qqhgdkktu/codex-tasks"
-abstract: "A catalogue of research problems, preprints, and reproducible checks curated by OpenAI Codex and Mikita Aharodni."
+repository-code: "https://github.com/qqhgdkktu/mathematical-proofs"
+url: "https://github.com/qqhgdkktu/mathematical-proofs"
+abstract: >-
+  Mathematical preprints and reproducible checks curated by Mikita Aharodni
+  and OpenAI Codex. The collection covers SubsetConnectivity on phylogenetic
+  stars, the quantum capacity of the qubit depolarizing channel and rational
+  Diophantine septuples. Each problem page states the scope of the written
+  argument, computational evidence and Lean 4 formalization.
+keywords:
+  - SubsetConnectivity
+  - cherry-picking sequences
+  - phylogenetic star
+  - quantum capacity
+  - qubit depolarizing channel
+  - Open Quantum Problems C11
+  - rational Diophantine septuples
+  - FrontierMath
+  - Konavle
+  - S3457
+  - Lean 4
+  - SageMath
