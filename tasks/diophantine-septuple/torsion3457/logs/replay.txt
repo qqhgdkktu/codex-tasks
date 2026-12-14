@@ -1,0 +1,15 @@
+verified 3 250
+verified 3 500
+verified 3 750
+verified 3 1000
+verified 3 1250
+verified 3 1500
+h 3 steps 1511 tests 6904 exponent 10446
+verified 2 250
+verified 2 500
+verified 2 750
+h 2 steps 850 tests 6169 exponent 5281
+verified 1 250
+verified 1 500
+verified 1 750
+h 1 steps 831 tests 11547 exponent 5189

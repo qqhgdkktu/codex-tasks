@@ -14,6 +14,13 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 - **Materials.** [Problem page](tasks/tree-covers/) · [Proof](tasks/tree-covers/proof/proof.md) · [English PDF](tasks/tree-covers/docs/tree-covers-en.pdf) · [Russian PDF](tasks/tree-covers/docs/tree-covers.pdf) · [Lean scope](tasks/tree-covers/lean/README.md) · [Finite search](tasks/tree-covers/search/README.md)
 - **Citation and provenance.** [Citation file](tasks/tree-covers/CITATION.cff) · [Original repository](https://github.com/qqhgdkktu/tree-covers) · [Author’s research page](https://mikitaaharodni.com/research/tree-covers/)
 
+### Gyárfás–Lehel tree packing
+
+- **Question.** Can any tree on n vertices be packed in Kₙ together with a path of each order from 2 to n−1? [Gyárfás, Conjecture 3.1, p. 6](https://real.mtak.hu/162708/1/ejc40.pdf#page=6)
+- **Partial result.** A proposed construction handles any spine on at least two vertices with one or more leaves at each vertex. A label budget also covers some profiles with interior zeros.
+- **Verification.** The construction and both finite checks came from the same Codex session. The [upstream review](https://github.com/1337isnot1337/solved-conjectures/pull/2379#issuecomment-7710317267) reproduced the Python results. The all-orders argument still awaits independent mathematical review and has no Lean formalization.
+- **Materials.** [Problem page](tasks/gyarfas-lehel/) · [Argument and literature comparison](tasks/gyarfas-lehel/CATERPILLARS.md) · [Checks](tasks/gyarfas-lehel/#reproduction) · [Upstream discussion](https://github.com/1337isnot1337/solved-conjectures/issues/2327)
+
 ## Quantum information
 
 ### Qubit depolarizing channel capacity (C11)
@@ -29,7 +36,9 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 ### Rational Diophantine septuples
 
 - **Question.** Does a rational Diophantine 7-tuple exist? A D(1)-septuple consists of seven distinct nonzero rational numbers such that the product of any two, plus one, is a rational square. All 21 pairs must qualify. Both signs and a zero square are allowed. [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) · [FrontierMath](https://epoch.ai/frontiermath/open-problems/diophantine-septuple)
-- **Results.** Mikita Aharodni’s preprints classify the 32 rational affine solutions of the Konavle equations. All are degenerate. They exclude every nonzero extension of 66 fixed sextuples, without a height bound. The general problem and the case S3457 remain open.
+- **Results.** Mikita Aharodni’s preprints classify the 32 rational affine solutions of the Konavle equations. All are degenerate. They exclude every nonzero extension of 66 fixed sextuples, without a height bound. A [working note](tasks/diophantine-septuple/affine/) excludes six more, bringing the total to 72. The general problem and the case S3457 remain open.
+- **S3457.** The [new sieve](tasks/diophantine-septuple/torsion3457/orbits.pdf) forces more than $10^{10446}$ decimal digits in the numerator of any seventh entry. Its existence would force the 83-adic logarithmic dimension of the genus-49 Jacobian to be 49. The proven lower bound is 48. [Source and checks](tasks/diophantine-septuple/torsion3457/) · [Русское изложение](tasks/diophantine-septuple/torsion3457/RESULT-RU.md)
+- **Eight-descent.** For the last genus-two quotient of S3457, the [mixed Cassels–Tate pairing](tasks/diophantine-septuple/mixed3457/mixed.pdf) is zero. The eight-Selmer group has order 8192. The rank is still between one and three. [Checks](tasks/diophantine-septuple/mixed3457/AUDIT.md) · [Forcing primes](tasks/diophantine-septuple/mixed3457/FORCING.md) · [По-русски](tasks/diophantine-septuple/mixed3457/RESULT-RU.md)
 - **Verification.** Written arguments, exact computations and selected Lean 4 proofs. The rank bounds, number fields and descent calculations require separate checks. Review to date includes AI-assisted audits.
 - **Materials.** [Problem page](tasks/diophantine-septuple/) · [Konavle proof](tasks/diophantine-septuple/konavle/konavle-exclusion.pdf) · [Russian summary](tasks/diophantine-septuple/konavle/konavle-exclusion-ru.pdf) · [Word](tasks/diophantine-septuple/konavle/konavle-exclusion-ru.docx?raw=true) · [Fixed sextuples](tasks/diophantine-septuple/unbounded/extensions.pdf) · [S3457](tasks/diophantine-septuple/rank3457/descent.pdf) · [Open question](https://github.com/qqhgdkktu/mathematical-proofs/issues/1)
 - **Citation and provenance.** [Citation file](tasks/diophantine-septuple/CITATION.cff) · [Original repository](https://github.com/qqhgdkktu/diophantine-septuple) · [Author’s research page](https://mikitaaharodni.com/research/diophantine-septuple/)

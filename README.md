@@ -14,10 +14,10 @@ Preprints by [Mikita Aharodni](https://mikitaaharodni.com/research/), curated wi
 
 ## Research in progress
 
-The [research branch](https://github.com/qqhgdkktu/mathematical-proofs/tree/research) holds working papers and candidate arguments.
+The following notes give partial results. The [research branch](https://github.com/qqhgdkktu/mathematical-proofs/tree/research) tracks work in progress.
 
-- **Gyárfás–Lehel tree packing.** A proposed construction packs a caterpillar with paths of all smaller orders when the spine has at least two vertices and each carries at least one leaf. The general tree packing conjecture remains open. [Argument and finite checks](https://github.com/qqhgdkktu/mathematical-proofs/tree/research/tasks/gyarfas-lehel/)
-- **Rational Diophantine 7-tuples.** The [product triples and affine obstructions note](https://github.com/qqhgdkktu/mathematical-proofs/tree/research/tasks/diophantine-septuple/affine/) adds six fixed exclusions to the 66 above. The [S3457 study](https://github.com/qqhgdkktu/mathematical-proofs/tree/research/tasks/diophantine-septuple/torsion3457/) gives necessary conditions for a seventh entry. [Open question](https://github.com/qqhgdkktu/mathematical-proofs/issues/1)
+- **Gyárfás–Lehel tree packing.** A proposed construction packs a caterpillar with paths of all smaller orders when the spine has at least two vertices and each carries at least one leaf. The general tree packing conjecture remains open. ⬜ No Lean formalization. [Argument and finite checks](tasks/gyarfas-lehel/)
+- **Rational Diophantine 7-tuples.** The [product triples and affine obstructions note](tasks/diophantine-septuple/affine/) adds six fixed exclusions to the 66 above. The [S3457 study](tasks/diophantine-septuple/torsion3457/) gives necessary conditions for a seventh entry. A [further descent](tasks/diophantine-septuple/mixed3457/) finds a vanishing Cassels–Tate pairing and an eight-Selmer group of order 8192. [Open question](https://github.com/qqhgdkktu/mathematical-proofs/issues/1)
 
 ## English papers
 
@@ -63,11 +63,12 @@ Each title opens the PDF. The TeX links give the source as plain text. The [cata
 
 </details>
 
-### Working paper
+### Working papers
 
 | Paper | Source |
 | --- | --- |
-| [Torsion and elliptic orbits for the rational Diophantine sextuple S3457](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/torsion3457/orbits.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/torsion3457/orbits.tex) |
+| [Torsion and elliptic orbits for the rational Diophantine sextuple S3457](tasks/diophantine-septuple/torsion3457/orbits.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/torsion3457/orbits.tex) |
+| [An eight-descent on the genus-two Jacobian of S3457](tasks/diophantine-septuple/mixed3457/mixed.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/mixed3457/mixed.tex) |
 
 ## Citation and review
 
