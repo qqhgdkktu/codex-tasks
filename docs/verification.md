@@ -27,6 +27,12 @@ From `tasks/depolarizing-threshold/`, run `python3 audit/run_cover.py --primary`
 
 The [Lean coverage table](../tasks/depolarizing-threshold/README.md#lean-statements-and-scope) lists the formalized statements and the arguments that remain outside Lean. The finite computations concern the three-use test. The general capacity threshold remains open. The audit documents AI-assisted review.
 
+## Triangular pairs with split prime factors
+
+From the repository root, run `python3 -I -B tasks/triangular-split/check_split.py` and `python3 -I -B tasks/triangular-split/check_periods.py`. Both use the Python standard library. The first checks six certificates and two exceptional triples. The second reproduces the period counts by enumerating reduced Pell representatives. Exactly 58 of the 146 split primes up to 2000 force divisibility. See the [reproduction guide](../tasks/triangular-split/#reproduction) for the separate direct tests.
+
+The [density argument](../tasks/triangular-split/SPLIT.md) has no independent review or Lean formalization. The conclusion about quadruples also uses the cited two-entry obstruction.
+
 ## Rational Diophantine septuples
 
 Run the following inside `tasks/diophantine-septuple/` with Python 3.10 or later and pypdf. These commands exercise the input checker and validate the publication files.

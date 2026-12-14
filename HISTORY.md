@@ -8,6 +8,7 @@
 
 - Renamed `codex-tasks` to `mathematical-proofs`. The [English bibliography](README.md#english-papers) links each paper to its PDF and LaTeX source. The [CSL-JSON catalogue](papers.json) includes abstracts and direct PDF links.
 
+- Added a [density-one obstruction for triangular pairs](tasks/triangular-split/) to the research branch, with a finite character test and two computations of the small-prime counts. The case of every split parameter remains open here.
 - Added [torsion and logarithmic directions for S3457](tasks/diophantine-septuple/torsion3457/) on the research branch, following the [work on product triples](tasks/diophantine-septuple/affine/). This study strengthens the height bound and isolates the remaining direction on a genus-two quotient. It does not exclude S3457.
 
 - Added the [caterpillar construction](tasks/gyarfas-lehel/) to the research branch with a written argument and finite checks. The case of an arbitrary largest tree remains open.
