@@ -14,6 +14,10 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Research in progress
 
+**[An eight-descent on the genus-two Jacobian of S3457](mixed3457/).** The mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192. The rank remains between one and three. The [separate bound on forcing primes](mixed3457/FORCING.md) completes the local list for the orbit family, including the prime 7.
+
+[Paper](mixed3457/mixed.pdf) · [LaTeX](mixed3457/mixed.tex) · [Audit](mixed3457/AUDIT.md) · [Lean 4](mixed3457/Mixed.lean) · [Run record](mixed3457/logs/full.txt) · [Reproduction archive](mixed3457/Mixed-reproduction.zip?raw=1) · [По-русски](mixed3457/RESULT-RU.md) · [Word](mixed3457/Mixed-RU.docx?raw=1)
+
 **[S3457 and its last genus-two quotient](torsion3457/).** A seventh entry would have more than $10^{10446}$ decimal digits in its reduced numerator. Every integer from 1 through 130,468 would divide it. The Jacobian of the full curve has 48 or 49 independent 83-adic logarithmic directions. An extension requires 49. The earlier bounds below are retained in the order of the papers.
 
 [Paper](torsion3457/orbits.pdf) · [Lean 4](torsion3457/Orbit.lean) · [Audit](torsion3457/AUDIT.md) · [Run record](torsion3457/logs/full.txt) · [Reproduction archive](torsion3457/S3457-reproduction.zip?raw=1) · [По-русски](torsion3457/RESULT-RU.md) · [Word](torsion3457/S3457-RU.docx?raw=1)
@@ -30,7 +34,7 @@ $$
 C\colon y^2=\prod_{i=1}^{6}(1+a_i x),\qquad [Q-(0,1)]\in 4096\,\operatorname{Jac}(C)(\mathbb Q).
 $$
 
-The factor 4096 describes a divisor class on the Jacobian. Its Mordell–Weil rank over the rationals is between one and three. Both residual two-Selmer classes lift to the four-Selmer group. The [mixed Cassels–Tate pairing](rank3457/quadratic/quadratic-descent.md) in equation (13) remains to be evaluated.
+The factor 4096 describes a divisor class on the Jacobian. Its Mordell–Weil rank over the rationals is between one and three. Both residual two-Selmer classes lift to the four-Selmer group. The [quadratic field data](rank3457/quadratic/quadratic-descent.md) for equation (13) are used in the [subsequent calculation of the pairing](mixed3457/mixed.pdf#page=7).
 
 **Which configurations must any septuple contain?** A regular quintuple satisfies an additional polynomial identity. Joining the two omitted entries for each regular quintuple gives a graph on seven vertices. The four-cycle and graph arguments reduce the case of seven edges to a single cycle. A 3-adic obstruction excludes that cycle. The resulting bound leads to a [common triple](core/core.pdf) with four mutually compatible irregular extensions.
 
@@ -104,15 +108,16 @@ python3 -m unittest discover -s tests -v
 * The [Lean 4 proofs for the original seven papers](formal/) cover 172 distinct statements. The [final implication](konavle/Cover849.lean) assumes geometric and arithmetic inputs. The sieve, number-field computations and divisor argument are outside Lean.
 * [Verification commands](AUDIT.md#verification-commands) distinguish checks of stored results from regeneration of the searches.
 
-For the two most recent descent calculations, run the following in the same directory in an activated SageMath environment with Lean on the path. The publication check uses Python and pypdf. It verifies files and recorded outputs. It does not certify the proofs.
+For the fixed sextuples and the subsequent descents, run the following in the same directory in an activated SageMath environment with Lean on the path. The publication check uses Python and pypdf. It verifies files and recorded outputs. It does not certify the proofs.
 
 ```sh
 python3 report/check_extensions.py
 sh unbounded/verify.sh
 sh rank3457/verify.sh
+sh mixed3457/verify.sh
 ```
 
-See the [extension verification record](unbounded/VERIFICATION.md) and [S3457 audit](rank3457/AUDIT.md) for precise dependencies. Formal verification covers selected lemmas and finite tables. The geometric arguments and the full descents are outside Lean.
+See the [extension verification record](unbounded/VERIFICATION.md), [four-descent audit](rank3457/AUDIT.md) and [eight-descent audit](mixed3457/AUDIT.md) for precise dependencies. Formal verification covers selected lemmas and finite tables. The geometric arguments and the full descents are outside Lean.
 
 AI tools assisted with derivation, implementation and exposition. The preprints have not undergone external peer review. For citation see [metadata](CITATION.cff), the [first edition](https://github.com/qqhgdkktu/diophantine-septuple/tree/d6ca864bd9a12b2b116734feed7d9228cba64646) and the [archived Konavle proof](https://github.com/qqhgdkktu/diophantine-septuple/tree/c51e2951bc53ad42eadb353521374172e0fe5332/konavle). Dujella’s [bibliography, no. 629](https://dujella.github.io/ref.html#629), lists the earlier paper on height and rank.
 
@@ -120,9 +125,10 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 
 **Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
 
-Русские изложения восьми работ можно читать по двум направлениям.
+Русские изложения и дополнительные материалы сгруппированы по темам.
 
 * **Структура семёрки.** [Пятёрка с парой произведения −1](general/RESULT-RU.md), [четырёхциклы](irregular/RESULT-RU.md), [регулярные пятёрки](theta/RESULT-RU.md), [исключение семиугольника](heptagon/RESULT-RU.md) и [общая тройка](core/RESULT-RU.md).
+* **Спуск уровня 8.** [Смешанное спаривание и роль локального теста](mixed3457/RESULT-RU.md) · [Русское изложение в Word](mixed3457/Mixed-RU.docx?raw=1) · [Препринт](mixed3457/mixed.pdf).
 * **Новая оценка для S3457.** [Сито и 48 направлений](torsion3457/RESULT-RU.md) · [Текст на русском в Word](torsion3457/S3457-RU.docx?raw=1) · [Препринт на английском](torsion3457/orbits.pdf).
 * **Поиск седьмого числа.** [Семь простых делителей](last-pair/RESULT-RU.md), [66 исключённых шестёрок](unbounded/RESULT-RU.md) и [условие делимости в якобиане S3457](rank3457/RESULT-RU.md).
 

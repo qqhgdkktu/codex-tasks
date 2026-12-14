@@ -2,6 +2,8 @@
 
 ## 2026-12-14
 
+- Added the [eight-descent for S3457](tasks/diophantine-septuple/mixed3457/) to the research branch. The mixed pairing in equation (13) of the earlier four-descent vanishes. The rational rank and the extension problem remain open. The [supplement](tasks/diophantine-septuple/mixed3457/FORCING.md) checks the orbit family rule of Cinna Davis and sharpens the uniform upper bound for the local numerator test.
+
 - Renamed `codex-tasks` to `mathematical-proofs`. The [English bibliography](README.md#english-papers) links each paper to its PDF and LaTeX source. The [CSL-JSON catalogue](papers.json) includes abstracts and direct PDF links.
 
 - Added [torsion and logarithmic directions for S3457](tasks/diophantine-septuple/torsion3457/) on the research branch, following the [work on product triples](tasks/diophantine-septuple/affine/). This study strengthens the height bound and isolates the remaining direction on a genus-two quotient. It does not exclude S3457.
