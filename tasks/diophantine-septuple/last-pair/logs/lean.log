@@ -1,0 +1,78 @@
+LastPair.triangle (a b c d e : Rat) :
+  (b + c + d + 2 * b * c * d - a - e + a * b * c * d * e) ^ 2 -
+      4 * (1 + b * c) * (1 + b * d) * (1 + c * d) * (1 + a * e) =
+    LastPair.R a b c d e
+'LastPair.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.star (a b c d e : Rat) :
+  (2 + a * (b + c + d + e - a - a * b * c * d * e)) ^ 2 - 4 * (1 + a * b) * (1 + a * c) * (1 + a * d) * (1 + a * e) =
+    a ^ 2 * LastPair.R a b c d e
+'LastPair.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.sq_nonneg (u : Rat) : 0 ≤ u ^ 2
+'LastPair.sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.share (a b c : Rat) (h : 1 + a * b = 0) (k : 1 + a * c = 0) : b = c
+'LastPair.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.disjoint (a b c d : Rat) (ac : LastPair.Edge a c) (ad : LastPair.Edge a d) (bc : LastPair.Edge b c)
+  (bd : LastPair.Edge b d) (hac : a ≠ c) (had : a ≠ d) (hab : 1 + a * b = 0) (hcd : 1 + c * d = 0) : False
+'LastPair.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.cancel_sq (u v z : Rat) (hu : u ≠ 0) (e : u ^ 2 * z = v ^ 2) : ∃ r, z = r ^ 2
+'LastPair.cancel_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.divide_three (x y z f t : Rat) (hx : ∃ r, x = r ^ 2) (hy : ∃ r, y = r ^ 2) (hz : ∃ r, z = r ^ 2)
+  (hn : x * y * z ≠ 0) (h : t ^ 2 - 4 * x * y * z * f = 0) : ∃ s, f = s ^ 2
+'LastPair.divide_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.flip {a b : Rat} (h : LastPair.Edge a b) : LastPair.Edge b a
+'LastPair.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.main_edge (a b c d e : Rat) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (ab : LastPair.Edge a b)
+  (ac : LastPair.Edge a c) (ad : LastPair.Edge a d) (bc : LastPair.Edge b c) (bd : LastPair.Edge b d)
+  (cd : LastPair.Edge c d) (h : LastPair.R a b c d e = 0) : LastPair.Edge a e
+'LastPair.main_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.all_four (a b c d e : Rat) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+  (ab : LastPair.Edge a b) (ac : LastPair.Edge a c) (ad : LastPair.Edge a d) (bc : LastPair.Edge b c)
+  (bd : LastPair.Edge b d) (cd : LastPair.Edge c d) (h : LastPair.R a b c d e = 0) :
+  LastPair.Edge a e ∧ LastPair.Edge b e ∧ LastPair.Edge c e ∧ LastPair.Edge d e
+'LastPair.all_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.failed_pair (a b c d e : Rat) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (ab : LastPair.Edge a b)
+  (ac : LastPair.Edge a c) (ad : LastPair.Edge a d) (bc : LastPair.Edge b c) (bd : LastPair.Edge b d)
+  (cd : LastPair.Edge c d) (bad : ¬LastPair.Edge a e) : LastPair.R a b c d e ≠ 0
+'LastPair.failed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.product_one_example :
+  have a := 33 / 280;
+  have b := 77 / 270;
+  have c := 384 / 385;
+  have d := 2625 / 88;
+  have e := 179282364800 / 39748864347;
+  a * b * c * d = 1 ∧
+    LastPair.R a b c d e = 0 ∧
+      e ≠ 0 ∧
+        a < b ∧
+          b < c ∧
+            c < e ∧
+              e < d ∧
+                LastPair.Edge a b ∧
+                  LastPair.Edge a c ∧
+                    LastPair.Edge a d ∧
+                      LastPair.Edge b c ∧
+                        LastPair.Edge b d ∧
+                          LastPair.Edge c d ∧
+                            LastPair.Edge a e ∧ LastPair.Edge b e ∧ LastPair.Edge c e ∧ LastPair.Edge d e
+'LastPair.product_one_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+LastPair.zero_example :
+  have a := 3 / 80;
+  have b := -132 / 125;
+  have c := -155 / 48;
+  have d := -80 / 3;
+  have e := -76 / 15;
+  1 + a * d = 0 ∧
+    LastPair.R a b c d e = 0 ∧
+      d < e ∧
+        e < c ∧
+          c < b ∧
+            b < 0 ∧
+              0 < a ∧
+                LastPair.Edge a b ∧
+                  LastPair.Edge a c ∧
+                    LastPair.Edge a d ∧
+                      LastPair.Edge b c ∧
+                        LastPair.Edge b d ∧
+                          LastPair.Edge c d ∧
+                            LastPair.Edge a e ∧ LastPair.Edge b e ∧ LastPair.Edge c e ∧ LastPair.Edge d e
+'LastPair.zero_example' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+# Protocol for the unrestricted question, 13 December 2026
+
+Baseline commit 1aec6bc9a3f6eb42936b76f9fc48bf148f05f27d, clean at the start. Only local experiments. Limit each computation to 15 CPU minutes and the series to 45 CPU minutes. The primary outcome is 21 exact squares on distinct nonzero rationals. A negative restricted test counts only if it yields a reproducible necessary condition or identifies a failed method. No claim of random sampling.
+
+1. Check the two-coordinate criterion, including the zero-square case. Controls are all 72 signed sextuples from the earlier height census, the antipodal sextuple and the Gibbs example. Failure on any control invalidates the search.
+2. Test whether a multiplicative relation after rotation about a member gives a seventh entry. Use every eligible old anchor and the unknown as anchor. Include repeated factors and the sentinel zero before rotation. Enumerate all new collisions and every new zero edge. Inputs are the 4,388 sextuples of rStation 191 v2, the two sixths from each almost septuple of 155 v1, the 72 signed records and the antipodal example. Deduplicate up to overall sign. Record the full distribution and assess coverage on the known 20-edge witnesses. If coverage is poor do not use absence of collisions as a heuristic exclusion of arbitrary tuples.
+3. Separately test the 75/80 antipodal construction. Recover the published nontrivial sextuple before broadening the bounds. A useful positive check is a new ordinary parameter other than the two boundary extensions. Test the final entries directly.
+4. Check the arithmetic statements and the logic of the genus bound independently. Preserve the difference between a family and a single point.

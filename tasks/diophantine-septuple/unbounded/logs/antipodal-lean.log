@@ -1,0 +1,28 @@
+Antipodal.data :
+  Antipodal.reduceOK 139 Antipodal.input Antipodal.coeffs = true ∧
+    Antipodal.reduceOK 19321 Antipodal.input.tail Antipodal.factors = true
+'Antipodal.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Antipodal.classes :
+  Antipodal.residues 139 Antipodal.coeffs = [0, 12] ∧
+    (Antipodal.sq 139).testBit 4 = true ∧ (Antipodal.sq 139).testBit 12 = false
+'Antipodal.classes' depends on axioms: [propext]
+Antipodal.quintic :
+  Antipodal.modList (List.foldl (fun f a => Antipodal.times f [1, a]) [1] Antipodal.factors) 19321 = Antipodal.F
+'Antipodal.quintic' does not depend on any axioms
+Antipodal.norm :
+  Antipodal.modList (Antipodal.times Antipodal.A Antipodal.A) 19321 =
+    Antipodal.modList
+      (Antipodal.plus Antipodal.N (Antipodal.times Antipodal.F (Antipodal.times Antipodal.B Antipodal.B))) 19321
+'Antipodal.norm' does not depend on any axioms
+Antipodal.monomial : Antipodal.modList Antipodal.N 139 = List.replicate 30 0 ++ [29]
+'Antipodal.monomial' does not depend on any axioms
+Antipodal.inverse :
+  Antipodal.modList (List.take 29 (Antipodal.times Antipodal.F (Antipodal.times Antipodal.G Antipodal.G))) 139 =
+    1 :: List.replicate 28 0
+'Antipodal.inverse' does not depend on any axioms
+Antipodal.obstruction :
+  (List.zipWith (fun a b => a / 139 * b) (List.take 29 Antipodal.N) Antipodal.G.reverse).sum % 139 = 101 ∧
+    29 * 61 % 139 = 101
+'Antipodal.obstruction' does not depend on any axioms
+Antipodal.orders (m : Int) (h127 : m % 5 = 0 → 2944 % 920 = 0) (h139 : 30 * m % 150 = 0) : False
+'Antipodal.orders' depends on axioms: [propext, Classical.choice, Quot.sound]

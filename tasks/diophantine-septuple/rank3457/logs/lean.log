@@ -1,0 +1,5 @@
+'Septuple.Masks.all_combinations' depends on axioms: [propext]
+'Septuple.Masks.half_filter' depends on axioms: [propext]
+'Septuple.Masks.division_filter' depends on axioms: [propext]
+'Septuple.Masks.cyclic_factor_test' depends on axioms: [propext]
+'Septuple.Masks.two_parts' does not depend on any axioms

@@ -1,0 +1,687 @@
+SageMath 10.10 PARI 2.17.4
+Revision 14 8d4fd65a3b4c674bffc3d029a39b368a36f98f2ead24db5dfdc6f2274e102041
+
+== families/test_konavle.py ==
+test_boundary_degeneracy (__main__.TestKonavle.test_boundary_degeneracy) ... ok
+test_charts (__main__.TestKonavle.test_charts) ... ok
+test_compressed_masks (__main__.TestKonavle.test_compressed_masks) ... ok
+test_line_masks (__main__.TestKonavle.test_line_masks) ... ok
+test_paper_example (__main__.TestKonavle.test_paper_example) ... ok
+test_reject_bad_certificates (__main__.TestKonavle.test_reject_bad_certificates) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.439s
+
+OK
+
+== independent/basis.py ==
+Local upper lists matched both descent models.
+Bit lengths [3231, 1969, 1346], radii [2144, 2131, 989], Gram bounds [1681/2048, 8626/2048].
+All 115 affine points (58 abscissas) occur with coefficients at most 3 in magnitude.
+Checked eight parameter values and eight torsion translates.
+
+== families/verify.py ==
+2-isogeny descent: at most 8 and 4 squareclasses.
+Gram eigenvalues in [1681/2048, 8626/2048].
+All 58 small affine x-coordinates belong to the subgroup.
+Source identities and 16 boundary points checked.
+Initial M=2: 8 classes from 0 new primes.
+Initial M=4: 64 classes from 0 new primes.
+Initial M=8: 512 classes from 0 new primes.
+Initial M=24: 7400 classes from 5 new primes.
+Initial M=120: 88898 classes from 6 new primes.
+Initial M=840: 140688 classes from 11 new primes.
+Initial M=1680: 37724 classes from 7 new primes.
+Initial M=5040: 1232 classes from 12 new primes.
+Initial M=10080: 72 classes from 11 new primes.
+Initial M=110880: 24 classes from 32 new primes.
+Projected to M=55440: exactly 8 boundary classes.
+Lift q=13: 8 classes, 20 new primes.
+Lift q=17: 8 classes, 17 new primes.
+Lift q=19: 8 classes, 23 new primes.
+Lift q=23: 8 classes, 21 new primes.
+Lift q=29: 8 classes, 17 new primes.
+Lift q=31: 8 classes, 19 new primes.
+Lift q=37: 8 classes, 20 new primes.
+Lift q=41: 8 classes, 19 new primes.
+Lift q=43: 8 classes, 19 new primes.
+Lift q=47: 8 classes, 26 new primes.
+Lift q=53: 8 classes, 19 new primes.
+Lift q=59: 8 classes, 23 new primes.
+Lift q=61: 8 classes, 22 new primes.
+Lift q=67: 8 classes, 22 new primes.
+Lift q=71: 8 classes, 24 new primes.
+Lift q=73: 8 classes, 20 new primes.
+Lift q=79: 8 classes, 23 new primes.
+Lift q=83: 8 classes, 23 new primes.
+Lift q=89: 8 classes, 23 new primes.
+Lift q=97: 8 classes, 28 new primes.
+Lift q=101: 8 classes, 29 new primes.
+Lift q=103: 8 classes, 21 new primes.
+Lift q=107: 8 classes, 24 new primes.
+Lift q=109: 8 classes, 25 new primes.
+Lift q=113: 8 classes, 23 new primes.
+Lift q=127: 8 classes, 24 new primes.
+Lift q=131: 8 classes, 24 new primes.
+Lift q=137: 8 classes, 26 new primes.
+Lift q=139: 8 classes, 28 new primes.
+Verified 736 primes. M=240351519614380561620221595159598561376792031676810394160
+Initial certificate only. In the Konavle family a genuine septuple requires
+both H(u) and H(x_2) greater than 10^(10^111).
+Run python3 families/dyadic.py for the six additional steps in the second edition.
+
+== families/dyadic.py ==
+N/M=1, q=4, 448 odd shifts eliminated.
+N/M=2, q=4, 448 odd shifts eliminated.
+N/M=4, q=4, 448 odd shifts eliminated.
+N/M=8, q=4, 448 odd shifts eliminated.
+N/M=16, q=4, 448 odd shifts eliminated.
+N/M=32, q=8, 3584 odd shifts eliminated.
+N=15382497255320355943694182090214307928114690027315865226240. Formal depths 2,2,3. Reduction mod 283 verified.
+Together with verify.py, both H(u) and H(x_2) must exceed 10^(10^115).
+
+== independent/grid.py ==
+initial 2 8
+initial 4 64
+initial 8 512
+initial 24 7400
+initial 120 88898
+initial 840 140688
+initial 1680 37724
+initial 5040 1232
+initial 10080 72
+initial 110880 24
+base -1 -1 -1
+base -1 -1 0
+base -1 -1 1
+base -1 0 0
+base 0 -1 1
+base 0 0 0
+base 0 0 1
+base 0 0 2
+extension 13 17576
+extension 17 39304
+extension 19 54872
+extension 23 97336
+extension 29 195112
+extension 31 238328
+extension 37 405224
+extension 41 551368
+extension 43 636056
+extension 47 830584
+extension 53 1191016
+extension 59 1643032
+extension 61 1815848
+extension 67 2406104
+extension 71 2863288
+extension 73 3112136
+extension 79 3944312
+extension 83 4574296
+extension 89 5639752
+extension 97 7301384
+extension 101 8242408
+extension 103 8741816
+extension 107 9800344
+extension 109 10360232
+extension 113 11543176
+extension 127 16387064
+extension 131 17984728
+extension 137 20570824
+extension 139 21484952
+primes 736
+Checked 162672472 second-phase lifts. M = 240351519614380561620221595159598561376792031676810394160
+
+== konavle/source/source_check.py ==
+SageMath 10.10
+Final pair, source chart and torsion translate verified as polynomials.
+Rank 3, saturation index 1, torsion order 2, lengths [3231, 1969, 1346, 3588, 4107, 2858].
+All 115 points in the box are in the subgroup, including both signs.
+Formal chord and finite-centre increment identities checked.
+Centre (468 : -9828 : 1), u=1/2, w=33/4, z=81/16, D=8.
+Centre (702 : 18252 : 1), u=2, w=48, z=20736, D=14.
+Centre (0 : 1 : 0), u=1, w=15, z=432, D=10.
+Centre (144 : -1512 : 1), u=1/5, w=177/25, z=4666248/390625, D=10.
+All 32 signed central triples and eight distinct source classes checked.
+Good reduction and annihilation verified at all 736 initial and extension primes.
+Trial q=4, excluded 448 odd shifts.
+Trial q=4, excluded 448 odd shifts.
+Trial q=4, excluded 448 odd shifts.
+Trial q=4, excluded 448 odd shifts.
+Trial q=4, excluded 448 odd shifts.
+Trial q=8, excluded 3584 odd shifts.
+N=15382497255320355943694182090214307928114690027315865226240. The initial and extension lift counts require the separate grid replay.
+Source reduction verified for the 13 matching places, 33+6 rows and 283.
+
+== konavle/twist/twist.py ==
+Reciprocal discriminant factored. Places above 19 (f,e,v(beta-16),v(delta)): [(1, 1, 1, 1), (1, 1, 1, 1), (2, 1, 0, 0), (4, 1, 0, 0)]
+Source residues, including torsion translates, checked at [31, 47, 53, 71, 97, 101, 131, 137]
+Character rows (hex): 15d9 11ea 0b1a 1296 0f07 10f7 0a18 0aa9 1d33 0404 07f3 09ff 0db6
+v0 = 1/4: mask 561, exact square identity checked.
+v0 = 4: mask 769, exact square identity checked.
+v0 = 1: mask 849, exact square identity checked.
+v0 = 1/25: mask 4096, exact square identity checked.
+S above 2,3: size 6, S-unit rank mod squares 12, valuation rank mod 2 4.
+Certifying the class number bound with PARI...
+Class number divides 4. The S-prime image has 2-rank 2. Cl_S = 0.
+PASS. Given the source congruence, all four twist assignments follow.
+
+== konavle/kummer/verify.py ==
+SageMath 10.10
+48 complete local images, 100 independent witnesses across the 48 tests.
+561 x-space 6 pair kernel 8, quotient 7
+769 x-space 5 pair kernel 8, quotient 7
+849 x-space 7 pair kernel 8, quotient 7
+4096 x-space 7 pair kernel 8, quotient 7
+S above 2,3: size 6, S-unit rank mod squares 12, valuation rank mod 2 4.
+Certifying the class number bound with PARI...
+Class number divides 4. The S-prime image has 2-rank 2. Cl_S = 0.
+PASS: the four global Kummer images lie in the stated 7-dimensional spaces.
+
+== konavle/kummer/alternate.py ==
+Support, eight norm identities and scalar relation verified.
+Place 0 over 2 projected 14 13 14 14 pairs 26 26 26 26
+Place 1 over 2 projected 12 10 12 12 pairs 24 24 24 24
+Place 2 over 2 projected 10 9 11 11 pairs 21 22 22 22
+Place 3 over 3 projected 10 9 11 11 pairs 19 20 20 20
+Place 4 over 3 projected 9 8 10 10 pairs 19 20 20 20
+Place 5 over 3 projected 8 7 9 9 pairs 19 20 20 20
+Place 6 over 13 projected 8 7 9 9 pairs 17 18 18 18
+Place 7 over 13 projected 8 7 9 9 pairs 15 16 16 16
+Place 8 over 13 projected 8 7 9 9 pairs 14 14 14 15
+Place 9 over 19 projected 7 6 8 8 pairs 13 13 13 14
+Place 10 over 19 projected 7 6 8 8 pairs 12 12 12 13
+Place 11 over 645529 projected 6 5 7 7 pairs 12 12 12 13
+561 first 6 pair 8 quotient 7
+769 first 5 pair 8 quotient 7
+849 first 7 pair 8 quotient 7
+4096 first 7 pair 8 quotient 7
+PASS: 100 local witnesses, four pair spaces and the first-coordinate inclusions.
+
+== families/odd_sieve.py ==
+561 8 places, rank 7, Q and T: 16 49 ; k=1: [0, 16, 33, 49] ; k=2..10: [0, 49]
+769 8 places, rank 7, Q and T: 72 85 ; k=1: [0, 29, 72, 85] ; k=2..10: [0, 85]
+849 8 places, rank 7, Q and T: 72 73 ; k=1: [0, 1, 72, 73] ; k=2..10: [0, 73]
+4096 9 places, rank 7, Q and T: 72 49 ; k=1: [0, 49, 72, 121] ; k=2..10: [0, 49]
+Conditional conclusion: Q(u) equals +/-Q0 modulo 2048 E-prime(K).
+
+== families/coherent.py ==
+561 tangent 3211264 torsion T 18254659648 direct Selmer indices []
+769 tangent 832 torsion T 832 direct Selmer indices [29, 85]
+4096 tangent 18253611008 torsion T 148177420288 direct Selmer indices [9, 65]
+849 tangent 53754200064 torsion T 1048576 direct Selmer indices []
+769 after dividing once further 53757443128 direct Selmer indices []
+4096 translated words 56,112. Residual scalar correction word 134080.
+PASS. No claim of exclusion from the direct indices alone.
+
+== families/local_lattice.py ==
+2:0 Hilbert matrices and all 29 columns verified
+2:1 Hilbert matrices and all 29 columns verified
+2:2 Hilbert matrices and all 29 columns verified
+561 W [64, 1048576, 18253611008, 180388626432] orders [2, 2, 2, 2]
+  J [14337, 0, 37648072704] H 3211264 rank 6. Preimages [0, 1, 16, 17, 32, 33, 48, 49]
+  Residual (index, correction, universal code) [(32, 3904, 12)]
+769 W [832, 14680064, 99589554176, 245685551104] orders [2, 4, 4, 4]
+  J [31864, 13697024, 118984015872] H 53757443128 rank 6. Preimages [0, 29, 40, 53, 72, 85, 96, 125]
+  Residual (index, correction, universal code) [(96, 134528, 24)]
+4096 W [39627, 1048576, 60934848512, 148176371712] orders [4, 2, 2, 2]
+  J [14529, 2162688, 0] H 18253611008 rank 6. Preimages [0, 9, 17, 24, 32, 41, 49, 56, 65, 72, 80, 89, 97, 104, 112, 121]
+  Residual (index, correction, universal code) [(32, 132224, 16), (80, 3904, 12), (112, 134080, 28)]
+849 W [39627, 1048576, 99589554176, 245685551104] orders [4, 2, 4, 4]
+  J [14529, 2162688, 0] H 53754200064 rank 6. Preimages [0, 1, 32, 33, 72, 73, 104, 105]
+  Residual (index, correction, universal code) [(32, 132224, 16)]
+PASS. Uses the supplied Selmer spaces. No global class is inferred from local membership.
+
+== families/quartics.py ==
+Five quartics verified in the power basis of beta.
+
+== families/deeper_odd.py ==
+561 4392571 3316286 15 67 Q0 4331218 403831 R 10 751546 15 {32: 0}
+561 10122199 4480539 14 309 Q0 18824 6392902 R 3 1360620 14 {32: 1}
+769 4718369 2644346 17 9 Q0 660076 1574846 R 6 1357996 17 Q0 class before adding torsion
+4096 19625959 16579029 14 599 Q0 7694334 13131287 R 3 8350656 14 {32: 0, 80: 1, 112: 1}
+4096 99421097 97359893 13 6069 Q0 62850386 88569295 R 7 46356308 13 {32: 1, 80: 1, 112: 0}
+4096 103805599 24396215 19 99 Q0 22273124 47508895 R 14 15834244 18 {32: 0, 80: 0, 112: 0}
+561 32 j lower bounds for Q0 coefficient 0,1 [14, 15]
+4096 32 j lower bounds for Q0 coefficient 0,1 [13, 19]
+4096 80 j lower bounds for Q0 coefficient 0,1 [14, 19]
+4096 112 j lower bounds for Q0 coefficient 0,1 [14, 19]
+PASS. Minimum depths: 561 -> 13, 769 -> 21, 4096 -> 15.
+
+== families/sage_odd.py ==
+SageMath 10.10
+Q source rank 3, torsion 2, saturation index 1.
+561 8 k=1 [0, 16, 33, 49] k=2..10 [0, 49]
+769 8 k=1 [0, 29, 72, 85] k=2..10 [0, 85]
+849 8 k=1 [0, 1, 72, 73] k=2..10 [0, 73]
+4096 9 k=1 [0, 49, 72, 121] k=2..10 [0, 49]
+PASS: 33 reductions over 25 places, all ten levels.
+561 4392571 two-primary exponent 15 bits [0]
+561 10122199 two-primary exponent 14 bits [1]
+769 4718369 two-primary exponent 17 bits []
+4096 19625959 two-primary exponent 14 bits [0, 1, 1]
+4096 99421097 two-primary exponent 13 bits [1, 1, 0]
+4096 103805599 two-primary exponent 19 bits [0, 0, 0]
+PASS: six additional witness places.
+
+== families/sage_dyadic.py ==
+SageMath 10.10
+dyadic Hilbert matrices and 29 columns 2:0 OK
+dyadic Hilbert matrices and 29 columns 2:1 OK
+dyadic Hilbert matrices and 29 columns 2:2 OK
+561 0 D 36 x0 -4 2Q depth 6 torsion [(2, 64)] J [14337, 14401] H 0
+561 1 D 12 x0 -14 2Q depth 9 torsion [(2, 16)] J [0, 16] H 49
+561 2 D 12 x0 -6 2Q depth 5 torsion [(2, 272), (2, 2688), (2, 2960)] J [561, 2465, 2225, 801] H 0
+RESULT 561 W [64, 1048576, 18253611008, 180388626432] J 37648087041 H 3211264 T 18254659648 size 64 kernel [0, 16] base [0, 1, 16, 17, 32, 33, 48, 49] all [0, 1, 16, 17, 32, 33, 48, 49]
+769 0 D 36 x0 4 2Q depth 6 torsion [(2, 832)] J [32568, 31864] H 31800
+769 1 D 12 x0 6 2Q depth 5 torsion [(2, 0), (4, 224)] J [209, 209] H 49
+769 2 D 12 x0 6 2Q depth 5 torsion [(2, 0), (2, 2945), (2, 2945), (4, 1484), (4, 3661)] J [3436, 3436, 1773, 1773] H 801
+RESULT 769 W [832, 14680064, 197635604480, 99589554176] J 230599786296 H 53757443128 T 832 size 64 kernel [0, 72] base [0, 29, 72, 85] all [0, 29, 40, 53, 72, 85, 96, 125]
+849 0 D 36 x0 -4 2Q depth 6 torsion [(2, 0), (4, 39627)] J [14529, 14529] H 0
+849 1 D 12 x0 -6 2Q depth 5 torsion [(2, 16)] J [49, 33] H 0
+849 2 D 12 x0 -14 2Q depth 9 torsion [(2, 0), (2, 2945), (2, 2945), (4, 1484), (4, 3661)] J [0, 2945, 2945, 0] H 801
+RESULT 849 W [39627, 1048576, 197635604480, 99589554176] J 3225793 H 53754200064 T 1048576 size 64 kernel [0, 72] base [0, 1, 72, 73] all [0, 1, 32, 33, 72, 73, 104, 105]
+4096 0 D 36 x0 -4 2Q depth 6 torsion [(2, 0), (4, 39627)] J [14529, 14529] H 0
+4096 1 D 12 x0 -6 2Q depth 5 torsion [(2, 16)] J [49, 33] H 0
+4096 2 D 12 x0 -12 2Q depth 8 torsion [(2, 2208), (2, 2860), (2, 908)] J [0, 908, 2860, 2208] H 272
+RESULT 4096 W [39627, 1048576, 148176371712, 191931351040] J 3225793 H 18253611008 T 148177420288 size 64 kernel [0, 72] base [0, 17, 32, 49, 72, 89, 104, 121] all [0, 9, 17, 24, 32, 41, 49, 56, 65, 72, 80, 89, 97, 104, 112, 121]
+PASS: all four sets of affine cosets and every quartic coefficient.
+
+== case561/verify.py ==
+SageMath 10.10   PARI 2.17.4
+SHA256 c5d60f6f9e264d896f92e8b3cddf8a9bb5da943bef8e9ad08ba9414ec0d1d1a7
+Match to previous quartics.json confirmed.
+Field degree 8, four real places, c is a nonsquare unit. Both axes excluded.
+Normalized plane 0 content (p, valuation) [(2, 2), (2, 2), (3, 1), (53, 1)]
+Normalized plane 1 content (p, valuation) [(53, 1)]
+Quartic: 12 finite Hensel witnesses. Good reduction outside the list.
+Dyadic witnesses (v(w), order, required) [(22, 7, 7), (12, 10, 7), (21, 12, 11)]
+Odd orders away from 2 (residue size, order, c mod P) [(3, 7, 1), (17, -1, 3)]
+p, residue degree, ramification, square stability margin, Hilbert bit
+2 1 2 2 0
+2 1 2 3 0
+2 1 4 7 0
+3 1 2 1 0
+3 1 2 2 0
+3 2 2 2 0
+13 1 1 1 0
+13 2 1 1 0
+13 5 1 1 0
+17 1 2 1 1
+53 1 1 1 0
+79 1 1 2 0
+179 1 1 1 0
+188707 1 1 1 0
+645529 1 1 1 0
+Both curves have real points at all four real places.
+PASS: normalized Hilbert product -1, supported at one place above 17.
+
+== case561/independent.py ==
+SageMath 10.10   Konavle 561, word 32, N(c) = 1
+Quartic: 12 finite local witnesses, including every bad place.
+C: p=2 e=2 f=1  v(function)=22  v(c)=0  bit=0
+C: p=2 e=2 f=1  v(function)=12  v(c)=0  bit=0
+C: p=2 e=4 f=1  v(function)=21  v(c)=0  bit=0
+C: p=3 e=2 f=1  v(function)=7  v(c)=0  bit=0
+C: p=3 e=2 f=1  v(function)=4  v(c)=0  bit=0
+C: p=3 e=2 f=2  v(function)=4  v(c)=0  bit=0
+C: p=13 e=1 f=1  v(function)=0  v(c)=0  bit=0
+C: p=13 e=1 f=2  v(function)=0  v(c)=0  bit=0
+C: p=13 e=1 f=5  v(function)=0  v(c)=0  bit=0
+C: p=17 e=2 f=1  v(function)=-1  v(c)=0  bit=1
+C: p=53 e=1 f=1  v(function)=2  v(c)=0  bit=0
+C: p=79 e=1 f=1  v(function)=-2  v(c)=0  bit=0
+C: p=179 e=1 f=1  v(function)=0  v(c)=0  bit=0
+C: p=188707 e=1 f=1  v(function)=0  v(c)=0  bit=0
+C: p=645529 e=1 f=1  v(function)=0  v(c)=0  bit=0
+Real places: four positive leading coefficients, four points on C.
+Sum = 1. Unique contribution at theta = 7 above 17.
+
+== case561/bridge.py ==
+0 [0, 1, 16, 17, 32, 33, 48, 49]
+3211264 []
+37648087041 []
+37651298305 []
+PASS: word 32 -> selector 3904 -> c, code 12
+PASS: auxiliary word 4 -> packed value 33819156, both square rescalings verified.
+
+== case561/negative.py ==
+ACCEPT original certificate
+REJECT zeroed X0 line 51
+REJECT missing finite place line 166
+REJECT duplicate finite place line 165
+REJECT failed local lift on quartic line 157
+REJECT failed local lift on C line 172
+REJECT unnormalized second plane line 164
+REJECT missing real embedding line 190
+
+== case769/verify.py ==
+SageMath 10.10   PARI 2.17.4
+SHA256 d4bc28f468b0fd97127ba58562d6284cecade11584d7fec2e92a8a1d0744b053
+Match to previous quartics.json confirmed.
+Field degree 8, four real places, norm(c) = 645529. Both axes excluded.
+Normalized plane 0 content (p, valuation) [(2, 1), (3, -1), (13, 1)]
+Normalized plane 1 content (p, valuation) [(3, 1)]
+Quartic: 12 finite Hensel witnesses. Good reduction outside the list.
+Dyadic witnesses (v(w), order, required) [(12, 8, 7), (7, 10, 7), (20, 17, 11)]
+p, residue degree, ramification, square stability margin, Hilbert bit
+2 1 2 2 0
+2 1 2 4 0
+2 1 4 13 0
+3 1 2 1 0
+3 1 2 2 0
+3 2 2 1 0
+13 1 1 1 0
+13 2 1 1 0
+13 5 1 1 0
+19 1 1 1 0
+1019 1 1 1 0
+3361 1 1 1 0
+30851 1 1 1 0
+645529 1 1 1 1
+Both curves have real points at all four real places.
+PASS: normalized Hilbert product -1, supported only at (c) over 645529.
+
+== case769/independent.py ==
+SageMath 10.10   Konavle 769, word 96, N(c) = 645529
+Quartic: 12 finite local witnesses, including every bad place.
+C: p=2 e=2 f=1  v(function)=12  v(c)=0  bit=0
+C: p=2 e=2 f=1  v(function)=7  v(c)=0  bit=0
+C: p=2 e=4 f=1  v(function)=20  v(c)=0  bit=0
+C: p=3 e=2 f=1  v(function)=0  v(c)=0  bit=0
+C: p=3 e=2 f=1  v(function)=6  v(c)=0  bit=0
+C: p=3 e=2 f=2  v(function)=3  v(c)=0  bit=0
+C: p=13 e=1 f=1  v(function)=2  v(c)=0  bit=0
+C: p=13 e=1 f=2  v(function)=2  v(c)=0  bit=0
+C: p=13 e=1 f=5  v(function)=0  v(c)=0  bit=0
+C: p=19 e=1 f=1  v(function)=2  v(c)=0  bit=0
+C: p=1019 e=1 f=1  v(function)=0  v(c)=0  bit=0
+C: p=3361 e=1 f=1  v(function)=0  v(c)=0  bit=0
+C: p=30851 e=1 f=1  v(function)=0  v(c)=0  bit=0
+C: p=645529 e=1 f=1  v(function)=0  v(c)=1  bit=1
+Real places: four positive leading coefficients, four points on C.
+Sum = 1. Unique contribution at theta = 197352 modulo 645529.
+
+== case769/bridge.py ==
+0 [0, 29, 72, 85]
+53757443128 []
+118997744760 []
+99604234304 [40, 53, 96, 125]
+PASS: word 96 -> selector 134528 -> c, code 24
+
+== case769/negative.py ==
+ACCEPT original certificate
+REJECT zeroed X0 line 51
+REJECT missing finite place line 166
+REJECT duplicate finite place line 165
+REJECT failed local lift on quartic line 157
+REJECT failed local lift on C line 172
+REJECT unnormalized second plane line 164
+REJECT wrong real root chart line 194
+
+== case4096/verify.py ==
+SageMath 10.10   PARI 2.17.4
+SHA256 7a53f644c2649e4cff74bd0aa73fd8a57e661a836bbcef7c4ef23afc03f39ef3
+Match to previous quartics.json confirmed.
+SageMath field check: 8 dimensions, four real places, coefficient norms 1, 645529, 645529.
+Target 80 finite witnesses 16 four real points, both axes excluded.
+Target 32 finite witnesses 16 four real points, both axes excluded.
+Target 112 finite witnesses 16 four real points, both axes excluded.
+Curve A finite places 21
+Plane 0 content norm 29296875
+Plane 1 content norm 25
+All four real embeddings checked.
+index prime residue_degree order_f margin bits_in_order_80_32_112
+  dyadic error orders [7, 8, 9]
+0 2 1 24 3 [0, 0, 0]
+  dyadic error orders [10, 10, 10]
+1 2 1 8 5 [0, 0, 0]
+  dyadic error orders [11, 15, 12]
+2 2 1 20 7 [0, 0, 0]
+  residue field size and three norms (3, [1, 1, 1])
+3 3 1 5 1 [0, 0, 0]
+4 3 1 8 2 [0, 0, 0]
+5 3 2 2 2 [0, 0, 0]
+  residue field size and three norms (25, [3, 2, 1])
+6 5 2 1 1 [1, 1, 0]
+7 5 2 0 2 [0, 0, 0]
+8 5 4 0 1 [0, 0, 0]
+9 13 1 0 1 [0, 0, 0]
+10 13 2 0 1 [0, 0, 0]
+11 13 5 0 1 [0, 0, 0]
+12 19 1 0 2 [0, 0, 0]
+13 19 1 0 2 [0, 0, 0]
+14 89 1 0 1 [0, 0, 0]
+15 379 1 2 2 [0, 0, 0]
+16 9011 1 0 1 [0, 0, 0]
+17 196043 1 0 1 [0, 0, 0]
+18 645529 1 0 1 [0, 0, 0]
+19 1137403 1 0 1 [0, 0, 0]
+20 16186897 1 0 1 [0, 0, 0]
+Curve B finite places 18
+Plane 0 content norm 38532
+Plane 1 content norm 3
+All four real embeddings checked.
+index prime residue_degree order_f margin bits_in_order_80_32_112
+  dyadic error orders [8, 7, 7]
+0 2 1 16 5 [0, 0, 0]
+  dyadic error orders [7, 9, 7]
+1 2 1 10 3 [0, 0, 0]
+  dyadic error orders [11, 11, 12]
+2 2 1 30 3 [0, 0, 0]
+3 3 1 6 33 [0, 0, 0]
+4 3 1 6 21 [0, 0, 0]
+  residue field size and three norms (9, [1, 1, 1])
+5 3 2 3 6 [0, 0, 0]
+6 5 2 -2 2 [0, 0, 0]
+7 5 2 -2 3 [0, 0, 0]
+  residue field size and three norms (625, [3, 4, 3])
+8 5 4 -1 1 [1, 0, 1]
+9 13 1 0 1 [0, 0, 0]
+  residue field size and three norms (169, [3, 3, 10])
+10 13 2 1 1 [0, 0, 0]
+11 13 5 0 1 [0, 0, 0]
+12 19 1 4 1 [0, 0, 0]
+13 19 1 0 1 [0, 0, 0]
+14 379 1 2 2 [0, 0, 0]
+15 6101 1 0 1 [0, 0, 0]
+16 645529 1 0 1 [0, 0, 0]
+17 375106572521 1 0 1 [0, 0, 0]
+PASS: parities [[1, 1, 0], [1, 0, 1]] for words (80, 32, 112)
+Every column has a negative product.
+
+== case4096/independent.py ==
+word 80: 16 finite lifts, min margin 1, c > 0 at all real places
+word 32: 16 finite lifts, min margin 1, c > 0 at all real places
+word 112: 16 finite lifts, min margin 1, c > 0 at all real places
+auxiliary 2: tangent ideal norms [29296875, 25]
+  w modulo 645529: 143130
+  finite orders in file order: [24, 8, 20, 5, 8, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0]
+  dyadic counts by place and word: [[64, 64, 64], [96, 96, 96], [1024, 1024, 1024]]
+  negative places (norm, words): [(25, [80, 32])]
+  products in word order [80, 32, 112] [-1, -1, 1]
+auxiliary 4: tangent ideal norms [38532, 3]
+  w modulo 645529: 246108
+  finite orders in file order: [16, 10, 30, 6, 6, 3, -2, -2, -1, 0, 1, 0, 4, 0, 2, 0, 0, 0]
+  dyadic counts by place and word: [[64, 64, 64], [96, 96, 96], [1024, 1024, 1024]]
+  negative places (norm, words): [(625, [80, 112])]
+  products in word order [80, 32, 112] [-1, 1, -1]
+All three target columns have an obstruction.
+
+== case4096/bridge.py ==
+Coset 0 [0, 17, 32, 49, 72, 89, 104, 121] representatives [0, 32]
+Coset 18253611008 [9, 24, 41, 56, 65, 80, 97, 112] representatives [80, 112]
+Coset 2177217 [] representatives []
+Coset 18255788225 [] representatives []
+PASS: word 80 selector 3904 universal code 12
+PASS: word 32 selector 132224 universal code 16
+PASS: word 112 selector 134080 universal code 28
+PASS: c80*c32 = c112*g10^2
+PASS: auxiliary word 2 packed value 436743374 both square rescalings verified.
+PASS: auxiliary word 4 packed value 463471648 both square rescalings verified.
+
+== case4096/negative.py ==
+ACCEPT original certificate
+REJECT coefficient of word 80
+REJECT missing target 112
+REJECT duplicate place for 32
+REJECT invalid root for 112
+REJECT missing auxiliary curve
+REJECT norm on A
+REJECT missing finite place on A
+REJECT real sign on A
+REJECT plane scale on B
+REJECT false lift above 5 on B
+REJECT omitted place over 645529 on B
+
+== konavle/verify849.py ==
+Certificate SHA-256 e13895be0e49f7bd4587d14c44d9ef13e5e0b090d23ab04c71c8075f6e3877fd
+Revision 14 matches: word 32, selector 132224, universal codes 16 and 4.
+Extra content at norm 19: c reduces to 4, a square.
+test finite lifts 10
+norm 2 order 13 margin 21 symbol 1
+norm 2 order 3 margin 21 symbol 1
+norm 2 order 22 margin 55 symbol 1
+norm 3 order -1 margin 3 symbol -1
+norm 3 order 5 margin 2 symbol 1
+norm 9 order 0 margin 2 symbol 1
+norm 13 order 0 margin 1 symbol 1
+norm 169 order 0 margin 1 symbol 1
+norm 371293 order 2 margin 1 symbol 1
+norm 645529 order 0 margin 1 symbol 1
+aux finite lifts 10
+PASS: product -1, only negative symbol at norm 3 with residue c = 2.
+
+== konavle/independent849.py ==
+e 2 digits 5 primitive classes 64
+e 2 digits 5 primitive classes 0
+e 4 digits 9 primitive classes 0
+Negative signs (index, residue cardinality) [(1, 2), (2, 2), (9, 645529)]
+PASS: alternate product -1.
+
+== konavle/negative849.py ==
+ACCEPT original certificate
+REJECT different label
+REJECT different word
+REJECT different selector
+REJECT target scalar
+REJECT auxiliary scalar
+REJECT tangent coefficient
+REJECT omitted prime
+REJECT duplicate prime
+REJECT corrupted lift on target
+REJECT corrupted lift on auxiliary
+PASS: rejected all ten damaged copies.
+
+== konavle/check_lean.py ==
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Residual.twelve_places' depends on axioms: [propext, Quot.sound]
+'Residual.formal_bound' depends on axioms: [propext, Quot.sound]
+'Residual.no_ninth' depends on axioms: [propext, Quot.sound]
+'Residual.packet_columns' depends on axioms: [propext]
+'Residual.six_independent' depends on axioms: [propext]
+'Residual.tangent_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.four_cosets' depends on axioms: [propext]
+'Residual.rep_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.scalar_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.paired_849' depends on axioms: [propext]
+'Residual.map_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.sig_neg' depends on axioms: [propext, Quot.sound]
+'Residual.sig_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.same_power' depends on axioms: [propext, Quot.sound]
+'Residual.split_power' depends on axioms: [propext]
+'Residual.depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.local_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.last_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.maximal_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.kzero' depends on axioms: [propext, Quot.sound]
+'Residual.gamma_point' depends on axioms: [propext, Quot.sound]
+'Residual.translate' depends on axioms: [propext, Quot.sound]
+'Residual.kill_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.last_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.first_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.second_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.residual_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.filtered_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Residual.lean: 29 theorem audits passed.
+'Cover769.word96' depends on axioms: [propext]
+'Cover769.binary_power' depends on axioms: [propext]
+'Cover769.euler_residue' depends on axioms: [propext]
+'Cover769.quartic_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover769.coordinates_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover769.on_isogenous_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover769.preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover769.second_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover769.common_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover769.divisor_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover769.odd_product' does not depend on any axioms
+'Cover769.no_constant' does not depend on any axioms
+'Cover769.exclude769' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover769.remaining_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Obstruction.lean: 14 theorem audits passed.
+'Cover561.word32' depends on axioms: [propext]
+'Cover561.finite_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover561.reduction_at_seven' does not depend on any axioms
+'Cover561.unique_residues' does not depend on any axioms
+'Cover561.nonsquare_three' does not depend on any axioms
+'Cover561.dyadic_precision' depends on axioms: [propext, Quot.sound]
+'Cover561.unit_parity' depends on axioms: [propext]
+'Cover561.odd_product' depends on axioms: [propext]
+'Cover561.no_constant' depends on axioms: [propext]
+'Cover561.exclude561' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover561.only4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cover561.lean: 11 theorem audits passed.
+'Cover4096.finite_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.packed' depends on axioms: [propext]
+'Cover4096.packets_unique' depends on axioms: [propext]
+'Cover4096.correction_bits' depends on axioms: [propext]
+'Cover4096.coefficient_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.discriminant_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.split_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.split_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.quartic_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.Five.irreducibility_tests' does not depend on any axioms
+'Cover4096.Five.factors' does not depend on any axioms
+'Cover4096.Five.denominators' does not depend on any axioms
+'Cover4096.Five.norms' does not depend on any axioms
+'Cover4096.Five.norm_tests' does not depend on any axioms
+'Cover4096.Two.dyadic_congruences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.Two.precision' depends on axioms: [propext, Quot.sound]
+'Cover4096.square_witness' does not depend on any axioms
+'Cover4096.euler_residue' depends on axioms: [propext]
+'Cover4096.auxiliary_words' depends on axioms: [propext]
+'Cover4096.odd_powers' does not depend on any axioms
+'Cover4096.local_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.no_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.no_global_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.no_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.no_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.projection_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.plane_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.same_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.coset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.subspace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.image_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.exclude4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.only849' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover4096.four_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cover4096.lean: 38 theorem audits passed.
+'Cover849.packed' depends on axioms: [propext]
+'Cover849.finite_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover849.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover849.Two.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover849.Two.precision' depends on axioms: [propext, Quot.sound]
+'Cover849.odd_residues' does not depend on any axioms
+'Cover849.local_table' does not depend on any axioms
+'Cover849.product' does not depend on any axioms
+'Cover849.obstruction' does not depend on any axioms
+'Cover849.no_global_point' does not depend on any axioms
+'Cover849.exclude_word' depends on axioms: [propext]
+'Cover849.all_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cover849.lean: 12 theorem audits passed.
+PASS: 104 statements in the five files.
+PASS: 32 programs completed. The proof also uses the written arguments.

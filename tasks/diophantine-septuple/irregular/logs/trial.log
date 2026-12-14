@@ -1,0 +1,45 @@
+500 2 0
+1000 2 0
+1500 2 0
+2000 3 0
+2500 3 0
+3000 3 0
+3500 3 0
+4000 3 0
+regular Counter({'r4': 179440, 'r3': 134580, 'r5': 134567}) defaultdict(<class 'collections.Counter'>, {'any': Counter({3: 152595, 2: 132356, 4: 90457, 5: 180}), 'r3': Counter({2: 132356, 3: 887, 4: 118, 5: 7}), 'r4': Counter({3: 151843, 4: 546, 5: 97}), 'r5': Counter({4: 89914, 5: 165})}) {'r5': 92, 'r4': 67, 'r3': 7} Counter({'r5': 163, 'r4': 96, 'r3': 7}) 0 3.204 CPU seconds
+500 1 0
+1000 1 0
+1500 1 0
+2000 1 0
+2500 1 0
+3000 1 0
+3500 1 0
+4000 1 0
+four Counter({'four': 1076640}) defaultdict(<class 'collections.Counter'>, {'any': Counter({3: 912722, 4: 53711, 5: 155}), 'four': Counter({3: 912722, 4: 53711, 5: 155})}) {'four': 81} Counter({'four': 154}) 0 14.578 CPU seconds
+500 1 0
+1000 1 0
+1500 1 0
+2000 1 0
+2500 1 0
+3000 1 0
+3500 1 0
+4000 1 0
+sum Counter({'sum': 358880}) defaultdict(<class 'collections.Counter'>, {'any': Counter({3: 218595, 4: 76075, 5: 148}), 'sum': Counter({3: 218595, 4: 76075, 5: 148})}) {'sum': 74} Counter({'sum': 146}) 0 8.036 CPU seconds
+500 1 0
+1000 1 0
+1500 1 0
+2000 1 0
+2500 1 0
+3000 1 0
+3500 1 0
+4000 1 0
+quartic Counter({'quartic': 269160}) defaultdict(<class 'collections.Counter'>, {'any': Counter({0: 234753, 4: 2687, 5: 34}), 'quartic': Counter({0: 234753, 4: 2687, 5: 34})}) {'quartic': 17} Counter({'quartic': 34}) 0 9.272 CPU seconds
+500 0 0
+1000 0 0
+1500 0 0
+2000 0 0
+2500 0 0
+3000 1 0
+3500 1 0
+4000 1 0
+half Counter({'half': 2857934}) defaultdict(<class 'collections.Counter'>, {'any': Counter({0: 2746523, 1: 31609, 3: 2857, 4: 121, 2: 101, 5: 4}), 'half': Counter({0: 2746523, 1: 31609, 3: 2857, 4: 121, 2: 101, 5: 4})}) {'half': 4} Counter({'half': 4}) 0 44.539 CPU seconds

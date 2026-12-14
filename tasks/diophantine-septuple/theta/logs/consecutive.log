@@ -1,0 +1,10 @@
+Leading and next coefficients at the consecutive poles checked.
+x1/9 residue -1 survivors mod 9,27,81 [9, 27, 0]
+x1/9 residue 0 survivors mod 9,27,81 [0, 0, 0]
+x1/9 residue 1 survivors mod 9,27,81 [0, 0, 0]
+Exact least-weight cancellations (2, -2, 2, -2, 2, -2, 0)
+Exact least-weight cancellations (2, 2, -2, 3, -2, 0, -2)
+Exact least-weight cancellations (1, 1, -1, 1, -1, 1, -1)
+Exact least-weight cancellations (1, -1, 1, -1, 1, -1, -1)
+Exact least-weight cancellations (3, 3, -3, 5, -3, -1, -3)
+PASS. Four consecutive poles excluded. Exact heptagons undecided.

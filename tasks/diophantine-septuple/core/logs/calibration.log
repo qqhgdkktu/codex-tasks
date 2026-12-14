@@ -1,0 +1,7 @@
+histogram (r4,r5): {(0, 0): 151, (0, 1): 409, (0, 2): 130, (1, 0): 92, (1, 1): 111, (1, 2): 6, (2, 0): 17, (2, 1): 4}
+admissible marked triples 560 rows 92 row histogram {2: 5, 3: 4, 4: 5, 5: 17, 6: 20, 7: 23, 8: 11, 9: 6, 10: 1}
+missing []
+largest minimum among qualifying rows (67056, 'AS002', '135')
+strict marked triples 151 rows 80 row histogram {0: 12, 1: 43, 2: 18, 3: 10, 4: 4, 5: 4, 6: 1}
+missing ['AS003', 'AS011', 'AS021', 'AS025', 'AS031', 'AS042', 'AS044', 'AS051', 'AS058', 'AS080', 'AS087', 'AS089']
+largest minimum among qualifying rows (652511, 'AS026', '571')

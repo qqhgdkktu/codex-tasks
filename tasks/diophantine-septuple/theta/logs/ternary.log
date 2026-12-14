@@ -1,0 +1,8 @@
+1 words after quartet tests 0 surviving cells {}
+2 words after quartet tests 0 surviving cells {}
+3 words after quartet tests 11 surviving cells {'+-+-+-0': 1, '++-+-0-': 2, '++-+-+-': 23}
+4 words after quartet tests 13 surviving cells {'+-+-+--': 3, '++-+---': 2, '+++----': 4}
+5 words after quartet tests 6 surviving cells {}
+6 words after quartet tests 2 surviving cells {}
+7 words after quartet tests 1 surviving cells {}
+PASS. Necessary constraints only. Nonempty cells need not lift.

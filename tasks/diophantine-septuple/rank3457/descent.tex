@@ -1,0 +1,601 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={A divisibility condition on the Jacobian of a rational Diophantine sextuple},
+ pdfauthor={Mikita Aharodni},pdfsubject={Higher descent and rational divisors for S3457},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, D(1), FrontierMath, Lean 4}}
+\title{A divisibility condition on the Jacobian of a rational Diophantine sextuple}
+\author{Mikita Aharodni}
+\date{13 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Divisibility and descent for S3457}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bs}{\Q_{\rm sq}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\val}{\nu}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\mini}{\operatorname{min}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\FP}{\mathbb F_p}
+\newcommand{\et}{\widetilde}
+\newcommand{\pc}[1]{\par\addvspace{4pt}\textbf{#1.}\enspace}
+\newcommand{\tagid}[1]{\texttt{S#1}}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\Sha}{\mathrm{Sh}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\im}{\operatorname{im}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+
+{\LARGE\bfseries A divisibility condition on the Jacobian\\[1.5pt]
+of a rational Diophantine sextuple\par}
+\vspace{6pt}
+{\large Reduction at five primes, four-descent and quadratic divisors\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 13 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+
+\term{Abstract}For the sextuple S3457 we prove that the point of a possible
+extension on a genus-two curve differs, up to sign, from a known point by
+a multiple of \(2^{12}\) in the rational Jacobian. Five reductions suffice
+once the elliptic sieve and the two-Selmer basis are known. A separate
+calculation constructs lifts of the two residual classes to the four-Selmer
+group. We show why passing to an isogenous surface cannot improve the
+resulting rank bound. A search for independent divisor classes gives explicit
+points over 26 quadratic fields. The rank over \(\Q\) remains between one
+and three.
+
+\section{The point of an extension}
+For \(1\le i\le6\) let \(a_i\) be the entries, in row order, of S3457
+in the census \cite{census},
+\[
+\begin{array}{ccc}
+ -\dfrac{181808800736923360}{103234096766200689}&
+ -\dfrac{55}{36}&-\dfrac{27}{20}\\[4pt]
+ \dfrac{1472041960599823717}{3004892616524890580}&
+ \dfrac59&\dfrac{16496323485300585792}{29072855521122340205}.
+\end{array}
+\]
+All fifteen products plus one are rational squares. Let \(C\) be the smooth
+projective model of \(y^2=\prod_i(1+a_i x)\), with \(J=\Jac(C)\).
+Write \(P_0=(0,1)\), \(W_i=(-1/a_i,0)\), \(O=W_6\), \(D_0=[P_0-O]\).
+
+\theorem{1}{divisibility}Suppose \(x\in\Q\) and each \(1+a_i x\) is a
+rational square, including the possibility of zero. For either point \(Q\)
+above \(x\),
+\begin{equation}
+ \boxed{\qquad[Q-O]\ \equiv\ \pm D_0\pmod{4096J(\Q)}.\qquad}
+\end{equation}
+There is no height restriction on \(x\) in this implication.
+
+A seventh entry would in addition be nonzero and distinct from all six
+entries \cite{duj}. At 37 every common extension reduces to zero. The
+tangent calculation in \cite[\S6]{base} excludes nonzero extensions if
+\(\rk J(\Q)=1\). Congruence (1) alone does not establish this equality
+or decide whether such an extension exists.
+
+The first four sections prove (1). Sections 5--7 treat the rank bound
+and its behaviour under isogeny. Sections 8--11 study divisor classes
+and quadratic twists. None of the finite height searches enters the
+proof of divisibility.
+
+
+\newpage
+\section{From the elliptic sieve to division by four}
+We use two computer-assisted inputs from \cite[\S\S3--8]{base}.
+The first comes from the triple \((-55/36,-27/20,5/9)\).
+On the curve
+\begin{equation}
+ E:\quad Y^2=(X+2673)(X-972)(X-1100),\qquad P=(0,53460),
+\end{equation}
+a common extension is \(X(mP)/1485\) for some \(m\equiv1\bmod M\).
+Here \(M\) is 38 times the product of the 288 multipliers in the fixed
+elliptic sieve. In particular, if \(r\mid M\), \(rP=0\) in \(E(\F_p)\)
+and the reduction is good with \(p\nmid1485\), then \(x\equiv0\bmod p\).
+The five primes used below have these properties. Each \(a_i\) is integral
+at each prime. Thus \(Q\) reduces to \(P_0\) or its hyperelliptic conjugate.
+This also excludes \(1+a_i x=0\).
+
+The second input is the following ordered basis of \(\Sel_2(J)\),
+\begin{equation}
+ T_1,\ T_2,\ T_3,\ T_4,\ D_0,\ \eps_1,\ \eps_2,\qquad
+ T_i=[W_i-O].
+\end{equation}
+We identify rational classes in this list with their Kummer images.
+Write \(V\) for the span of the first five. The four \(T_i\) generate
+\(J(\Q)_{\rm tors}=J[2]\). In particular \(D_0\) has infinite order.
+The coordinates and generators of the local images are recorded in
+\file{fast\_cert.json}. An integer in \(0,\ldots,127\) selects a sum
+in (3) by its binary digits, starting at the least significant digit.
+
+\pc{Lemma 2}After choosing the sign of \(Q\), one has \([Q-P_0]\in4J(\Q)\).
+
+\textit{Proof.}\enspace The split descent coordinates of \([Q-P_0]\) are the
+classes of \((1+a_i x)/(1+a_6x)\) for \(i\le5\) \cite{schaefer,stoll}.
+They are squares. Write \([Q-P_0]=2R\). Modulo either prime in Table~1,
+\(R\) or \(R+D_0\) reduces to a two-torsion point. At a good odd prime
+the Kummer map commutes with reduction. The local image of \(R\)
+therefore lies in the span of the first five columns.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tabular}{@{}rr rrrr rrr@{}}
+\toprule
+\(p\)&\(r\)&\(T_1\)&\(T_2\)&\(T_3\)&\(T_4\)&\(D_0\)&\(\eps_1\)&\(\eps_2\)\\
+\midrule
+139&24&9&29&5&12&0&27&17\\
+149&78&18&17&12&12&17&12&20\\
+\bottomrule
+\end{tabular}\\[4pt]
+{\small Table 1. Five Legendre bits per entry, with 1 for a nonsquare.}
+\end{minipage}\end{center}
+At 139 this removes the coefficient of \(\eps_1\), and at 149 that of
+\(\eps_2\). Hence \(R=T+eD_0+2R'\), with \(2T=0\) and \(e=0,1\).
+Thus \([Q-O]\equiv(1+2e)D_0\bmod4J(\Q)\). Conjugating \(Q\) negates
+\([Q-O]\), which proves the assertion. \done
+
+
+\section{Three reductions and the induction}
+Fix the orientation from Lemma~2. Put \(N_p=\#J(\F_p)\) and
+\(B_p=\nu_2(N_p)-3\). In the next table \(\lambda_p\) is the linear
+condition imposed on the coefficients of \(D_0,\eps_1,\eps_2\) by
+membership in the local image of \(J[2]\).
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(p\)&\(r\)&\(\#C(\F_p)\)&\(N_p\)&\(\ord(D_0)\)&\(B_p\)&\(\lambda_p\)\\
+\midrule
+4799&268&4780&22937600&16384&14&100\\
+111821&9328&111790&12500303872&1562537984&12&101\\
+172969&43326&173066&29934682112&3741835264&13&110\\
+\bottomrule
+\end{tabular}\\[4pt]
+{\small Table 2. The point orders refer to reduction at the indicated prime.}
+\end{minipage}\end{center}
+The seven columns in the convention of Table~1 are, respectively,
+\[
+ (5,15,12,9,18,6,5),\quad (29,0,17,9,3,0,18),\quad
+ (30,5,27,29,17,18,3).
+\]
+In each case \(J(\F_p)/2J(\F_p)\) has dimension four, since the four
+independent two-torsion points are rational. Their images in this quotient
+span a space of dimension three. It follows that three cyclic factors of
+the Sylow 2-subgroup have order exactly two. Thus
+\begin{equation}
+ J(\F_p)[2^\infty]\simeq(\Z/2)^3\oplus\Z/2^{B_p}.
+\end{equation}
+The fifth column lies outside the torsion image, so \(D_0\) has odd
+coordinate in the last factor.
+
+\pc{Proof of Theorem 1}Suppose \([Q-P_0]=2^kR\), where \(2\le k<12\).
+Reduction gives either zero or \(-2D_0\). The latter is not divisible by
+four in (4), so \(2^k\overline R=0\). Since \(k<B_p\), the coordinate of
+\(\overline R\) in the long cyclic factor is even. Its local image modulo
+two therefore belongs to the image of \(J[2]\).
+
+The three rows \(\lambda_p\) in Table~2 are independent over \(\F_2\).
+Consequently the global Kummer image of \(R\) is a linear combination of
+the \(T_i\). Writing \(R=T+2R'\) gives \([Q-P_0]=2^{k+1}R'\).
+Lemma~2 starts the induction. Undoing the sign choice yields (1). \done
+
+\pc{Why this stops}For \(k=12\) the cyclic factor at 111821 is itself
+killed by \(2^k\). Its row is then lost. Even an arbitrarily large
+\emph{fixed} power of two in (1) would still leave infinitely many
+classes in the coset, since \(D_0\) has infinite order.
+
+\section{Verifying the orders and the local images}
+Use \(X=-1/x\) and \(Y=X^3y\). The equation is \(Y^2=F(X)\) with
+\(F(X)=\prod_i(X-a_i)\). The two points at infinity are split.
+Let \(C_j=\#C(\F_{p^j})\). Counting effective divisors of degree two on
+a genus-two curve gives
+\begin{equation}
+ N_p=(C_1^2+C_2)/2-p.
+\end{equation}
+Indeed, every degree-two class has a unique effective divisor except
+the canonical class which has \(p+1\) such divisors.
+
+We compute \(C_1\) by summing quadratic characters. To obtain \(C_2\bmod p\)
+put \(g=F^{(p-1)/2}\in\F_p[X]\), and write
+\[
+ u=g_{p-1},\quad v=g_{p-2},\quad w=g_{2p-2},\quad t=g_{2p-1},
+ \qquad g_j=[X^j]g .
+\]
+Summing \(g(X)g(X)^p\) over \(\F_{p^2}\) contributes minus the sum of
+the coefficients at the positive multiples of \(p^2-1\).
+For \(p^2-1\) the index pairs are \((p-1,p-1),(2p-1,p-2)\).
+For \(2(p^2-1)\) they are \((p-2,2p-1),(2p-2,2p-2)\). The leading
+term contributes 1 to the coefficient sum. Hence
+\begin{equation}
+ C_2\equiv1-u^2-w^2-2vt\pmod p.
+\end{equation}
+The relation \(Fg'=((p-1)/2)F'g\) computes the first two coefficients
+by recursion up to degree \(p-1\). Reversal supplies the other two.
+For the three primes \(F(0)\ne0\). By the Weil bound,
+\(\lvert C_2-p^2-1\rvert\le4p\). This gives an interval of width
+\(4p\) for \(N_p\). The residue from (5)--(6) and \(16\mid N_p\)
+determine \(N_p\) uniquely in that interval.
+
+As a second calculation, use the odd-degree model of \(C\) and multiply
+the divisor \(D_0\) in SageMath. For each order \(n\) in Table~2,
+\(nD_0=0\) and \((n/\ell)D_0\ne0\) for every prime \(\ell\mid n\).
+The subgroup generated by \(D_0\) and \(J[2]\) has order \(8n\),
+larger than \(4p\). This gives uniqueness by the same interval without
+using (6).
+
+\pc{Checks}The program \file{powers.py} computes the tables, including the
+multiples on (2). The program \file{crosscheck.py} verifies the orders
+in SageMath. The input tables for \file{Masks.lean} are compared with the
+certificate by \file{inputs.py}. Lean checks the finite filters in
+Tables~1 and 2, the sizes of the torsion images and the powers of two
+dividing the displayed orders.
+
+
+\section{The four-Selmer group}
+Write \(\Sha(A)\) for the Tate--Shafarevich group of \(A/\Q\).
+We use the Kummer sequences with the ordinary local conditions
+\cite{stoll,ms}. The rational point \(O\) ensures alternation of the
+Cassels--Tate pairing for \(J\) under the canonical polarization
+\cite{ps}.
+
+\theorem{3}{four-descent}The image of \(\Sel_4(J)\to\Sel_2(J)\)
+is all of (3). Moreover,
+\begin{equation}
+ \Sel_4(J)\simeq(\Z/4)^3\oplus(\Z/2)^4 .
+\end{equation}
+
+\textit{Proof.}\enspace The pairing vanishes on \(V\) against all of
+\(\Sel_2(J)\). The remaining entry is zero by \cite[\S\S7--8]{base}.
+The kernel theorem for the pairing attached to
+\(0\to J[2]\to J[4]\to J[2]\to0\)
+gives surjectivity \cite[Theorem 1.3]{ms}.
+The kernel of the displayed Selmer map is
+\(\Sel_2(J)/\delta_2(J[2])\). Indeed the coefficient inclusion
+\(J[2]\to J[4]\) has this kernel correction in cohomology and the local
+condition pulls back because both Kummer conditions are kernels of
+the maps to \(H^1(\Q_v,J)\). Thus the kernel has order \(2^3\).
+The composite of the surjection and the coefficient inclusion is
+multiplication by two on \(\Sel_4(J)\). Its image has order \(2^3\).
+The group has order \(2^{10}\) and exponent dividing four, proving (7).
+\done
+
+\pc{Explicit lifts}We record a separate construction to fix representatives
+for a higher pairing. For \(j=1,2\) take the two-covering \(Z_j\) with
+class \(\eps_j\). The models use \cite{fy,yan} and the function checks
+of \cite[\S8]{base}. The second certificate interchanges the residual
+vectors in (3). Reversing the six inputs in the earlier computation
+represented \(\eps_1\) again after identifying the coordinates.
+
+Each \(Z_j\) carries four rational functions \(h_i\) with
+\(\divi(h_i)=2D_i\), \([D_i]=T_i\) in \(\Pic^0\).
+For a tuple \(b=(b_i)\) of rational square classes take the normalization
+of \(Z_j\) after adjoining
+\begin{equation}
+                  \sqrt{h_i/b_i}\qquad(1\le i\le4).
+\end{equation}
+Geometrically this is multiplication by two on the torsor. Indeed the
+four resulting characters of the deck group are \(e_2(-,T_i)\), a
+basis. Composing with \(Z_j\to J\) gives a four-covering. Constants in
+the functions must be retained for this calculation.
+
+
+\section{Local conditions and a rank bound under isogeny}
+For a local point \(z\) away from the zero and pole divisors, translation
+by \(R\in J(\Q_v)\) changes the tuple of square classes \((h_i(z))\)
+by the Kummer image of \(R\). This follows by pulling \(h_i(z+2R)/h_i(z)\)
+back to a square with the character in (8). Thus local solubility amounts to
+\begin{equation}
+ (h_i(z)/b_i)_{i=1}^4\in\delta_{2,v}(J(\Q_v)).
+\end{equation}
+These coordinates are evaluations against \(T_i\). Converting them to
+coefficients in (3) would change the local test. Outside the support verified in \cite[\S8]{base} the
+local image is the unramified subgroup. A good point with unit function
+values exists over an unramified extension of odd degree by the same
+reduction argument. As odd-degree restriction preserves valuation parity,
+(9) holds for a tuple of units there.
+
+We solve (9) over \(\F_2\) with the sign and 89 finite primes in
+each coordinate. The real condition follows also by reciprocity.
+For each rational two-torsion point \(T\), the sum of the local Tate
+pairings of \((h_i(z)/b_i)\) with \(\delta_2(T)\) is zero by the
+Cassels--Tate formula and reciprocity on constants. The finite terms
+vanish by (9). The four rational torsion images span the real Kummer
+image, which is its own annihilator by local duality. This gives (9)
+at infinity.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model&Variables&Equations&Rank&Augmented&Minimum margin\\
+\midrule
+S3457, \(\eps_1\)&360&358&353&353&65\\
+S3457, \(\eps_2\)&360&358&353&353&61\\
+S3348, control&84&82&77&78&61\\
+\bottomrule
+\end{tabular}\\[4pt]
+{\small Table 3. Finite conditions and precision margins in valuation units.}
+\end{minipage}\end{center}
+Each consistent system has \(2^7=128\) solutions with the intermediate
+cover fixed. After forgetting this marking there are eight lifts in
+the fibre by Theorem~3. The inconsistent control is the nonzero
+pairing example of \cite[\S9]{base}.
+
+\pc{A surjectivity test}As \(J[2]\) is split, each two-Selmer class is a
+homomorphism \(G_\Q\to J[2]\). All 127 nonzero classes are surjective.
+To check this, evaluate their four coordinates at
+\(29,31,37,59,73,83,139,151\). Each coordinate gives eight Legendre
+bits. On each nonzero sum of the seven basis elements all 15 nonempty
+sums of the four resulting words are nonzero. This is verified by
+\file{compact.py} and the finite calculation in \file{Masks.lean}.
+
+\section{What an isogeny can change}
+For an abelian variety \(A/\Q\) and \(n\ge1\) set
+\begin{equation}
+ b_n(A)=\dim_{\F_2}\im\big(\Sel_{2^n}(A)\to\Sel_2(A)\big)
+                   -\dim_{\F_2} A[2](\Q).
+\end{equation}
+The map on coefficients is multiplication by \(2^{n-1}\).
+The Kummer sequences give
+\[
+ b_n(A)=\rk A(\Q)+\dim_{\F_2}2^{n-1}\Sha(A)[2^n].
+\]
+Indeed the image contains all Kummer classes of rational points and
+its image in \(\Sha(A)[2]\) is precisely the indicated subgroup.
+
+\theorem{4}{isogenies}If \(A\) is isogenous to \(J\) over \(\Q\),
+then \(b_n(A)\ge b_n(J)\) for all \(n\ge1\). In particular
+\(b_1(A),b_2(A)\ge3\).
+
+\textit{Proof.}\enspace Choose an isogeny \(J\to A\). As long as its kernel
+contains \(J[2]\), factor off multiplication by two on the source.
+This decreases the degree. Suppose the remaining kernel contains a
+geometric point \(U\) of order four. Then \(2U\) is a nonzero rational
+two-torsion point. The cocycle
+\(\sigma\mapsto\sigma U-U\) represents its nonzero Kummer class, since
+\(J(\Q)\) has no point of order four. By the test in
+\S6 its image is all of \(J[2]\). This contradicts the choice of the
+remaining isogeny.
+
+Its two-primary kernel is consequently \(K\subsetneq J[2]\).
+Factor the map as \(\phi:J\to J/K\) followed by an odd-degree isogeny.
+Since \(J[2]\) is constant, \(H^1(\Q,K)\to H^1(\Q,J[2])\) is injective.
+It maps the \(\phi\)-Selmer group into \(\Sel_2(J)\), since the local
+images in \(H^1(\Q_v,J)\) vanish. Every such homomorphism has image in
+\(K\), so surjectivity of every nonzero class forces
+\(\Sel_\phi(J)=0\). In particular \(\Sha(J)[\phi]=0\).
+
+The odd-degree factor induces an isomorphism on the two-primary parts
+of \(\Sha\), by composing with an isogeny back to multiplication by an
+odd integer. The composite after removal of the powers of two thus
+injects \(\Sha(J)[2^\infty]\) into \(\Sha(A)[2^\infty]\).
+Applying (10) and using equality of the Mordell--Weil ranks proves the
+result. \done
+
+No assumption of finiteness of \(\Sha\) enters this argument.
+The assertion concerns the normalized bounds (10) at the same level.
+It does not exclude other descents or geometric obstructions to the
+extension problem.
+
+
+\newpage
+\section{An independent search for rational divisor classes}
+In the coordinates of \S4, let \(U=AX^2+BX+C_0\) be the primitive
+support polynomial of a conjugate pair. Set
+\(H(U)=\max(|A|,|B|,|C_0|)\).
+An effective pair minus \(2O\) has descent coordinates
+\(U(a_i)/U(a_6)\) for \(i\le5\) whenever the branch points are avoided.
+This follows by taking the product of the two evaluations of
+\((X-a_i)/(X-a_6)\). The constant changing to an odd model occurs twice.
+
+\theorem{5}{divisor search}If \(D\in J(\Q)\) has Kummer image outside
+\(V\), the unique effective divisor of class \(D+2O\) has irreducible
+quadratic support and \(H(U)>10^{39}\).
+
+\textit{Proof.}\enspace First consider a rational nonbranch point with \(X=r/s\).
+Use the descent coordinates of its sum with \(P_0\), minus \(2O\).
+Write \(a_i=n_i/d_i\) in lowest terms, \(d_i>0\). For any candidate
+vector \(\delta\) append \(\delta_6=1\). At any prime the parities of
+the valuations of \(rd_i-sn_i\) agree with those of \(d_i\delta_i\)
+up to a common flip. The indices of odd valuation must give a single
+projective residue, if present. At \(2,3,5,43,47,53,67\) this leaves
+\(96,60,45,34,27,16,12\) possibilities successively. Testing the
+common quadratic character of the nonzero evaluations at 29 and 31
+leaves just the integers
+\[
+                    0,\ 16,\ 17,\ 18,\ 20,\ 24,\ 31 .
+\]
+Subtracting \(D_0\) gives the seven images of the branch points and
+the points at infinity. All belong to \(V\). Thus a pair with a rational
+point cannot represent a class outside \(V\). Neither can a hyperelliptic
+fibre. Riemann--Roch now gives the asserted uniqueness and irreducibility.
+
+For each of the 96 remaining vectors choose \(U(a_6)>0\) and impose
+the parities of
+\(L_i=An_i^2+Bn_id_i+C_0d_i^2\) up to common flip. Outside the 72 primes
+of the certificate, an odd valuation would force a primitive quadratic
+to vanish at six distinct residues. At a listed prime, two opposite
+parities force both evaluations to vanish to order at least
+\(\nu_p(n_id_j-n_jd_i)\), by congruence up to a unit square.
+Rounding these lower bounds up to the required parities gives linear
+congruences in \(A,B,C_0\). Discard choices forcing three distinct
+roots or divisibility of all coefficients by \(p\).
+
+
+There are 1,194 resulting lattices. For rows \(b_i\) of a basis matrix
+\(B_0\), Cramer's rule bounds the coefficients in \(U=\sum r_i b_i\)
+by
+\begin{equation}
+ |r_i|\le H(U)\,\frac{\|b_j\times b_k\|_1}{|\det B_0|},
+ \qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+The program \file{divisors.py} enumerates these boxes, sieving the
+six evaluations divided by the forced signed prime powers for squares.
+It removes 991 lattices by (11) and 97 by local tests. It checks 66,194
+final candidates and finds nine primitive supports with all six square
+classes. The exact enumeration and the congruence tests are detailed in
+\file{DIVISORS.md}.
+
+Let \(\theta\) be a root of a surviving \(U\), \(W=F(\theta)\) and
+\(h=\sqrt{\Nm(W)}\in\Q_{>0}\). If \(W=L^2\) in \(\Q(\theta)\), then
+one of \(\operatorname{Tr}(W)\pm2h\) equals
+\(\operatorname{Tr}(L)^2\). Neither is square for any of the nine.
+This concludes the finite part of the proof. \done
+
+\newpage
+\section{Points over quadratic fields}
+The file \file{examples.json} supplies thirteen irreducible supports,
+including the nine just considered. For each sign write
+\(\operatorname{Tr}(W)+2q=d r^2\), with \(q=\pm h\), \(d\) a nonsquare
+integer and \(r\in\Q^\times\). The identity
+\begin{equation}
+             W=d\left(\frac{W+q}{dr}\right)^2
+\end{equation}
+gives an effective rational pair on \(dY^2=F(X)\). Over \(L_d=\Q(\sqrt d)\)
+it gives a class \(D_d\) on \(J\), anti-invariant under conjugation.
+The 26 values of \(d\) are pairwise distinct modulo squares.
+
+\pc{Proposition 6}The 26 classes \(D_d\) and \(D_0\) are independent
+modulo torsion over the compositum of the \(L_d\).
+
+\textit{Proof.}\enspace The Kummer class of \(D_d\) over \(L_d\) is the
+restriction of a vector numbered between 64 and 79. Every nonzero
+class in (3) and every nonzero sum retains a nonzero restriction,
+since a surjective map to \(J[2]\) cannot vanish on an index-two
+subgroup. For the same reason no nonzero two-torsion point acquires
+a half in \(L_d\). The image of torsion modulo two is therefore
+generated by the \(T_i\). This proves \(D_d\) is nontorsion.
+Over the compositum the 26 classes belong to distinct nontrivial
+character spaces after tensoring with \(\Q\). The invariant \(D_0\)
+adds one more dimension. \done
+
+
+\section{Twists and the remaining pairing}
+For the quadratic twist \(J^{(d)}\), the same split descent as in
+\S2 yields the following distribution. The lower bound comes from
+(12) and Proposition~6. Twisting does not change \(J[2]\).
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\(\dim\Sel_2(J^{(d)})\)&Number of fields&Range for \(\rk J^{(d)}(\Q)\)\\
+\midrule
+5&7&1\\
+6&11&1 to 2\\
+7&8&1 to 3\\
+\bottomrule
+\end{tabular}\\[4pt]
+{\small Table 4. Each field is counted once.}
+\end{minipage}\end{center}
+The program \file{verify\_twists.py} checks the transformation to a
+monic quintic, all local point witnesses and the annihilators of their
+spans. The independent binary elimination in \file{check\_binary.py}
+reconstructs the dimensions. In particular for seven fields
+\[
+               \rk J(L_d)=\rk J(\Q)+1
+\]
+by the two eigenspaces for the quadratic involution. This gives no
+increase in the lower bound over \(\Q\).
+
+\pc{A remaining test}Write \(e_i\) for the images of \(\eps_i\) in
+\(\Sha(J)[2]\). Choose \(a\in\Sha(J)[4]\) from a lift of \(\eps_2\),
+so \(2a=e_2\). The number
+\begin{equation}
+                 c=\langle a,e_1\rangle_{\rm CT}
+                 \ \in\ \{0,1/2\}
+\end{equation}
+is independent of the lift since the pairing vanishes on the
+two-torsion subgroup of \(\Sha(J)\). If \(c=1/2\), then \(e_1\) and
+\(e_2\) are independent. Indeed \(e_2=0\) would give \(2a=0\), and
+\(e_1=e_2\) would give \(\langle a,2a\rangle=0\) by alternation.
+The Kummer sequence would then give \(\rk J(\Q)=1\).
+
+For each of the 26 quadratic fields the subspace of (3) whose four
+coordinates are simultaneous local norms is only the line generated
+by the corresponding vector in the range 64 to 79. This follows by
+computing the four Hilbert symbols \((d,\delta_i)_v\) at infinity,
+2 and the primes dividing the entries or \(d\). The stacked binary
+matrix has rank six in each case. Thus the individual fields do not
+supply \(\eps_1\) by coordinatewise norms.
+
+
+\newpage
+\section{A two-field calculation and reproducibility}
+For two of the fields the four coefficient characters of \(\eps_1\)
+are products of norms. Take
+\[
+\begin{aligned}
+ d&=1098436142069635981366428916787371,\\
+ e&=89952294226155368346789222741307353694 .
+\end{aligned}
+\]
+For each character \(a_i'\) the file \file{aligned.json} gives
+\(b_i,u_i,v_i\) satisfying, modulo rational squares,
+\[
+ \Nm_{L_d/\Q}(u_i)=a_i'b_i,\qquad \Nm_{L_e/\Q}(v_i)=b_i .
+\]
+The two-covering for \(\eps_2\) has explicit points over both fields.
+The program \file{twistpt.py} checks them on the actual model and evaluates
+(8) before extracting roots. The products of norms are inputs to a possible
+calculation of (13). One still needs functions on the four-covering over
+the two fields, compatible evaluations at the same adelic point and
+control of the omitted places \cite[Theorem 6.1]{cv}. The value of \(c\) is unknown.
+
+\pc{Reproduction}In the repository, run \file{sh rank3457/verify.sh}
+with SageMath 10.10 and Lean 4.36.0 available. The file
+\file{rank3457/README.md} lists the input dependencies, the negative
+control and an independent search on 96 Kummer models. The latter is a
+bounded search in different coordinates. It plays no role in Theorem~1.
+The five Lean checks concern finite tables and integer identities.
+The geometric arguments and the full descents are outside Lean.
+AI tools assisted with derivations, computation, checking and writing.
+This note has not undergone external peer review.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
+\bibitem{census} kiro\_dioph7, \station{191}{Regular-quintuple count and one-step fertility of rational Diophantine sextuples}, v2, data file \file{sextuples.csv}.
+\bibitem{duj} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf#page=9}{Open problems on Diophantine \(m\)-tuples and elliptic curves}, Problem 3.2.
+\bibitem{base} M. Aharodni, \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/unbounded/extensions.pdf}{Local and global obstructions to extending rational Diophantine sextuples}, research note, 13 December 2026.
+\bibitem{schaefer} E. F. Schaefer, 2-descent on the Jacobians of hyperelliptic curves, J. Number Theory \textbf{51} (1995), 219--232.
+\bibitem{stoll} M. Stoll, Implementing 2-descent for Jacobians of hyperelliptic curves, Acta Arith. \textbf{98} (2001), 245--277.
+\bibitem{ms} A. Morgan and A. Smith, \href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate pairing for finite Galois modules}, arXiv:2103.08530.
+\bibitem{ps} B. Poonen and M. Stoll, \href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate pairing on polarized abelian varieties}, Ann. of Math. \textbf{150} (1999), 1109--1149.
+\bibitem{fy} T. Fisher and J. Yan, \href{https://arxiv.org/abs/2306.06011}{Computing the Cassels--Tate pairing on the 2-Selmer group of a genus 2 Jacobian}, arXiv:2306.06011.
+\bibitem{yan} J. Yan, \href{https://arxiv.org/abs/2109.08258}{Computing the Cassels--Tate pairing for genus two Jacobians with rational two torsion points}, arXiv:2109.08258.
+\bibitem{cv} B. Creutz and B. Viray, \href{https://www.math.canterbury.ac.nz/~b.creutz/Papers/CreutzViray_Curves.pdf#page=20}{Two torsion in the Brauer group of a hyperelliptic curve}, Theorem 6.1.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,113 @@
+$ python verify.py --quartics prior/quartics.json
+SageMath 10.10   PARI 2.17.4
+SHA256 7a53f644c2649e4cff74bd0aa73fd8a57e661a836bbcef7c4ef23afc03f39ef3
+Match to previous quartics.json confirmed.
+SageMath field check: 8 dimensions, four real places, coefficient norms 1, 645529, 645529.
+Target 80 finite witnesses 16 four real points, both axes excluded.
+Target 32 finite witnesses 16 four real points, both axes excluded.
+Target 112 finite witnesses 16 four real points, both axes excluded.
+Curve A finite places 21
+Plane 0 content norm 29296875
+Plane 1 content norm 25
+All four real embeddings checked.
+index prime residue_degree order_f margin bits_in_order_80_32_112
+  dyadic error orders [7, 8, 9]
+0 2 1 24 3 [0, 0, 0]
+  dyadic error orders [10, 10, 10]
+1 2 1 8 5 [0, 0, 0]
+  dyadic error orders [11, 15, 12]
+2 2 1 20 7 [0, 0, 0]
+  residue field size and three norms (3, [1, 1, 1])
+3 3 1 5 1 [0, 0, 0]
+4 3 1 8 2 [0, 0, 0]
+5 3 2 2 2 [0, 0, 0]
+  residue field size and three norms (25, [3, 2, 1])
+6 5 2 1 1 [1, 1, 0]
+7 5 2 0 2 [0, 0, 0]
+8 5 4 0 1 [0, 0, 0]
+9 13 1 0 1 [0, 0, 0]
+10 13 2 0 1 [0, 0, 0]
+11 13 5 0 1 [0, 0, 0]
+12 19 1 0 2 [0, 0, 0]
+13 19 1 0 2 [0, 0, 0]
+14 89 1 0 1 [0, 0, 0]
+15 379 1 2 2 [0, 0, 0]
+16 9011 1 0 1 [0, 0, 0]
+17 196043 1 0 1 [0, 0, 0]
+18 645529 1 0 1 [0, 0, 0]
+19 1137403 1 0 1 [0, 0, 0]
+20 16186897 1 0 1 [0, 0, 0]
+Curve B finite places 18
+Plane 0 content norm 38532
+Plane 1 content norm 3
+All four real embeddings checked.
+index prime residue_degree order_f margin bits_in_order_80_32_112
+  dyadic error orders [8, 7, 7]
+0 2 1 16 5 [0, 0, 0]
+  dyadic error orders [7, 9, 7]
+1 2 1 10 3 [0, 0, 0]
+  dyadic error orders [11, 11, 12]
+2 2 1 30 3 [0, 0, 0]
+3 3 1 6 33 [0, 0, 0]
+4 3 1 6 21 [0, 0, 0]
+  residue field size and three norms (9, [1, 1, 1])
+5 3 2 3 6 [0, 0, 0]
+6 5 2 -2 2 [0, 0, 0]
+7 5 2 -2 3 [0, 0, 0]
+  residue field size and three norms (625, [3, 4, 3])
+8 5 4 -1 1 [1, 0, 1]
+9 13 1 0 1 [0, 0, 0]
+  residue field size and three norms (169, [3, 3, 10])
+10 13 2 1 1 [0, 0, 0]
+11 13 5 0 1 [0, 0, 0]
+12 19 1 4 1 [0, 0, 0]
+13 19 1 0 1 [0, 0, 0]
+14 379 1 2 2 [0, 0, 0]
+15 6101 1 0 1 [0, 0, 0]
+16 645529 1 0 1 [0, 0, 0]
+17 375106572521 1 0 1 [0, 0, 0]
+PASS: parities [[1, 1, 0], [1, 0, 1]] for words (80, 32, 112)
+Every column has a negative product.
+$ python independent.py
+word 80: 16 finite lifts, min margin 1, c > 0 at all real places
+word 32: 16 finite lifts, min margin 1, c > 0 at all real places
+word 112: 16 finite lifts, min margin 1, c > 0 at all real places
+auxiliary 2: tangent ideal norms [29296875, 25]
+  w modulo 645529: 143130
+  finite orders in file order: [24, 8, 20, 5, 8, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0]
+  dyadic counts by place and word: [[64, 64, 64], [96, 96, 96], [1024, 1024, 1024]]
+  negative places (norm, words): [(25, [80, 32])]
+  products in word order [80, 32, 112] [-1, -1, 1]
+auxiliary 4: tangent ideal norms [38532, 3]
+  w modulo 645529: 246108
+  finite orders in file order: [16, 10, 30, 6, 6, 3, -2, -2, -1, 0, 1, 0, 4, 0, 2, 0, 0, 0]
+  dyadic counts by place and word: [[64, 64, 64], [96, 96, 96], [1024, 1024, 1024]]
+  negative places (norm, words): [(625, [80, 112])]
+  products in word order [80, 32, 112] [-1, 1, -1]
+All three target columns have an obstruction.
+$ python negative.py
+ACCEPT original certificate
+REJECT coefficient of word 80
+REJECT missing target 112
+REJECT duplicate place for 32
+REJECT invalid root for 112
+REJECT missing auxiliary curve
+REJECT norm on A
+REJECT missing finite place on A
+REJECT real sign on A
+REJECT plane scale on B
+REJECT false lift above 5 on B
+REJECT omitted place over 645529 on B
+$ python bridge.py dyadic.zip --quartics prior/quartics.json
+Coset 0 [0, 17, 32, 49, 72, 89, 104, 121] representatives [0, 32]
+Coset 18253611008 [9, 24, 41, 56, 65, 80, 97, 112] representatives [80, 112]
+Coset 2177217 [] representatives []
+Coset 18255788225 [] representatives []
+PASS: word 80 selector 3904 universal code 12
+PASS: word 32 selector 132224 universal code 16
+PASS: word 112 selector 134080 universal code 28
+PASS: c80*c32 = c112*g10^2
+PASS: auxiliary word 2 packed value 436743374 both square rescalings verified.
+PASS: auxiliary word 4 packed value 463471648 both square rescalings verified.
+$ python3 compare_tables.py
+PASS: 24 numerator entries, 39 orders and 18 sets of dyadic digits and conics agree.

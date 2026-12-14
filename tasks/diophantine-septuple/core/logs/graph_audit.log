@@ -1,0 +1,9 @@
+height maxima, unrestricted and overlap (34102, 'AS002', '251') (67056, 'AS002', '135')
+reference sextuples and near septuples 4484 92
+bank occurrences {'known_sextuple': 1854, 'near': 933} unique {'known_sextuple': 183, 'near': 92} outside regularity {}
+bankchart occurrences {'known_sextuple': 184, 'near': 92} unique {'known_sextuple': 182, 'near': 92} outside regularity {}
+censuschart occurrences {'known_sextuple': 4074, 'outside_sextuple': 5387, 'near': 65} unique {'outside_sextuple': 1984, 'known_sextuple': 2562, 'near': 42} outside regularity {3: 1984}
+fresh occurrences {} unique {} outside regularity {}
+overlap occurrences {'known_sextuple': 184, 'near': 92} unique {'known_sextuple': 182, 'near': 92} outside regularity {}
+augmented occurrences {'known_sextuple': 899, 'near': 451} unique {'known_sextuple': 178, 'near': 90} outside regularity {}
+signed occurrences {'known_sextuple': 736, 'near': 345} unique {'known_sextuple': 124, 'near': 62} outside regularity {}

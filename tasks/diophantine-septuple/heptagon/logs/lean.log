@@ -1,0 +1,78 @@
+Heptagon.discriminant : ∀ (a b c d : Rat),
+  (2 * Heptagon.half a b c d) ^ 2 - 4 * Heptagon.lead a b c d * Heptagon.ct a b c d =
+    16 * (1 + a * b) * (1 + a * c) * (1 + a * d) * (1 + b * c) * (1 + b * d) * (1 + c * d)
+'Heptagon.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.evaluate : ∀ (a b c d : Rat),
+  Heptagon.lead a b c d + 2 * a * Heptagon.half a b c d + a ^ 2 * Heptagon.ct a b c d =
+    ((1 + a * b) * (1 + a * c) + a * (d - a) * (1 + b * c)) ^ 2
+'Heptagon.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.two_fifths : ∀ (a b c d x y : Rat),
+  Heptagon.lead a b c d * (x + y) = 2 * Heptagon.half a b c d →
+    Heptagon.lead a b c d * (x * y) = Heptagon.ct a b c d →
+      Heptagon.lead a b c d * (1 + a * x) * (1 + a * y) = ((1 + a * b) * (1 + a * c) + a * (d - a) * (1 + b * c)) ^ 2
+'Heptagon.two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Heptagon.distinct_roots : ∀ {a b c x y : Rat},
+  a * x ^ 2 - b * x + c = 0 → a * y ^ 2 - b * y + c = 0 → x ≠ y → a * (x + y) = b ∧ a * (x * y) = c
+'Heptagon.distinct_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.r4_factor : ∀ (a b c d : Rat), Heptagon.ct a b c d = (a + b - c - d) ^ 2 - 4 * (1 + a * b) * (1 + c * d)
+'Heptagon.r4_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.r4_extension : ∀ (a b c d : Rat),
+  Heptagon.ct a b c d = d ^ 2 - 2 * (a + b + c + 2 * a * b * c) * d + (a + b + c) ^ 2 - 4 * (1 + a * b + a * c + b * c)
+'Heptagon.r4_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Heptagon.common_pair : ∀ {a b c d u : Rat},
+  d + u = 2 * (a + b + c) + 4 * a * b * c → c + u = 2 * (a + b + d) + 4 * a * b * d → c ≠ d → 4 * a * b = -3
+'Heptagon.common_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Heptagon.red_rectangle : ∀ {a b c d u v : Rat},
+  u + v = 2 * (a + b + c) + 4 * a * b * c → u + v = 2 * (a + b + d) + 4 * a * b * d → c ≠ d → 2 * a * b = -1
+'Heptagon.red_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.mixed : ∀ (u v w x k : Int), min u v = k → min w x = k → u + v + w + x = 4 * k → u = k ∧ v = k ∧ w = k ∧ x = k
+'Heptagon.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.interior : ∀ (s S e f a b : Int),
+  e > s → S > 0 → s = S + f → Heptagon.cut s a f → Heptagon.cut s b f → a + b = 2 * (S + e) → False
+'Heptagon.interior' depends on axioms: [propext, Quot.sound]
+Heptagon.row_constant : ∀ (a b c p q m : Int),
+  m = min a (min b c) → p > m → q > m → Heptagon.cut a b p → Heptagon.cut b c q → a = m ∧ b = m ∧ c = m
+'Heptagon.row_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.inner_gaps : ∀ (L s a b c d p q m : Int),
+  L ≥ 0 → s > 0 → m ≤ a ∧ m ≤ b ∧ m ≤ c ∧ m ≤ d → 2 * p = L + s + a + b → 2 * q = L + s + c + d → p > m ∧ q > m
+'Heptagon.inner_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.end_case : ∀ (m s L e p r a b c q : Int),
+  L ≥ 0 →
+    e > s →
+      p > 0 →
+        r > 0 →
+          m ≤ a ∧ m ≤ b ∧ m ≤ c →
+            q > m →
+              Heptagon.cut a b q →
+                Heptagon.cut m s r →
+                  Heptagon.cut a s p →
+                    Heptagon.cut b s p →
+                      Heptagon.cut c s p →
+                        2 * m + 2 * s = 4 * min m s + 2 * L + 2 * p →
+                          b + c + 2 * s = 4 * min s b + 2 * L + 2 * r →
+                            2 * m + a + c = 4 * min m a + 2 * L + 2 * e → False
+'Heptagon.end_case' depends on axioms: [propext, Quot.sound]
+Heptagon.separated : ∀ (s h j a b c d e f : Int),
+  h > s →
+    j > s →
+      d + e = 2 * s →
+        b + c = 2 * s →
+          Heptagon.twice (2 * a) (2 * h) (2 * s) →
+            Heptagon.twice (2 * f) (2 * j) (2 * s) →
+              Heptagon.twice (2 * d) (2 * h) (e + f) →
+                Heptagon.twice (2 * c) (2 * j) (a + b) → a = s ∧ b = s ∧ c = s ∧ d = s ∧ e = s ∧ f = s
+'Heptagon.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heptagon.four_colours : ∀ (a b c d : Int),
+  a % 3 ≠ b % 3 → a % 3 ≠ c % 3 → a % 3 ≠ d % 3 → b % 3 ≠ c % 3 → b % 3 ≠ d % 3 → c % 3 ≠ d % 3 → False
+'Heptagon.four_colours' depends on axioms: [propext, Quot.sound]
+Heptagon.switched : ∀ (r s u x y uw : Int),
+  (2 * r + u - 4 * x) % 9 = 0 →
+    (2 * s + u - 4 * y) % 9 = 0 → (2 * s + u - 4 * x + uw) % 9 = 0 → (2 * r + u - 4 * y + uw) % 9 = 0 → uw % 9 = 0
+'Heptagon.switched' depends on axioms: [propext, Quot.sound]
+Heptagon.root_gap : ∀ (L e m p s : Int),
+  L ≥ 0 → e > s → m ≥ 0 → p ≥ 0 → m < s → p < s → L + e = max m p - min m p → False
+'Heptagon.root_gap' depends on axioms: [propext, Quot.sound]
+Heptagon.pair_square : ∀ (a b c : Rat),
+  (2 * (a + b + c) + 4 * a * b * c) ^ 2 - 4 * ((a + b + c) ^ 2 - 4 * (1 + a * b + a * c + b * c)) =
+    16 * (1 + a * b) * (1 + a * c) * (1 + b * c)
+'Heptagon.pair_square' depends on axioms: [propext, Classical.choice, Quot.sound]

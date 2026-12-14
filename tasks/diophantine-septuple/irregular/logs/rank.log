@@ -1,0 +1,8 @@
+row (7, 24, 2, 5) conductor 110670 root number +1
+partial sum 6.8546824307047027903984382554749? tail <= 8.25419197575909949928374666177?e-15
+good reductions [(11, 16)] torsion size 16
+all compatible values [-20/21, 0]
+row (720, 1519, 21, 41) conductor 477491580510 root number +1
+partial sum 15.835296483717517007336088306? tail <= 0.00556501993105500453839548953?
+good reductions [(11, 16)] torsion size 16
+all compatible values [-861/620, 0]

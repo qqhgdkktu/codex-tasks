@@ -1,0 +1,374 @@
+Checking S0101
+Selmer dimension 7 independent classes, torsion order 16 [(53, 2448), (79, 6400)]
+Macaulay S0101.json 103 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 58 negative at h=0 [3, 7, 11, 19, 31, 37, 43, 157, 251]
+GEOMETRY-PASS S0101.json gap 58
+ROW S0101 79 40 31 35 -1 excluded
+Checking S0104
+Selmer dimension 5 independent classes, torsion order 16 [(31, 656), (43, 2032)]
+ROW S0104 31 82 7 15 n/a excluded
+Checking S0282
+Selmer dimension 7 independent classes, torsion order 16 [(67, 5056), (71, 4992), (79, 5632), (97, 10192)]
+Macaulay S0282.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 58 negative at h=0 [11, 19, 29, 37, 47, 53, 61, 73, 83, 89, 223]
+GEOMETRY-PASS S0282.json gap 58
+ROW S0282 67 316 10 6 -1 excluded
+Checking S0309
+Selmer dimension 7 independent classes, torsion order 16 [(53, 3072), (61, 3280)]
+Macaulay S0309.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 57 negative at h=0 [2, 3, 7, 11, 13, 19, 23, 37, 47, 71, 83]
+GEOMETRY-PASS S0309.json gap 57
+ROW S0309 53 32 44 35 -1 excluded
+Checking S0328
+Selmer dimension 7 independent classes, torsion order 16 [(41, 1376), (73, 5600), (97, 7680), (103, 11024)]
+Macaulay S0328.json 103 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 53 negative at h=0 [7, 11, 23, 37, 47, 79, 83, 101, 151]
+GEOMETRY-PASS S0328.json gap 53
+ROW S0328 41 86 32 9 -1 excluded
+Checking S0395
+Selmer dimension 7 independent classes, torsion order 16 [(31, 992), (43, 1536), (47, 2656), (53, 2256)]
+Macaulay S0395.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 66 negative at h=0 [3, 13, 23, 37, 53, 83, 151]
+GEOMETRY-PASS S0395.json gap 66
+ROW S0395 43 96 6 27 -1 excluded
+Checking S0435
+Selmer dimension 5 independent classes, torsion order 16 [(23, 544), (31, 656)]
+ROW S0435 23 34 18 4 n/a excluded
+Checking S0630
+Selmer dimension 7 independent classes, torsion order 16 [(23, 544), (41, 1600), (43, 1424)]
+Macaulay S0630.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 50 negative at h=0 [2, 3, 11, 13, 17, 59, 227]
+GEOMETRY-PASS S0630.json gap 50
+ROW S0630 23 34 18 10 -1 excluded
+Checking S0662
+Selmer dimension 7 independent classes, torsion order 16 [(31, 992), (43, 1536), (59, 3136), (67, 4416), (71, 5664), (73, 4288), (79, 5936)]
+Macaulay S0662.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 60 negative at h=0 [11, 17, 19, 29, 53, 61, 137]
+GEOMETRY-PASS S0662.json gap 60
+ROW S0662 43 96 6 12 -1 excluded
+Checking S0720
+Selmer dimension 7 independent classes, torsion order 16 [(29, 656), (31, 656), (43, 1888)]
+Macaulay S0720.json 107 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 59 negative at h=0 [5, 7, 11, 17, 37, 41, 47, 59, 61, 67, 79, 443, 1499]
+GEOMETRY-PASS S0720.json gap 59
+ROW S0720 29 82 25 3 -1 excluded
+Checking S0722
+Selmer dimension 7 independent classes, torsion order 16 [(59, 3136), (71, 4752)]
+Macaulay S0722.json 103 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 62 negative at h=0 [5, 13, 19, 43, 53, 67, 71, 149, 239, 269, 577]
+GEOMETRY-PASS S0722.json gap 62
+ROW S0722 139 540 45 99 -1 excluded
+Checking S0870
+Selmer dimension 7 independent classes, torsion order 16 [(43, 2048), (47, 2176), (53, 3296), (67, 4240)]
+Macaulay S0870.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 50 negative at h=0 [2, 5, 7, 11, 13, 37, 43, 47, 83, 113, 181]
+GEOMETRY-PASS S0870.json gap 50
+ROW S0870 43 256 38 4 -1 excluded
+Checking S0941
+Selmer dimension 7 independent classes, torsion order 16 [(29, 656), (31, 960)]
+Macaulay S0941.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 41 negative at h=0 [3, 5, 7, 13, 19, 41, 53, 59, 67, 73, 131]
+GEOMETRY-PASS S0941.json gap 41
+ROW S0941 31 12 18 20 -1 excluded
+Checking S0997
+Selmer dimension 7 independent classes, torsion order 16 [(23, 544), (31, 656)]
+Macaulay S0997.json 101 2
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 58 negative at h=0 [2, 3, 13, 17, 23, 29, 37, 47, 53, 59, 89]
+GEOMETRY-PASS S0997.json gap 58
+ROW S0997 23 34 18 4 -1 excluded
+Checking S1026
+Selmer dimension 7 independent classes, torsion order 16 [(67, 4000), (79, 5696), (97, 8640), (101, 9104)]
+Macaulay S1026.json 107 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 47 negative at h=0 [3, 7, 17, 23, 29, 61, 101, 113, 127, 163, 733]
+GEOMETRY-PASS S1026.json gap 47
+ROW S1026 239 3574 204 192 -1 excluded
+Checking S1101
+Selmer dimension 7 independent classes, torsion order 16 [(37, 1280), (43, 1536), (53, 2448)]
+Macaulay S1101.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 53 negative at h=0 [5, 13, 17, 19, 23, 29, 47, 53, 71, 127, 163, 167, 499]
+GEOMETRY-PASS S1101.json gap 53
+ROW S1101 43 96 6 28 -1 excluded
+Checking S1117
+Selmer dimension 7 independent classes, torsion order 16 [(37, 1248), (67, 5088), (73, 6336), (83, 5760), (97, 9536), (101, 11632)]
+Macaulay S1117.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 47 negative at h=0 [2, 3, 5, 7, 11, 17, 23, 29, 41, 43, 53, 71, 89, 109, 131, 229, 277]
+GEOMETRY-PASS S1117.json gap 47
+ROW S1117 83 180 12 61 -1 excluded
+Checking S1190
+Selmer dimension 7 independent classes, torsion order 16 [(29, 656), (59, 3520)]
+Macaulay S1190.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 63 negative at h=0 [23, 37, 41, 47, 53, 67, 73, 227, 281, 463, 599, 3491, 7573, 12143, 20983]
+GEOMETRY-PASS S1190.json gap 63
+ROW S1190 29 82 25 10 -1 excluded
+Checking S1262
+Selmer dimension 7 independent classes, torsion order 16 [(43, 1536), (59, 3392), (61, 4032), (71, 5056), (79, 6240), (83, 6320)]
+Macaulay S1262.json 103 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 58 negative at h=0 [2, 3, 13, 17, 19, 37, 41, 53, 257]
+GEOMETRY-PASS S1262.json gap 58
+ROW S1262 43 96 31 20 -1 excluded
+Checking S1331
+Selmer dimension 7 independent classes, torsion order 16 [(43, 1888), (71, 5040)]
+Macaulay S1331.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 55 negative at h=0 [2, 5, 13, 17, 29, 31, 47, 67, 97, 131, 137]
+GEOMETRY-PASS S1331.json gap 55
+ROW S1331 127 1004 9 99 -1 excluded
+Checking S1406
+Selmer dimension 7 independent classes, torsion order 16 [(31, 960), (43, 1856), (53, 2080), (67, 5152), (73, 5120), (89, 7744), (97, 9792), (103, 11584), (109, 14336), (127, 16272)]
+Macaulay S1406.json 103 2
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 55 negative at h=0 [3, 13, 29, 107, 113]
+GEOMETRY-PASS S1406.json gap 55
+ROW S1406 31 12 18 14 -1 excluded
+Checking S1410
+Selmer dimension 5 independent classes, torsion order 16 [(23, 544), (37, 1216), (59, 3536)]
+ROW S1410 23 34 18 13 n/a excluded
+Checking S1553
+Selmer dimension 7 independent classes, torsion order 16 [(29, 656), (47, 2304)]
+Macaulay S1553.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 52 negative at h=0 [19, 23, 61, 67, 131]
+GEOMETRY-PASS S1553.json gap 52
+ROW S1553 47 12 28 32 -1 excluded
+Checking S1557
+Selmer dimension 7 independent classes, torsion order 16 [(61, 2880), (67, 3824)]
+Macaulay S1557.json 113 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 55 negative at h=0 [7, 53, 73, 101, 167, 211, 317, 811, 1907]
+GEOMETRY-PASS S1557.json gap 55
+ROW S1557 61 120 12 22 -1 excluded
+Checking S1572
+Selmer dimension 7 independent classes, torsion order 16 [(29, 576), (59, 3040), (73, 6320)]
+Macaulay S1572.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 60 negative at h=0 [2, 3, 7, 11, 23, 41, 67, 79, 97, 139, 223]
+GEOMETRY-PASS S1572.json gap 60
+ROW S1572 107 572 86 21 -1 excluded
+Checking S1622
+Selmer dimension 7 independent classes, torsion order 16 [(31, 992), (61, 3072), (67, 4304)]
+Macaulay S1622.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 57 negative at h=0 [2, 3, 19, 23, 37, 41, 43, 47, 83]
+GEOMETRY-PASS S1622.json gap 57
+ROW S1622 61 48 60 59 -1 excluded
+Checking S1655
+Selmer dimension 5 independent classes, torsion order 16 [(29, 960), (41, 1136)]
+ROW S1655 41 142 8 7 n/a excluded
+Checking S1727
+Selmer dimension 7 independent classes, torsion order 16 [(41, 1376), (47, 2064), (59, 2672)]
+Macaulay S1727.json 101 2
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 50 negative at h=0 [2, 3, 17, 19, 31, 59, 151, 179, 233]
+GEOMETRY-PASS S1727.json gap 50
+ROW S1727 59 334 48 34 -1 excluded
+Checking S1819
+Selmer dimension 7 independent classes, torsion order 16 [(41, 1280), (59, 3088)]
+Macaulay S1819.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 62 negative at h=0 [3, 11, 13, 17, 19, 29, 31, 71, 79, 97, 139, 149, 223]
+GEOMETRY-PASS S1819.json gap 62
+ROW S1819 83 752 25 62 -1 excluded
+Checking S2175
+Selmer dimension 7 independent classes, torsion order 16 [(23, 544), (37, 1536), (43, 1872)]
+Macaulay S2175.json 107 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 38 negative at h=0 [2, 7, 13, 19, 29, 31, 41, 59, 67, 79, 89, 97, 103, 197, 30809]
+GEOMETRY-PASS S2175.json gap 38
+ROW S2175 23 34 18 5 -1 excluded
+Checking S2203
+Selmer dimension 7 independent classes, torsion order 16 [(41, 1872), (43, 1536), (53, 2096)]
+Macaulay S2203.json 107 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 55 negative at h=0 [2, 3, 7, 11, 13, 17, 19, 29, 37, 59, 71, 73, 79, 163, 881]
+GEOMETRY-PASS S2203.json gap 55
+ROW S2203 43 96 6 27 -1 excluded
+Checking S2325
+Selmer dimension 7 independent classes, torsion order 16 [(31, 656), (37, 1120)]
+Macaulay S2325.json 101 2
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 58 negative at h=0 [2, 3, 5, 23, 37, 41, 43, 47, 73, 139, 191]
+GEOMETRY-PASS S2325.json gap 58
+ROW S2325 31 82 7 12 -1 excluded
+Checking S2424
+Selmer dimension 7 independent classes, torsion order 16 [(37, 1008), (43, 1536), (47, 2656)]
+Macaulay S2424.json 103 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 49 negative at h=0 [2, 5, 7, 11, 17, 31, 37, 73, 83, 89, 251]
+GEOMETRY-PASS S2424.json gap 49
+ROW S2424 43 96 6 13 -1 excluded
+Checking S2491
+Selmer dimension 7 independent classes, torsion order 16 [(23, 544), (71, 5376), (83, 5968)]
+Macaulay S2491.json 103 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 46 negative at h=0 [2, 3, 7, 11, 17, 19, 37, 41, 43, 79, 101]
+GEOMETRY-PASS S2491.json gap 46
+ROW S2491 23 34 18 15 -1 excluded
+Checking S2591
+Selmer dimension 7 independent classes, torsion order 16 [(37, 1232), (43, 1536)]
+Macaulay S2591.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 64 negative at h=0 [7, 11, 13, 23, 53, 61, 67, 71, 73, 179, 1061]
+GEOMETRY-PASS S2591.json gap 64
+ROW S2591 43 96 6 30 -1 excluded
+Checking S2652
+Selmer dimension 7 independent classes, torsion order 16 [(47, 1904), (59, 3328)]
+Macaulay S2652.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 49 negative at h=0 [2, 3, 11, 29, 31, 71, 73, 89, 103, 107, 151, 179, 233, 239, 311, 331, 661, 829, 1283, 1367, 6359]
+GEOMETRY-PASS S2652.json gap 49
+ROW S2652 61 204 34 53 -1 excluded
+Checking S2676
+Selmer dimension 7 independent classes, torsion order 16 [(37, 1216), (43, 1664), (53, 2880), (73, 5328)]
+Macaulay S2676.json 103 2
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 63 negative at h=0 [2, 7, 11, 13, 17, 23, 31, 37, 43, 47, 67, 71, 73, 83, 101, 127, 263]
+GEOMETRY-PASS S2676.json gap 63
+ROW S2676 37 38 12 30 -1 excluded
+Checking S2688
+Selmer dimension 7 independent classes, torsion order 16 [(29, 656), (43, 2080)]
+Macaulay S2688.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 56 negative at h=0 [11, 19, 23, 47, 139, 179, 199, 223, 229, 443, 461, 1523, 10357]
+GEOMETRY-PASS S2688.json gap 56
+ROW S2688 29 82 25 9 -1 excluded
+Checking S2852
+Selmer dimension 7 independent classes, torsion order 16 [(41, 1600), (53, 2432), (73, 4880)]
+Macaulay S2852.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 50 negative at h=0 [5, 53, 59, 61, 107, 113, 293, 307, 557]
+GEOMETRY-PASS S2852.json gap 50
+ROW S2852 127 232 94 5 -1 excluded
+Checking S2859
+Selmer dimension 7 independent classes, torsion order 16 [(59, 3392), (67, 4720), (79, 6000)]
+Macaulay S2859.json 103 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 49 negative at h=0 [2, 5, 7, 17, 43, 101, 107]
+GEOMETRY-PASS S2859.json gap 49
+ROW S2859 113 478 99 2 -1 excluded
+Checking S2973
+Selmer dimension 7 independent classes, torsion order 16 [(41, 1568), (53, 3040), (67, 4576), (71, 5184), (73, 5312), (83, 6240), (89, 8384), (101, 9136)]
+Macaulay S2973.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 56 negative at h=0 [2, 3, 7, 17, 37, 47, 107, 113, 281]
+GEOMETRY-PASS S2973.json gap 56
+ROW S2973 73 332 69 8 -1 excluded
+Checking S3069
+Selmer dimension 5 independent classes, torsion order 16 [(43, 1568), (59, 4064), (67, 4608), (73, 5648)]
+ROW S3069 167 3114 130 142 n/a excluded
+Checking S3098
+Selmer dimension 7 independent classes, torsion order 16 [(29, 656), (41, 1744), (67, 4576)]
+Macaulay S3098.json 103 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 57 negative at h=0 [2, 5, 7, 29, 71, 79, 97, 101, 113, 173, 281, 311, 653]
+GEOMETRY-PASS S3098.json gap 57
+ROW S3098 103 1310 72 61 -1 excluded
+Checking S3203
+Selmer dimension 7 independent classes, torsion order 16 [(73, 4880), (79, 6048)]
+Macaulay S3203.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 54 negative at h=0 [5, 19, 47, 53, 113, 131, 139]
+GEOMETRY-PASS S3203.json gap 54
+ROW S3203 109 60 93 40 -1 excluded
+Checking S3266
+Selmer dimension 5 independent classes, torsion order 16 [(41, 1568), (43, 2304), (67, 4320), (79, 6192)]
+ROW S3266 151 2646 64 142 n/a excluded
+Checking S3268
+Selmer dimension 7 independent classes, torsion order 16 [(41, 1136), (53, 2480)]
+Macaulay S3268.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 62 negative at h=0 [5, 13, 19, 73, 79, 131, 149, 167, 467]
+GEOMETRY-PASS S3268.json gap 62
+ROW S3268 41 142 8 28 -1 excluded
+Checking S3279
+Selmer dimension 7 independent classes, torsion order 16 [(31, 784), (59, 3584), (61, 3104)]
+Macaulay S3279.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 59 negative at h=0 [2, 11, 13, 17, 19, 89, 103, 149, 173]
+GEOMETRY-PASS S3279.json gap 59
+ROW S3279 109 1246 20 12 -1 excluded
+Checking S3338
+Selmer dimension 7 independent classes, torsion order 16 [(43, 1920), (53, 3264), (71, 5632), (73, 4800), (79, 5456)]
+Macaulay S3338.json 101 2
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 61 negative at h=0 [3, 5, 7, 11, 19, 37, 61, 67, 103, 131, 173]
+GEOMETRY-PASS S3338.json gap 61
+ROW S3338 313 2844 50 146 -1 excluded
+Checking S3348
+Selmer dimension 7 independent classes, torsion order 16 [(29, 960), (31, 656)]
+Macaulay S3348.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 61 negative at h=0 [2, 3, 5, 11, 17, 41, 47, 67, 137]
+GEOMETRY-PASS S3348.json gap 61
+ROW S3348 31 82 7 30 -1 excluded
+Checking S3416
+Selmer dimension 5 independent classes, torsion order 16 [(47, 2080), (67, 3824)]
+ROW S3416 47 130 12 2 n/a excluded
+Checking S3425
+Selmer dimension 7 independent classes, torsion order 16 [(31, 656), (47, 2448)]
+Macaulay S3425.json 109 2
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 52 negative at h=0 [5, 17, 29, 37, 47, 61, 79]
+GEOMETRY-PASS S3425.json gap 52
+ROW S3425 137 1138 128 63 -1 excluded
+Checking S3457
+Selmer dimension 7 independent classes, torsion order 16 [(29, 656), (31, 656), (37, 1248)]
+Macaulay fast_cert.json 139 1
+positive-character mask 0 finite global [1, 1, 1, 1] min margin 65 negative at h=0 [5, 7, 11, 17, 19, 23, 41, 43, 47, 67, 101, 109, 127, 137, 241, 311, 337, 967, 2011, 4051, 5107, 8803, 10069, 10667, 11743, 13859, 71807, 132611, 1056169, 2411342179]
+GEOMETRY-PASS fast_cert.json gap 65
+Selmer dimension 7 independent classes, torsion order 16 [(29, 656), (31, 656), (37, 1248)]
+Macaulay reverse_cert.json 139 2
+positive-character mask 0 finite global [1, 1, 1, 1] min margin 49 negative at h=0 [7, 31, 37, 43, 67, 73, 97, 109, 127, 383, 563, 821, 2011, 4051, 5107, 6469, 8803, 9343, 10667, 13171, 71807, 1056169]
+GEOMETRY-PASS reverse_cert.json gap 49
+ROW S3457 37 52 26 11 1 open
+Checking S3477
+Selmer dimension 7 independent classes, torsion order 16 [(29, 656), (83, 6912)]
+Macaulay S3477.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 56 negative at h=0 [2, 5, 31, 59, 61, 67, 71]
+GEOMETRY-PASS S3477.json gap 56
+ROW S3477 29 82 25 18 -1 excluded
+Checking S3522
+Selmer dimension 7 independent classes, torsion order 16 [(31, 656), (53, 3584)]
+Macaulay S3522.json 107 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 43 negative at h=0 [2, 3, 5, 7, 11, 13, 23, 29, 41, 43, 61, 79, 103, 131, 139, 149, 163]
+GEOMETRY-PASS S3522.json gap 43
+ROW S3522 31 82 7 1 -1 excluded
+Checking S3568
+Selmer dimension 7 independent classes, torsion order 16 [(73, 4992), (79, 7056), (97, 10336)]
+Macaulay S3568.json 101 2
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 45 negative at h=0 [2, 3, 7, 11, 13, 17, 31, 83, 199, 211, 293, 311, 631]
+GEOMETRY-PASS S3568.json gap 45
+ROW S3568 149 3024 123 19 -1 excluded
+Checking S3579
+Selmer dimension 7 independent classes, torsion order 16 [(53, 3120), (67, 3792), (79, 7360), (83, 6336), (97, 9536)]
+Macaulay S3579.json 101 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 39 negative at h=0 [2, 3, 7, 11, 13, 17, 19, 23, 29, 37, 61, 71, 73, 89, 137, 229, 449]
+GEOMETRY-PASS S3579.json gap 39
+ROW S3579 53 30 13 26 -1 excluded
+Checking S3622
+Selmer dimension 7 independent classes, torsion order 16 [(59, 3776), (67, 3968), (71, 4576), (79, 6592), (83, 7680), (89, 7728)]
+Macaulay S3622.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 63 negative at h=0 [2, 5, 11, 13, 17, 53, 61]
+GEOMETRY-PASS S3622.json gap 63
+ROW S3622 59 472 3 32 -1 excluded
+Checking S3770
+Selmer dimension 7 independent classes, torsion order 16 [(47, 2080), (67, 5152), (73, 5376), (101, 10656), (109, 11008), (113, 13424)]
+Macaulay S3770.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 63 negative at h=0 [2, 3, 5, 7, 11, 17, 41, 47, 61, 79, 83, 89, 1033]
+GEOMETRY-PASS S3770.json gap 63
+ROW S3770 47 130 12 39 -1 excluded
+Checking S3801
+Selmer dimension 7 independent classes, torsion order 16 [(67, 4480), (73, 5120), (83, 7216)]
+Macaulay S3801.json 103 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 59 negative at h=0 [3, 11, 13, 19, 23, 29, 41, 47, 53, 71, 79, 89, 139, 163, 317]
+GEOMETRY-PASS S3801.json gap 59
+ROW S3801 107 664 86 75 -1 excluded
+Checking S3969
+Selmer dimension 5 independent classes, torsion order 16 [(29, 656), (53, 2608)]
+ROW S3969 53 326 13 23 n/a excluded
+Checking S4013
+Selmer dimension 7 independent classes, torsion order 16 [(71, 4976), (107, 11360), (109, 9216)]
+Macaulay S4013.json 107 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 58 negative at h=0 [5, 7, 29, 41, 43, 53, 61, 131, 241, 593, 599, 619, 839]
+GEOMETRY-PASS S4013.json gap 58
+ROW S4013 167 3260 56 8 -1 excluded
+Checking S4014
+Selmer dimension 7 independent classes, torsion order 16 [(37, 1408), (73, 4816)]
+Macaulay S4014.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 57 negative at h=0 [2, 13, 17, 23, 41, 53, 79, 107, 283, 293, 379, 643, 1249, 1429, 1637]
+GEOMETRY-PASS S4014.json gap 57
+ROW S4014 109 668 7 94 -1 excluded
+Checking S4045
+Selmer dimension 7 independent classes, torsion order 16 [(43, 1728), (53, 2624), (71, 4544), (73, 4816)]
+Macaulay S4045.json 101 2
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 55 negative at h=0 [3, 13, 17, 31, 37, 41, 59, 179, 277, 1907, 3607]
+GEOMETRY-PASS S4045.json gap 55
+ROW S4045 43 24 41 29 -1 excluded
+Checking S4120
+Selmer dimension 7 independent classes, torsion order 16 [(31, 656), (37, 1408)]
+Macaulay S4120.json 101 1
+positive-character mask 0 finite global [-1, -1, -1, -1] min margin 58 negative at h=0 [3, 5, 11, 17, 19, 29, 37, 53, 59, 67, 73, 181, 307]
+GEOMETRY-PASS S4120.json gap 58
+ROW S4120 103 308 15 5 -1 excluded
+Checking S4124
+Selmer dimension 5 independent classes, torsion order 16 [(23, 544), (29, 960), (37, 1136)]
+ROW S4124 23 34 18 16 n/a excluded
+Checking S4148
+Selmer dimension 7 independent classes, torsion order 16 [(67, 4480), (71, 4960), (83, 8800), (89, 9120), (97, 7712), (103, 10512)]
+Macaulay S4148.json 103 1
+positive-character mask 10 finite global [-1, -1, -1, -1] min margin 58 negative at h=0 [2, 3, 11, 13, 17, 19, 23, 31, 37, 43, 47, 59, 101]
+GEOMETRY-PASS S4148.json gap 58
+ROW S4148 71 310 15 29 -1 excluded
+Verified 65 exclusions (9 + 56). S3457 remains open.

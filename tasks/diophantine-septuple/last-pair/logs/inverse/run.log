@@ -1,0 +1,7 @@
+seed sextuples 4485 bank 92 signed vertices 143546 pairs 10302655285
+after modular screening 1540132 edges 1539310
+SHA256 c8a6bfcf1f94cd9f515ab197491a88ca0089e928d81d5d42046fd292a4684616 f138ab959d67afb1e9a146e6326441d29f26176424a28a06b79542c76398f88e
+cliques by size (both signs) [(1, 143546), (2, 1539310), (3, 570882), (4, 165995), (5, 54214), (6, 8970)]
+five-subsets of sextuples by number of extensions [(1, 53452), (2, 184)]
+last pairs tested 184 failed 184 passed 0
+up to global sign: sextuples 4485 outside seeds 0 almost septuples 92 outside bank 0 septuples 0

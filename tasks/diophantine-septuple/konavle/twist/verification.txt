@@ -1,0 +1,11 @@
+Reciprocal discriminant factored. Places above 19 (f,e,v(beta-16),v(delta)): [(1, 1, 1, 1), (1, 1, 1, 1), (2, 1, 0, 0), (4, 1, 0, 0)]
+Source residues, including torsion translates, checked at [31, 47, 53, 71, 97, 101, 131, 137]
+Character rows (hex): 15d9 11ea 0b1a 1296 0f07 10f7 0a18 0aa9 1d33 0404 07f3 09ff 0db6
+v0 = 1/4: mask 561, exact square identity checked.
+v0 = 4: mask 769, exact square identity checked.
+v0 = 1: mask 849, exact square identity checked.
+v0 = 1/25: mask 4096, exact square identity checked.
+S above 2,3: size 6, S-unit rank mod squares 12, valuation rank mod 2 4.
+Certifying the class number bound with PARI...
+Class number divides 4. The S-prime image has 2-rank 2. Cl_S = 0.
+PASS. Given the source congruence, all four twist assignments follow.

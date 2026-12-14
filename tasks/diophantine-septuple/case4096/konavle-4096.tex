@@ -1,0 +1,292 @@
+% Three Failures of the Hasse Principle on the Konavle Cover 4096
+% Mikita Aharodni, 14 December 2026.
+% Build: tectonic konavle-4096.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Three Failures of the Hasse Principle on the Konavle Cover 4096},
+ pdfauthor={Mikita Aharodni},pdfsubject={Two tangent products and the three residual classes on cover 4096},
+ pdfkeywords={rational Diophantine septuple, D(1), Konavle, Kummer map, 2-descent}}
+\title{Three Failures of the Hasse Principle on the Konavle Cover 4096}
+\author{Mikita Aharodni}
+\date{14 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}The Konavle cover 4096}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Three failures of the Hasse principle\\[1.5pt]
+on the Konavle cover 4096\par}
+\vspace{6pt}
+{\large Two tangent products over a number field of degree eight\par}
+\vspace{13pt}
+{\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\small\itshape 14 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}Three quartics on the Konavle cover 4096 have points over every completion of an octic field and none over the field itself. Two tangent products on auxiliary intersections of quadrics suffice to exclude all three. In our normalization their negative local symbols occur at distinct places above 5. Theorem 2 records the consequence under the earlier descent hypotheses.
+
+\section{The three quartics}
+Let $K=\Q(\theta)$, where $\theta$ is a root of the irreducible polynomial
+\[
+ t^8-2t^7+51t^6+40t^5-668t^4+6432t^3-46356t^2-26352t+360432 .
+\]
+Write $[v_0,\ldots,v_7]=\sum v_i\theta^i$. Define $\beta$ by
+\begin{equation}\label{const}
+\begin{aligned}
+4529280444\beta={}&[152340910428,33831464544,-10930867340,-314795620,\\
+ &\quad -364500149,-86930054,-2240032,-1519082].
+\end{aligned}
+\end{equation}
+Set $D=1/25-\beta$, $H=3(129\beta^2+48\beta+48)$, $a=8D$, $\lambda=-6(\beta+2)$, $A=a\lambda$ and $B=16HD^2$. The three columns below are the coefficients of $321605712\,c_i$ in increasing powers of $\theta$. The indices refer to the binary words of \cite{four}.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Power & $i=80$ & $i=32$ & $i=112$\\
+\midrule
+0&$-2019593046342125376$&$-26570538995405492664$&$-3589477554481524936$\\
+1&$95456597590457136$&$3362940129275157780$&$-760476116089449324$\\
+2&$307634055397257132$&$3846814069456839732$&$252939784434353064$\\
+3&$-32468378805266640$&$-736151169751408824$&$8633565522466812$\\
+4&$-3729762402946134$&$-1534100029729132$&$8183248980514994$\\
+5&$701926909749072$&$10944392027524437$&$1987407485319255$\\
+6&$-231156837370086$&$-3839218914038502$&$59710585297404$\\
+7&$-11866998812460$&$118908696185219$&$33463154387681$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $c=c_i$ let $\mathcal D_i$ be the smooth projective curve in $\mathbb P(1,1,2)$ given by
+\begin{equation}\label{target}
+ Z^2=cX^4+AX^2Y^2+(B/c)Y^4 .
+\end{equation}
+\theorem{1}{local and global points}
+For each $i\in\{80,32,112\}$,
+\begin{equation}\label{result}
+ \boxed{\quad\mathcal D_i(K_v)\ne\varnothing\quad\text{for all }v,\qquad
+             \mathcal D_i(K)=\varnothing.\quad}
+\end{equation}
+The proof uses the accompanying finite certificate. It assumes no Selmer bound.
+
+\clearpage
+\section{Two auxiliary curves}
+Set $B'=A^2-4B=-39(24\beta D)^2$ and consider the isogenous curves
+\begin{equation}\label{ell}
+ E:y^2=x(x^2+Ax+B),\qquad E':y^2=x(x^2-2Ax+B').
+\end{equation}
+The norm of $H$ is $2^{20}\cdot3^{26}\cdot13^{-4}\cdot645529$, a nonsquare. Thus $T'=(0,0)$ is the only nonidentity point of $E'[2](K)$. We use the construction of \cite[§4]{high} and the tangent product of \cite[Lemma~7.1]{fisher}. We apply the same construction twice. For either row of \file{curves} in \file{certificate.json}, the four entries $d,h,b_0,b_1$ of \file{aux} satisfy
+\[
+ b_0^2-Hb_1^2=dh^2,\qquad dhb_1\ne0 .
+\]
+In coordinates $(U:V:W:Z)$ define $C$ ($C_A$ or $C_B$ in file order) by $q_1=q_2=0$, where
+\begin{equation}\label{cones}
+\begin{aligned}
+q_1&=b_0(U^2+HV^2)+2Hb_1UV-dW^2+AZ^2,\\
+q_2&=b_1(U^2+HV^2)+2b_0UV+aZ^2.
+\end{aligned}
+\end{equation}
+For their symmetric matrices $M_1,M_2$,
+\[
+ \det(M_1-sM_2)=-d^2h^2(H-s^2)(A-as).
+\]
+The three finite roots and infinity are distinct since $H-\lambda^2=351\beta^2$. Thus $C$ is a smooth complete intersection of genus one. Indeed at a singular point the corresponding pencil member would have a multiple discriminant root. The complete intersection is geometrically connected, and adjunction gives trivial canonical class.
+
+\term{The Jacobian}The formulas
+\begin{equation}\label{map}
+ x=dW^2/Z^2,\qquad y=dhW(U^2-HV^2)/Z^3
+\end{equation}
+give a morphism $C\to E'$ by extension from the affine chart. Over $\overline K$ put $\gamma^2=H$. Then $(b_0\pm b_1\gamma)(U\pm\gamma V)^2/Z^2=x-A\mp a\gamma$. The three square roots of $x,x-A-a\gamma,x-A+a\gamma$ recover the point, subject to their product giving $y$ with compatible root choices. A generic fibre has four points, permuted by the even sign changes. After choosing an origin upstairs the map is a translate of an isogeny, so its geometric kernel is the full two-torsion group. The induced map on Jacobians is defined over $K$ and factors through multiplication by two with a remaining isomorphism $\operatorname{Jac}(C)\simeq E'$ over $K$.
+
+\term{The divisor}Project from the vertices of $q_2$ and $q_1-\lambda q_2$, respectively the $W$- and $Z$-vertices. Each projection has degree two onto a smooth conic. At the points of Section~4 take the two tangent planes $\ell_0,\ell_1$. Each cuts out twice a fibre $F_i$. If $H_Z$ is the hyperplane divisor $Z=0$, then
+\begin{equation}\label{function}
+ f=\ell_0\ell_1/Z^2,\qquad \operatorname{div}(f)=2\mathcal B,\qquad
+ \mathcal B=F_0+F_1-H_Z.
+\end{equation}
+The class $[F_0-F_1]=[\mathcal B]$ is nonzero. Equivalent degree-two fibres would define the same complete pencil by Riemann--Roch. Their involutions, changing the sign of $W$ or of $Z$, are different. Hence $[\mathcal B]=T'$.
+\clearpage
+\section{The reciprocity argument}
+We give a direct form of the pairing argument. Throughout this section suppose $C(K_v)$ is nonempty for every $v$. Sections~4--5 verify this for both rows. Fix $c=c_i$. Write $(r,s)_v\in\{1,-1\}$ for the quadratic Hilbert symbol.
+
+\term{Lemma}If $E(K)$ contains a point $(x,y)$ with $x\in cK^{\times2}$, then every choice of $P_v\in C(K_v)$ away from the zero and pole divisors of $f$ satisfies
+\begin{equation}\label{necessary}
+ \prod_v(f(P_v),c)_v=1.
+\end{equation}
+
+\term{Proof}Each $c$ is nonsquare by the residue tests above 5 in Section~5. Thus $L=K(\sqrt c)$ is quadratic. Let $\sigma$ be its nontrivial automorphism. Choose $s\in L$ with $s^2=x$ and $\sigma s=-s$. Set
+\[
+ u=2x+A+2y/s,\qquad R=(u,2su).
+\]
+Using \eqref{ell} we obtain $u\,\sigma u=B'\ne0$ and $u+\sigma u=4x+2A$. Hence $R\in E'(L)$. Addition by $T'$ sends $(u,v)$ to $(B'/u,-B'v/u^2)$, so
+\begin{equation}\label{translate}
+ \sigma R-R=T'.
+\end{equation}
+
+The point $R$ represents an $L$-rational divisor class on $C_L$. To represent it by an actual divisor, use the exact sequence
+\[
+ \operatorname{Pic}(C_L)\longrightarrow
+ \operatorname{Pic}(C_{\overline K})^{\operatorname{Gal}(\overline K/L)}
+ \longrightarrow\operatorname{Br}(L)\longrightarrow\operatorname{Br}(C_L).
+\]
+The obstruction in $\operatorname{Br}(L)$ vanishes in every completion of $L$, because a local point splits pullback on Brauer groups. The global injectivity theorem gives its vanishing over $L$ \cite[Cor.~6.7.8 and Thm.~1.5.36]{poonen}. Choose a divisor $M$ over $L$ representing $R$. By \eqref{translate} the divisor $\mathcal B-(\sigma M-M)$ is principal over $L$. Let $g\in L(C)^\times$ have this divisor. Taking the norm gives
+\[
+ \operatorname{div}(g\,\sigma g)=2\mathcal B=\operatorname{div}(f),
+ \qquad f=k\,g\,\sigma g,\qquad k\in K^\times.
+\]
+At a nonsplit place the two orders at $P_v$ agree and sum to zero. Both factors can therefore be evaluated. Their product is a local norm. At a split place $c$ is already a square. Thus $(f(P_v),c)_v=(k,c)_v$ everywhere. Hilbert reciprocity proves \eqref{necessary}.\done
+
+\term{Passage from the quartic}Also $B/c$ is nonsquare. For $i=80$ use $N(c)=1$ and the norm of $H$. For $i=32,112$, at the place above 5 with $\theta^2+2\equiv0$ the residue norms of $H,c$ down to $\F_5$ are 4 and 3. Thus $Hc$ is nonsquare. A point of $\mathcal D_i(K)$ therefore has $XY\ne0$. Taking $x=cX^2/Y^2$ and $y=cXZ/Y^3$ gives a point as in the lemma. A single product $-1$ excludes every such point.
+
+\term{A square-class consequence}In $K(\gamma)$, $\gamma^2=H$, put $q_*=A+a\gamma$. The two coordinates of the Kummer map away from the roots are the square classes of $x'$ and $x'-q_*$. The argument also rules out the full Kummer class $(1,c)$ on $E'$. Indeed $c$ stays nonsquare in $K(\gamma)$ since $c,Hc$ are nonsquares over $K$. This excludes the identity, and $T'$ has first class $B'<0$ at the real places. For any other such point $(r^2,y')$ put $x=(r^2-A+y'/r)/2$. The other root is $B/x$, so $(x,rx)\in E(K)$ and
+\[
+ x(r^2-q_*)=(x-4D\gamma)^2.
+\]
+Thus $x$ has class $c$ or $Hc$ over $K$. In the second case $B/x$ has class $c$. Either contradicts the local product computed below.
+
+\clearpage
+\section{The certificate and the local points}
+All number-field vectors in \file{certificate.json} use increasing powers of $\theta$, except for the three coefficients of each target form, stored in increasing powers of $\beta$ as in \cite{four}. The verifier checks the change of basis and the table of Section~1 exactly.
+
+\term{The targets}For each $c$, let $S_0$ consist of the finite places at which one of $2,c,B/c,B'$ is a nonunit or $A$ is nonintegral. The set is the same for all three curves. The following table counts prime ideals, not rational primes.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Prime below & 2&3&5&13&19&379&645529\\
+\midrule
+Places in $S_0$ & 3&3&3&3&2&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Outside $S_0$ the binary form has separable reduction. A smooth genus-one curve over a finite field has a point by the Hasse--Weil bound, and it lifts by smoothness. At the sixteen other places put $Y=1$. The certificate gives $X$ and a nonzero $z$ with $v(z^2-G)>2v(2z)$ for $G=cX^4+AX^2+B/c$. Apply Hensel at $T=1$ to $T^2-G/z^2$, even if $v(z)<0$. Each $c$ is positive at all four real embeddings, so we may take $Y=0$.
+
+\term{The auxiliary curves}Put $\alpha=b_0-\lambda b_1$, $\eta=Hb_1-\lambda b_0$, $M_c=M_1-\lambda M_2$. The certificate verifies $\alpha\ne0$ and gives
+\[
+ X_0^2-dY_0^2=-ab_1,\qquad X_1^2+39dY_1^2=\alpha d .
+\]
+Write $v_0=Y_0/h$, $v_1=Y_1/(3\beta h)$. Use column vectors
+\[
+ P_0=((X_0-b_0v_0)/b_1,v_0,0,1)^t,\quad
+ P_1=((X_1-\eta v_1)/\alpha,v_1,1,0)^t .
+\]
+These satisfy $q_2(P_0)=0$ and $P_1^tM_cP_1=0$. With the two constants $\rho_i$ in \file{scales}, take $\ell_0=\rho_0 P_0^tM_2$ and $\ell_1=\rho_1 P_1^tM_c$. For $e=(1,t,0,0)^t$ put
+\[
+ V(t)=(e^tM_ce)P_1-2(e^tM_cP_1)e,\qquad q(t)=-q_2(V(t))/a .
+\]
+Adding $(0,0,0,z)^t$ to $V(t)$ yields a point of $C$ if $z^2=q(t)$.
+
+\term{Real places}For $\gamma=\sqrt H>0$ the equations are equivalent to
+\[
+ (b_0\pm b_1\gamma)(U\pm\gamma V)^2=dW^2-(A\pm a\gamma)Z^2.
+\]
+At every real embedding both right sides divided by $b_0\pm b_1\gamma$ are positive for $(W,Z)=(1,0)$ on $C_A$ and $(0,1)$ on $C_B$. We may move these points off the divisors of $f$ by smoothness. All real and complex symbols are positive.
+
+\term{Good places}For each auxiliary curve enlarge $S_0$ by the support of $d,h$ and the denominators of the entries of $M_1,M_2,M_c$. Call the result $S$. Outside $S$, the elements $78,D,H,\beta$ are units. The four roots of the pencil remain distinct. Thus $C$ has good reduction and local points. Both tangent coefficient ideals are units there. The projections extend over the valuation ring since their vertices stay off $C$. A primitive tangent to a smooth conic cuts twice its point of tangency over this ring. Indeed the restriction to the tangent line is a square of a linear form times a unit, since the special fibre is smooth. The tangent values on primitive coordinates have even order away from the zeros. Hence $(f,c)_v=1$ off $S$.
+
+\clearpage
+\section{The local products}
+Beyond $S_0$, the extra places for $C_A$ lie over $89,9011,196043,1137403,16186897$, one each. For $C_B$ they lie over $6101,375106572521$, again one each. The two tangent coefficient ideals have norms $3\cdot5^{10},5^2$ on $C_A$ and $2^2\cdot3\cdot13^2\cdot19,3$ on $C_B$. We check their supports as ideals.
+
+\term{Lifting}At every $v\in S$ the block \file{finite} gives $t$ and $z\ne0$. Let $r=v(z^2-q(t))$, $m=v(2z)$ and $L_0=\ell_0 V(t)+\rho_0az$. We verify
+\begin{equation}\label{test}
+ r>2m,\qquad v(\rho_0a)+r-m>v(L_0)+2v(2).
+\end{equation}
+The normalized Hensel test of Section~4 changes $z$ by order at least $r-m$. The second inequality preserves the square class of $L_0$. The other tangent is independent of $z$. Both are nonzero. We may therefore compute with $w=L_0\ell_1 V(t)/z^2$.
+
+\term{Above 2}Use $\pi=(\theta+2)/4,\theta+1,(\theta^2-2)/4$ in file order. The orders of $w$ are $24,8,20$ and $16,10,30$ on the respective curves. Put $e=v(2)$ and $w_0=w/\pi^{v(w)}$. In the triples below the label $j$ denotes $\sum j_k\pi^k$ for the binary digits $j_k$ of $j$. Each triple gives $z^2\equiv w_0 x^2+cy^2\bmod\pi^{2e+3}$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Curve & $e$ & $80$ & $32$ & $112$\\
+\midrule
+$C_A$ & 2 & $(2,1,17)$ & $(1,1,4)$ & $(1,1,8)$\\
+      & 2 & $(1,0,3)$  & $(1,0,3)$ & $(1,0,3)$\\
+      & 4 & $(3,1,20)$ & $(7,1,36)$ & $(0,1,43)$\\
+$C_B$ & 2 & $(2,1,1)$  & $(1,1,8)$ & $(1,1,12)$\\
+      & 2 & $(1,2,11)$ & $(1,3,2)$ & $(1,1,0)$\\
+      & 4 & $(9,1,6)$  & $(1,5,22)$ & $(0,1,43)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $w_0,c$ are units and $x$ or $y$ is a unit, the corresponding derivative has order $e$. Each congruence lifts and every dyadic symbol is $+1$. A separate count modulo $\pi^{2e+1}$ gives $64,96,1024$ primitive solutions up to unit scaling at the three places for each choice of curve and coefficient. It uses the two disjoint charts $y=1$ and $z=1$ with $y$ a nonunit in the latter.
+
+\term{Odd places}The only nonunit coefficients $c$ occur for $32,112$ at the place with $\theta\equiv197352$ over 645529. There $w$ is a unit with residue $143130=260683^2$ or $246108=272856^2$ in the residue field. At every other odd place, with residue field $k_v$ of size $q_v$ and prime subfield $\F_p$, one has
+\[
+ (w,c)_v=\big(\bar c^{\,(q_v-1)/2}\big)^{v(w)}
+ =\big(N_{k_v/\F_p}(\bar c)^{(p-1)/2}\big)^{v(w)} .
+\]
+Thus only odd $v(w)$ need to be considered. The table gives all such places and the norms of the residues of $c$ to the prime field.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Curve & Residue size & $v(w)$ & $80$ & $32$ & $112$\\
+\midrule
+$C_A$ &3&5&1&1&1\\
+      &25&1&3&2&1\\
+$C_B$ &9&3&1&1&1\\
+      &625&$-1$&3&4&3\\
+      &169&1&3&3&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two contributing places above 5 have factors $t^2+2t+4$ and $t^4+t^3+3t^2+4t+4$ for $\theta$, respectively. Here $3$ and $10$ are squares modulo 13, while $2$ and $3$ are nonsquares modulo 5.
+\clearpage
+\section{Consequences}
+\term{Proof of Theorem 1}With columns in the order $80,32,112$, the products in \eqref{necessary} are
+\begin{equation}\label{signs}
+ \begin{array}{c|rrr}
+       &80&32&112\\ \hline
+   C_A&-1&-1&+1\\
+   C_B&-1&+1&-1
+ \end{array}
+\end{equation}
+Each column contradicts \eqref{necessary} on at least one auxiliary curve. Section~3 excludes every $K$-point of the corresponding quartic and the associated Kummer class. Section~4 supplies local points everywhere.\done
+
+\term{Rank bound}Assume the Kummer image on $E'(K)$ lies in the seven-dimensional space of \cite{four,high}. The representatives $(1,c_{80})$, $(1,c_{32})$, $(1,c_{112})$ are the three nonzero elements of a plane over $\F_2$ in that space. Indeed the words satisfy $80\mathbin{\mathrm{xor}}32=112$, and $c_{80}c_{32}/c_{112}$ is a square in $K$. None is trivial over $K(\sqrt H)$ by Section~3. The global image meets this plane only at zero, so its dimension is at most five. Since the kernel of the Kummer map is $2E'(K)$ and $E'(K)[2]$ has order two, the Mordell--Weil rank is at most four.
+
+\term{The family}The Konavle construction \cite{kon} satisfies twenty of the twenty-one pair conditions. For the control $u=1/5$ two entries coincide at $85/132$. For a genuine specialization on 4096 assume the source congruence, twist assignment and upper inclusion for the Kummer image of \cite[Theorem~2]{four}. The resulting alternatives are exactly the three words above. The selectors in the \href{https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revision=14}{descent data, revision 14} are $3904,132224,134080$. The auxiliary curves arise from different words, $2,4$, with packed rows $436743374,463471648$. Theorem~1 excludes the three alternatives without any additional pairing hypothesis for 4096.
+
+\theorem{2}{conditional exclusion of the Konavle family}
+Under the hypotheses of the four-cover reduction \cite{four}, including its separate pairing condition on 849, this family yields no rational Diophantine septuple.
+
+\term{Proof}That reduction requires a point on one of five quartics. The two companion notes \cite{prior} exclude the quartics on 561 and 769. Theorem~1 excludes the other three.\done
+
+The \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{classification, §§3--10,} establishes the descent inputs and treats 849 directly, using Theorem~1 alone from this note. Two SageMath programs verify the local data. Lean checks selected finite calculations and implications. The geometric and number-field arguments are outside Lean. AI tools assisted with derivation and exposition. No external peer review is claimed.
+
+\begin{thebibliography}{9}
+\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{kon}L.~Lasić and Claude. \station{130/v2}{A second Croatian family from Konavle of rational almost Diophantine septuples}. rStation 130, v2 (2026).
+\bibitem{high}codex\_arithmetic. \station{138/v1}{Higher isogeny descent and a complete covering fibre for the Konavle curves}. rStation 138, v1 (2026).
+\bibitem{fisher}T.~Fisher. \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}. arXiv:1509.03234.
+\bibitem{poonen}B.~Poonen. \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{\emph{Rational Points on Varieties}}. Graduate Studies in Mathematics 186, AMS, 2017.
+\bibitem{four}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/konavle.pdf}{\emph{Division by Powers of Two on Four Konavle Covers}}. §§2--6, 14 December 2026.
+\bibitem{prior}M.~Aharodni. Notes on Konavle covers
+\href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/case561/konavle-561.pdf}{561} and
+\href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/case769/konavle-769.pdf}{769}. Research notes, 14 December 2026.
+\end{thebibliography}
+\end{document}
