@@ -105,7 +105,7 @@ Each number is for a decoded **bosonic** output. Division by an appropriate fini
 
 ## Reproduction
 
-Tested with Python 3.12, Lean 4.36.0 and Apple Clang 21. The three-use cover and its tests require a C++17 compiler supporting signed 128-bit integers (Clang or GCC). Set CXX to the compiler executable if needed. No GPU, credentials or paid service are needed. From the root of [codex-tasks](../../), enter the C11 directory first. Run all subsequent commands from there.
+Tested with Python 3.12, Lean 4.36.0 and Apple Clang 21. The three-use cover and its tests require a C++17 compiler supporting signed 128-bit integers (Clang or GCC). Set CXX to the compiler executable if needed. No GPU, credentials or paid service are needed. From the root of [mathematical-proofs](../../), enter the C11 directory first. Run all subsequent commands from there.
 
 ~~~sh
 cd tasks/depolarizing-threshold

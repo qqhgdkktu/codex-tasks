@@ -1,0 +1,502 @@
+[
+  {
+    "id": "aharodni-2026-tree-covers",
+    "type": "manuscript",
+    "title": "The Minimum Number of Trees Covering Every Vertex Subset",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          12
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "The proposed minimum is n − 2 spanning trees for n ≥ 4 when every nonempty vertex subset must induce a connected subgraph in at least one tree. The phylogenetic formulation concerns shortest cherry-picking sequences on a star. The general lower bound relies on a written topological argument.",
+    "keyword": "SubsetConnectivity, phylogenetic star, cherry-picking sequences, spanning trees, algebraic topology",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/docs/tree-covers-en.pdf"
+  },
+  {
+    "id": "aharodni-2026-three-use-threshold",
+    "type": "manuscript",
+    "title": "The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For arbitrary complex inputs the three-use quadratic test has the same threshold as the parity-restricted test, approximately 0.22139222157712458 in total Pauli error probability. The unrestricted quantum capacity threshold remains open.",
+    "keyword": "qubit depolarizing channel, quantum capacity, C11, quadratic criterion, entanglement fidelity",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf"
+  },
+  {
+    "id": "aharodni-2026-three-use-parity",
+    "type": "manuscript",
+    "title": "The Parity Threshold for Three Uses of the Qubit Depolarizing Channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "The optimum of Goel’s quadratic test with a first vector of definite parity in a local basis is algebraic of degree 174. An integer witness gives a lower bound on the capacity threshold via the transfer argument.",
+    "keyword": "qubit depolarizing channel, C11, parity, quantum capacity, quadratic criterion",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/three-use-parity-en.pdf"
+  },
+  {
+    "id": "aharodni-2026-depolarizing-threshold",
+    "type": "manuscript",
+    "title": "Positivity of the Quantum Capacity of the Qubit Depolarizing Channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          12
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "A spectral bound on coherent information and an explicit finite qubit block give a positive rate at total Pauli error probability 0.2085.",
+    "keyword": "qubit depolarizing channel, C11, quantum capacity, Dicke states, coherent information",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/depolarizing-threshold-en.pdf"
+  },
+  {
+    "id": "aharodni-2026-konavle-exclusion",
+    "type": "manuscript",
+    "title": "Rational points on the Konavle curve of almost Diophantine septuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "The two square equations in the Konavle construction of Lasić and Claude have 32 rational affine solutions. Each yields a zero or repeated entry. The existence of a rational Diophantine septuple in general remains open.",
+    "keyword": "Konavle, rational Diophantine septuple, FrontierMath, Hasse principle, Mordell–Weil sieve",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/konavle/konavle-exclusion.pdf"
+  },
+  {
+    "id": "aharodni-2026-konavle",
+    "type": "manuscript",
+    "title": "Division by Powers of Two on Four Konavle Covers",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "Under the stated descent hypotheses, local signs and divisibility by powers of two reduce the Konavle problem to quartics. The classification treats all six quartics directly.",
+    "keyword": "Konavle, rational Diophantine septuple, elliptic covers, descent",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/konavle.pdf"
+  },
+  {
+    "id": "aharodni-2026-konavle-561",
+    "type": "manuscript",
+    "title": "A quartic with unit leading coefficient on the Konavle cover 561",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "A reciprocity obstruction rules out a global point on the everywhere locally soluble quartic attached to class 32 over an octic field.",
+    "keyword": "Konavle cover 561, Hasse principle, rational Diophantine septuple",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case561/konavle-561.pdf"
+  },
+  {
+    "id": "aharodni-2026-konavle-769",
+    "type": "manuscript",
+    "title": "A local–global obstruction on the Konavle cover 769",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "A tangent product gives an obstruction to a global point on the genus-one quartic for class 96 on the Konavle cover 769.",
+    "keyword": "Konavle cover 769, Hasse principle, rational Diophantine septuple",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case769/konavle-769.pdf"
+  },
+  {
+    "id": "aharodni-2026-konavle-4096",
+    "type": "manuscript",
+    "title": "Three failures of the Hasse principle on the Konavle cover 4096",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "Three quartics on the Konavle cover 4096 have points over every completion of an octic field and no point over the field itself.",
+    "keyword": "Konavle cover 4096, Hasse principle, rational Diophantine septuple",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/case4096/konavle-4096.pdf"
+  },
+  {
+    "id": "aharodni-2026-diophantine-septuple",
+    "type": "manuscript",
+    "title": "Height Bounds and Rank Obstructions for Rational Diophantine Septuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "An elliptic curve rank condition obstructs the extension of rational Diophantine quadruples with equal outer gaps. The paper also gives a finite census of signed sextuples.",
+    "keyword": "rational Diophantine septuple, elliptic curves, rank, height bounds, FrontierMath",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/diophantine-septuple-en.pdf"
+  },
+  {
+    "id": "aharodni-2026-prime-ratios",
+    "type": "manuscript",
+    "title": "A Dense Family of Forbidden Ratios for Rational Diophantine Quadruples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For a dense family of rational ratios q greater than one, no rational Diophantine quadruple has successive gaps proportional to 1, q − 1, 1.",
+    "keyword": "rational Diophantine quadruples, elliptic curves, rank zero, prime ratios",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/report/prime-ratios.pdf"
+  },
+  {
+    "id": "aharodni-2026-antipodal",
+    "type": "manuscript",
+    "title": "An Antipodal Quintuple and Restrictions on Rational Diophantine Septuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          13
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "A fractional linear involution links extensions of one rational Diophantine quintuple to septuples. Congruences on elliptic factors bound the denominator of a further extension.",
+    "keyword": "rational Diophantine septuple, antipodal quintuple, Mordell–Weil rank",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/general/antipodal.pdf"
+  },
+  {
+    "id": "aharodni-2026-four-cycles",
+    "type": "manuscript",
+    "title": "Four-Cycles and Irregular Extensions in Rational Diophantine Septuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          13
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "Joining two entries whose complement is a regular quintuple gives a graph on seven vertices. A four-cycle forces this graph to have at most six edges.",
+    "keyword": "rational Diophantine septuple, regular quintuples, four-cycles",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/irregular/four-cycles.pdf"
+  },
+  {
+    "id": "aharodni-2026-regular-quintuples",
+    "type": "manuscript",
+    "title": "Regular Quintuples in Rational Diophantine Septuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          13
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "The regular-quintuple graph of a rational Diophantine septuple can have seven edges only if it is a heptagon.",
+    "keyword": "rational Diophantine septuple, regular quintuples, heptagon",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/theta/regular-quintuples.pdf"
+  },
+  {
+    "id": "aharodni-2026-heptagon",
+    "type": "manuscript",
+    "title": "A 3-Adic Obstruction to Heptagonal Diophantine Septuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          13
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "A 3-adic obstruction excludes the heptagon, giving at most six regular quintuples in any rational Diophantine septuple.",
+    "keyword": "rational Diophantine septuple, regular quintuples, 3-adic obstruction",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/heptagon/heptagon.pdf"
+  },
+  {
+    "id": "aharodni-2026-core",
+    "type": "manuscript",
+    "title": "A Common Triple in Rational Diophantine Septuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          13
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "Any rational Diophantine septuple would contain a triple whose four remaining entries are all irregular extensions. At most one pair of them gives a regular quintuple with that triple.",
+    "keyword": "rational Diophantine septuple, irregular extensions, common triple",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/core/core.pdf"
+  },
+  {
+    "id": "aharodni-2026-last-pair",
+    "type": "manuscript",
+    "title": "A Numerator Bound for a Seventh Rational Diophantine Entry",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          13
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "Seven primes must divide the reduced numerator of a possible nonzero seventh entry for the fixed rational Diophantine sextuple S3457.",
+    "keyword": "rational Diophantine septuple, S3457, congruence sieve",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/last-pair/last-pair.pdf"
+  },
+  {
+    "id": "aharodni-2026-extensions",
+    "type": "manuscript",
+    "title": "Local and global obstructions to extending rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          13
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "The paper excludes nonzero extensions of 66 specified rational Diophantine sextuples without a height bound. It gives a numerator bound for S3457, whose extendibility remains open.",
+    "keyword": "rational Diophantine septuple, Mordell–Weil sieve, S3457, S4133, FrontierMath",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/unbounded/extensions.pdf"
+  },
+  {
+    "id": "aharodni-2026-descent",
+    "type": "manuscript",
+    "title": "A divisibility condition on the Jacobian of a rational Diophantine sextuple",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          13
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For a possible extension of S3457 the relevant divisor class must be divisible by 4096 in the rational Jacobian of a genus-two curve. The paper also studies lifts to the four-Selmer group.",
+    "keyword": "rational Diophantine septuple, S3457, genus-two Jacobian, Selmer group, descent",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/rank3457/descent.pdf"
+  },
+  {
+    "id": "aharodni-2026-orbits",
+    "type": "manuscript",
+    "title": "Torsion and elliptic orbits for the rational Diophantine sextuple S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "An extension of S3457 would require a reduced numerator with more than 10^10446 decimal digits and 83-adic logarithmic dimension 49 on the genus-49 Jacobian. The case remains open.",
+    "keyword": "rational Diophantine septuple, S3457, torsion, elliptic orbits, 83-adic logarithms",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/torsion3457/orbits.pdf"
+  }
+]

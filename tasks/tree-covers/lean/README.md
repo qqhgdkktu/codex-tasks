@@ -4,7 +4,7 @@ The [manuscript](../proof/proof.md) establishes its lower bound using an equivar
 
 ## Reproduction
 
-The files use Lean 4.36.0 and its bundled libraries. The [toolchain file](lean-toolchain) is local to this directory. With that toolchain available, run `sh tasks/tree-covers/check.sh lean` at the root of `codex-tasks` or use the following commands in `tasks/tree-covers/lean`.
+The files use Lean 4.36.0 and its bundled libraries. The [toolchain file](lean-toolchain) is local to this directory. With that toolchain available, run `sh tasks/tree-covers/check.sh lean` at the root of `mathematical-proofs` or use the following commands in `tasks/tree-covers/lean`.
 
 ```sh
 lean --version

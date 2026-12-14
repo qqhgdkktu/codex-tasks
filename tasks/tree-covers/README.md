@@ -33,7 +33,7 @@ The composite has zero diagonal in each cellular basis, hence alternating trace 
 | Do the small graph calculations agree? | [verify.py](proof/ru/verify.py) and [audit.py](proof/ru/audit.py) check 204 graph types, 247 graph/parameter pairs, 648 blocks and 691,374 coordinate multisets within the [stated ranges](proof/ru/README.md). | The audit shares graph data and checks counts separately by Burnside's lemma. |
 | Is c(9) = 7 obtained without the topology? | [Eight-vertex obstruction](search/eight.md), [nine-vertex enumeration](search/README.md) and [second implementation](checks/independent.md). Both bounded-degree searches retain the same eight prefixes among 15,496,670. | The searches share the ordering argument. [Lean](lean/Terminal.lean) verifies the eight final obstructions only. |
 
-From the root of `codex-tasks`, run `sh tasks/tree-covers/check.sh python` to check the computations against the manuscript. This requires only Python 3.10 or later and its standard library.
+From the root of `mathematical-proofs`, run `sh tasks/tree-covers/check.sh python` to check the computations against the manuscript. This requires only Python 3.10 or later and its standard library.
 
 To run the checks individually, change to `tasks/tree-covers` first. All commands below assume this directory. Keep both scripts together with the [original Russian manuscript and its numerical transcripts](proof/ru/RESULT.md). The [reading edition](proof/ru/README.md) uses equivalent TeX notation for GitHub.
 
@@ -59,7 +59,7 @@ Running `sh check.sh all` performs all three verification steps. The search is t
 
 Mikita Aharodni. *The Minimum Number of Trees Covering Every Vertex Subset*. Preprint, 12 December 2026. [Manuscript](docs/tree-covers-en.pdf) · [Citation metadata](CITATION.cff).
 
-The preprints cite the original `tree-covers` repository. The [original release files and history](https://github.com/qqhgdkktu/codex-tasks/tree/7133081f88c96f85757e508054701c98d58aec85) are preserved here. Use [tasks/tree-covers](https://github.com/qqhgdkktu/codex-tasks/tree/main/tasks/tree-covers) for the current version.
+The preprints cite the original `tree-covers` repository. The [original release files and history](https://github.com/qqhgdkktu/mathematical-proofs/tree/7133081f88c96f85757e508054701c98d58aec85) are preserved here. Use [tasks/tree-covers](https://github.com/qqhgdkktu/mathematical-proofs/tree/main/tasks/tree-covers) for the current version.
 
 ## References
 
@@ -74,4 +74,4 @@ The preprints cite the original `tree-covers` repository. The [original release 
 
 [Редактируемый Word](docs/tree-covers.docx) содержит формулы, четыре рисунка и ссылки на литературу. В [подробной версии](proof/ru/README.md) приведены общее доказательство и протоколы проверок. Формализация нижней оценки в Lean частичная. Внешнего научного рецензирования пока не было.
 
-Из корня `codex-tasks` запустите `sh tasks/tree-covers/check.sh python`. Команда выполнит оба скрипта проверки и сверит результаты с разделом 6 доказательства.
+Из корня `mathematical-proofs` запустите `sh tasks/tree-covers/check.sh python`. Команда выполнит оба скрипта проверки и сверит результаты с разделом 6 доказательства.
