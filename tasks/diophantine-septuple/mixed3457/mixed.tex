@@ -1,0 +1,693 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={An eight-descent on the genus-two Jacobian of S3457},
+ pdfauthor={Mikita Aharodni},pdfsubject={A mixed Cassels--Tate pairing for a rational Diophantine sextuple},
+ pdfkeywords={Diophantine septuple, D(1), S3457, genus two, 8-Selmer group, Cassels--Tate pairing, Lean 4}}
+\title{An eight-descent on the genus-two Jacobian of S3457}
+\author{Mikita Aharodni}
+\date{14 December 2026}
+\newcommand{\scal}{\mathcal L}
+\newcommand{\ttt}{\mathrm{tors}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}An eight-descent for S3457}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bs}{\Q_{\rm sq}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\val}{\nu}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\mini}{\operatorname{min}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\FP}{\mathbb F_p}
+\newcommand{\et}{\widetilde}
+\newcommand{\pc}[1]{\par\addvspace{4pt}\textbf{#1.}\enspace}
+\newcommand{\tagid}[1]{\texttt{S#1}}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\Sha}{\mathrm{Sh}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries An eight-descent on the genus-two\\[1.5pt]
+Jacobian of S3457\par}
+\vspace{6pt}
+{\large A mixed Cassels--Tate pairing for a rational Diophantine sextuple\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 14 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+
+
+\term{Abstract}The extension problem for the rational Diophantine
+sextuple S3457 leads to a genus-two Jacobian $J$ with two residual
+classes after a four-descent. We compute their mixed Cassels--Tate
+pairing. The calculation uses eight functions over two quadratic fields
+and a common local point on two models of a torsor. The pairing vanishes.
+The eight-Selmer group has order 8192. The calculation leaves the
+Mordell--Weil rank between one and three.
+
+\section{The question and the result}
+Write the six entries of $T$, labelled S3457 in \cite{orbit}, in row order as
+\[
+\setlength{\arraycolsep}{12pt}\begin{array}{ccc}
+ -\dfrac{181808800736923360}{103234096766200689}&
+ -\dfrac{55}{36}&-\dfrac{27}{20}\\[14pt]
+ \dfrac{1472041960599823717}{3004892616524890580}&
+ \dfrac59&\dfrac{16496323485300585792}{29072855521122340205}.
+\end{array}
+\]
+Let $C$ be the smooth completion of
+$y^2=\prod_{a\in T}(1+ax)$ and $J=\Jac(C)$. A seventh entry $x$ must be
+rational, nonzero and distinct from the six entries, and all six factors
+must be rational squares, with zero allowed \cite{duj}. By \cite{orbit},
+such an entry would force two independent 83-adic logarithms on $J$.
+
+We use the monic model $Y^2=F(X)=\prod_{k=1}^5(X-w_k)$ of \cite{four},
+where the sixth branch point becomes $O=\infty$. Write
+$T_i=[(w_i,0)-O]$. In the two-Selmer basis of \cite{four} the first
+five vectors come from $T_1,\ldots,T_4$ and a point of infinite order.
+The other two, $\epsilon_1,\epsilon_2$, map to $e_1,e_2$ in the
+Tate--Shafarevich group $\Sha(J)$. Theorem 3 of \cite{four} gives
+lifts of both vectors to $\Sel_4(J)$.
+
+\term{Theorem 1}With these inputs, for any $a\in\Sha(J)[4]$
+satisfying $2a=e_2$, the pairing of \cite[eq.~(13)]{four} and the
+eight-Selmer group are
+\begin{equation}
+ \boxed{\quad c=\langle a,e_1\rangle_{\rm CT}=0,\qquad
+ \Sel_8(J)\simeq(\Z/8)^3\oplus(\Z/2)^4.\quad}\tag{A}
+\end{equation}
+We use the principal polarization to label $\Pic^0$ of a torsor
+by points of $J$. On each of two models of the torsor $V$ below we
+construct, for $1\le i\le4$, a rational function satisfying
+\begin{equation}
+ \divi(g_i)=2D_i,\qquad [D_i]=T_i .
+\end{equation}
+The fields $K_A,K_B$ are obtained by adjoining the square roots of
+\[
+ d=1098436142069635981366428916787371,\quad
+ e=89952294226155368346789222741307353694 .
+\]
+
+\newpage
+\section{A square class on the geometric cover}
+For each field take $\alpha_1,\ldots,\alpha_4$ from the file
+\file{twistpt.json} of \cite{four}. These constants come from evaluating
+the functions of its second lift at a quadratic point. We use them
+as explicit input and verify the resulting class in Section~5. Set $\alpha_5=\prod_{k\le4}\alpha_k$.
+On a dense open write a generic point of the base as
+$[(x_1,y_1)+(x_2,y_2)-2O]$ with
+$U(X)=X^2-bX+c=\prod(X-x_l)$, $N=y_1y_2$.
+The resulting model of the cover has coordinates
+\begin{equation}
+ \alpha_k z_k^2=U(w_k),\qquad \prod z_k=N/\alpha_5 .
+\end{equation}
+Indeed the functions $U(w_k)$ give the Kummer coordinates for
+$T_k$ \cite{sch}. Rigidifying the cover at the identity gives the
+indicated twist since the fiber is represented by the $\alpha_k$.
+Changing the sign convention for the product gives an isomorphic
+model. Geometrically the cover is multiplication by two. Its translation
+by $T_j$ changes the signs of all $z_k$ except $z_j$, by the Weil pairing.
+
+Adjoin square roots of the first four $\alpha_k$, taking the fifth
+root to be their product. Put $\beta_k=\sqrt{\alpha_k}z_k$.
+Choose $r_k^2=x_1-w_k$, $\prod r_k=y_1$ and $s_k=\beta_k/r_k$.
+Then $\prod s_k=y_2$. Set
+\[
+ \Delta=b^2-4c,\quad t_k=b-2w_k+2\beta_k,\quad
+ A=\prod_k(r_k+s_k).
+\]
+Here $A=y_1\prod_k(1+\beta_k/(x_1-w_k))$ is symmetric in the two
+points and independent of the choices, so it belongs to the function
+field over the enlarged constant field. One has $A^2=\prod t_k$.
+The use of individual root signs is related to \cite{zar}.
+For fixed $i$ and $j\ne i$ define
+\begin{equation}
+ d_j=w_i-w_j,\quad l_j=\beta_i+\beta_j-d_j,\quad
+ H=t_i\prod_{j\ne i}l_j,\quad
+ c_j=\frac{\Delta A}{t_i^3 t_j l_j}.
+\end{equation}
+
+\term{Lemma 2}The divisor of $H$ is even. For the sign change
+$\tau_j$ fixing only $\beta_j$ one has
+\begin{equation}
+ \frac{\tau_j H}{H}=-d_j c_j^2,\qquad
+ c_j\,\tau_j c_j=1/d_j,\qquad
+ c_j\,\tau_j c_k=c_k\,\tau_k c_j\quad(j\ne k,\ j,k\ne i).
+\end{equation}
+\textit{Proof.}\enspace Write $\bar t_k=b-2w_k-2\beta_k$.
+Then $t_k\bar t_k=\Delta$, $2l_j=t_i-\bar t_j$ and
+$l_j(\beta_i-\beta_j-d_j)=-d_j t_i$. Away from infinity
+and the diagonal these are units. Along the theta divisor, one
+abscissa has pole order two, the other is generically finite. Thus
+$t_i$ has order $-2$ and all $l_j$ have order $-1$ since the leading
+coefficients of $\beta_i$ and $\beta_j$ have distinct squares.
+
+
+Along the diagonal $\Delta$ has a simple zero on the symmetric square,
+hence on the Jacobian and its étale cover at the generic points.
+The exceptional pairs interchanged by the hyperelliptic involution
+map to the identity and give no divisor. At a repeated point $(x,y)$
+we have $\beta_k=\pm(x-w_k)$ with an even number of minus signs.
+If the sign at $i$ is positive, $t_i$ and all $l_j$ are units.
+Otherwise $t_i$ vanishes simply. Exactly the $l_j$ with a positive
+sign at $j$ vanish, each simply by the product identity. Their number
+is odd. This proves evenness.
+
+The change $\tau_j$ takes $A$ to $t_j\Delta^2/A$, by multiplying
+the four changed factors by their conjugates. It takes $t_i$ to
+$\bar t_i$, fixes $t_j$, and satisfies
+\[
+ l_j\,\tau_j l_j=d_j\bar t_j,\qquad
+ \tau_j l_k/l_k=-t_k/t_i\quad(k\ne i,j).
+\]
+Substitution proves the first two relations of (4). For the third,
+$(\tau_j c_k)/c_k=-t_jt_k t_i^7/(\Delta^2 A^2)$ is symmetric. \done
+
+\term{Divisor label}Let $\divi(H)=2D$. The class of $D$ lies in
+$\Pic^0[2]$ since the Néron--Severi group of an abelian variety has
+no torsion. For a translation by $T_j$, the product of a square root of
+$\tau_j H/H$ with its translate is the Weil character of $[D]$ at
+$T_j$. Indeed, pull $H$ back under multiplication by two and write it
+as a square. The quotient of the root translated by a half of $T_j$
+and the original root descends through multiplication by two. Applying
+the translation twice gives exactly that character. By (4) it is
+$(-d_j)/d_j=-1$ for every $j\ne i$. These four $T_j$ form a basis, and
+$T_i$ has this character at all of them. Hence $[D]=T_i$.
+
+\section{Descent of the functions}
+For this section number the four indices $j\ne i$ in increasing order.
+A mask $m$ specifies a nonempty subset of these indices, starting with
+the least significant bit. Write $a_j=\alpha_i\alpha_j$. The certificates
+provide $\lambda_m$ with multiplicities, and $s'_j\in K^\times$ such that
+\begin{equation}
+ a_j=(s'_j)^2\prod_{m\ni j}\lambda_m,\qquad
+ \lambda_m=p_m^2-q_m^2\delta_m,\qquad
+ \delta_m=\prod_{j\in m}d_j\pmod{K^{\times2}} .
+\end{equation}
+The entries $\delta_m$ are rational and their indicated ratios are
+positive rational squares. There are 24, 25, 22, 23 factors for the
+first field and 26, 24, 25, 24 for the second. Repeated masks are
+separate factors. All identities are checked with rational arithmetic.
+
+
+Work in the étale algebra $U_0=K[R_j:j\ne i]/(R_j^2-d_j)$ of dimension
+16. Let $\sigma_j$ change the sign of $R_j$ alone and let $\sigma_*$
+be the product of these four operations. In $U_0$ set
+\[
+ L_m=p_m+q_m\prod_{j\in m}R_j
+ \sqrt{\delta_m/\prod_{j\in m}d_j},\qquad
+ B_j=s'_j\prod_{m\ni j} L_m,\qquad
+ \kappa=\prod_{|m|\text{ even}}L_m^{-1}.
+\]
+Define $Z_j$ to be multiplication by $R_j$ and $X_j=B_j\sigma_j$.
+Thus $X_j^2=a_j$ and $Z_j^2=d_j$. All pairs commute except that
+$X_j Z_j=-Z_j X_j$. Indeed a factor shared by $B_j,B_k$ contributes
+$\lambda_m$ in either order. For the nondegenerate symmetric form
+\[
+ q(u,v)=\operatorname{Tr}_{U_0/K}(\kappa\,u\,\sigma_*v)
+\]
+the $Z_j$ are skew adjoint and the $X_j$ self adjoint. For the latter
+use $\sigma_j\kappa/\kappa=B_j\sigma_*B_j/a_j$, verified separately
+on even and odd masks.
+
+Let $E=K(\sqrt{\alpha_1},\dots,\sqrt{\alpha_4})$. Its degree is
+16 by the square-class checks. The four $\sqrt{a_j}$, taken as
+$\sqrt{\alpha_i}\sqrt{\alpha_j}$, also generate $E$. Use
+$\tau_j$ now for the Galois generator on constants changing
+$\sqrt{a_j}$ alone. Its action on the $\beta_k$ is that of Lemma~2.
+The orthogonal projector
+\begin{equation}
+ P=2^{-4}\prod_{j\ne i}(1+X_j/\sqrt{a_j})
+\end{equation}
+has rank one, since the four $Z_j$ permute the sixteen simultaneous
+eigenspaces transitively. Its image is nondegenerate.
+
+The operators $c_j Z_j\tau_j$ on $U_0$ with scalars extended to
+$E(V)$ are commuting semilinear involutions by (4). Choose a common
+fixed vector $v$ with $Pv\ne0$. Such vectors span after scalar
+extension by Galois descent. Explicitly one can sum the sixteen
+transforms of each basis element multiplied by each element of a
+$K$-basis of $E$, and take the first sum with nonzero projection.
+Then
+\begin{equation}
+ g_i=H\,q(Pv,Pv).
+\end{equation}
+Indeed $\tau_j P=Z_jPZ_j^{-1}$ and
+$\tau_j(Pv)=Z_j Pv/(d_j c_j)$. The quadratic factor therefore changes
+by $-1/(d_j c_j^2)$, proving invariance. Over the enlarged constant
+field it is a constant times a square since the image has dimension
+one. This proves (1), including nonvanishing. \done
+
+
+\section{Matching the two models}
+Use $A,B$ as field labels in this section. Put $K_A=\Q(\sqrt d)$,
+$K_B=\Q(\sqrt e)$ and $L=K_AK_B$. Use $\alpha,\alpha'$ for the
+two tuples. The certificate \file{bridge.json} contains two Mumford
+divisors $R_A,R_B$, a divisor $D=(U_D,V_D)$ and five elements $\eta_k$
+of $L$. It satisfies
+\begin{equation}
+ 2D=R_A+R_B,\qquad
+ \eta_k^2=U_D(w_k)\alpha_k/\alpha'_k,\qquad
+ \prod_k\eta_k=N_D\alpha_5/\alpha'_5.
+\end{equation}
+Here $N_D=\operatorname{Res}(U_D,V_D)$. These identities can be
+checked by polynomial arithmetic in $L$, without computing points
+over a field of degree 16.
+
+\term{Proposition 3}Translation $Y\mapsto Y+D$ on the base lifts
+to an explicit isomorphism of the two models (2) over $L$.
+
+\textit{Proof.}\enspace At a generic point $Y=(U,V)$ let $f$ be
+the cubic interpolating $V$ modulo $U$ and $V_D$ modulo $U_D$, with
+leading coefficient $h$. Then $f^2-F=h^2 U U_D U'$ and the translated
+point has coordinates $(U',-f\bmod U')$. Set
+\begin{equation}
+ z'_k=\frac{\eta_k z_k f(w_k)}{h U_D(w_k)U(w_k)} .
+\end{equation}
+Squaring verifies each equation. Resultants in the cubic identity
+give $\prod_k(f(w_k)/h)=N N_D N'$, since $F$ has degree
+five, $f$ degree three and the three supports have degree two. Thus
+$\prod z'_k=N'/\alpha'_5$. The map is invertible generically, as
+one recovers $Y$ by subtraction and the five coordinates by division.
+It extends to an isomorphism of the smooth projective torsors. Over
+an algebraic closure, a lift through doubling differs from a translation
+by a morphism to the finite kernel, hence a constant. \done
+
+
+\term{Descent datum}Let $\phi$ be (9) and let $\sigma$ negate
+$\sqrt d$ alone. The certificate \file{shift.json} supplies a map
+$\psi$ from the first chart to its conjugate by (9) with $D=R_A$
+and five new multipliers in $K_A$. Exact arithmetic gives
+\begin{equation}
+ \sigma R_A=-R_A,\qquad
+ \psi=(\sigma\phi)^{-1}\phi,\qquad (\sigma\psi)\psi=1.
+\end{equation}
+For an inverse use $-D$ and $U_D(w_k)/\eta_k$. The program
+\file{certificates.py} checks the base translations and compares the
+five root multipliers at $Y=R_A-R_B$, where the formulas are regular.
+Formal input multipliers equal to one record the ratios, without
+assuming that the roots themselves are one. This single comparison
+suffices since two lifts of a translation differ by a constant deck
+transformation.
+
+Thus the first chart descends to a $J$-torsor $V$ over $\Q$. The
+second is its model over $K_B$ since $\phi=(\sigma\phi)\psi$.
+In particular the two charts can now be used at the same local point.
+
+
+\section{Local points and the class of the torsor}
+Let $S$ be the 72 primes of the two-descent certificate, including
+2 and every divisor of a difference of the integral $w_k$. Put
+$S_*=S\cup\{317,353,433,887\}$.
+
+\term{Outside $S_*$}The $\alpha_k$ have even valuations here.
+For each quadratic entry, divide its two coefficients by their
+rational content. Outside $S$ and the field discriminant, the
+content and the norm have even valuation, checked by stripping
+supported factors and testing for squares. A primitive pair cannot
+vanish at an inert prime or at both primes above a split prime. At odd
+ramified primes the norm is a unit, also checked directly.
+
+At least one field is unramified at each such prime since $(d,e)=1$.
+After a finite unramified extension its chart has square $\alpha_k$,
+so the torsor is trivial there. It is already trivial locally. Indeed
+at good reduction a cocycle trivialized by an unramified extension
+descends the proper abelian scheme by translations, which extend by
+properness. The special fiber has a point by Lang's theorem and
+smoothness lifts it.
+
+\term{Odd primes in $S_*$ and infinity}At least one quadratic
+field splits at each of these places. In a split chart we solve for
+the class of $\alpha$ in the Kummer images of the local representatives
+of \cite{four}, adding representatives at the four extra primes.
+We add twice a smooth auxiliary divisor to move into the open of (2).
+Taking the first four square roots and using the product condition
+for the fifth gives a point. Formula (9) and its inverse supply the
+other embeddings, using (10). The tests in \file{localpoints.py} check
+the equations at each step. Real signs use interval arithmetic.
+
+\term{A half at 2}Both fields ramify. In the first chart write
+$-R_A=(U,V_0)$ and $N=\Res(U,V_0)$. Here $U$ is rational and the
+coefficients of $V_0$ are anti-invariant. Choose
+$\beta_j^2=U(w_j)$ in $\Q_2$, with $\prod\beta_j=N$. This is
+possible by the square tests and the resultant identity. Solve for
+a monic cubic $g$ and a monic quadratic $H_0$ by
+\[
+               g(w_j)=\beta_j H_0(w_j)\qquad(1\le j\le5).
+\]
+The five linear equations are nonsingular. The leading terms cancel
+and $g^2-UH_0^2=sF$ with $s\ne0$, since $U$ is separable. The
+program checks $H_0(w_j)\ne0$, so $g,H_0$ have no common root.
+
+
+In the quadratic algebra modulo $U$, the square of $g/V_0$ equals $s$.
+Its norm is $s$ as well, since
+\[
+ \Res(F,g)=N\,\Res(H_0,g)^2/s^2
+          =\Res(g,U)\Res(g,H_0)^2/s^3 .
+\]
+The element therefore equals its conjugate in this algebra, hence is
+a scalar $\lambda$. Its sign under $\sigma$ is negative. The graph of
+$g/\lambda$ cuts out $-R_A$ and twice the divisor with support $H_0$
+and ordinate $g/\lambda$, with the poles at infinity understood. Thus
+\begin{equation}
+ C_0=(H_0,-g/\lambda\bmod H_0),\qquad 2C_0=-R_A,\qquad
+ \sigma C_0=C_0+R_A .
+\end{equation}
+Here and below $\sigma$ acts on the first field over $\Q_2$.
+
+To find a lift, write $\psi$ on the fiber at $C_0$ as multiplication
+by $o_j$ on the $j$th root. Since $o_j\sigma o_j=1$, take
+$q_j=1+1/o_j$, or $\sqrt d$ if $o_j=-1$. Then $\sigma q_j=o_jq_j$.
+The square classes $U_{C_0}(w_j)/(\alpha_j q_j^2)$ guide the choice of
+a rational local divisor to add. Adding it and twice an auxiliary
+divisor preserves the last equality of (11). The code takes the roots
+of (2) at the resulting base point and verifies that $\psi$ gives the
+conjugate lift. Here the two candidate roots have the same square by
+(9) and (11). More than ten relative digits in the ramified field
+distinguish their signs, since the valuation of 2 is two. Formula (9)
+then gives the second chart. This proves local solubility.
+
+\term{Identification}The bases in (2) descend by translation by
+$R_A$ to the pushforward $Z$ of $V$ under doubling. The map
+$Y\mapsto 2Y+R_A$ descends to a two-covering $Z\to J$ by (10).
+Its class lies in $\Sel_2(J)$ by local solubility. Over $K_A$ it is
+the Kummer class of $-R_A$, with entries $U_{R_A}(w_i)$, which agree
+with $\epsilon_2$ modulo squares by the certificate. Their difference
+over $\Q$ thus has four coordinates in the span of $d$ modulo squares.
+By \file{compact.py} of \cite{four}, every nonzero two-Selmer vector
+has four independent coordinates. The difference is zero, so
+$2[V]=[Z]=e_2$. This identifies the required class without identifying
+$V$ with any previously chosen lift.
+
+
+\section{Evaluation of the Brauer class}
+For each $i=1,\ldots,4$ let $u_{i,K}=x+y\sqrt{k}$ for $k=d,e$,
+from the first four rows of \file{aligned.json} in \cite{four}.
+The product of the two norms, modulo squares, represents the
+coefficient of $T_i$ in $\epsilon_1$. These are the rows marked
+\emph{characters}. The matrix of the Weil pairing on $T_1,\ldots,T_4$
+has zero diagonal and ones off the diagonal over $\F_2$, and is its
+own inverse. Applying it to the four Kummer coordinates gives the
+coefficients just used.
+
+Normalize $g_i$ by multiplying by the product of the positive
+common denominators $h_m$ of the four rational coefficients of
+$p_m,q_m$ in (5), using the least denominator for each occurrence.
+Write $G_{i,K}$ for the result. Take
+\begin{equation}
+ \mathcal B=\sum_{K=K_A,K_B}\sum_{i=1}^4
+      \operatorname{Cor}_{K/\Q}(G_{i,K},u_{i,K}).
+\end{equation}
+Here $(\, ,\,)$ denotes a quaternion algebra. By (1) its horizontal
+residues vanish. For the edge map to $H^1(\Q,\Pic\bar V)$, the cyclic
+algebra with divisor $2D_i$ maps to the quadratic character of
+$u_{i,K}$ times $[D_i]$. This follows by lifting the nonidentity
+value of the character to $D_i$, whose double is principal.
+Corestriction on quadratic characters is the norm. Thus (12) maps to
+the image of $e_1$. By \cite[Theorem 6.1]{cv} the sum of the local
+invariants on an adelic point is $-\langle[V],e_1\rangle_{\rm CT}$.
+The normalization only adds constant algebras and has zero global
+effect by reciprocity. Local corestriction sums over all places above
+the given place, with no further degree factor.
+
+\term{Direct projection}Split $U_0$ locally and index its coordinates
+by subsets $M$ indicating sign changes of the four $R_j$. Write $*$
+for the full subset, $+$ for the empty one, and $\mu_j=\sqrt{a_j}$.
+The eigenvector $w$ of (6) with $w(+)=1$ satisfies
+\[
+       w(M\triangle\{j\})=\mu_j w(M)/B_j(M).
+\]
+Each term in $q(w,w)$ equals $\kappa(+)w(*)$, by self-adjointness
+of $X_j$ and the recurrence across the corresponding edge. Hence
+\begin{equation}
+       G_{i,K}=\left(\prod h_m\right)H\,\kappa(+)w(*)
+                 \frac{1}{16}\left(\sum_M v(M)/w(M)\right)^2 .
+\end{equation}
+
+
+For $v$ we take the sum of the sixteen semilinear transforms of $1$.
+In particular $v(M)=\sum_L c_L\prod_{j\in L}R_j(M)$ where $c_L$
+denotes the product of the $c_j$ in order, each acted on by all
+preceding sign changes. Nonvanishing of (13) is checked at every
+place where it is used. It also follows at one split specialization
+modulo 1000187 from \file{split.py}, which computes the matrices in
+(6) and (7) for all sixteen sign patterns.
+
+\term{Second evaluation}We compute the square class again with a
+different radical basis. Write $G_0=(\prod h_m)H\kappa(+)w(*)$.
+For a local Galois element $\gamma$ let $L,M$ be the signs changed on
+the $\mu_j,R_j$ respectively. Define
+\[
+  b_\gamma=c_L\left(\prod_{j\in L}R_j(+)\right)\gamma(w(M)).
+\]
+Indeed the semilinear operators of Section~3 preserve the projected
+line. In its generator $w$ their multipliers at the first component
+are $b_\gamma$, so these form a cocycle and
+$\gamma(G_0)=G_0 b_\gamma^2$. For a radical monomial $z$ with
+$b=\sum_\gamma b_\gamma\gamma(z)\ne0$, the scalar $G_0 b^2$
+descends and has the square class of (13). We test this ratio locally.
+The two implementations share the local points and basic arithmetic
+in multiquadratic fields.
+
+At odd places the symbol is computed from the valuation parities
+and the quadratic characters of the units. At the two dyadic places,
+reduce both arguments modulo squares to valuation zero or one and
+test $X^2-aY^2-bZ^2=0$ on primitive triples modulo $\pi^7$. Scale
+one unit coordinate to one. Its partial derivative has valuation at
+most three, so a congruence lifts by Hensel's lemma. Conversely every
+local point gives such a congruence. PARI's local Hilbert symbol gives
+the same answers, using coefficients modulo $2^{22}$ after scaling
+by a square to valuation between zero and three.
+
+\section{Control of the omitted places}
+Consider a prime of $K$ over $p\notin S_*$. The valuations of the
+$u_{i,K}$ are even. This follows from the primitive pairs and their
+norms exactly as in Section~5, with the four extra primes included
+and ramified primes checked separately. It remains to compute the
+valuation parity of (13). We give the argument because good reduction
+of the curve alone does not remove a constant from a function.
+
+
+The chart is an unramified twist of doubling and extends to a finite
+étale cover of the good abelian model with geometrically integral
+special fiber. Work at its generic point with the valuation $\nu$ of
+a uniformizer normalized to one. The roots $R_j$ and $\mu_j$ require
+at most an unramified extension by Section~5 and the unit differences
+$w_i-w_j$. At that generic point the $U(w_j)$ and $\Delta$ are units.
+The identities of Lemma~2 show the same for $t_j,l_j$ and $H$.
+The square in (13) may thus be discarded for parity. This parity is
+also the one needed at local points off the divisor. In the regular
+local ring at the specialization of a section, factor the function
+as a uniformizer power times a unit times a square, using factoriality
+and the even horizontal divisor. The proper model supplies the section.
+
+In passing from $+$ to $*$ in the recurrence for $w$, a factor
+$L_m$ in the denominator occurs alternately with its conjugate, hence
+contributes $\lambda_m^{\lfloor |m|/2\rfloor}$ and one $L_m$ for
+odd $|m|$. The factor $\kappa$ supplies $L_m^{-1}$ for even masks.
+Eliminate $\nu(s'_j)$ by (5), using $\nu(\mu_j)=\nu(a_j)/2$. This gives
+\begin{equation}
+ \nu(G_{i,K})\equiv
+  \frac12\sum_{|m|\ {\rm odd}}\nu(\lambda_m)
+   -\sum_m\nu(h_m L_m)\pmod 2 .
+\end{equation}
+The first sum before division is even by (5). Changing the sign of one $R_j$
+alters the parity by $\sum_{m\ni j}\nu(\lambda_m)\equiv\nu(a_j)\equiv0$,
+so compatible choices of roots give the same answer.
+
+\term{Support certificate}For a factor with $p_m\notin\Q$, the list
+for the function contains the prime divisors of $h_m$ and of the
+absolute norm of $h_m^2\lambda_m$. For the other factors $q_m$ is
+rational or a rational multiple of $\sqrt{k}$ and $\lambda_m$ is a
+rational integer supported on the list. At any omitted prime the
+coefficients of $h_m L_m$ are integral and primitive by the gcd
+tests. Each $\delta_m$ is a nonzero integer supported on $S_*$ by
+direct division in \file{outside\_integer.py}. Its square root is a unit. Thus at least one of
+the two conjugate factors is a unit. Their product has valuation
+$2\nu(h_m)$, so both valuations are even. This last argument allows
+denominators with prime factors that need not be factored.
+
+The union of the eight lists consists of 731 proved primes, including
+$S_*$. The largest has 559 bits. The programs \file{outside.py} and
+\file{outside\_integer.py} compute (14) by local field arithmetic
+and by integer lifting and finite field operations, respectively.
+
+
+\section{The global sign}
+For $p\in S_*$ and at infinity multiply all the symbols from (12) at
+one point of $V$. At infinity the product is $+1$. Over 2 the rows,
+in field order, are $(-,-,+,+)$ and $(-,+,+,+)$. Among the 75 odd
+primes in $S_*$ there are 32 negative products. At the remaining
+places, group the symbols for each function over each rational prime
+before counting the negative products.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Field & $i=1$ & $i=2$ & $i=3$ & $i=4$ & Total\\
+\midrule
+$K_A$ & 30 & 36 & 44 & 44 & 154\\
+$K_B$ & 39 & 38 & 33 & 35 & 145\\
+\bottomrule
+\end{tabular}\\[4pt]
+{\small Table 1. Negative products by function outside $S_*$.}
+\end{center}
+The total sign is consequently
+\begin{equation}
+ (+1)(-1)(-1)^{32}(-1)^{154+145}=+1.
+\end{equation}
+It follows that $\langle[V],e_1\rangle_{\rm CT}=0$. A different
+choice of half changes $[V]$ by an element of $\Sha(J)[2]$, which
+pairs trivially with $e_1$ because $e_1$ is twice a class.
+
+\term{Consistency checks}We repeat the local calculation with
+different auxiliary divisors and compare the total at each place.
+For a further check, take the norms of the eight evaluations separately.
+The sign at infinity and valuation parities give eight prospective
+rational square classes, counting an inert valuation with degree two.
+The bit lengths of the absolute squarefree representatives are
+\[
+          3269,\ 2481,\ 2655,\ 2843,\ 5001,\ 3799,\ 2405,\ 3693 .
+\]
+They reproduce the measured local square classes at all 76 finite
+places of $S_*$. Such agreement is expected. The norm of the divisor
+label is $2T_i=0$, so its half-divisor is principal over $\Q$ by
+descent of a principal divisor. The norm function is therefore a
+rational constant times a square. This checks transport as well as
+valuation parity. It does not replace evaluation over the two fields.
+
+\term{Precision}The two runs at 2 start with 380 and 420 base digits.
+Odd places in $S_*$ use 180 digits for $p<17$ and 90 otherwise. The
+real runs use 5100 and 6144 bits. We require nonzero evaluations and
+sufficient precision for each local square class. Algebraic identities
+are justified above independently of approximate equalities.
+
+
+\section{The eight-Selmer group}
+Put $A=\Sha(J)[2^\infty]$. We have $A[2]=\ang{e_1,e_2}$ with
+possible relations, and $e_i=2a_i$ for $a_i\in A[4]$, by \cite{four}.
+Thus $A[2]$ pairs trivially with itself. Also $A[4]$ is generated by
+$A[2]$ and $a_1,a_2$, as is seen by doubling. Alternation holds
+under the canonical polarization since $O$ is rational \cite{ps}.
+The diagonal pairings $\ang{a_i,e_i}$ vanish, and the two off-diagonal
+pairings are negatives of one another. Equation (15) therefore gives
+\[
+                \langle A[4], A[2]\rangle_{\rm CT}=0 .
+\]
+
+The annihilator of $A[2]$ in $A$ is $2A$. Indeed $A[2]$ is finite,
+so the compact dual is finitely generated over $\Z_2$ by Nakayama's
+lemma. Thus $A$ is the sum of a divisible group and a finite group.
+The Cassels--Tate pairing is perfect on the finite quotient by the
+divisible subgroup \cite{ps,ms}, and its assertion on annihilators
+there follows by duality. The divisible part is already contained in
+$2A$. This proves $A[4]=2A[8]$, without assuming finiteness of $A$.
+
+The Kummer sequences now give a surjection
+$\Sel_8(J)\to\Sel_4(J)$. Lift the class in $A[4]$ to $A[8]$, then
+adjust by a class of $J(\Q)/8J(\Q)$, which maps onto $J(\Q)/4J(\Q)$.
+For $r=\rk J(\Q)$, $\dim_{\F_2} A[2]=3-r$ by the seven-dimensional
+two-Selmer group and $J(\Q)_{\ttt}=J[2]$ of \cite{four}. Every
+cyclic summand of the finite quotient has length at least three
+since $A[4]=2A[8]$. Hence
+\begin{equation}
+ A[8]\simeq(\Z/8)^{3-r},\qquad
+ \#\Sel_8(J)=2^{4+3r}\,2^{3(3-r)}=2^{13}.
+\end{equation}
+The images of multiplication by 2 and 4 on $\Sel_8$ are the images
+of $\Sel_4$ and $\Sel_2$ under coefficient inclusion. For $n=4,2$
+the inclusion $J[n]\to J[8]$ has kernel on Selmer groups given by
+$\delta_n(J[8/n](\Q))$, of order 16 in both cases. This follows
+from the exact coefficient sequence and the rational torsion above.
+As $\#\Sel_4=2^{10}$ and $\#\Sel_2=2^7$, the two images have orders
+$2^6$ and $2^3$. The elementary divisors give (A). \done
+
+
+\newpage
+\section{Scope and reproduction}
+If the rational rank is one, (16) gives 64 elements killed by eight
+in the Tate--Shafarevich group. If it is three there is only one.
+The calculation distinguishes neither possibility, and no new
+rational divisor of infinite order has been found by this descent.
+
+For the curve of genus 49 with equations $y_a^2=1+ax$ for $a\in T$,
+the other factors of the Jacobian account for 47 independent
+logarithmic directions over $\Q_{83}$ \cite{orbit}. The one known
+direction on $J$ brings the total to 48. A seventh entry would force
+a second on $J$, bringing the total to 49. Equation (A) leaves the
+choice open. One further test is
+\[
+                \langle b_2,e_1\rangle_{\rm CT},\qquad 4b_2=e_2.
+\]
+Such $b_2\in A[8]$ exist, and their differences belong to $A[4]$,
+which pairs trivially with $e_1$. A nonzero value would imply that
+$e_1,e_2$ are independent. If $e_2=0$ the lift belongs to $A[4]$, and
+if $e_1=e_2$ alternation gives zero. Independence would force rank
+one by the two-Selmer dimension. The new pairing is not evaluated here.
+
+The calculation in this paper uses two small splitting fields for
+the intermediate two-covering. The next level would require points
+or other descent data for the four-covering itself. Local points
+alone give no global splitting field of prescribed degree.
+
+\term{Files}The directory \file{mixed3457} accompanies this note.
+Run \file{sh verify.sh} there with the Python interpreter of SageMath
+10.10, PARI 2.17.4 and Lean 4.36.0 available. The program reads
+the earlier certificates in the adjacent \file{rank3457} and
+\file{unbounded} directories. The two-descent basis and the earlier
+four-descent remain inputs. The audit lists the independent checks.
+
+\term{Review status}AI tools assisted with the mathematics, code,
+exposition and a separate computational audit. Lean checks selected
+rational identities and numerical implications. The geometric proof,
+the local evaluation and the Selmer calculation have no complete
+formal verification. This working paper has not undergone external
+peer review.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{duj} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf#page=9}{Open problems on Diophantine $m$-tuples and elliptic curves}, Problem 3.2.
+\bibitem{four} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/tree/8fe1a9a64f17b950d11f5c7657236f40f24edec1/tasks/diophantine-septuple/rank3457}{A divisibility condition on the Jacobian of a rational Diophantine sextuple}, research note, 13 December 2026.
+\bibitem{orbit} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/tree/8fe1a9a64f17b950d11f5c7657236f40f24edec1/tasks/diophantine-septuple/torsion3457}{Torsion and elliptic orbits for the rational Diophantine sextuple S3457}, working paper, 14 December 2026.
+\bibitem{sch} E. F. Schaefer, 2-descent on the Jacobians of hyperelliptic curves, J. Number Theory \textbf{51} (1995), 219--232.
+\bibitem{zar} Y. G. Zarhin, \href{https://arxiv.org/abs/1807.07008}{Halves of points of an odd degree hyperelliptic curve in its jacobian}, arXiv:1807.07008.
+\bibitem{cv} B. Creutz and B. Viray, \href{https://www.math.canterbury.ac.nz/~b.creutz/Papers/CreutzViray_Curves.pdf#page=20}{Two torsion in the Brauer group of a hyperelliptic curve}, Theorem 6.1.
+\bibitem{ps} B. Poonen and M. Stoll, \href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate pairing on polarized abelian varieties}, Ann. of Math. \textbf{150} (1999), 1109--1149.
+\bibitem{ms} A. Morgan and A. Smith, \href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate pairing for finite Galois modules}, arXiv:2103.08530.
+\end{thebibliography}}
+\end{document}

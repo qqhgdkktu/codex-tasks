@@ -1,0 +1,216 @@
+15 pair checks, order-three orbit, reduction sizes 12 and 24
+2-descent [64, 24, 12, 8]
+duplication constants 3687195139194178502656 11
+small-height abscissae 28 torsion survivors [-468, 792, 1296, 3564]
+seed [(1, 0), (37, 0)] steps 288 checks 1011 distinct primes 1011
+conditional on a nonzero extension, abs(numerator) > 10^(4*10^1438)
+Fixed identity [((6, 8, 11), 36)] moving tests {4: 2940, 36: 3920, 8: 2940}
+No-root modular certificates 3978 largest prime 101
+Union of nonzero rational roots, including zero radicands and collisions 3611
+SHA256 of sorted nonzero roots 0f74727407536dec03574feec93b7919665facc092d604f74b2a0f5a6c921ad7
+-5184/3125 passed (2, 5) extra order-three triples ((0, 8, 20),)
+-459/500 passed (2, 5) extra order-three triples ((6, 11, 20),)
+-32/45 passed (2, 3, 5) extra order-three triples ((6, 18, 20), (11, 18, 20))
+28/45 passed (2, 3) extra order-three triples ((11, 17, 18),)
+13/20 passed (2, 3, 5) extra order-three triples ((11, 18, 20),)
+Height-free histogram {0: 2126, 1: 1474, 2: 3, 3: 2, 5: 6}
+Descent for x=15 z^2 [64, 24, 10, 5, 4] reduction orders 8 and 12
+old, one moving with two nonzero fixed, exceptions, nodal, scaled (559, 630, 21, 294, 35)
+largest 3-division witness primes 79 47 61 37
+Rational 4-torsion excluded for 1540 curves.
+Rational 3-torsion excluded for 1518 curves. 21 remain, plus the fixed example.
+h=1 steps=831 tests=11547 test_primes=11547 largest_test_prime=1991063
+h=2 steps=850 tests=6169 test_primes=6169 largest_test_prime=1991707
+h=3 steps=1511 tests=6904 test_primes=6904 largest_test_prime=1999603
+Altered first lift rejected
+small prime, annihilator, initial depth, guaranteed valuation 2 3 1 20
+small prime, annihilator, initial depth, guaranteed valuation 3 12 2 13
+small prime, annihilator, initial depth, guaranteed valuation 5 2 1 7
+small prime, annihilator, initial depth, guaranteed valuation 7 6 2 7
+small prime, annihilator, initial depth, guaranteed valuation 11 4 1 5
+lcm limit, prime count, decimal digits 130468 12201 56676
+lcm SHA256 (ASCII hex, lowercase, no prefix or newline) a0d398c9bf08fab9e9b10d7e84967df326edcfb46c1f0f7d59efa483dee7b0e0
+Three independent quadratic branch fields. No branch point killed by four.
+Trivial stabilizer, equations and subsets 4 15
+Trivial stabilizer, equations and subsets 5 6
+Trivial stabilizer, equations and subsets 6 1
+All local finite abscissae mod 83 [0, 8, 19, 39, 70]
+outer (0,) x residues [0, 267019, 55265] signed residues 48
+outer (3,) x residues [0, 87438, 55265] signed residues 48
+outer (5,) x residues [0, 87438, 267019] signed residues 48
+outer (0, 3) x residues [0, 55265] signed residues 64
+outer (0, 5) x residues [0, 267019] signed residues 64
+outer (3, 5) x residues [0, 87438] signed residues 64
+outer (0, 3, 5) x residues [0] signed residues 64
+elliptic quotient (0, 1, 2) rank at least 3 reductions [(29, (1, 4, 1, 2)), (37, (1, 3, 2, 4)), (73, (1, 2, 4, 4))]
+elliptic quotient (0, 1, 3) rank at least 4 reductions [(83, (1, 2, 3, 3)), (251, (1, 0, 1, 0)), (271, (1, 1, 2, 3)), (313, (1, 2, 2, 2))]
+elliptic quotient (0, 1, 4) rank at least 3 reductions [(83, (1, 2, 1, 0)), (109, (1, 0, 1, 4)), (151, (1, 4, 4, 3))]
+elliptic quotient (0, 1, 5) rank at least 4 reductions [(61, (0, 1, 1, 4)), (83, (0, 1, 4, 3)), (149, (1, 3, 1, 0)), (173, (1, 2, 1, 1))]
+elliptic quotient (0, 2, 3) rank at least 4 reductions [(137, (1, 0, 4, 0)), (167, (1, 3, 3, 1)), (181, (1, 4, 1, 1)), (223, (0, 1, 0, 2))]
+elliptic quotient (0, 2, 4) rank at least 3 reductions [(53, (1, 0, 0, 0)), (71, (1, 3, 2, 2)), (79, (1, 3, 3, 1))]
+elliptic quotient (0, 2, 5) rank at least 4 reductions [(29, (0, 1, 0, 2)), (53, (1, 0, 0, 0)), (79, (1, 1, 1, 3)), (107, (0, 1, 3, 3))]
+elliptic quotient (0, 3, 4) rank at least 4 reductions [(131, (1, 0, 0, 3)), (137, (1, 0, 4, 1)), (149, (0, 1, 2, 4)), (223, (1, 2, 3, 2))]
+elliptic quotient (0, 3, 5) rank at least 4 reductions [(173, (1, 1, 2, 3)), (211, (1, 4, 2, 1)), (257, (1, 1, 0, 3)), (269, (0, 1, 2, 3))]
+elliptic quotient (0, 4, 5) rank at least 4 reductions [(71, (1, 2, 3, 3)), (137, (1, 0, 4, 4)), (139, (1, 4, 0, 3)), (167, (1, 0, 4, 2))]
+elliptic quotient (1, 2, 3) rank at least 3 reductions [(19, (1, 3, 2, 4)), (31, (1, 2, 4, 4)), (61, (1, 2, 3, 1))]
+elliptic quotient (1, 2, 4) rank at least 1 reductions [(53, (1, 0, 0, 0))]
+elliptic quotient (1, 2, 5) rank at least 3 reductions [(53, (1, 0, 0, 0)), (83, (1, 3, 4, 2)), (107, (0, 1, 2, 2))]
+elliptic quotient (1, 3, 4) rank at least 3 reductions [(37, (1, 2, 2, 4)), (73, (0, 1, 2, 0)), (181, (1, 4, 2, 2))]
+elliptic quotient (1, 3, 5) rank at least 4 reductions [(71, (1, 2, 3, 0)), (151, (1, 0, 4, 1)), (197, (1, 0, 1, 3)), (239, (0, 1, 4, 3))]
+elliptic quotient (1, 4, 5) rank at least 3 reductions [(61, (0, 1, 1, 4)), (113, (1, 0, 0, 0)), (127, (1, 1, 0, 1))]
+elliptic quotient (2, 3, 4) rank at least 3 reductions [(53, (1, 0, 0, 0)), (83, (1, 0, 4, 3)), (137, (1, 1, 0, 1))]
+elliptic quotient (2, 3, 5) rank at least 4 reductions [(53, (1, 0, 0, 0)), (149, (1, 0, 2, 4)), (151, (0, 1, 2, 1)), (179, (1, 1, 0, 0))]
+elliptic quotient (2, 4, 5) rank at least 3 reductions [(59, (1, 1, 1, 1)), (101, (1, 0, 0, 0)), (113, (0, 1, 0, 4))]
+elliptic quotient (3, 4, 5) rank at least 4 reductions [(131, (1, 3, 0, 0)), (157, (1, 2, 4, 4)), (173, (1, 0, 3, 3)), (227, (1, 2, 1, 0))]
+elliptic quotient (0, 1, 2, 3) rank at least 3 reductions [(19, (1, 3, 4)), (29, (1, 4, 2)), (131, (0, 0, 1))]
+elliptic quotient (0, 1, 2, 4) rank at least 2 reductions [(113, (1, 3, 0)), (173, (1, 2, 1))]
+elliptic quotient (0, 1, 2, 5) rank at least 3 reductions [(37, (1, 2, 3)), (73, (1, 2, 1)), (113, (1, 4, 4))]
+elliptic quotient (0, 1, 3, 4) rank at least 3 reductions [(31, (0, 1, 0)), (109, (1, 0, 4)), (149, (1, 3, 0))]
+elliptic quotient (0, 1, 3, 5) rank at least 3 reductions [(149, (1, 2, 3)), (229, (1, 4, 3)), (233, (1, 2, 4))]
+elliptic quotient (0, 1, 4, 5) rank at least 3 reductions [(41, (0, 1, 0)), (79, (1, 2, 1)), (151, (1, 2, 0))]
+elliptic quotient (0, 2, 3, 4) rank at least 3 reductions [(31, (1, 2, 1)), (71, (1, 1, 0)), (163, (1, 4, 1))]
+elliptic quotient (0, 2, 3, 5) rank at least 3 reductions [(29, (0, 1, 2)), (149, (1, 3, 0)), (347, (0, 1, 3))]
+elliptic quotient (0, 2, 4, 5) rank at least 3 reductions [(73, (1, 4, 4)), (113, (1, 0, 2)), (151, (1, 3, 3))]
+elliptic quotient (0, 3, 4, 5) rank at least 3 reductions [(71, (1, 4, 0)), (79, (1, 4, 3)), (313, (1, 3, 3))]
+elliptic quotient (1, 2, 3, 4) rank at least 2 reductions [(19, (1, 2, 1)), (71, (1, 0, 3))]
+elliptic quotient (1, 2, 3, 5) rank at least 3 reductions [(19, (1, 3, 3)), (31, (1, 3, 1)), (109, (1, 1, 0))]
+elliptic quotient (1, 2, 4, 5) rank at least 2 reductions [(113, (1, 1, 4)), (149, (1, 3, 1))]
+elliptic quotient (1, 3, 4, 5) rank at least 3 reductions [(37, (1, 3, 3)), (71, (1, 0, 3)), (73, (0, 1, 2))]
+elliptic quotient (2, 3, 4, 5) rank at least 3 reductions [(59, (1, 4, 1)), (113, (1, 3, 0)), (131, (1, 2, 1))]
+subset size 4 elliptic contribution to the lower bound {17: 9, 12: 3, 19: 3}
+subset size 5 elliptic contribution to the lower bound {44: 3, 52: 3}
+subset size 6 elliptic contribution to the lower bound {110: 1}
+model 0 center zero order 834 line vector (79, 12)
+model 0 center omitted order 278 line vector (62, 62)
+model 1 center zero order 264 line vector (27, 54)
+model 1 center omitted order 264 line vector (0, 11)
+model 2 center zero order 524 line vector (27, 66)
+model 2 center omitted order 524 line vector (8, 41)
+model 3 center zero order 152 line vector (38, 25)
+model 3 center omitted order 76 line vector (53, 70)
+model 4 center zero order 252 line vector (69, 45)
+model 4 center omitted order 84 line vector (33, 75)
+model 5 center zero order 746 line vector (21, 33)
+model 5 center omitted order 746 line vector (17, 57)
+model 6 center zero order 788 line vector (74, 73)
+Nonzero determinants at 83 [4, 48, 81, 7, 38, 55]
+Known logarithmic dimension at least 48
+'Orbit3457.markedTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit3457.doubledFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit3457.order3Factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit3457.tangentAtP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit3457.sizeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit3457.periods' does not depend on any axioms
+'Orbit3457.oddResidues' does not depend on any axioms
+Direct polynomials 4900 fixed [((6, 8, 11), 3)]
+Degeneracies 72 regular roots 3539 total 3611
+SHA256 of sorted nonzero roots 0f74727407536dec03574feec93b7919665facc092d604f74b2a0f5a6c921ad7
+-5184/3125 (0, 8, 20) order 3
+-459/500 (6, 11, 20) order 3
+-32/45 (6, 18, 20) order 3
+-32/45 (11, 18, 20) order 3
+higher torsion 36/127 (17, 18, 20) 6
+28/45 (11, 17, 18) order 3
+13/20 (11, 18, 20) order 3
+higher torsion 36/43 (17, 18, 20) 6
+higher torsion 12/5 (17, 18, 20) 6
+Incidences by exact order {3: 1421, 4: 2162, 6: 3}
+Both three-hit values are z(P +/- S). The complementary entries are z(5P+jS).
+Fixed torsion orders and numbers of curves {4: 559, 12: 1}
+Scaled triples, rational 3-division abscissae [((2, 3, 5), '185/108', 15)]
+Twist exclusion curve, PARI rank bounds 0 0, torsion 4
+Genus of the two-factor hyperelliptic quotients {2: 36, 3: 90}
+Example (1, 2, 3) m 3 height digits 69
+Example (1, 2, 4) m 3 height digits 134
+Example (1, 2, 5) m 3 height digits 69
+Example (1, 2, 6) m 3 height digits 145
+Example (1, 3, 4) m 3 height digits 137
+Example (1, 3, 5) m 3 height digits 69
+Example (1, 3, 6) m 3 height digits 147
+Example (1, 4, 5) m 3 height digits 142
+Example (1, 4, 6) m 3 height digits 213
+Example (1, 5, 6) m 3 height digits 140
+Example (2, 3, 4) m 9 height digits 751
+Example (2, 3, 5) m 9 height digits 57
+Example (2, 3, 6) m 5 height digits 232
+Example (2, 4, 5) m 3 height digits 75
+Example (2, 4, 6) m 3 height digits 148
+Example (2, 5, 6) m 3 height digits 84
+Example (3, 4, 5) m 3 height digits 74
+Example (3, 4, 6) m 3 height digits 144
+Example (3, 5, 6) m 3 height digits 83
+Example (4, 5, 6) m 3 height digits 151
+Examples with exactly three rational tests and independent residual classes 20
+PARI orders verified 12196
+Sage: 13 finite orders and split p-adic translations agree at 83.
+Sage elliptic contributions for size 3 {3: 9, 4: 10, 1: 1}
+Sage elliptic contributions for size 4 {17: 9, 12: 3, 19: 3}
+Sage elliptic contributions for size 5 {44: 3, 52: 3}
+Sage elliptic contributions for size 6 {110: 1}
+elliptic quotient (0, 1, 2) rank at least 3 witness primes [149, 193, 239]
+elliptic quotient (0, 1, 3) rank at least 4 witness primes [149, 181, 241, 251]
+elliptic quotient (0, 1, 4) rank at least 3 witness primes [23, 157, 229]
+elliptic quotient (0, 1, 5) rank at least 4 witness primes [47, 149, 151, 233]
+elliptic quotient (0, 2, 3) rank at least 4 witness primes [31, 137, 163, 173]
+elliptic quotient (0, 2, 4) rank at least 3 witness primes [67, 97, 113]
+elliptic quotient (0, 2, 5) rank at least 4 witness primes [67, 89, 97, 137]
+elliptic quotient (0, 3, 4) rank at least 4 witness primes [149, 157, 211, 233]
+elliptic quotient (0, 3, 5) rank at least 4 witness primes [107, 149, 167, 227]
+elliptic quotient (0, 4, 5) rank at least 4 witness primes [139, 149, 151, 433]
+elliptic quotient (1, 2, 3) rank at least 3 witness primes [103, 179, 227]
+elliptic quotient (1, 2, 4) rank at least 1 witness primes [67]
+elliptic quotient (1, 2, 5) rank at least 3 witness primes [47, 61, 67]
+elliptic quotient (1, 3, 4) rank at least 3 witness primes [97, 151, 157]
+elliptic quotient (1, 3, 5) rank at least 4 witness primes [47, 97, 107, 173]
+elliptic quotient (1, 4, 5) rank at least 3 witness primes [47, 59, 103]
+elliptic quotient (2, 3, 4) rank at least 3 witness primes [73, 79, 113]
+elliptic quotient (2, 3, 5) rank at least 4 witness primes [79, 107, 211, 227]
+elliptic quotient (2, 4, 5) rank at least 3 witness primes [151, 197, 241]
+elliptic quotient (3, 4, 5) rank at least 4 witness primes [89, 107, 163, 167]
+elliptic quotient (0, 1, 2, 3) rank at least 3 witness primes [97, 103, 139]
+elliptic quotient (0, 1, 2, 4) rank at least 2 witness primes [23, 71]
+elliptic quotient (0, 1, 2, 5) rank at least 3 witness primes [29, 103, 151]
+elliptic quotient (0, 1, 3, 4) rank at least 3 witness primes [23, 149, 163]
+elliptic quotient (0, 1, 3, 5) rank at least 3 witness primes [61, 149, 167]
+elliptic quotient (0, 1, 4, 5) rank at least 3 witness primes [23, 71, 103]
+elliptic quotient (0, 2, 3, 4) rank at least 3 witness primes [37, 227, 353]
+elliptic quotient (0, 2, 3, 5) rank at least 3 witness primes [31, 149, 241]
+elliptic quotient (0, 2, 4, 5) rank at least 3 witness primes [149, 181, 227]
+elliptic quotient (0, 3, 4, 5) rank at least 3 witness primes [167, 233, 257]
+elliptic quotient (1, 2, 3, 4) rank at least 2 witness primes [103, 149]
+elliptic quotient (1, 2, 3, 5) rank at least 3 witness primes [127, 149, 173]
+elliptic quotient (1, 2, 4, 5) rank at least 2 witness primes [131, 149]
+elliptic quotient (1, 3, 4, 5) rank at least 3 witness primes [59, 61, 113]
+elliptic quotient (2, 3, 4, 5) rank at least 3 witness primes [73, 163, 241]
+elliptic contribution at size 4 {17: 9, 12: 3, 19: 3}
+elliptic contribution at size 5 {44: 3, 52: 3}
+elliptic contribution at size 6 {110: 1}
+norm vector 1 annihilator 834 coordinates (79, 12)
+norm vector 2 annihilator 278 coordinates (62, 62)
+norm vector 3 annihilator 264 coordinates (27, 54)
+norm vector 4 annihilator 264 coordinates (0, 11)
+norm vector 5 annihilator 524 coordinates (27, 66)
+norm vector 6 annihilator 524 coordinates (8, 41)
+norm vector 7 annihilator 152 coordinates (38, 25)
+norm vector 8 annihilator 76 coordinates (53, 70)
+norm vector 9 annihilator 252 coordinates (69, 45)
+norm vector 10 annihilator 84 coordinates (33, 75)
+norm vector 11 annihilator 746 coordinates (21, 33)
+norm vector 12 annihilator 746 coordinates (17, 57)
+norm vector 13 annihilator 788 coordinates (74, 73)
+Nonzero determinants at 83 [4, 48, 81, 7, 38, 55]
+verified 3 250
+verified 3 500
+verified 3 750
+verified 3 1000
+verified 3 1250
+verified 3 1500
+h 3 steps 1511 tests 6904 exponent 10446
+verified 2 250
+verified 2 500
+verified 2 750
+h 2 steps 850 tests 6169 exponent 5281
+verified 1 250
+verified 1 500
+verified 1 750
+h 1 steps 831 tests 11547 exponent 5189

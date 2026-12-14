@@ -493,10 +493,35 @@
         ]
       ]
     },
-    "genre": "Working paper (research branch)",
+    "genre": "Working paper",
     "language": "en",
     "abstract": "An extension of S3457 would require a reduced numerator with more than 10^10446 decimal digits and 83-adic logarithmic dimension 49 on the genus-49 Jacobian. The case remains open.",
     "keyword": "rational Diophantine septuple, S3457, torsion, elliptic orbits, 83-adic logarithms",
-    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/torsion3457/orbits.pdf"
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/torsion3457/orbits.pdf"
+  },
+  {
+    "id": "aharodni-2026-eight-descent",
+    "type": "manuscript",
+    "title": "An eight-descent on the genus-two Jacobian of S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "genre": "Working paper",
+    "language": "en",
+    "abstract": "For the genus-two Jacobian of the rational Diophantine sextuple S3457, a mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192 and the rational rank remains between one and three. An extension of the sextuple is neither exhibited nor excluded.",
+    "keyword": "rational Diophantine septuple, S3457, genus two, Cassels–Tate pairing, 8-Selmer group",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/diophantine-septuple/mixed3457/mixed.pdf"
   }
 ]

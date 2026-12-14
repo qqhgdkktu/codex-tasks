@@ -1,0 +1,776 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Torsion and elliptic orbits for the rational Diophantine sextuple S3457},
+ pdfauthor={Mikita Aharodni},pdfsubject={A partial obstruction to rational Diophantine septuples},
+ pdfkeywords={Diophantine septuple, D(1), S3457, torsion, Mordell--Weil sieve, Lean 4}}
+\title{Torsion and elliptic orbits for the rational Diophantine sextuple S3457}
+\author{Mikita Aharodni}
+\date{14 December 2026}
+\newcommand{\scal}{\mathcal L}
+\newcommand{\ttt}{\mathrm{tors}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Torsion and elliptic orbits for S3457}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bs}{\Q_{\rm sq}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\val}{\nu}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\mini}{\operatorname{min}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\FP}{\mathbb F_p}
+\newcommand{\et}{\widetilde}
+\newcommand{\pc}[1]{\par\addvspace{4pt}\textbf{#1.}\enspace}
+\newcommand{\tagid}[1]{\texttt{S#1}}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Torsion and elliptic orbits for the rational\\[1.5pt]
+Diophantine sextuple S3457\par}
+\vspace{6pt}
+{\large Restrictions on a seventh entry and on partial extensions\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 14 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+
+\term{Abstract}For one fixed rational Diophantine sextuple we bound the
+numerator of a possible extension by sieving a rank-one elliptic group.
+The sieve already gives a gap for three specified equations and any one
+of the other three. Among 1,540 elliptic curves attached to pair products,
+exactly one marked point could be torsion. We determine the rational
+torsion subgroup on all but 21 curves, and show why the remaining
+order-three conditions survive every prescribed finite set of local tests.
+The existence of a seventh entry remains open.
+
+\section{The extension problem}
+A rational Diophantine septuple comprises seven distinct nonzero rationals
+for which $1+uv$ is a rational square for every pair of distinct entries
+\cite{duje,epoch}. Either sign and a square of zero are allowed.
+Write the fixed sextuple in the order $T=(d_0,a,b,d_1,c,d_2)$, where
+\[
+  (a,b,c)=(-55/36,-27/20,5/9),\qquad
+  d_0=-\frac{181808800736923360}{103234096766200689},
+\]
+\[
+  d_1=\frac{1472041960599823717}{3004892616524890580},\qquad
+  d_2=\frac{16496323485300585792}{29072855521122340205}.
+\]
+All fifteen fixed tests hold. Call $x$ compatible with $t$ if $1+tx$ is
+a rational square. Throughout, $x=N/d$ is reduced, $d>0$, $x\notin T\cup\{0\}$.
+
+\theorem{1}{Numerator}If $x$ is compatible with every entry of $T$, then
+\begin{equation}
+ \boxed{\quad |N|>10^{\,10^{10446}},\qquad
+         \operatorname{lcm}(1,2,\ldots,130468)\mid N .\quad}             \tag{1}
+\end{equation}
+If compatibility is required only with $a,b,c$ and at least $h$ of
+$d_0,d_1,d_2$, the size bound holds with $10446$ replaced by $5189$ for
+$h=1$ and $5281$ for $h=2$.
+
+The previous bound for all six tests was $10^{4\cdot10^{1438}}$
+\cite{base}. The new gap for four tests still leaves infinitely many
+possible indices in the sieve. A lower bound alone cannot exclude them.
+Sections 4--7 address the proposed second torsion point directly.
+
+\pc{The missing implication}The six new squares would define 1,539
+marked points in addition to the known point of order three. Theorem 2
+shows that all 1,539 would have infinite order. To derive a contradiction
+one would have to prove, independently, that at least one of these
+specific points must have finite order. Proposition 5 shows that even
+arbitrarily many prescribed local tests, together with any three of
+the six rational squares, cannot force that conclusion.
+
+
+\newpage
+\section{Which edges can join the two orbits?}
+Use the integral model and the rank calculation of \cite[\S4]{base},
+\begin{align}
+ E\colon\ Y^2&=(X+2673)(X-972)(X-1100),\qquad z(Q)=X(Q)/1485,\notag\\
+ P&=(0,53460),\qquad S=(1296,15876).                                  \tag{2}
+\end{align}
+Here $S$ has order three, $P$ generates the free quotient of $E(\Q)$,
+and $d_j=z(5P+jS)$. The three tests at $a,b,c$ hold precisely for
+$x=z(mP+jS)$, $m$ odd and $j\in\Z/3\Z$. The coordinates $X/1296,Y/46656$
+give Dujella's monic model with $X(S)/1296=1$ \cite[\S16.7]{book}.
+His chord identity makes the three entries $z(mP+jS)$ mutually
+compatible whenever they are distinct and nonzero. It gives no converse
+asserting that a new entry forces a second torsion triple.
+
+\pc{Dependence on the rank calculation}The roots of (2) differ by
+$3^6\cdot5,7^3\cdot11,2^7$. The two-descent in \cite{base} retains
+eight square-class triples out of 64. Good reduction orders 12 and 24 at
+13 and 17 give the torsion bound. The proof of primitivity enumerates
+28 possible nonbranch abscissae of weighted height at most $2^{25}$.
+Four survive the next height comparison, all killed by 6. The original
+checks are reproduced by \file{base/verify.py}. In (2) the three
+square conditions specify the coset $P+2E(\Q)$.
+
+
+\pc{Reduction}At a prime $p\ge13$ the curve has good reduction.
+For a reduced point use $(u,v)=(X,1)$ at finite abscissa and $(1,0)$ at
+infinity. Compatibility of the corresponding $z$-values requires
+\begin{equation}
+             1485^2 v_1v_2+u_1u_2 \ \text{square or zero modulo }p.      \tag{3}
+\end{equation}
+At a pole the monic cubic gives even pole order for $X$ and a square
+leading unit. Clearing its pole by a square proves (3), including when
+both points reduce to infinity.
+
+\pc{Initial calculation}Use the following pairs $(p,r)$ with $rP=O$
+modulo $p$ and $r\mid12$.
+\[
+ (13,6),(17,4),(19,12),(23,12),(73,12),(103,4),(199,3),(211,12),(337,6).
+\]
+For each odd $m\bmod 12$ and $j\bmod3$, intersect the allowed indices
+$k$ in (3) for $mP+jS$ against $5P+kS$. Simultaneous negation of
+$(m,j)$ preserves $x$. Up to this negation the entire nonempty list is
+\begin{equation}
+\begin{array}{c|cccc}
+ (m,j)& (1,0)&(5,0)&(5,1)&(5,2)\\ \hline
+ \text{possible }k&0,1,2&1,2&0,2&0,1
+\end{array}                                                            \tag{4}
+\end{equation}
+The file \file{Orbit.lean} checks all 18 rows before the sign identification.
+
+\pc{Consequence for a full extension}Three edges require $(m,j)=(1,0)$
+modulo $(12,3)$ up to sign. Thus the two companions $z(mP+S)$ and
+$z(mP-S)$ are each incompatible with \emph{every} $d_k$. Otherwise
+the missing row $(1,1)$ or $(1,2)$ would be present in (4). In particular
+one cannot propagate even one of the three outer edges around this cycle.
+
+\pc{Lifting}Begin with $M=12$. For each row $(i,j)$ with at least $h$
+possible neighbours, test $i+\ell M$ for $1\le\ell<q$ with $j$ fixed.
+Every test supplies $(p,r)$ with $rP=O$ modulo $p$ and $r\mid Mq$.
+It therefore applies to the whole lift modulo $Mq$. Intersect the
+neighbour sets, deleting a lift as soon as fewer than $h$ remain.
+\newpage
+\section{Height and simultaneous divisibility}
+In every recorded step all nonzero lifts disappear. The zero lift
+retains the original candidate row, so induction replaces $M$ by $Mq$.
+The files \file{lift1.txt}, \file{lift2.txt}, \file{lift3.txt} encode the
+following calculations. The nine initial tests are counted separately.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$h$ & Lifts of the modulus & Tests & Digits of $M_h$ & $e_h$\\
+\midrule
+1 & 831 & 11,547 & 2,595 & 5,189\\
+2 & 850 & 6,169 & 2,641 & 5,281\\
+3 & 1,511 & 6,904 & 5,224 & 10,446\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $m$ equals the representative $1$ or $5$ in (4), the resulting $x$
+is zero or in $T$. Thus $|m|\ge M_h-5$. For a reduced abscissa $u/v$
+put $H=\max(|u|,2048v)$ and let $\widehat h$ be the limit of
+$4^{-n}\log_2 H(2^n Q)$. The certified inequalities
+$2<\widehat h(P)$ and $\widehat h(Q)\le\log_2 H(Q)+\tfrac13\log_2 11$
+are from \cite[\S4]{base}. Since $1+5x/9$ is a square, $U^2=9d(9d+5N)$
+for an integer $U$. The positive factors
+\[
+           (18d+5N-2U)(18d+5N+2U)=25N^2
+\]
+give $18d\le25N^2+5|N|$ and hence $d\le2N^2$. For $Q=mP+jS$ this yields
+$H(Q)\le4096N^2$. Invariance of the canonical height under torsion gives
+\[
+    2(M_h-5)^2\le2m^2<\widehat h(Q)=m^2\widehat h(P)<14+2\log_2|N|.
+\]
+Now $6(M_h-5)^2>42+20\cdot10^{e_h}$ in all rows and $\log_2 10<10/3$.
+
+\pc{Divisibility for $h=3$}Choose the sign so $M_3\mid m-1$ and $j=0$.
+Put $R=(m-1)P$. At every prime $p\le130468$ choose $r\mid M_3$ such
+that $rP$ lies in the formal group at depth at least $s$ for parameter
+$-X/Y$. For $p\ge13$, \file{periods.txt} supplies $r$ with $rP=O$
+modulo $p$, so take $s=1$. At the five smaller primes direct addition gives
+\[
+\begin{array}{c|rrrrr}
+p&2&3&5&7&11\\ \hline
+r&3&12&2&6&4\\
+s&1&2&1&2&1
+\end{array}
+\]
+Indeed the valuations of $X(rP),Y(rP)$ are $-2s,-3s$. In the integral
+formal group, multiplication by $p$ increases positive depth by at
+least one, by its linear term $pZ$ \cite[Ch.~IV]{silver}. Thus $R$ has
+depth at least $e=s+\nu_p(M_3/r)$. With $B=-4469256$, $C=2857971600$,
+the chord formula gives
+\begin{equation}
+ 1485x=X(P+R)=\frac{B}{X_R}+\frac{2C}{X_R^2}
+                      -\frac{106920Y_R}{X_R^2}.                        \tag{5}
+\end{equation}
+The minimum of $\nu_p(B)+2e,\nu_p(2C)+4e,\nu_p(106920)+e$, less
+$\nu_p(1485)$, is at least $\lfloor\log_p130468\rfloor$ at all 12,201
+primes by \file{consequences.py}. This proves (1). \done
+
+For example, at $p=3$ we have $\nu_3(M_3)=10$, $r=12$ and $s=2$,
+so $e=11$ is available and (5) gives $\nu_3(x)\ge13$.
+The guaranteed exponents from the same calculation at $2,5,7,11$
+are $20,7,7,5$. The least common multiple in (1) has 56,676 digits.
+
+
+\newpage
+\section{A classification of the marked torsion events}
+Let $L_0$ consist of zero followed by the 15 pair products in lexicographic
+order of indices in $T$. Append $xt$ in the order of $T$, obtaining $L$.
+Indices start at zero. For distinct $u,v,w\in L$ put
+\[
+  E_{uvw}\colon Y^2=(X+u)(X+v)(X+w),\qquad
+  R_{uvw}=(1,\sqrt{(1+u)(1+v)(1+w)}).
+\]
+Either choice of sign has the same order. For partial compatibility
+we take the order over $\overline{\Q}$. The point need not be rational.
+
+\theorem{2}{Two tests suffice up to five exceptions}Suppose $x$ is
+compatible with at least two entries of $T$. All 22 labels are distinct
+and none is $-1$. The fixed triple $(6,8,11)$ has order three. The
+complete list of additional finite orders is below. All are three.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$x$ & Compatible entries & Additional triples of label indices\\
+\midrule
+$-5184/3125$ & $a,c$   & $(0,8,20)$\\
+$-459/500$   & $a,c$   & $(6,11,20)$\\
+$-32/45$     & $a,b,c$ & $(6,18,20),\ (11,18,20)$\\
+$28/45$      & $a,b$   & $(11,17,18)$\\
+$13/20$      & $a,b,c$ & $(11,18,20)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular two successful tests, one at an outer entry $d_j$, rule
+out every additional marked torsion point. The two three-test
+exceptions are precisely $z(P+S)$ and $z(P-S)$. Their orbit also
+contains $z(P)=0$.
+
+\pc{Proof}Write $A=1+u,B=1+v,C=1+w$ and $D=ABC\ne0$. Translating the
+abscissa by $-1$ and twisting gives the rational point $(0,D^2)$ on
+\[
+     y^2=(h+DA)(h+DB)(h+DC).
+\]
+The curves are isomorphic over $\Q(\sqrt D)$, with $h=D(X-1)$.
+Full rational two-torsion and Mazur's theorem \cite[Thm.~15.8]{book}
+leave orders $3,4,6,8$ for this point if it is torsion.
+Set $U=AB+AC-BC$, $V=AB+BC-AC$, $W=AC+BC-AB$.
+At the double of the point the three factors are $U^2/4,V^2/4,W^2/4$
+by the tangent formula. Consequently the following tests are exhaustive.
+\begin{align}
+ 4:\ & UVW=0,\notag\\
+ 3\text{ or }6:\ & UV\pm UW\pm VW=0,\notag\\
+ 8:\ & (UV)^2+(UW)^2=(VW)^2 \quad\text{or a permutation}.             \tag{6}
+\end{align}
+Indeed the second line is the order-three test for the double, obtained
+by equating its abscissa to that of its double and factoring. The last
+line asks that the double have order four. A marked point itself has
+order three exactly when $(AB+AC+BC)^2=4ABC(A+B+C)$.
+
+To check the signs in (6), the order-three polynomial
+$G(A,B,C)=(AB+AC+BC)^2-4ABC(A+B+C)$ satisfies
+\[
+  G(U^2,V^2,W^2)=
+   \prod_{\epsilon,\eta\in\{1,-1\}}
+                 (UV+\epsilon UW+\eta VW).
+\]
+The factorization is valid for signed roots. The torsion classification
+is applied only to a curve over the rationals.
+
+\newpage
+\pc{Exhaustion over $\Q$}The only fixed torsion triple has labels
+$33/16,-275/324,-3/4$. The reciprocal roots satisfy $4/7+2=18/7$.
+For each of the 980 moving triples, (6) gives ten polynomial tests,
+counting each factor of $UVW$ separately. Clear denominators, remove
+content and powers of $x$. None vanishes identically.
+The standard-library program \file{check.py} removes certified rational
+linear factors by exact division. It uses the quadratic formula in degrees
+at most two. Each of the 3,978 higher-degree remainders has no root
+modulo a prime at most 101 where its leading coefficient is a unit.
+A rational root would be integral there, which proves completeness.
+
+The union with all collision and zero-radicand events consists of 3,611
+nonzero rational values, including 72 degeneracies. The exact frequency
+table, before the six entries of $T$ are removed, is
+\[
+\begin{array}{c|rrrrrrr}
+ \text{successful tests}&0&1&2&3&4&5&6\\ \hline
+ \text{values}&2126&1474&3&2&0&6&0 .
+\end{array}
+\]
+The six five-test values are the entries of $T$. Direct substitution gives
+Theorem 2. A second calculation using division polynomials at the double
+reproduces the same root set. Order six occurs at $36/127,36/43,12/5$
+on the triple of labels $ax,bx,cx$. None passes two tests. \done
+
+The count in \cite{affine} was 3,609 \emph{including zero}, with only
+orders three and four needed there. Removing zero and adding the
+three new order-six values gives $3609-1+3=3611$. Multiple incidences
+at the same abscissa are counted only once in the frequency table.
+
+\section{The torsion subgroup of the whole curve}
+\theorem{3}{Rational torsion}Suppose $x$ is a full extension. On 1,518
+of the 1,539 curves with an infinite-order marked point, the rational
+torsion subgroup is exactly $(\Z/2\Z)^2$. The remaining 21 have labels
+\begin{equation}
+        -3/4,\quad ux,\quad vx,\qquad
+             \{u,v\}\subset\{0\}\cup T,\quad u\ne v .                  \tag{7}
+\end{equation}
+They can only have $(\Z/2\Z)^2$ or $\Z/2\Z\times\Z/6\Z$ as rational
+torsion subgroup. The fixed exceptional triple has the latter group.
+
+\pc{Proof}A rational point of order four exists precisely when both
+differences obtained by subtracting the other roots from one root are rational squares
+\cite[Thm.~15.9]{book}. For the cubic $f(Z)=Z^3+A Z^2+B Z+C$, a
+point of order three has abscissa satisfying
+\begin{equation}
+      \psi_3(Z)=3Z^4+4AZ^3+6BZ^2+12CZ+4AC-B^2=0.                       \tag{8}
+\end{equation}
+This follows by equating abscissae under doubling. At a test prime $p\ge13$ where $A,B,C$
+are integral, a rational root of (8) is $p$-integral since the leading
+coefficient is a unit. If the root is the abscissa of a rational point,
+$f(Z)$ must also reduce to a square, possibly zero.
+
+First consider the 559 fixed triples and 630 triples with one new label
+and two nonzero fixed labels. By (1) the new label reduces to zero
+at every test prime with integral entries. This gives a fixed triple.
+For each curve the script \file{groups.py} rules out simultaneous square
+differences and finds a good prime at most 79 excluding (8) with rational
+ordinate modulo that prime. It also excludes order four on the fixed exceptional triple.
+
+\newpage
+\pc{Two labels tending to zero}There are $15\binom72=315$ such triples.
+Translate their factors to $Z,Z+\delta,Z+W$ with
+$\delta=(v-u)x$, $W=w-ux$, $w$ a nonzero fixed label. For every $w$
+there are test primes with $w$ nonsquare and test primes with $-w$
+nonsquare. These two obstructions exclude all three possible halvings
+of points of order two. All primes used have integral entries.
+
+If $w\ne-3/4$, one may choose $p\le61$ with $p\equiv1\bmod3$ and
+$w$ nonsquare. Thus $\nu_p(\delta)>0$ and $W\equiv w\bmod p$. Equation
+(8) becomes
+\[
+ 3Z^4+4(\delta+W)Z^3+6\delta W Z^2-\delta^2W^2=0 .
+\]
+A unit root satisfies $Z\equiv-4W/3\bmod p$. Then $f(Z)/Z^2$ reduces to
+$-W/3$, a nonsquare since $-3$ is a square. If $\nu_p(Z)\ge\nu_p(\delta)$
+the constant term has strictly smallest valuation. Otherwise a nonunit
+root gives $f(Z)/Z^2\equiv W\bmod p$, again impossible. This excludes
+another $14\cdot21=294$ triples. The last 21 are (7).
+
+\pc{Three scaled labels}The remaining 35 triples have the form
+$x\{r,s,t\}$ for three distinct elements of $\{0\}\cup T$. No ratio
+of two differences from a common root is a square. Hence no scaling
+produces order four. A 3-division abscissa divided by $x$ must solve (8)
+for the unscaled cubic. In 34 cases reduction at a prime at most 37
+excludes even this. For $\{a,b,c\}$ the only rational root is $185/108$.
+The remaining cubic, with ascending coefficients
+$(492925,-336420,-322704,233280)$, has no root modulo 13.
+At this abscissa the unscaled cubic has value $15(49/486)^2$.
+A point of order three would therefore give $x=15z^2$ with $z\in\Q^\times$.
+
+\pc{A short descent}The two tests at $a,b$ now give a nonbranch point
+with $X=36/z^2$ on $Y^2=X(X-729)(X-825)$. To see that none exists,
+apply full two-descent. Outside the primes dividing the differences of
+roots each factor has even valuation. More precisely, a prime in the
+first square class divides $729\cdot825$ and one in the second divides
+$729\cdot96$. The first factor is positive. Thus the first two
+squarefree representatives are
+\[
+ d_1\in\{1,3,5,11,15,33,55,165\},\qquad d_2\in\{\pm1,\pm2,\pm3,\pm6\}.
+\]
+The third is the squarefree part of $d_1d_2$. With $X=u/b_0^2$ reduced,
+test $u-e_i b_0^2\in d_i\Z^2$ modulo $16,9,25,121$, requiring local
+primitivity. The counts are $64,24,10,5,4$. The four classes are precisely
+the images of the identity and the three branch points. Thus the rank
+is zero. Good reduction orders 8 and 12 at 7 and 13 bound torsion by
+four. This completes the count $559+630+294+35=1518$. \done
+
+For clarity, the four square-class triples in the descent are
+\[
+ (1,1,1),\quad(1,-6,-6),\quad(33,-1,-33),\quad(33,6,22).
+\]
+At a root $e_i$ the vanishing coordinate is represented by
+$\prod_{j\ne i}(e_i-e_j)$. Thus the local enumeration does include
+the exceptional images used in the rank bound.
+
+
+\newpage
+\section{The 21 residual order-three questions}
+For (7) take $u=0$ if the pair contains zero. Put
+\[
+ H=(s-1)(s+1)^3,\quad D=v(1+2s)-us^3(2+s),\quad
+ F_t=3(v-u)(4D+3tH).
+\]
+\pc{Proposition 4}For an admissible full extension $x$, a curve in
+(7) has a rational point of order three if and only if there is
+$s\in\Q$ such that
+\begin{equation}
+ D\ne0,\qquad s\notin\{0,-1\},\qquad x=3H/(4D),\qquad
+       F_t(s)\in\{r^2:r\in\Q\}\quad(t\in\{0\}\cup T).                  \tag{9}
+\end{equation}
+
+
+\pc{Proof}Every rational point of order three is twice its negative.
+By the halving criterion its three factors are nonzero squares
+$A^2,B^2,C^2$ in the order $ux,vx,-3/4$. The order-three condition
+allows signs with $C=AB/(A+B)$. Setting $s=B/A$ gives
+\[
+ ux+3/4=\frac{A^2(1+2s)}{(1+s)^2},\qquad
+ vx+3/4=\frac{A^2s^3(2+s)}{(1+s)^2}.
+\]
+Elimination yields $x=3H/(4D)$ and $A^2=3(v-u)(1+s)^2/(4D)$.
+The latter is a square exactly when $F_0$ is. Since $F_t/F_0=1+tx$,
+the equations also suffice. Recover $B=sA,C=AB/(A+B)$ and take the
+abscissa $A^2-ux$. The three corresponding factors are nonzero and the
+tangent gives order three. \done
+
+\pc{A reduction in genus}A direct squarefreeness check of
+$\prod_t F_t$ for each pair shows that for $t\in T$ the smooth model
+of $y^2=F_0F_t$ has genus two if $u=0$ and genus three otherwise.
+Indeed $F_t$ has degree four and $F_0$ has degree one or four,
+respectively. This produces 36 genus-two and 90 genus-three tests,
+with repetitions possible. No enumeration of their rational points
+is claimed. Even excluding all extra \emph{unmarked} torsion would be
+consistent with the existence of an extension.
+
+For comparison, the full system (9) gives a geometrically connected
+cover of degree $128$. The seven square classes are independent by their
+disjoint finite zero sets. There are 26 branch points if $u=0$ (including
+infinity) and 28 otherwise. All inertia groups have order two, so the
+respective genera are 705 and 769. This explains the use of the smaller
+two-factor quotients.
+
+
+\pc{Why every fixed local test can miss the obstruction}
+At $x=0$ all curves in (7) degenerate to $Y^2=X^2(X-3/4)$.
+Their 3-division polynomial is $3X^3(X-1)$. The simple root $1$
+has ordinate $\pm1/2$. By the implicit function theorem, over each
+completion of $\Q$, every sufficiently small nonzero $x$ gives a
+point of order three near this root on each of the 21 curves.
+The same is true of the six local square tests near $1$.
+This statement concerns good nearby fibres and makes no assertion of
+torsion on a singular elliptic curve.
+
+\pc{A distinction}The point produced locally need not have abscissa
+$1$. Theorem 2 concerns that prescribed abscissa. Proposition 4 concerns
+any rational abscissa. Confusing the two would turn a local lifting
+statement into an invalid nonexistence proof.
+\newpage
+\section{What can force a second marked point?}
+\pc{Proposition 5}Choose \emph{any} three entries of $T$, and any finite
+set of places of $\Q$, possibly including the real place. There exist
+infinitely many distinct rational $x$ outside $T\cup\{0\}$ satisfying
+all of the following properties.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Exactly the three prescribed tests hold over $\Q$. The other
+three radicands have independent classes in $\Q^\times/\Q^{\times2}$.
+\item All six tests hold over every chosen completion, as do the
+21 local order-three conditions of Section 6.
+\item Of the 1,540 marked points precisely the fixed one is torsion,
+even over $\overline{\Q}$.
+\end{enumerate}
+
+\pc{Proof}For the chosen triple $a',b',c'$ put $k=a'b'c'$ and take
+$E'\colon Y^2=(X+a'b')(X+a'c')(X+b'c')$ with $P'=(0,k)$.
+For all 20 choices, direct multiplication excludes orders $3,4,6,8$
+for $P'$. Its ordinate excludes order two. Thus $P'$ has infinite
+order by Mazur's theorem. For any odd $m$, $x=X(mP')/k$ passes the
+three tests by the two-descent criterion applied to $mP'-P'$.
+In the compact product of the chosen local elliptic groups, there
+are infinitely many positive multiples of $2P'$ arbitrarily close
+to the identity. Indeed differences of terms in a convergent
+subsequence approach the identity. Hence infinitely many odd multiples
+approach $P'$ simultaneously, and $x$ approaches zero at the chosen
+places. The abscissa map is at most two-to-one.
+
+For a nonempty subset $J$ of the other three entries, take the
+double cover of $E'$ obtained by adjoining
+\[
+             \sqrt{\prod_{t\in J}(1+tX/k)} .
+\]
+Each factor has two simple zeros away from the three branch values
+and a pole of order two at infinity. The zero sets are disjoint.
+The cover is geometrically connected, of genus $1+|J|$ by
+Riemann--Hurwitz. Faltings's theorem \cite{faltings} excludes all but
+finitely many rational lifts for each of the seven subsets $J$.
+Discard these finitely many abscissae, all collisions and the five
+values in Theorem 2. This proves all three assertions. \done
+
+\pc{Implication for the proposed argument}
+There are therefore infinitely many simultaneous examples with 18
+of the 21 rational pair conditions, all local conditions at any
+prescribed finite set, and no second marked torsion point. The rational
+numbers themselves form a Diophantine septuple over a multiquadratic
+field of degree eight. They do not form one over $\Q$. Any proof
+requiring only three rational tests and these local hypotheses would
+also apply to these examples.
+
+\pc{An explicit instance}For the original three anchors take $x=z(9P)$,
+\[
+ x=-\frac{214206184829720117353180612054384847941382110815403875175}
+         {614745014931156155880499100646057044573587289545076220676}.
+\]
+All six radicands are positive. At the primes $43,19,13$, respectively,
+the nonsquares among the outer radicands are exactly the singletons
+indexed by $0,1,2$. Hence no nonempty product of them is a square
+over $\Q$. This illustrates the independence assertion, without
+specifying any additional local tests.
+
+
+\newpage
+\section{Limits of algebraic transformations}
+\pc{The six square roots}Over $\overline{\Q}$ the full curve of six
+square roots is a cover of the $x$-line with group $(\Z/2\Z)^6$.
+The six finite branch points are distinct and infinity is also ramified.
+Each inertia group has order two. The square classes are independent
+by the valuations at their simple zeros. The genus is 49.
+There is no second generic marked torsion relation on this curve.
+Indeed a torsion identity for a fixed triple would specialize on an
+open set to torsion of bounded order. Theorem 2 and Proposition 5
+give infinitely many counterexamples over $\overline{\Q}$. Since the
+curve is irreducible, finitely many proper torsion loci of prescribed
+bounded orders cannot cover it.
+
+\pc{Self-maps}In fact for \emph{any} subset of $n=4,5,6$ equations,
+every nonconstant rational self-map of its smooth projective curve
+over $\overline{\Q}$ fixes $x$. To prove this, the same count gives
+genus $1+2^{n-2}(n-3)$, so such a map is an automorphism by
+Riemann--Hurwitz. The sign group is the unique generalized Fermat group
+of type $(2,n)$ by \cite[Thm.~3]{hidalgo}. The automorphism must
+therefore descend to a Möbius map preserving the branch set.
+After $x\mapsto-1/x$ this is zero together with the chosen entries.
+The program \file{consequences.py} checks every possible ordered image
+of the first three branch values by cross-ratios. In all 22 subsets
+only the identity preserves the set. Thus the original automorphism
+changes at most the signs of square roots.
+
+\pc{A shift of the original orbit}One can even ask for a single outer
+square after a change $Q\mapsto nQ+R$ on (2), where $n\ne0$ and
+$R\in E(\Q)$. Suppose $1+d_i z(nQ+R)$ is a square in the function
+field obtained from $\Q(E)$ by adjoining the six roots at $z(Q)$.
+Only the six zeros of the three outer functions can ramify in this
+extension. The anchor functions have even divisors on $E$.
+The shifted function has $2n^2$ simple zeros by étaleness. They must
+all lie among those six points, so $n=\pm1$.
+
+Each pair of zeros $\{\pm R_i\}$ of $1+d_i z$ is conjugate over
+$\Q$. Its quadratic field is given by the square class of
+$\prod_{t\in\{a,b,c\}}(1-t/d_i)$. The three fields are distinct, as witnessed
+by the quadratic characters at $163,83,113$, respectively negative on
+just one class each. A rational translation or reflected translation
+must therefore preserve the corresponding pair if all its preimages
+lie among the six zeros. A nonzero translation preserving the pair
+would require $4R_i=O$. Direct duplication in \file{consequences.py}
+excludes this for every $i$. Thus $R=O$, and $z(nQ+R)=z(Q)$.
+
+For example, the shift $Q\mapsto Q+S$ preserves the three anchor
+tests by the book construction. It cannot preserve even a single
+specified outer test by an identity on the full square-root cover.
+These arguments concern identities in function fields. They leave open
+the possibility of an obstruction peculiar to rational points.
+
+\newpage
+\section{Exact residue images for four to six equations}
+For $I\subseteq T$ with $4\le n=|I|\le6$, let $C_I$ denote the smooth
+projective model of $y_t^2=1+tx$ for $t\in I$. Take $p=83$. All entries
+are integral, nonzero and distinct modulo $p$, and all fixed pair
+radicands are units. Put $B_0=83^3=571787$. In this section the sign
+of each root is part of the point.
+
+\pc{Proposition 6}If $I$ contains $a,b,c$, the reductions of
+$C_I(\Q)$ modulo $B_0$ are exactly the reductions of the known points
+above $x\in\{0\}\cup(T\setminus I)$. The counts for $n=4,5,6$ are
+respectively $48,64,64$. In particular the full extension problem
+is equivalent to asking whether there is another rational point in
+the single class $x\equiv0$, $y_t\equiv1\bmod B_0$ on $C_T$.
+
+\pc{Proof}A rational point at infinity would give a rational square
+$a/b$ by taking the ratio of two leading factors. There is none.
+No element of $I$ is compatible with itself. For the other rational
+points the lifting argument gives $m\equiv i\bmod M_h$ as in (4), with
+$h=n-3$. In the row $i=5$ the index $j$ is necessarily omitted from
+$I$. Now $42P$ reduces to $O$ at 83, and $83^2\mid M_h/42$ for each
+$h$. Consequently $(m-i)P$ is zero modulo $83^3$ in the good integral
+model. Adding $iP+jS$ yields one of the indicated abscissae, including
+$0$ from the first row. The three outer abscissae have residues
+$87438,267019,55265$, respectively. Each radicand at a known point is
+a unit, so its two roots reduce distinctly and lift uniquely after
+a sign is chosen. All $2^n(7-n)$ residues are realized. For the full
+system, changing signs independently brings every point to the stated
+class. The only point above zero in that class has all roots $+1$. \done
+
+The distinction between local and global images is visible already
+modulo 83. The six equations admit $x=0,8,19,39,70$ there, each with
+all radicands nonzero. All five lift locally by Hensel's lemma.
+Only the class $0$ occurs for a rational point.
+
+\pc{An obstruction to classical Chabauty}Write $\rho_p(J)$ for the
+dimension over $\Q_p$ spanned by the abelian logarithms of $J(\Q)$.
+A linear Chabauty argument needs a nonzero annihilating differential,
+equivalently $\rho_p(J)<\dim J$ \cite[\S3]{stoll}.
+For $J_I=\operatorname{Jac}(C_I)$ the computations give
+\begin{equation}
+\begin{array}{c|c|c|c}
+ |I| & \dim J_I &\text{lower bound on rank over }\Q & \rho_{83}(J_I)\\ \hline
+ 4 & 5  &12  & 5\\
+ 5 &17  &46  &17\\
+ 6 &49  &123 &48\text{ or }49
+\end{array}                                                           \tag{10}
+\end{equation}
+Unlike the residue assertion, these bounds apply to every subset of
+the indicated size. If there is a full extension then the last row
+has rank at least 124 and $\rho_{83}=49$.
+
+\pc{Character decomposition}For $U\subseteq I$ with $|U|\ge3$ let
+$D_U$ be the smooth model of $y^2=\prod_{t\in U}(1+tx)$. Pulling back
+differentials by $y=\prod_{t\in U} y_t$ gives distinct sign characters.
+The dimensions $\lfloor(|U|-1)/2\rfloor$ sum to the genus of $C_I$.
+The product of the induced pushforwards on Jacobians is therefore an
+isogeny over $\Q$. Both ranks in (10) add over these factors.
+
+\newpage
+\section{Where a linear obstruction could remain}
+\pc{The 35 elliptic factors}For $|U|=3$ take $s=x$. For $|U|=4$
+choose $t_0\in U$, set $s=x/(1+t_0x)$, and divide $y$ by $(1+t_0x)^2$.
+The cubic now has coefficients $t-t_0$ for the remaining three
+entries. With $t_0=0$ in the first case, put $k=\prod(t-t_0)$.
+The coordinates $ks,ky_{\rm new}$ give a monic cubic with split roots.
+
+Use points over $x=0$ and all $x\in T\setminus U$. For each good prime
+$\ell$ with $5\parallel\#E(\F_\ell)$, multiply their reductions by
+$\#E(\F_\ell)/5$ and record their coordinates in the cyclic group
+of order five. Stacking the rows gives a lower bound on
+$\dim_{\F_5} E(\Q)/5E(\Q)$, equal to the rank since full two-torsion
+excludes rational five-torsion. The certified lower bounds for the
+20 cubics are $1,3,4$ with frequencies $1,9,10$. For the 15 quartics
+they are $2,3$ with frequencies $3,12$. Summing within individual
+subsets gives minima $12,44,110$ for $n=4,5,6$. Each elliptic factor
+has logarithmic dimension one, since the local logarithm has torsion
+kernel.
+
+\pc{The six five-factor curves}For $U=T\setminus\{t_i\}$ consider
+the classes above $x=0,t_i$ based at infinity. Multiply each by
+its order in reduction. In the basis $dx/y,x\,dx/y$ the leading
+logarithmic directions after division by 83 are as follows, up to a
+common nonzero scalar for each column vector. Indices in this table
+start at one.
+\begin{center}
+\begin{tabular}{crrrrc}
+\toprule
+$i$ & $n_0$ & $n_i$ & direction at $0$ & direction at $t_i$ & determinant\\
+\midrule
+1 &834&278&$(79,12)$&$(62,62)$&4\\
+2 &264&264&$(27,54)$&$(0,11)$&48\\
+3 &524&524&$(27,66)$&$(8,41)$&81\\
+4 &152&76&$(38,25)$&$(53,70)$&7\\
+5 &252&84&$(69,45)$&$(33,75)$&38\\
+6 &746&746&$(21,33)$&$(17,57)$&55\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two independent directions contribute two to both bounds per
+factor. To compute them, shift the centre to zero and scale its
+ordinate to one. Translate an auxiliary pair of smooth points by the
+multiple in the kernel of reduction. If their abscissae move from
+$u_j$ to $u_j+83e_j$ modulo $83^2$, the two coordinates are the sums
+of $e_j/v_j$ and $u_je_j/v_j$ modulo 83, by the first-order expansion
+of the Abel map. Undo the abscissa shift in the second coordinate.
+A nonsplit auxiliary pair uses the same trace formula.
+
+\pc{The final factor}On $D_T$ use $s=x/(1+t_6x)$, $v=y/(1+t_6x)^3$.
+For $(0,1)$ based at the new infinity the order is 788 in reduction,
+giving direction $(74,73)$. Any full extension, signed near $(0,1)$,
+gives a difference with integrals of $ds/v,s\,ds/v$ equal to
+$s+O(s^2),O(s^2)$ near zero. Dividing by $s\ne0$ and reducing modulo
+83 gives $(1,0)$, independent of $(74,73)$. Thus $\rho_{83}=48$ for the
+full Jacobian would suffice to exclude an extension. We do not know
+whether that equality holds.
+
+\newpage
+\section{Reproducibility and scope}
+\pc{Inputs}The index S3457 refers to the six exact fractions in
+Section 1 and in \file{S3457.csv}. Lemma 2 and the height estimates in
+\cite{base} are prerequisites. The original verification input and
+program are included in \file{base/}. For the marked point calculation
+this note extends \cite{affine} to partially compatible entries.
+
+\pc{Verification}Run \file{sh verify.sh core} with Python 3 and a C++17
+compiler. The C++ replay reconstructs the residue sets on (2) from
+the listed primes and annihilators. A deliberately altered first
+lifting test is rejected. The full command \file{sh verify.sh full}
+also runs the following checks, with the appropriate binaries on the
+path. The reference versions were SageMath 10.10, PARI/GP 2.17.4 and
+Lean 4.36.0.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \file{replay.py} independently uses the normalized curve with
+abscissa $X/1296$ and reads the outer fractions directly from the CSV.
+\item \file{sage\_verify.py} uses 4,900 moving polynomials from (8) and
+the duplication law. It checks the orders by multiplication on the
+rational twists. \file{sage\_groups.py} recomputes the fixed groups,
+scaled abscissae, branch polynomials and 12,196 good-prime periods.
+\item \file{disks.py} and \file{tangent.py} compute (10). The file
+\file{sage\_lie.py} checks the finite-field rank bounds and independently
+translates split pairs over $\Q_{83}$ by repeated addition. The audit
+uses \file{ranks7.py} with reduction modulo 7 and \file{pade83.py} with
+a Padé approximation to the local square root.
+\item \file{Orbit.lean} proves five polynomial identities with standard
+Lean axioms. The two finite statements for (4) require no axioms.
+Neither the elliptic-curve theory nor the full sieve is formalized.
+\end{itemize}
+\pc{Review status}AI assisted with the arguments, code, tests and
+writing. A separate AI-assisted check repeated the main arithmetic
+and reviewed the arguments for the sieve and the torsion counts.
+There has been no external peer review. The extra torsion implication
+for \emph{all six} rational equations has not been proved. Its conjunction
+with Theorem 2 would settle this sextuple.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{duje} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf\#page=9}{Open problems on Diophantine $m$-tuples}, Problem 3.2.
+\bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{Diophantine septuple}, FrontierMath Open Problems.
+\bibitem{book} A. Dujella, \href{https://dujella.github.io/numbertheorybook.html}{\emph{Number Theory}}, Školska knjiga, Zagreb, 2021, Theorems 15.8--15.9 and Proposition 16.14.
+\bibitem{base} M. Aharodni, \href{https://github.com/qqhgdkktu/codex-tasks/tree/ca919c6c2d67300aceaaf2d32e0d038e000684c7/tasks/diophantine-septuple/unbounded}{Local and global obstructions to extending rational Diophantine sextuples}, research note, 13 December 2026.
+\bibitem{silver} J. H. Silverman, \href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The Arithmetic of Elliptic Curves}}, 2nd ed., Springer, 2009, Chapters IV, VII and VIII.
+\bibitem{faltings} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern}, Invent. Math. 73 (1983), 349--366, with \href{https://doi.org/10.1007/BF01388572}{erratum}, 75 (1984), 381.
+\bibitem{hidalgo} R. A. Hidalgo, A. Kontogeorgis, M. Leyton-Álvarez and P. Paramantzoglou, \href{https://arxiv.org/abs/1409.3063}{Automorphisms of the generalized Fermat curves}, Theorem 3.
+\bibitem{affine} M. Aharodni, \href{https://github.com/qqhgdkktu/codex-tasks/tree/ca919c6c2d67300aceaaf2d32e0d038e000684c7/tasks/diophantine-septuple/affine}{Product triples and affine obstructions for rational Diophantine septuples}, research note, 14 December 2026.
+\bibitem{stoll} M. Stoll, \href{https://mathe2.uni-bayreuth.de/stoll/papers/Hay-on-Wye-2015.pdf}{Rational points on curves}, lecture notes, Section 3.
+\end{thebibliography}
+\endgroup
+\end{document}
