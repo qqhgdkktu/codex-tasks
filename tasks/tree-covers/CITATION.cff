@@ -4,7 +4,8 @@ title: "SubsetConnectivity and the covering number of a phylogenetic star"
 authors:
   - family-names: Aharodni
     given-names: Mikita
-repository-code: "https://github.com/qqhgdkktu/tree-covers"
+repository-code: "https://github.com/qqhgdkktu/codex-tasks"
+url: "https://github.com/qqhgdkktu/codex-tasks/tree/main/tasks/tree-covers"
 date-released: "2026-12-12"
 keywords:
   - SubsetConnectivity
@@ -21,4 +22,4 @@ preferred-citation:
   year: 2026
   month: 12
   notes: "Preprint for technical review"
-  url: "https://github.com/qqhgdkktu/tree-covers/blob/main/docs/tree-covers-en.pdf"
+  url: "https://github.com/qqhgdkktu/codex-tasks/blob/main/tasks/tree-covers/docs/tree-covers-en.pdf"

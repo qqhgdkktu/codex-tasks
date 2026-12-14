@@ -53,7 +53,7 @@ Exactly eight prefixes permit a sixth tree covering all remaining triples. The s
 
 Each line of [terminal.txt](../checks/terminal.txt) has the form `certificate t1 t2 t3 t4 t5 A v x y`. Number vertices from 0 to 8. In a tree code, edge $ij$ with $i<j$ is bit $j(j-1)/2+i$. In the subset code, vertex $i$ is bit $i$. The first line has $A=58$, the set $\{1,3,4,5\}$, and the two pairs are $\{7,3\}$ and $\{7,5\}$.
 
-From the repository root, use Python 3.10+ and a C++20 compiler supporting unsigned 128-bit integers. Keep assertions enabled.
+Run these commands in `tasks/tree-covers` with Python 3.10+ and a C++20 compiler supporting unsigned 128-bit integers. Keep assertions enabled.
 
 ```sh
 python3 -B checks/terminal.py
