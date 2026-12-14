@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Qubit depolarizing channel threshold: exact three-use quadratic criterion and finite quantum codes"
+message: "Please cite the research note and identify the Git commit used for numerical verification."
+type: software
+authors:
+  - family-names: Aharodni
+    given-names: Mikita
+date-released: "2026-12-14"
+repository-code: "https://github.com/qqhgdkktu/depolarizing-threshold"
+keywords:
+  - qubit depolarizing channel
+  - quantum capacity
+  - quantum error correction
+  - quantum Shannon theory
+  - antidegradability
+  - coherent information
+  - interval arithmetic
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Aharodni
+      given-names: Mikita
+  title: "The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel"
+  year: 2026
+  month: 12
+  notes: "Research note for technical review, 14 December 2026."
+  url: "https://github.com/qqhgdkktu/depolarizing-threshold/blob/main/reports/three-use-threshold-en.pdf"

@@ -1,0 +1,72 @@
+\begin{lemma}[Reduction of the first ray]\label{chamber}
+Write $v=(a,b,c,d)$,
+$x(v)=(0,a,b,0,c,0,0,d)^T$, $y(v)=X^{\otimes 3}x(v)$ and
+$V(v)=[x(v)\ y(v)]$. Up to local unitaries and permutations of the
+three sites, every unit vector in $(\mathbb C^2)^{\otimes 3}$ has the form
+\[
+ V(v)\binom{\alpha}{\beta},\qquad
+ \|v\|=1,\quad a\ge b+c+d,\quad b\ge c\ge d\ge0,\qquad
+ |\alpha|^2+|\beta|^2=1 .
+\]
+If complex conjugation is allowed, its pair Bloch vector
+$\boldsymbol n=(2\Re(\bar\alpha\beta),2\Im(\bar\alpha\beta),
+|\alpha|^2-|\beta|^2)$ can be chosen in the closed positive octant.
+\end{lemma}
+\begin{proof}
+Put $J=iY$, write $K$ for complex conjugation and set
+$\tau=J^{\otimes3}K$. Then $\tau^2=-I$, $\tau$ commutes with the
+action of $SU(2)^3$, and $\tau x(v)=y(v)$ for real $v$. The four-qubit vector
+\[
+ \Psi(u)=\tfrac1{\sqrt2}(u\otimes\ket1+\tau u\otimes\ket0)
+\]
+is fixed by $J^{\otimes4}K$. For both pairs $12$ and $34$ use the basis
+$(\Phi_+,i\Phi_-,i\Psi_+,\Psi_-)$, where
+$\Phi_\pm=(\ket{00}\pm\ket{11})/\sqrt2$ and
+$\Psi_\pm=(\ket{01}\pm\ket{10})/\sqrt2$.
+Each basis vector is fixed by $J^{\otimes2}K$. Thus the coefficient
+matrix is real and each pair of special unitaries acts by a real
+orthogonal matrix. The image is $SO(4)$. Indeed the image is connected,
+and the derivative $A\otimes I+I\otimes B$ has zero kernel by the two
+partial traces. Both Lie algebras have dimension six, so the image is open
+and equals the connected group $SO(4)$.
+
+A real singular value decomposition with signed diagonal entries lets both
+orthogonal matrices have determinant one. Signs can be transferred from
+the last columns to the last diagonal entry even when it vanishes.
+The diagonal for $\Psi(x(v))$ is
+$(d+a,a-d,-b-c,b-c)/\sqrt2$, an invertible real linear parametrization.
+Undoing the special unitary on the fourth qubit gives exactly the freedom
+to choose $\alpha,\beta$, since
+\[
+ \Psi(\alpha x+\beta y)=
+ \left(I\otimes
+ \begin{pmatrix}\bar\alpha&-\bar\beta\\ \beta&\alpha\end{pmatrix}\right)\Psi(x).
+\]
+
+Flipping an even number of bits acts transitively on the four odd words.
+Site permutations give the full stabilizer of $111$. These operations thus
+give $S_4$ on $v$, and commute with bitwise complementation.
+For signs $\eta_j=\pm1$ choose $\kappa^2=\prod_j\eta_j$ and
+$\lambda=\eta_4/\kappa$. Entrywise evaluation gives
+\[
+ \left(\bigotimes_{j=3,2,1}\mathrm{diag}(1,\lambda\eta_j)\right)V(v)
+ =\lambda V(\eta v)\mathrm{diag}(1,\kappa).
+\]
+In particular a single change of sign rotates the pair by a quarter turn
+about the $Z$ axis, up to a further half turn.
+Order the amplitudes so $a\ge b\ge c\ge d\ge0$. If $a<b+c+d$, use
+$U=Z\otimes Z\otimes I$ and the ordinary normalized Hadamard matrix $H$.
+Direct multiplication gives
+\[
+ -U H^{\otimes3} U V(v)=V(Fv)M,\qquad
+ F=\tfrac12\begin{pmatrix}
+ 1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1
+ \end{pmatrix},\qquad
+ M=\tfrac1{\sqrt2}\begin{pmatrix}1&-1\\-1&-1\end{pmatrix}.
+\]
+If $Fv=(A,B,C,D)$ then $A\ge B\ge C\ge |D|$ and
+$A-B-C-|D|=\min\{b+c+d-a,2d\}\ge0$. Correct the sign of $D$ if needed.
+Finally $X^{\otimes3}$ and $Z^{\otimes3}$ act on the pair as $X$ and
+$-Z$, respectively. Their half turns and conjugation
+$(n_X,n_Y,n_Z)\mapsto(n_X,-n_Y,n_Z)$ give all eight sign patterns.
+\end{proof}

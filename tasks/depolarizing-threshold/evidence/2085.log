@@ -1,0 +1,31 @@
+offset 0/0
+offset 0/400
+offset 0/600
+offset 0/1000
+offset 0/1200
+offset 0/1600
+offset 0/1800
+offset 1/0
+offset 1/200
+offset 1/600
+offset 1/800
+offset 1/1200
+offset 1/1400
+offset 1/1800
+Channel formed.
+dimension=650, factor rank=350, residual<=[3.36752e-242 +/- 5.90e-249]
+dimension=350, retained=345, gram<=[1.02505e-258 +/- 2.23e-264], residual<=[5.10392e-259 +/- 2.73e-265]
+dimension=1300, factor rank=355, residual<=[7.21510e-242 +/- 1.34e-248]
+dimension=355, retained=349, gram<=[7.29754e-259 +/- 5.66e-266], residual<=[4.81199e-259 +/- 1.95e-265]
+dimension=650, factor rank=349, residual<=[7.69182e-242 +/- 1.89e-248]
+dimension=349, retained=344, gram<=[7.28403e-259 +/- 3.23e-265], residual<=[4.45502e-259 +/- 1.48e-265]
+dimension=1300, factor rank=354, residual<=[1.68587e-241 +/- 9.96e-248]
+dimension=354, retained=349, gram<=[7.25026e-259 +/- 2.79e-265], residual<=[3.34437e-259 +/- 1.12e-265]
+dimension=650, factor rank=349, residual<=[6.58209e-242 +/- 2.75e-248]
+dimension=349, retained=344, gram<=[7.07729e-259 +/- 1.84e-265], residual<=[1.10894e-259 +/- 3.65e-265]
+dimension=1300, factor rank=355, residual<=[2.60459e-241 +/- 3.80e-247]
+dimension=355, retained=349, gram<=[7.37203e-259 +/- 3.86e-265], residual<=[1.41906e-259 +/- 1.12e-266]
+trace deficit <= [8.1716583e-239 +/- 6.98e-248]
+trace deficit <= [2.0934015e-238 +/- 4.07e-246]
+{"flint": "0.9.0", "precision": 864, "q": "417/2000", "Ic": "[7.1522794e-227 +/- 5.18e-235]", "positive": true}
+Seconds: 2195.7

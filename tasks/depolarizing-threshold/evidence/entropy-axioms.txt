@@ -1,0 +1,4 @@
+'Depolarizing.Entropy.sum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Entropy.single_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Entropy.decoded_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Entropy.units' does not depend on any axioms

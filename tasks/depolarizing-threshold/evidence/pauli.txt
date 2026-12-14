@@ -1,0 +1,4 @@
+Goel pair: 2576179 < 10^15 (R - 1/2) < 2576180
+Both fixed-observable signs and all four lower-endpoint totals agree.
+opposite 6545 matched 24d4f4fe498613ca3579d49c4dcd0c620c0b9fd3dedf75d36be959f277c66cfc
+same 5984 matched e0034081fe63f7053c5d9bb673cd22386826289e2e9ae7b6156721b6b4ed2840

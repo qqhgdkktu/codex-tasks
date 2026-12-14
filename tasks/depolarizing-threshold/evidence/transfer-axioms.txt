@@ -1,0 +1,7 @@
+'Depolarizing.Transfer.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Transfer.simulations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Transfer.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Transfer.truncations' does not depend on any axioms
+'Depolarizing.Transfer.loss_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Transfer.positive_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Depolarizing.Transfer.finite_budget' does not depend on any axioms

@@ -1,0 +1,11 @@
+Channel formed.
+dimension=151, retained=92, gram<=[5.30308e-76 +/- 3.92e-82], residual<=[1.12139e-73 +/- 9.50e-80]
+dimension=302, retained=102, gram<=[5.63880e-76 +/- 2.42e-83], residual<=[1.11861e-73 +/- 3.68e-79]
+dimension=151, retained=92, gram<=[5.41970e-76 +/- 4.08e-82], residual<=[1.11541e-73 +/- 1.04e-79]
+dimension=302, retained=101, gram<=[5.70261e-76 +/- 3.26e-82], residual<=[1.11055e-73 +/- 1.63e-79]
+dimension=151, retained=92, gram<=[5.42046e-76 +/- 4.81e-82], residual<=[1.10657e-73 +/- 2.58e-79]
+dimension=302, retained=102, gram<=[5.60155e-76 +/- 4.84e-82], residual<=[1.11173e-73 +/- 4.81e-79]
+trace deficit <= [1.0972442e-56 +/- 4.82e-64]
+trace deficit <= [1.7648239e-56 +/- 3.40e-64]
+{"flint": "0.9.0", "precision": 256, "q": "411/2000", "Ic": "[3.63553384e-44 +/- 1.12e-53]", "positive": true}
+Seconds: 137.5
