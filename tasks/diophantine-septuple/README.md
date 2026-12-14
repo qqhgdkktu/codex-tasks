@@ -12,6 +12,10 @@ $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
 
+## Research in progress
+
+The [working note on product triples](affine/) gives a necessary infinite-order condition for every septuple. It studies [S3457](affine/README.md#3-the-extension-problem-for-s3457), [rational grids](affine/GRID.md) and [71 affine classes](affine/CLASSES.md). The class list includes 65 of the 66 fixed exclusions in the published papers, plus six additional examples. The earlier, separate S4133 exclusion brings the combined total to 72. [Русское изложение](affine/RESULT-RU.md) · [Verification record](affine/verification.txt)
+
 ## Extensions of rational Diophantine tuples
 
 **Can six numbers be extended to seven?** The [table of 67 sextuples](unbounded/results.csv) gives all six fractions and the status of each case. The first argument rules out 65 sextuples. A different curve rules out S4133. Neither argument places a height limit on the seventh entry. The remaining case, [S3457](unbounded/S3457.csv), illustrates the gap between a lower bound and nonexistence.
