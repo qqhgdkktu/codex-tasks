@@ -35,3 +35,15 @@ soffice --headless --convert-to pdf --outdir build build/three-use-parity.docx
 ~~~
 
 The editable Word file contains 27 numbered Office Math equations, two data tables and 19 native reference notes. For the calculation, see the [reproduction commands](../README.md#reproduction) and [certificate inventory](../PARITY-AUDIT.md).
+
+## The full three-use result, 14 December
+
+[unrestricted.tex](unrestricted.tex) includes the real singular value reduction in [chamber.tex](chamber.tex). The proof uses the preceding paper for the two poles. The Russian source is [unrestricted_ru.py](unrestricted_ru.py). The editable version contains 27 numbered Office Math equations and 14 native notes. The [verification record](../COVER-AUDIT.md) links the two calculations and their logs.
+
+~~~sh
+mkdir -p build
+tectonic --outdir build paper/unrestricted.tex
+cp build/unrestricted.pdf build/three-use-threshold-en.pdf
+python paper/report.py build --unrestricted
+soffice --headless --convert-to pdf --outdir build build/three-use-threshold.docx
+~~~

@@ -1,15 +1,16 @@
 # What is the exact quantum capacity threshold of the qubit depolarizing channel?
 
-**The exact threshold remains open.** For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the new bound is **0.22139222157712458061741315580171 < q∗ ≤ 1/4**. Here q is the total probability of a Pauli error. The lower bound uses the analytical transfer in the preprints of [Dave Goel](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu](https://zenodo.org/records/25136214).
+**The general threshold remains open. The quadratic test on three uses now has an exact threshold for arbitrary complex inputs.** It is an algebraic number of degree 174, approximately 0.22139222157712458. The proof removes the restriction to states of definite parity. To raise the lower bound by this test one must use at least four copies of the channel.
 
 **Mikita Aharodni** · 14 December 2026 · Research notes for technical review · [По-русски](#по-русски)
 
-At about 22.1392% independent Pauli noise, an integer calculation still certifies a transition sufficient for positive capacity. At 25% the capacity is zero by the cloning converse. The gap between these two statements is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
+Here q is the total probability of a nonidentity Pauli error. For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the bounds are **0.22139222157712458061741315580171 < q∗ ≤ 1/4**. At about 22.1392% independent noise a positive rate is possible by the transfer in the preprints of [Dave Goel, §§2–3](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu, Lemma 1](https://zenodo.org/records/25136214). At 25% the capacity is zero by the cloning converse. The gap is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
 
-**The exact result concerns a restricted test.** On three uses, suppose the first vector has definite parity in some local basis. The second vector and the output operator can range over the full space allowed by the test. The threshold for this class has algebraic degree **174**. We isolate its unique crossing in an interval of width **10⁻³²**. This width and degree apply only to the restricted threshold. Lean 4 verifies the lower witness arithmetic. The global polynomial optimization, the interval calculations and the passage to capacity have separate proofs and checks.
+The proof for three uses is independent of the Gaussian transfer. It is a computer-assisted mathematical argument with two finite calculations and a partial Lean 4 formalization. No external peer review is claimed.
 
 | Research note | English | Русский | Verification |
 |---|---|---|---|
+| 14 Dec · [The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel](paper/unrestricted.tex) | [PDF](reports/three-use-threshold-en.pdf) | [PDF](reports/three-use-threshold.pdf) · [Word](reports/three-use-threshold.docx?raw=true) | [Lean](formal/Cover.lean) · [Audit](COVER-AUDIT.md) |
 | 14 Dec · [The Parity Threshold for Three Uses of the Qubit Depolarizing Channel](paper/parity.tex) | [PDF](reports/three-use-parity-en.pdf) | [PDF](reports/three-use-parity.pdf) · [Word](reports/three-use-parity.docx?raw=true) | [Lean](formal/Transition.lean) · [Audit](PARITY-AUDIT.md) |
 | 12 Dec · [Positivity of the Quantum Capacity of the Qubit Depolarizing Channel](paper/preprint.tex) | [PDF](reports/depolarizing-threshold-en.pdf) | [PDF](reports/depolarizing-threshold.pdf) · [Word](reports/depolarizing-threshold.docx?raw=true) | [Spectral proof](notes/spectrum.md) · [Audit](AUDIT.md) |
 
@@ -37,7 +38,23 @@ In plain terms, how much independent noise can quantum error correction tolerate
 | $`1-t`$ | Weight of replacement by the maximally mixed state | $`1/3`$ |
 | $`t`$ | Bloch-vector shrinkage | $`2/3`$ |
 
-## The three-use parity threshold
+## Exact threshold of the three-use quadratic test
+
+Let Φ be the adjoint of three independent copies of the depolarizing channel. Define q₃ as the supremum of q at which some complex 8 by 8 output matrix L violates the operator inequality
+
+~~~math
+2\Phi(L)\Phi(L)^\dagger \preceq \Phi(LL^\dagger+L^\dagger L).
+~~~
+
+The [new preprint](reports/three-use-threshold-en.pdf) establishes two results at fixed length.
+
+* **All input states.** The exact threshold q₃ equals the parity threshold computed in the [preceding note](https://github.com/qqhgdkktu/depolarizing-threshold/tree/3a7869c6a18d6b604e306536a5cefe42f381dd16). The equality ray is unique up to local unitaries, permutations and normalization. At the threshold every nonscalar equality case has a first vector proportional, in a suitable basis, to the sum of the three single-excitation words plus approximately 0.0963962977 times the all-ones word.
+* **One qubit through three uses.** For q₃ ≤ q ≤ 3/4 and any deterministic qubit encoder and decoder, the entanglement fidelity at the maximally mixed input is strictly below (1 + 3/√2)/4 ≈ 0.78033009. This upper bound is not asserted to be tight. See Proposition 4 for the equality argument.
+* **Scope.** The interval of width 10⁻³² and the algebraic degree concern q₃. An arbitrary transmission code may be much longer. No equality between q₃ and q∗ is known.
+
+The proof uses a [real singular value decomposition](paper/chamber.tex) to reduce an arbitrary three-qubit ray to a point of a tetrahedron and a direction on a sphere. Near the possible equality axis, an exact block identity transfers the earlier parity result to mixed-parity rays. Away from the axis, a finite family of tangent intersections covers the curved boundary by convexity. Polarization then covers all amplitudes. Both the [integer Pauli calculation](audit/cover.cpp) and the [matrix-unit calculation](audit/alternative/basis.py) verify 180 angular nodes and 46,051 terminal tetrahedra. The [verification record](COVER-AUDIT.md) explains the analytic coverage and rounding bounds.
+
+### The parity calculation used in the proof
 
 For orthonormal inputs u and v, let T be three independent uses of the channel. The test seeks an output matrix Z with
 
@@ -51,7 +68,7 @@ The three-use test is a sufficient condition for a possibly much longer code. It
 ~~~math
 \begin{aligned}
 q_A&=0.22139222157712458061741315580171,\\
-q_A &< q_{\rm par} < q_A + 10^{-32}, \qquad q_{\rm par}\leq q_*.
+q_A &< q_3 = q_{\rm par} < q_A + 10^{-32}, \qquad q_{\rm par}\leq q_*.
 \end{aligned}
 ~~~
 
@@ -68,7 +85,7 @@ H(s)=0,\quad
 
 ## An explicit finite block at q = 0.2085
 
-The 12 December preprint gives a complementary result. A direct spectral calculation and an analytic error estimate yield a rate above 5 × 10⁻⁴⁶⁷ qubits per channel use with a sufficient block length of 10²⁴⁰. This rate applies at 0.2085 only. The new lower witness uses a different proof.
+The 12 December preprint gives a complementary result. A direct spectral calculation and an analytic error estimate yield a rate above 5 × 10⁻⁴⁶⁷ qubits per channel use with a sufficient block length of 10²⁴⁰. The rate estimate is evaluated at 0.2085. It extends to smaller q by adding noise at the receiver. The new lower witness uses a different proof.
 
 1. **[A lower spectrum and one scalar trace deficit](notes/spectrum.md).** Construct the receiver and joint states in three residue sectors. Certify lower eigenvalue lists by Gram residuals, Ritz comparison and Weyl bounds. Charge all remaining trace, including the overflow flag, to an entropy error interval. The approximate eigensolver supplies a candidate basis only.
 2. **[A finite block from a limiting sign](notes/finite.md).** Project to common output levels and forget the spin label before taking entropies. Centering cancels the first-order fluctuations. This yields a trace-distance estimate $`10^{10}/M`$ in the stated parameter rectangle. The [coding theorem](https://arxiv.org/abs/quant-ph/0304127) then converts a block sign into a rate.
@@ -88,7 +105,7 @@ Each number is for a decoded **bosonic** output. Division by an appropriate fini
 
 ## Reproduction
 
-Tested with Python 3.12 and Lean 4.36.0. No GPU, credentials or paid service are needed. Run the following commands at the repository root.
+Tested with Python 3.12, Lean 4.36.0 and Apple Clang 21. The three-use cover and its tests require a C++17 compiler supporting signed 128-bit integers (Clang or GCC). Set CXX to the compiler executable if needed. No GPU, credentials or paid service are needed. Run the following commands at the repository root.
 
 ~~~sh
 python3 -m venv .venv
@@ -96,13 +113,16 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python audit/certificate.py
+python audit/run_cover.py
 python audit/check.py
 python audit/bounds.py
 python -m audit.repeats
 python audit/lean.py
 ~~~
 
-For the new result alone, run **python audit/transition.py** for the lower sign with the standard library, or **python audit/certificate.py** for the full nine calculations with python-flint. The latter rebuilds both determinant polynomials in two bases. The [verification report](PARITY-AUDIT.md) lists each calculation and its inputs. To check the six new declarations alone run **lean -j1 formal/Transition.lean**.
+For the proof beyond the parity class, run **python audit/run_cover.py**. The option **--primary** uses only the Python standard library and a C++ compiler. The complete run adds the alternative basis and a numerical check against Kraus operators. [Cover.lean](formal/Cover.lean) checks selected scalar and geometric arguments. The programs that construct and check all matrices run outside Lean.
+
+For the lower sign alone run **python audit/transition.py** with the standard library. The nine calculations in **python audit/certificate.py** verify the [underlying parity and repetition results](PARITY-AUDIT.md), including two reconstructions of the determinant polynomials.
 
 The [test suite](tests) includes small Kraus sums for both convolution paths, a dense one-to-six-qubit spin calculation, 12,840 exact spin coefficients up to nine sites, normalization, mutation tests and Bell projection identities. The [rational ledger](audit/check.py) runs on the Python standard library alone. Install the version of Lean in [lean-toolchain](lean-toolchain) and place its binaries on PATH. The formalization uses only the bundled standard library.
 
@@ -132,13 +152,14 @@ This command verifies the archive digest, its manifest and the transcribed field
 
 | File | Checked in Lean | Outside Lean |
 |---|---|---|
+| [Cover.lean](formal/Cover.lean) | Chamber inequalities, arc interpolation, bisection, polar cap identity, truncation and the conditional quadratic error bound | State reduction, actual matrix entries and residual checks, fidelity proof |
 | [Transition.lean](formal/Transition.lean) | Visibility, orthogonal input rays, channel entry sums, strict transition and two rational margin bounds at the new endpoint | Channel interpretation, Gaussian extraction, parity optimum, capacity |
 | [Cloner.lean](formal/Cloner.lean) | Two marginals, real Gram extension iff $`4q\ge1`$ for $`q\le1`$, Bell monogamy, single-site identities | Choi correspondence, coding and asymptotic arguments |
 | [Transfer.lean](formal/Transfer.lean) | Normalization, simulations, scalar bounds and implication from the polynomial estimates | Analytic continuation, quadrature and the spectral inputs |
 | [Entropy.lean](formal/Entropy.lean) | Aggregation of pointwise entropy errors over matched lower spectra, scalar sign at 0.2085 under explicit hypotheses | Eigenvalue matching, logarithms, numerical deficits |
 | [Rate.lean](formal/Rate.lean) | Arithmetic and ordered-ring implication of supplied spectral, continuity, processing and coding inequalities | Proof of the operator and entropy hypotheses |
 
-The [audit driver](audit/lean.py) checks the coverage of all 38 named theorems, compares kernel elaboration output to the committed transcripts and permits only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. None of the Lean statements asserts the exact capacity threshold.
+The [audit driver](audit/lean.py) checks the coverage of all 60 named theorems, compares kernel elaboration output to the committed transcripts and permits only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. None of the Lean statements asserts the exact capacity threshold.
 
 ## Literature and attribution
 
@@ -154,8 +175,12 @@ Artificial intelligence assisted the derivation, implementation, checks and writ
 
 ## По-русски
 
-**Точный порог для общего канала неизвестен.** При суммарной вероятности ошибки Паули q = 0,22139222157712458061741315580171 получен строгий знак в критерии положительности пропускной способности. Переход к положительной скорости опирается на аналитические результаты Юя и Гоэла. При q = 1/4 пропускная способность равна нулю.
+**Общий порог квантовой пропускной способности остаётся открытым.** Для квадратичного критерия на трёх независимых применениях канала найден точный порог без ограничений на чётность или вещественность входов. Он равен ранее найденному порогу для входов фиксированной чётности. Это алгебраическое число степени 174. Улучшить результат в рамках критерия можно только на блоке длины от четырёх.
 
-В [новом препринте](reports/three-use-parity.pdf) найден точный порог трёхкубитного критерия при фиксированной чётности первого вектора в локальном базисе. Степень 174 и интервал ширины 10⁻³² относятся только к этому классу. Доступны [редактируемый Word](reports/three-use-parity.docx?raw=true), [английский PDF](reports/three-use-parity-en.pdf), [Lean](formal/Transition.lean) и [протокол проверки](PARITY-AUDIT.md).
+При суммарной вероятности ошибки Паули q = 0,22139222157712458061741315580171 проверено строгое нарушение неравенства. Вывод о положительной скорости опирается на аналитические результаты Юя и Гоэла. При q = 1/4 пропускная способность равна нулю. Точная граница для трёх применений и оценка верности передачи одного кубита доказаны отдельно от перехода к асимптотической пропускной способности.
 
-В [первой работе](reports/depolarizing-threshold.pdf) получена явная оценка скорости и длины блока при q = 0,2085. Сохранены [Word](reports/depolarizing-threshold.docx?raw=true), [английский текст](reports/depolarizing-threshold-en.pdf) и [проверенная версия от 12 декабря](https://github.com/qqhgdkktu/depolarizing-threshold/tree/f43a872b1b9c20f501797c670a5201db5098c95c). Обе работы подготовлены с участием ИИ. Внешнего рецензирования не было.
+* **Все трёхкубитные состояния** — [русский PDF](reports/three-use-threshold.pdf), [редактируемый Word](reports/three-use-threshold.docx?raw=true), [английский препринт](reports/three-use-threshold-en.pdf), [проверки](COVER-AUDIT.md), [Lean](formal/Cover.lean).
+* **Расчёт для заданной чётности** — [русский PDF](reports/three-use-parity.pdf), [Word](reports/three-use-parity.docx?raw=true), [английский препринт](reports/three-use-parity-en.pdf), [проверки](PARITY-AUDIT.md).
+* **Явная оценка скорости при q = 0,2085** — [русский PDF](reports/depolarizing-threshold.pdf), [Word](reports/depolarizing-threshold.docx?raw=true), [английский препринт](reports/depolarizing-threshold-en.pdf), [версия от 12 декабря](https://github.com/qqhgdkktu/depolarizing-threshold/tree/f43a872b1b9c20f501797c670a5201db5098c95c).
+
+Автор — Mikita Aharodni. В работе применялись инструменты ИИ. Формализация в Lean частичная. Внешнего рецензирования не было. [Команды для воспроизведения](#reproduction).

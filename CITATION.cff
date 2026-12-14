@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Qubit depolarizing channel threshold: three-use parity criterion and finite quantum codes"
+title: "Qubit depolarizing channel threshold: exact three-use quadratic criterion and finite quantum codes"
 message: "Please cite the research note and identify the Git commit used for numerical verification."
 type: software
 authors:
@@ -21,8 +21,8 @@ preferred-citation:
   authors:
     - family-names: Aharodni
       given-names: Mikita
-  title: "The Parity Threshold for Three Uses of the Qubit Depolarizing Channel"
+  title: "The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel"
   year: 2026
   month: 12
   notes: "Research note for technical review, 14 December 2026."
-  url: "https://github.com/qqhgdkktu/depolarizing-threshold/blob/main/reports/three-use-parity-en.pdf"
+  url: "https://github.com/qqhgdkktu/depolarizing-threshold/blob/main/reports/three-use-threshold-en.pdf"

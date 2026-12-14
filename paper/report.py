@@ -1,4 +1,4 @@
-"""Generate the Russian research note. Usage: python paper/report.py OUTDIR [--parity]."""
+"""Generate the Russian research note. Usage: python paper/report.py OUTDIR [--parity | --unrestricted]."""
 from pathlib import Path
 from datetime import datetime, timezone
 import re, subprocess, sys, tempfile, os
@@ -16,7 +16,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor
 
-parity='--parity' in sys.argv[2:]
+unrestricted='--unrestricted' in sys.argv[2:]
+parity=unrestricted or '--parity' in sys.argv[2:]
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
 root=Path(__file__).resolve().parents[1]
 repo='https://github.com/qqhgdkktu/depolarizing-threshold'
@@ -67,6 +68,10 @@ if parity:
     pr.title='Три использования деполяризующего канала. Точный порог при фиксированной чётности'
     pr.subject='Квадратичный критерий и нижняя граница порога неассистированной пропускной способности'
     pr.keywords='qubit depolarizing channel, quantum capacity, C11, parity, Lean 4'
+if unrestricted:
+    pr.title='Точный порог квадратичного критерия для трёх использований деполяризующего канала'
+    pr.subject='Произвольные входные состояния и строгая оценка верности передачи запутанности'
+    pr.keywords='qubit depolarizing channel, quantum capacity, C11, entanglement fidelity, Lean 4'
 def make(tag,**attrs):
     o=O(tag)
     for k,v in attrs.items():o.set(qn('w:'+k),str(v))
@@ -232,6 +237,7 @@ henry=('K. Henry, «Improved Lower Bounds…»','https://zenodo.org/records/2499
 lsd=('I. Devetak, «The private classical capacity and quantum capacity of a quantum channel»','https://arxiv.org/abs/quant-ph/0304127',', раздел о теореме кодирования.')
 def source(filename,title,where=''):
     return title,repo+'/blob/main/'+filename,where or '.'
-textfile='parity_ru.py' if parity else 'text_ru.py'
+textfile='unrestricted_ru.py' if unrestricted else ('parity_ru.py' if parity else 'text_ru.py')
 exec((Path(__file__).parent/textfile).read_text())
-doc.save(out/('three-use-parity.docx' if parity else 'depolarizing-threshold.docx'))
+name='three-use-threshold' if unrestricted else ('three-use-parity' if parity else 'depolarizing-threshold')
+doc.save(out/(name+'.docx'))

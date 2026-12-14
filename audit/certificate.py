@@ -1,4 +1,4 @@
-"""Run every three-use and repetition certificate with the current Python."""
+"""Run each parity and repetition certificate with the current Python."""
 
 from pathlib import Path
 import subprocess

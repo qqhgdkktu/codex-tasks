@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=21mm,bottom=26mm,headheight=14pt,headsep=18pt,footskip=33pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{1B405B}
+\newcommand{\authorname}{Mikita Aharodni}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}The three-use quadratic threshold}
+\fancyhead[R]{\small\authorname}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exact three-use quadratic threshold for the qubit depolarizing channel},pdfauthor={Mikita Aharodni},pdfsubject={All complex three-qubit inputs and a strict bound on entanglement fidelity}}
+\setlength{\emergencystretch}{2em}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\IC}{I_{\mathrm c}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\dist}{\tfrac12\|\cdot\|_1}
+\newcommand{\repo}{https://github.com/qqhgdkktu/depolarizing-threshold}
+\newcommand{\qlo}{0.22139222157712458061741315580171}
+\newcommand{\qhi}{0.22139222157712458061741315580172}
+\newcommand{\qp}{q_{\rm par}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+\vspace*{-10pt}
+{\color{navy}\rule{\linewidth}{0.6pt}}\par
+\vspace{6pt}
+{\LARGE\bfseries The Exact Three-Use Quadratic Threshold\\for the Qubit Depolarizing Channel\par}
+\vspace{2pt}
+{\large Arbitrary complex inputs and a strict bound on entanglement fidelity\par}
+\vspace{6pt}
+\textbf{\authorname}\par
+{\small\itshape 14 December 2026\quad $\bullet$\quad Research note for technical review\par}
+\vspace{5pt}
+\textbf{Abstract.}
+We determine when three independent uses of a qubit depolarizing channel first satisfy the symmetrized Schwarz inequality for every complex output matrix. The threshold equals the previously computed parity threshold. The proof reduces all pure input rays to a tetrahedron and a sphere. A block identity treats a neighborhood of the only possible equality axis. Away from this axis, intersections of tangents and polarization reduce the continuum to strict matrix inequalities checked with integers. We also obtain a strict upper bound on the entanglement fidelity of any qubit transmitted through three uses at or above the threshold.
+
+\begin{theorem}[Computer-assisted]\label{main}
+Let $q_3$ be the supremum of total Pauli error probabilities admitting a strict violation of \eqref{test} on three uses. Let $\qp$ denote the analogous supremum with the first input ray restricted to definite parity in some local basis. Put $q_A=\qlo$ and $q_B=q_A+10^{-32}$. Then
+\begin{equation}\label{result}
+  \boxed{q_A<q_3=\qp<q_B,\qquad [\mathbb Q(q_3):\mathbb Q]=174.}
+\end{equation}
+At $q_3$ all nonscalar equality cases have, up to normalization, local unitaries and permutations, the same first ray
+\begin{equation}\label{ray}
+  \ket{001}+\ket{010}+\ket{100}+z_*\ket{111},
+  \qquad |z_*-0.09639629766787|<2\cdot10^{-12}.
+\end{equation}
+\end{theorem}
+Write $q_*=\sup\{q:Q(\D_q)>0\}$ for the unassisted capacity threshold \cite{ss,c11}. We have $q_3\le q_*\le1/4$ using the transfer in \cite{goel,yu} and the cloning bound \cite{cloner}. Its value remains open. Any improvement by the quadratic test must involve at least four uses. A shorter test embeds into a longer one by tensoring its output operator with identities.
+
+\section{The operator inequality}
+The memoryless channel applies each of $X,Y,Z$ with probability $q/3$ and the identity with probability $1-q$. For $0\le q\le 3/4$ write
+\begin{equation}
+  \D_q(B)=tB+(1-t)\tr(B)I/2,\qquad t=1-4q/3,\qquad
+  \Phi=(\D_q^{\otimes3})^* .
+\end{equation}
+Here $*$ on a map denotes the trace adjoint. For an arbitrary complex matrix $L$ the inequality in question is
+\begin{equation}\label{test}
+  2\Phi(L)\Phi(L)^\dagger\preceq\Phi(LL^\dagger+L^\dagger L).
+\end{equation}
+For a unit vector $u$ let $\mathcal A_u(L)$ be the expectation in $u$ of the right side minus the left side. A violation is equivalent to $\mathcal A_u(L)<0$ for some $u,L$. Adding a scalar to $L$ leaves the difference unchanged. In particular we may use the traceless representative $L_0=L-\tr(L)I/8$.
+
+This is the fixed-length test of Goel \cite[Sec.~2]{goel}. Centering instead at $\langle u,\Phi(L)u\rangle$ makes $\Phi(L)^\dagger u$ orthogonal to $u$. Its normalization is the optimal second input direction when the vector is nonzero. Thus quantifying over $L$ already optimizes over that direction. There is no restriction to Hermitian observables. The inequality is preserved by channel processing at either end. Indeed for a unital completely positive map $\Psi$ one has $\Psi(B)\Psi(B)^\dagger\preceq\Psi(BB^\dagger)$. Apply this to $\Phi(L)$ for encoding, or to both products of the pulled-back observable for decoding. Additional depolarization therefore preserves \eqref{test}.
+
+\paragraph{Input from the parity calculation.}
+We use Theorem~1 and Sections~3--5 of \cite{parity}, including their computer-assisted proof. They give nonnegativity at $\qp$ for every first ray that is an eigenvector of a tensor product of three traceless qubit reflections. They also give uniqueness \eqref{ray} for equality modulo scalars in that class. In exact terms
+\begin{equation}
+ \qp=\tfrac34(1-\sqrt{s_*}),\qquad H(s_*)=0,\qquad
+ (1-4q_B/3)^2<s_*<(1-4q_A/3)^2 .
+\end{equation}
+The integer polynomial $H$ of degree 87 is defined by a discriminant in \cite[Sec.~5]{parity}. Its coefficients in increasing order are in \href{\repo/blob/3a7869c6a18d6b604e306536a5cefe42f381dd16/evidence/H.txt}{\texttt{evidence/H.txt}}. The root is unique there. Irreducibility modulo 47 and the negative field norm of $s_*$ give degree 174. It remains to exclude every new negative or null direction at $\qp$.
+
+\section{The input space}
+We use the Pauli matrices $X,Y,Z$ with $Y=iXZ$. The channel is covariant under local unitaries and site permutations, and commutes with complex conjugation. Applying these transformations to both the state and the observable preserves the form. A spin conjugate of $u$ supplies an auxiliary fourth qubit for a real singular value decomposition. This qubit is used only to describe coordinates.
+
+\input{chamber.tex}
+
+Rescale $v$ to $a=1$ for the computations. The form scales by $\|v\|^2$, which now lies in $[1,2]$. The remaining domain is the tetrahedron with vertices
+\begin{equation}\label{tetra}
+ (1,0,0,0),\quad (1,1,0,0),\quad (1,1/2,1/2,0),\quad (1,1/3,1/3,1/3).
+\end{equation}
+The respective barycentric weights are $1-b-c-d,b-c,2(c-d),3d$.
+The directions $\boldsymbol n=\pm e_Y$ give $(x\pm i y)/\sqrt2$, eigenvectors of $Y^{\otimes3}$. They are covered by the parity theorem. This axis contains the equality ray. In fact with $S_0=\mathrm{diag}(1,-i)$,
+\begin{equation}
+ i(XS_0H\otimes XS_0H\otimes S_0H)x(1,1,1,z)
+  = (x(v)+iy(v))/\sqrt2,\quad v=\tfrac12(3+z,1-z,1-z,1-z).
+\end{equation}
+Here $H$ inside a local gate denotes the Hadamard matrix.
+
+\section{A positive form away from the pole}
+Index the real Pauli products $P_i=X^{a_i}Z^{b_i}$ by $i=8a_i+b_i$, using three-bit masks for the powers on the separate sites. For $1\le i,j\le63$ put $k=i\oplus j$, $w_i=\wt(a_i\lor b_i)$, $\lambda=(-1)^{b_k\cdot a_j}$ and $\mu=(-1)^{b_j\cdot a_k}$. If $L_0=\sum_i z_iP_i$ then
+\begin{equation}\label{pauli}
+ \mathcal A_u(L)=z^T M\bar z,\qquad
+ M_{ij}=\langle u,P_k u\rangle
+  \left((\lambda+\mu)t^{w_k}-2\lambda t^{w_i+w_j}\right).
+\end{equation}
+This convention uses the conjugate coefficient vector. Indeed $P_iP_j^T=\lambda P_k$, $P_j^TP_i=\mu P_k$, and $\Phi(P_i)=t^{w_i}P_i$. The matrix $M$ is Hermitian. Equation \eqref{pauli} applies also to the unnormalized chamber representative.
+
+The dependence on the pair direction is affine. To see the signs explicitly set $p=\wt(a_k)\bmod 2$, $h=\wt(b_k)\bmod 2$. With $x=x(v)$ and $y=y(v)$ the four entries are
+\begin{equation}\label{sectors}
+\begin{array}{c|cc}
+  & h=0 & h=1\\ \hline
+ p=0 & x^TP_k x & n_Z\,x^TP_k x \\
+ p=1 & n_X\,x^TP_k y & i n_Y\,x^TP_k y .
+\end{array}
+\end{equation}
+Indeed conjugation by $X^{\otimes3}$ supplies the sign $(-1)^h$, while $p$ selects equal or opposite parities of the two words. Write $M=A+n_X B_X+n_Y B_Y+n_Z B_Z$. The eight sign changes from Lemma~\ref{chamber} preserve the matrix lower bound, even for real coordinates outside the sphere. The relations hold by unitary or antiunitary conjugation on the coefficient space and extend by affinity. The sign changes preserve the splitting below, since they take $Y^{\otimes3}$ to itself up to sign.
+
+\subsection{The polar cap}
+Split the basis into the 32 operators anticommuting with $Y^{\otimes3}$ and the 31 nonscalar operators commuting with it. The first class has $\wt(a_i)+\wt(b_i)$ odd. By \eqref{sectors} we have
+\begin{equation}\label{blocks}
+ A+B_Y=P\oplus Q,\quad A-B_Y=P'\oplus Q',\quad
+ cB_X+sB_Z=\begin{pmatrix}0&G\\G^\dagger&0\end{pmatrix}.
+\end{equation}
+Here $G$ is linear in $(c,s)$. At $q=\qp$ all four diagonal blocks are positive semidefinite by the parity theorem. Let $c=\cos\theta,s=\sin\theta$ in the first quadrant and parametrize the octant by
+\begin{equation}\label{stereo}
+ \boldsymbol n=(2rc,1-r^2,2rs)/(1+r^2),\qquad 0\le r\le1.
+\end{equation}
+For $R=1/10$ define a second matrix
+\begin{equation}\label{cap}
+ C(c,s)=\begin{pmatrix}P+R^2P'&2RG\\2RG^\dagger&Q\end{pmatrix}.
+\end{equation}
+For $0\le r\le R$ put $J_r=(r/R)I_{32}\oplus I_{31}$. Direct multiplication gives
+\begin{equation}\label{scale}
+ (1+r^2)M=J_r C(c,s)J_r+
+       \left[\bigl(1-r^2/R^2\bigr)P\oplus r^2Q'\right].
+\end{equation}
+This identity allows a strict bound on $C$ even though $P$ can have a kernel. If $C\succeq\delta I$ then
+\begin{equation}\label{capgap}
+ M\succeq\delta\,\frac{r^2}{R^2(1+r^2)}I
+    =\frac{\delta}{2R^2}(1-n_Y)I.
+\end{equation}
+
+\subsection{Covering the rest of the sphere}
+Put $f(a)=(1-a^2,2a)/(1+a^2)$. The tangents at $f(a),f(b)$ meet at
+\begin{equation}\label{tangent}
+ J(a,b)=\frac{(1-ab,a+b)}{1+ab}\qquad (0\le a<b\le1).
+\end{equation}
+The intervening arc lies in the triangle with vertices $f(a),J(a,b),f(b)$. For $a\le u\le b$ the respective weights are proportional to
+\[
+ (b-u)^2(1+a^2),\quad 2(b-u)(u-a)(1+ab),\quad (u-a)^2(1+b^2).
+\]
+Their sum is $(b-a)^2(1+u^2)$ and substitution yields $f(u)$. Every interior grid point is on the segment joining the adjacent tangent intersections. Indeed $J(a,b)-f(b)$ is $(a-b)/(1+ab)$ times the unit tangent $(-f_2(b),f_1(b))$.
+
+\begin{lemma}[Finite certificate]\label{finite}
+Set $\delta=2^{-18}$. The grid parameters are $\mathcal R/100$ and $\mathcal T/100$, with the integer lists given below.
+\begin{align}
+ \mathcal R&=(10,14,19,25,32,40,49,59,70,82,94,100),\nonumber\\
+ \mathcal T&=(0,5,10,15,20,25,31,37,43,50,57,65,73,82,91,100).
+\end{align}
+For every adjacent pair of $\mathcal T/100$ take $(c,s)$ equal to its tangent intersection. Then $C(c,s)\succeq\delta I$. For every adjacent pair of $\mathcal R/100$ take $(y,h)$ equal to its tangent intersection. At all such pairs of intersections $M(hc,y,hs)\succeq\delta I$. Both bounds hold on the entire tetrahedron \eqref{tetra} for $q_A\le q\le q_B$.
+\end{lemma}
+
+The integer proof is given in Section~\ref{verification}. Now set $q=\qp$ and fix an azimuthal tangent intersection. At the left endpoint $r=R$, \eqref{scale} gives $M\succeq\delta I/(1+R^2)$, including for this exterior azimuthal point. At $r=1$, the tangent at $(0,1)$ meets its neighbor at $(y,1)$. Averaging over the two signs of $y$ gives the desired bound at $(0,1)$. Affinity and the arc triangles now give the bound for all $R\le r\le1$. For the azimuth, the endpoint values follow by reflecting the first and last tangent intersections across the corresponding coordinate axes and averaging. The same arc argument applies to $C$ and to $M$ for each fixed $r\ge R$.
+
+Consequently $M$ is positive definite throughout the octant except at the possible equality pole at $\qp$. At the pole the previously known equality classification applies. With monotonicity and the inclusion of the parity class this proves Theorem~\ref{main}. More quantitatively, for unit $u$ in the coordinates of Lemma~\ref{chamber},
+\begin{equation}\label{stability}
+ \mathcal A_u(L)\ \ge\ 2^{-23}(1-|n_Y|)\,\|L_0\|_{\rm F}^2\qquad(q=\qp).
+\end{equation}
+Indeed rescaling the input costs at most a factor of two, $\|L_0\|_{\rm F}^2=8\|z\|^2$, and the two regions have the lower bounds \eqref{capgap} and $\delta I/(1+R^2)$.
+
+\section{Proof of the finite certificate}\label{verification}
+At each of the 15 cap nodes and $11\cdot15$ other nodes the chosen matrix $B(v)$ is homogeneous quadratic in the real amplitudes. Define $B[v,w]=(B(v+w)-B(v)-B(w))/2$. On a tetrahedron with vertices $v_i$, write $v=\sum_i p_i v_i$, $p_i\ge0$, $\sum_i p_i=1$. Then
+\begin{equation}\label{bern}
+ B(v)=\sum_i p_i^2 B[v_i,v_i]+2\sum_{i<j}p_ip_jB[v_i,v_j].
+\end{equation}
+The ten scalar weights sum to one. Hence it suffices to certify each coefficient against $\delta I$. If a mixed coefficient fails the sufficient check, bisect a longest failing edge and repeat on both children. Each point belongs to at least one child, determined by which endpoint has the larger weight. Replace twice the smaller weight by the weight of the midpoint and retain the difference at the other endpoint. A failed vertex check or depth overflow aborts the computation.
+
+\subsection{Integer verification}
+The primary verifier \href{\repo/blob/main/audit/cover.cpp}{\texttt{audit/cover.cpp}} uses no floating-point operations. Coordinates have common denominator $S=6\cdot2^{18}$. Halving is exact at every visited edge. The polarized moments in \eqref{sectors} use the average of the two argument orders. Their amplitude factors have absolute value at most two by Cauchy--Schwarz. The angular factors have modulus at most $1.01$, including the two modified entries $1\pm R^2$ in \eqref{cap}.
+
+Write $D=2^{40}$. At both ends of the interval, $\lfloor Dt\rfloor=774947198545$. Set $p_0=D$ and $p_{j+1}=\lfloor774947198545\,p_j/D\rfloor$. Induction using $0<t<1$ gives $|p_j/D-t^j|\le2j/D$ through $j=6$. Replacing powers in \eqref{pauli} by $p_j/D$ and truncating each final entry toward zero on the same grid gives a Hermitian integer matrix $B_0$ in units of $1/D$. The modulus of the error per entry is at most
+\begin{equation}
+  (4\cdot12\cdot 2\cdot1.01+1)/D<2^{-30}.
+\end{equation}
+Only one component of an entry can be nonzero. The lower triangle determines the upper one.
+
+To certify a coefficient the program constructs a lower triangular Gaussian integer matrix $L'$ by integer square roots and divisions. It accepts only if both components of every entry of
+\begin{equation}\label{residual}
+  2^{24}(B_0-2^{23}I)-L'{L'}^\dagger
+\end{equation}
+have absolute value at most $2^{36}$. The check completes an entry only after subtracting the full inner product for that entry. A later row cannot change it. Since the Gram matrix is positive semidefinite and a Hermitian error has norm at most its maximum absolute row sum, the coefficient is bounded below by
+\begin{equation}
+  \left(2^{-17}-63\left(2\cdot2^{36}/2^{64}+2^{-30}\right)\right)I
+       \succ 2^{-18}I .
+\end{equation}
+This argument uses no accuracy assumption on the proposed factors.
+
+For the integer ranges, each coordinate numerator is at most $S<2^{21}$, twice the polarized moment has numerator less than $2^{45}$, angular numerators are at most $4\cdot10^8$ and Pauli multipliers are at most $4D$. Their product has magnitude below $2^{117}$. The verifier bounds each component of $L'$ by $2^{36}$. Even a full sum of 126 products of two such integers has magnitude below $2^{79}$. Products of large inputs are widened before multiplication to signed 128-bit integers. The square-root routine takes a positive argument below $2^{72}$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Part & Angular nodes & Leaf tetrahedra & Distinct pairs checked$^\dagger$ & Max.\ depth\\
+\midrule
+Cap & 15 & 5,970 & 13,228 & 14\\
+Remaining bands & 165 & 40,081 & 93,754 & 14\\
+Total & 180 & 46,051 & 106,982 & 14\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\parbox{0.95\linewidth}{\footnotesize $^\dagger$ Pairs are cached within each angular node. Of these checks, 91,384 passed. All other pairs were mixed coefficients on tetrahedra subsequently split.}
+\end{center}
+For each angular node the sum of $2^{-\mathrm{depth}}$ over the leaves is one. Every leaf passed all ten checks. This completes the proof of Lemma~\ref{finite}.
+
+\subsection{A second representation}
+The independent implementation in \href{\repo/tree/main/audit/alternative}{\texttt{audit/alternative}} uses matrix units after changing each site to the eigenbasis of $Y$. It generates the channel at $q_A$ by three bit updates with rational arithmetic. Remove the $(0,0)$ coefficient of $W=L^\dagger$ by a scalar shift. On the other 63 coordinates, $\Pi=I-vv^\dagger/8$, with $v$ indicating the seven remaining diagonal entries, represents $\|L_0\|_{\rm F}^2$. Thus $\Pi\succeq I/8$ and the pullback of $\Pi$ in the Pauli coefficients is $8I$.
+
+This check subtracts $2^{-20}\Pi$ and verifies a proposed Gram factor on a $2^{-39}$ lattice by exact integer residuals. The error in each real component is bounded by
+\[
+  2^{-33}+61\cdot 2^{-48}+24\cdot10^{-32}.
+\]
+The three terms account respectively for the residual, initial rounding plus at most two midpoint averages per level through depth 30, and the change in $q$. Each polarized input entry has modulus at most one in this basis. For a matrix unit the sum of absolute channel coefficients is at most one and the sum for their $t$ derivatives is at most three by the product rule. The two linear terms and the quadratic term in \eqref{test} give the bound $(4/3)(2\cdot3+2\cdot6)=24$. The norm error is less than $2^{-26}$, leaving a bound of $2^{-21}\Pi$ and hence $2^{-18}I$ in \eqref{pauli}. This run also reached 46,051 leaves. The two implementations share the analytic reduction and angular grids.
+
+\section{A consequence for transmission of one qubit}
+\begin{proposition}\label{fidelity}
+Let $\mathcal E$ encode one qubit into three and let $\mathcal R$ decode the three outputs to one qubit. Both maps may be arbitrary channels. For $q_3\le q\le 3/4$ the channel $\mathcal S=\mathcal R\circ\D_q^{\otimes3}\circ\mathcal E$ has entanglement fidelity at the maximally mixed input satisfying
+\begin{equation}
+ F_e(\mathcal S)<\frac{1+3/\sqrt2}{4}\simeq 0.78033009 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+It suffices to take $q=q_3$, absorbing any further noise into the decoder. Put $\mathcal U(B)=UBU^\dagger$ and let $\Phi_U$ denote the adjoint of $\mathcal U^{-1}\circ\mathcal S\circ\mathcal U$. All these adjoints obey \eqref{test}. The Haar average is a depolarizing map with multiplier $\eta$, by rotational symmetry of the Bloch ball. The Bell overlap $F_e$ is linear and unchanged by the conjugations. Substitution for the average gives $F_e=(1+3\eta)/4$.
+
+For $A=\ket0\langle1|$ one has $AA^\dagger+A^\dagger A=I$. Put $h_U=\Phi_U(A)^\dagger\ket0$. Inequality \eqref{test} gives
+\begin{equation}
+ \eta^2=\left\|\int h_U\,dU\right\|^2
+       \le\int\|h_U\|^2\,dU\le 1/2.
+\end{equation}
+If equality in the proposed fidelity bound held, vanishing variance and continuity would give $h_U=\ket1/\sqrt2$ for every $U$. In particular $L_U=\mathcal R^*(UAU^\dagger)$ would be nonscalar. Let $K_j$ be Kraus operators of $\mathcal E$. Applying the two processing inequalities from Section~1 and evaluating in $U\ket0$ gives
+\begin{equation}
+ 0=1-2\|h_U\|^2\ \ge\ \sum_j\mathcal A_{K_jU\ket0}(L_U)\ \ge\ 0 .
+\end{equation}
+Every nonzero vector in the image of each $K_j$ must therefore have the equality type \eqref{ray}.
+
+For a three-qubit vector with two matrix slices $B_0,B_1$ at the first site, take the discriminant of the binary quadratic $\det(sB_0+tB_1)$. This quartic is Cayley's hyperdeterminant \cite[Prop.~5.2(i)]{ott}. Its modulus also occurs in the three-tangle \cite{ckw}. Vanishing of the discriminant is invariant under local basis changes, since the first site changes variables and the others multiply the determinant by nonzero scalars. For \eqref{ray} the quadratic is $-s^2+z_*t^2$, with discriminant $4z_*\ne0$, and the vector is symmetric in its sites. On any complex two-dimensional subspace a homogeneous quartic has a root away from the origin, since a nonzero binary quartic has a projective root over $\mathbb C$. The assertion is immediate for an identically zero restriction. Hence every $K_j$ has rank at most one. This makes the encoded state separable from any reference. Subsequent local channels preserve separability and the overlap with a Bell state is at most $1/2$, a contradiction.
+\end{proof}
+
+\section{Scope and reproducibility}
+The fixed-length threshold and Proposition~\ref{fidelity} use the parity calculation and the present finite certificate. They require no passage to a Gaussian channel. The implication from a strict violation to positive asymptotic capacity uses the separate analytic results of Goel and Yu \cite{goel,yu}. Whether the inequality persists at all larger lengths is unresolved. No numerical coding rate at $q_A$ is asserted.
+
+The \href{\repo}{repository} includes both programs, their transcripts and the earlier polynomial and interval calculations. Lean 4.36.0 verifies scalar identities and inequalities for the chamber, arc interpolation, subdivision, the identity on the polar cap and error budget. The reduction of states, the actual matrix certificates and the coding argument remain outside Lean. Artificial intelligence assisted the derivation, implementation, checks and writing. This preprint has not undergone external peer review.
+
+\paragraph{Reproducing the calculation.}
+From the repository root, \texttt{python audit/run\_cover.py} builds both C++17 programs in a temporary directory, checks the primary transcript and repeats the matrix-unit computation. The option \texttt{--primary} runs the integer verification alone. The previous note is checked separately by \texttt{python audit/certificate.py}. The Lean driver \texttt{python audit/lean.py} compares the axiom lists to the stored transcripts. The \href{\repo/blob/main/COVER-AUDIT.md}{verification record} specifies the software and the scope of each calculation.
+
+\small\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{ss} P. W. Shor and J. A. Smolin, Quantum error-correcting codes need not completely reveal the error syndrome (1996). \href{https://arxiv.org/abs/quant-ph/9604006v2}{arXiv:quant-ph/9604006v2}.
+\bibitem{c11} Open Quantum Problems, \href{https://openquantumproblems.com/p/C11}{C11, Quantum capacity of the qubit depolarizing channel}. See also \href{https://pubphys.com/problems/qi-quantum-shannon-theory-depolarizing-capacity-threshold}{PubPhys, Noise threshold for positive quantum capacity of the depolarizing channel}.
+\bibitem{goel} D. Goel, A Universal Quadratic Criterion and Three-Use Witness Prove Positive Depolarizing Capacity and Dimension-Free Distillation, preprint v1.04 (2026). \href{https://doi.org/10.5281/zenodo.25162753}{doi:10.5281/zenodo.25162753}. \href{https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex}{Source, revision a2293a9}.
+\bibitem{yu} Y. Yu, The qubit depolarizing channel has positive quantum capacity whenever its Bloch contraction exceeds $1/\sqrt2$, preprint (2026). \href{https://doi.org/10.5281/zenodo.25136214}{doi:10.5281/zenodo.25136214}.
+\bibitem{cloner} D. Bru{\ss}, D. P. DiVincenzo, A. Ekert, C. A. Fuchs, C. Macchiavello and J. A. Smolin, Optimal universal and state-dependent quantum cloning, Phys.\ Rev.\ A \textbf{57}, 2368--2378 (1998). \href{https://arxiv.org/abs/quant-ph/9705038}{arXiv:quant-ph/9705038}.
+\bibitem{parity} M. Aharodni, \emph{The Parity Threshold for Three Uses of the Qubit Depolarizing Channel}, technical preprint, 14 December 2026. \href{\repo/blob/3a7869c6a18d6b604e306536a5cefe42f381dd16/reports/three-use-parity-en.pdf}{Revision 3a7869c}. \href{\repo/blob/3a7869c6a18d6b604e306536a5cefe42f381dd16/PARITY-AUDIT.md}{Verification record}.
+\bibitem{ott} G. Ottaviani, Introduction to the hyperdeterminant and to the rank of multidimensional matrices (2013), Proposition 5.2(i) and Example 5.6. \href{https://arxiv.org/pdf/1301.0472#page=12}{arXiv:1301.0472}.
+\bibitem{ckw} V. Coffman, J. Kundu and W. K. Wootters, Distributed entanglement, Phys.\ Rev.\ A \textbf{61}, 052306 (2000). \href{https://arxiv.org/abs/quant-ph/9907047}{arXiv:quant-ph/9907047}.
+\end{thebibliography}
+\end{document}
