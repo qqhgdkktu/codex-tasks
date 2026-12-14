@@ -14,6 +14,10 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Research in progress
 
+**[S3457 and its last genus-two quotient](torsion3457/).** A seventh entry would have more than $10^{10446}$ decimal digits in its reduced numerator. Every integer from 1 through 130,468 would divide it. The Jacobian of the full curve has 48 or 49 independent 83-adic logarithmic directions. An extension requires 49. The earlier bounds below are retained in the order of the papers.
+
+[Paper](torsion3457/orbits.pdf) · [Lean 4](torsion3457/Orbit.lean) · [Audit](torsion3457/AUDIT.md) · [Run record](torsion3457/logs/full.txt) · [Reproduction archive](torsion3457/S3457-reproduction.zip?raw=1) · [По-русски](torsion3457/RESULT-RU.md) · [Word](torsion3457/S3457-RU.docx?raw=1)
+
 The [working note on product triples](affine/) gives a necessary infinite-order condition for every septuple. It studies [S3457](affine/README.md#3-the-extension-problem-for-s3457), [rational grids](affine/GRID.md) and [71 affine classes](affine/CLASSES.md). The class list includes 65 of the 66 fixed exclusions in the published papers, plus six additional examples. The earlier, separate S4133 exclusion brings the combined total to 72. [Русское изложение](affine/RESULT-RU.md) · [Verification record](affine/verification.txt)
 
 ## Extensions of rational Diophantine tuples
@@ -119,6 +123,7 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 Русские изложения восьми работ можно читать по двум направлениям.
 
 * **Структура семёрки.** [Пятёрка с парой произведения −1](general/RESULT-RU.md), [четырёхциклы](irregular/RESULT-RU.md), [регулярные пятёрки](theta/RESULT-RU.md), [исключение семиугольника](heptagon/RESULT-RU.md) и [общая тройка](core/RESULT-RU.md).
+* **Новая оценка для S3457.** [Сито и 48 направлений](torsion3457/RESULT-RU.md) · [Текст на русском в Word](torsion3457/S3457-RU.docx?raw=1) · [Препринт на английском](torsion3457/orbits.pdf).
 * **Поиск седьмого числа.** [Семь простых делителей](last-pair/RESULT-RU.md), [66 исключённых шестёрок](unbounded/RESULT-RU.md) и [условие делимости в якобиане S3457](rank3457/RESULT-RU.md).
 
 | Работа | Русский текст | Редактируемая версия |

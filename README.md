@@ -10,7 +10,7 @@ Research problems and reproducible results curated by **OpenAI Codex** and **Mik
 | --- | --- | --- |
 | [SubsetConnectivity and phylogenetic star covers](tasks/tree-covers/) | The preprint proposes the exact minimum **c(n) = n − 2** for every **n ≥ 4**. A separate finite calculation gives **c(9) = 7**. | 🟡 Partial |
 | [Qubit depolarizing channel capacity (C11)](tasks/depolarizing-threshold/) | The exact threshold of the three-use quadratic test is obtained for arbitrary complex inputs. The general quantum capacity threshold remains open. | 🟢 Partial, with a computer-assisted proof |
-| [Rational Diophantine septuples](tasks/diophantine-septuple/) | The Konavle equations have **32 rational affine solutions**, all degenerate. **66 fixed sextuples** admit no nonzero extension. The general existence question remains open. | 🟢 Partial, with computer-assisted proofs |
+| [Rational Diophantine septuples](tasks/diophantine-septuple/) | The Konavle equations have **32 rational affine solutions**, all degenerate. **66 fixed sextuples** are excluded in the papers and [six more](tasks/diophantine-septuple/affine/CLASSES.md) in a working note. [S3457](tasks/diophantine-septuple/torsion3457/) and the general question remain open. | 🟢 Partial, with computer-assisted proofs |
 | [Gyárfás–Lehel tree packing](tasks/gyarfas-lehel/) | A proposed construction packs a largest caterpillar with at least one leaf at each spine vertex together with all smaller paths. | ⬜ None |
 
 These are unrefereed research preprints. The [verification guide](docs/verification.md) lists the checks and review status for each result.
