@@ -33,6 +33,13 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 
 ## Number theory
 
+### Triangular pairs with split prime factors
+
+- **Question.** For an odd parameter p and n = (p² − 1)/8, can the pair {n, 2n} extend to a triangular D(n)-quadruple when p has prime factors congruent to 1 or 7 modulo 8?
+- **Partial result.** A character test gives non-extendibility for almost all primes in each split class and for fixed powers of integers with a fixed number of split factors. An exact period test decides the underlying divisibility for individual parameters.
+- **Verification.** ⬜ Written self-audit and two finite computations. No independent review or Lean formalization.
+- **Materials.** [Problem and reproduction](tasks/triangular-split/) · [Proof and prior work](tasks/triangular-split/SPLIT.md) · [Source conjecture](https://arxiv.org/abs/2611.25270v1)
+
 ### Rational Diophantine septuples
 
 - **Question.** Does a rational Diophantine 7-tuple exist? A D(1)-septuple consists of seven distinct nonzero rational numbers such that the product of any two, plus one, is a rational square. All 21 pairs must qualify. Both signs and a zero square are allowed. [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) · [FrontierMath](https://epoch.ai/frontiermath/open-problems/diophantine-septuple)
