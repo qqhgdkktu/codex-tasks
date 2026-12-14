@@ -19,3 +19,12 @@ The [verification guide](docs/verification.md) explains the Lean marks and links
 - **Result.** Mikita Aharodni's preprint gives the exact threshold of the quadratic test on three uses of the channel with arbitrary complex inputs. The general capacity threshold remains open.
 - **Verification.** The proof for three uses combines a written argument with exact finite calculations and partial Lean 4 formalization. Review to date includes a separate AI-assisted check.
 - **Materials.** [Problem page](tasks/depolarizing-threshold/) · [English PDF](tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf) · [Russian PDF](tasks/depolarizing-threshold/reports/three-use-threshold.pdf) · [Audit](tasks/depolarizing-threshold/COVER-AUDIT.md) · [Lean scope](tasks/depolarizing-threshold/README.md#lean-statements-and-scope)
+
+## Number theory
+
+### Rational Diophantine septuples
+
+- **Question.** Can seven distinct nonzero rationals make all 21 products of two different entries plus one rational squares? Both signs and a zero square are allowed. [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) · [FrontierMath](https://epoch.ai/frontiermath/open-problems/diophantine-septuple)
+- **Results.** Mikita Aharodni’s preprints classify the 32 rational affine solutions of the Konavle equations. All are degenerate. They exclude every nonzero extension of 66 fixed sextuples, without a height bound. The general problem and the case S3457 remain open.
+- **Verification.** Written arguments, exact computations and selected Lean 4 proofs. The rank bounds, number fields and descent calculations require separate checks. Review to date includes AI-assisted audits.
+- **Materials.** [Problem page](tasks/diophantine-septuple/) · [Konavle proof](tasks/diophantine-septuple/konavle/konavle-exclusion.pdf) · [Russian summary](tasks/diophantine-septuple/konavle/konavle-exclusion-ru.pdf) · [Word](tasks/diophantine-septuple/konavle/konavle-exclusion-ru.docx?raw=true) · [Fixed sextuples](tasks/diophantine-septuple/unbounded/extensions.pdf) · [S3457](tasks/diophantine-septuple/rank3457/descent.pdf) · [Open question](https://github.com/qqhgdkktu/codex-tasks/issues/1)

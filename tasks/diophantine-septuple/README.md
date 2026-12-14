@@ -82,7 +82,9 @@ For a reduced fraction $m/n$ with $n>0$, write $H(m/n)=\max(|m|,n)$.
 
 ## Verification
 
-Run the following from the repository root with Python 3.10 or later. The first example is [Gibbs’s almost septuple](https://dujella.github.io/ratio.html). Only the pair of entries 6 and 7 fails.
+In this collection, enter `tasks/diophantine-septuple/` first. All references to the repository root in the original reproduction instructions refer to this directory. The [original release](https://github.com/qqhgdkktu/diophantine-septuple/tree/59bbab22958ae0c933cf16f8a082bf19eed4e585) preserves the links printed in the papers. [Issue 1](https://github.com/qqhgdkktu/codex-tasks/issues/1) tracks the open question.
+
+Run the following with Python 3.10 or later. The first example is [Gibbs’s almost septuple](https://dujella.github.io/ratio.html). Only the pair of entries 6 and 7 fails.
 
 ```sh
 python3 check.py examples/gibbs.json                   # 20/21, exit 1
@@ -94,7 +96,7 @@ python3 -m unittest discover -s tests -v
 * The [Lean 4 proofs for the original seven papers](formal/) cover 172 distinct statements. The [final implication](konavle/Cover849.lean) assumes geometric and arithmetic inputs. The sieve, number-field computations and divisor argument are outside Lean.
 * [Verification commands](AUDIT.md#verification-commands) distinguish checks of stored results from regeneration of the searches.
 
-For the two most recent descent calculations, run the following at the repository root in an activated SageMath environment with Lean on the path. The publication check uses Python and pypdf. It verifies files and recorded outputs. It does not certify the proofs.
+For the two most recent descent calculations, run the following in the same directory in an activated SageMath environment with Lean on the path. The publication check uses Python and pypdf. It verifies files and recorded outputs. It does not certify the proofs.
 
 ```sh
 python3 report/check_extensions.py

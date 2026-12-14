@@ -5,7 +5,8 @@ authors:
   - given-names: "Mikita"
     family-names: "Aharodni"
 version: "2.1-draft.review"
-repository-code: "https://github.com/qqhgdkktu/diophantine-septuple"
+repository-code: "https://github.com/qqhgdkktu/codex-tasks"
+url: "https://github.com/qqhgdkktu/codex-tasks/tree/main/tasks/diophantine-septuple"
 abstract: >-
   The two square equations of the Konavle construction have exactly 32
   rational affine solutions. All are degenerate. A separate rank criterion
