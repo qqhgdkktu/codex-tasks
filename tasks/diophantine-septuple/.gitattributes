@@ -1,0 +1,6 @@
+# Preserve the original byte streams of the cited data and third-party source.
+general/index.csv -text whitespace=cr-at-eol
+last-pair/audit/S3457.csv -text whitespace=cr-at-eol
+unbounded/S3457.csv -text whitespace=cr-at-eol
+unbounded/S4133.csv -text whitespace=cr-at-eol
+unbounded/genus2/generator/vendor/** -text whitespace=cr-at-eol

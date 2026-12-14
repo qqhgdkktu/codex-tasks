@@ -1,0 +1,423 @@
+% Rational Points on the Konavle Curve of Almost Diophantine Septuples
+% Mikita Aharodni, 14 December 2026.
+% Build: tectonic konavle-exclusion.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Rational Points on the Konavle Curve of Almost Diophantine Septuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={The rational source, four elliptic covers and six quartic obstructions},
+ pdfkeywords={rational Diophantine septuple, D(1), Konavle, Kummer map, 2-descent}}
+\title{Rational Points on the Konavle Curve of Almost Diophantine Septuples}
+\author{Mikita Aharodni}
+\date{14 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rational points on the Konavle curve}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/#1}{#2}}
+\newcommand{\app}[2]{\href{https://github.com/qqhgdkktu/diophantine-septuple/tree/main/konavle/#1}{#2}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\nrm}{\operatorname{N}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\pr}[1]{\par\addvspace{4pt}\textbf{#1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Rational points on the Konavle curve\\[1.5pt]
+of almost Diophantine septuples\par}
+\vspace{6pt}
+{\large Four elliptic covers and six failures of the Hasse principle\par}
+\vspace{13pt}
+{\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\small\itshape 14 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}We determine all 32 rational affine triples on the two square equations of the Konavle construction of Lasić and Claude. Each gives a zero or repeated entry. Hence this family contains no rational Diophantine septuple. A Mordell--Weil sieve and descent over an octic field reduce the proof to six genus-one quartics. All six have points everywhere locally and none over the field itself. The proof is computer-assisted.
+
+\section{The rational points}
+A rational Diophantine septuple consists of seven distinct nonzero rationals with $1+x_i x_j$ a rational square for $i<j$. We allow both signs and count zero as a square. In the second Croatian construction \cite{kon}, twenty conditions hold identically where defined. Write $v=u^2$ and set
+\begin{equation}
+\begin{aligned}
+ F(v)&=129v^2+48v+48,\\
+ \Psi(v)&=2704v^8-8v^7+37057v^6+85798v^5+47617v^4\\
+ &\hspace{12mm}{}+17200v^3-1184v^2-2816v+256 .
+\end{aligned}
+\end{equation}
+
+\theorem{1}{classification}For rational $u,w,z$ one has
+\begin{equation}\label{main}
+\boxed{\quad w^2=F(u^2),\quad z^2=\Psi(u^2)
+\quad\Longleftrightarrow\quad (|u|,|w|,|z|)\text{ is a row below.}\quad}
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Label & $u_0$ & $w_0$ & $z_0$ & Defect at positive signs\\
+\midrule
+561&$1/2$&$33/4$&$81/16$&$x_4=0$\\
+769&$2$&$48$&$20736$&$x_2=0$, last pair undefined\\
+849&$1$&$15$&$432$&$x_1=0$\\
+4096&$1/5$&$177/25$&$4666248/390625$&$x_5=x_6=85/132$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All signs are independent. There are exactly 32 affine triples. In particular no specialization of this family gives a rational Diophantine septuple.
+
+The labels index square classes in \cite{two,higher}. Theorem 1 concerns neither the entire surface of \cite{surface} nor the general problem \cite[Problem 3.2]{duj}. Appendices A--C \cite{apps} establish the inputs to the division argument \cite{division}. Five quartics are excluded in \cite{prev}. Sections 8--10 treat the sixth, on 849, without a pairing assumption.
+
+\clearpage
+\section{The source and its Mordell--Weil group}
+The homogeneous equations $a^2=bc$, $d^2=48a^2+48b^2+129c^2$ in \cite{kon} force $ab\ne0$ over $\Q$. Scale the point to $[u:1:u^2:w]$. Write
+\[
+ p=4-v,\quad q_1=2+v,\quad s=4+5v,\quad e_1=1+v+v^2,
+\]
+\[
+ n=4-21v-75v^2-52v^3,\qquad g=8+42v+9v^2-107v^3-87v^4.
+\]
+Then $x_2=p^2/(12u q_1)$, so $p=0$ is degenerate. The rational root test for $n$ leaves only $1/4,1,4$ as possible nonzero squares, and none is a root. For $p\ne0$ substitution in the last pair gives
+\begin{equation}
+ x_{6,7}=\frac{24u^3q_1(3g\pm s e_1 w)}{p n^2},
+ \qquad (pn)^2(1+x_6x_7)=\Psi(v).
+\end{equation}
+Thus both square conditions are necessary even if a pair gives zero. At the four centres direct substitution gives the first table. Negating $u$ negates the members and negating $w$ exchanges the two members of each of the pairs $(3,4)$ and $(6,7)$. This proves sufficiency for the two equations and the stated degeneracies.
+
+\pr{Lemma 2}The curve $w^2=F(u^2)$ has the following elliptic model and group
+\begin{equation}\label{source}
+\begin{gathered}
+ C:\ Y^2=X(X^2-24X-1404),\qquad u=\frac{5Y+24X+936}{5Y-51X-936},\\
+ C(\Q)=\Z P_1\oplus\Z P_2\oplus\Z P_3\oplus\langle T\rangle,\\
+ P_1=(-27,27),\quad P_2=(-26,52),\quad P_3=(-18,108),\quad T=(0,0).
+\end{gathered}
+\end{equation}
+\term{Proof}The inverse map has $X=(15w+153u^2+72)/(2(u-1)^2)$ and $5(u-1)Y=(51u+24)X+936(u+1)$. Translation by $T$ negates both $u,w$. Reflection in $W=-P_1-P_2+P_3$, that is $S\mapsto W-S$, negates $w$. The translated chart at $-W$ gives $u=1357/4057$ and $\Psi(u^2)<0$. At $(1,15)$ use $O$, and use the involutions for the other signs. Appendix A verifies these extensions on the smooth models.
+
+For $y^2=x(x^2+ax+b)$ use the abscissa maps on this curve and its two-isogenous partner with coefficients $-2a,a^2-4b$. Their image sizes multiply to $2^{r+2}$, where $r$ is the rank. On the two models the tests at infinity and modulo 256 give at most eight and four classes respectively, by testing $dU^4+aU^2V^2+(b/d)V^4$ for each signed squarefree $d\mid b$ and each primitive pair. The respective lists are $\{-39,-26,-3,-2,1,6,13,78\}$ and $\{1,3,43,129\}$. Thus $r\le3$.
+
+Use $h=\log_2\max(|m|,32d)$ for $X=m/d$ in lowest terms, $d>0$, and $h(O)=0$. Appendix A bounds $|\lim 4^{-j}h(2^jS)-h(S)|$ by 10 using duplication. The Gram eigenvalues of this limiting height on the three points lie between $1/2$ and $9/2$ by five doublings. They are independent. Reducing real coefficients to $[-1/2,1/2]$ leaves height at most $27/8$, so $h<14$. All 115 affine points in the closed box $h\le14$ are generated by the displayed points. This proves generation, including torsion.\done
+
+\clearpage
+\section{Eight residue classes and four disks}
+Put
+\[
+ N=15382497255320355943694182090214307928114690027315865226240 .
+\]
+\pr{Lemma 3}For a rational solution of the two equations on the left of \eqref{main}, change the signs of $u,w$ so that its point $S$ on $C$ satisfies $S-S_0\in NC(\Q)$ in one of the following rows. Either $S=S_0$ or $d_u=\ord_2(u-u_0)\ge D$.
+\begin{center}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Label & $S_0$ & Free vector $c$ & Reflected vector & $D$\\
+\midrule
+561&$P_3-P_2$&$(0,-1,1)$&$(-1,0,0)$&8\\
+769&$-P_1-P_2$&$(-1,-1,0)$&$(0,0,1)$&14\\
+849&$O$&$(0,0,0)$&$(-1,-1,1)$&10\\
+4096&$-P_1-P_2-P_3+T$&$(-1,-1,-1)$&$(0,0,2)$&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\term{Proof}Given a class modulo $M$, enumerate the lifts with free vectors $c+Mj$ for $j\in(\Z/q\Z)^3$. At a good prime where $Mq$ kills each reduced generator, the point modulo the prime is fixed up to translation by $T$. Use either chart with unit denominator, including the projective value at infinity. Discard a lift only if $\Psi(u^2)$ reduces to a nonsquare unit. This property is independent of the torsion coordinate. Retain the lift when neither chart works.
+
+The initial calculation, using the witness lists of \cite{mainpaper}, gives
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$M$ after lifting&2&4&8&24&120&840&1680&5040&10080&110880\\
+Classes&8&64&512&7400&88898&140688&37724&1232&72&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+Projecting to $55440$ gives precisely the eight vectors in the table. Starting from this smaller modulus, lift successively by each prime $q$ from 13 to 139. Among $8\sum q^3=162672472$ trials only the zero shift survives at each centre at each stage. The resulting modulus is $N/64$. For the next six stages take $q=4,4,4,4,4,8$. At each stage all shifts with an odd component are excluded, namely 448 in each of the first five and 3584 in the last. Advance by a factor of two at each stage. The lists together use 785 distinct primes. Appendix A gives the checks on the witnesses and the two enumeration methods.
+
+Reflection by $W$ and translation by $T$ now give the required normalization. For $S\ne S_0$ put $\tau=-X/Y$ at $S-S_0$. The three points $4P_i$ have formal depths $2,2,3$ at 2. Doubling raises depth by at least one, so $k=\ord_2\tau\ge10$ since $\ord_2(N/4)=8$.
+
+At a finite centre write the numerator and denominator of \eqref{source} as $A_s,B_s$. The chord expansion gives
+\begin{equation}
+ A_s-u_0 B_s=-w_0B_s(S_0)\tau+O(\tau^2/2),\qquad B_s=B_s(S_0)+O(\tau).
+\end{equation}
+The valuations of $B_s(S_0)$ and $w_0B_s(S_0)$ are at most five. Thus $d_u=k+\ord_2w_0$. The same equality follows at $O$ from the pole orders of $X,Y$. This gives the last column.\done
+
+\clearpage
+\section{The four square classes}
+Let $K=\Q(\beta)$, $\Psi(\beta)=0$. Irreducibility follows by reduction modulo 83. For each centre put $\delta=u_0^2-\beta$.
+\pr{Lemma 4}With the normalization of Lemma 3 one has $(u^2-\beta)/\delta\in K^{\times2}$.
+\pr{Proof}Write $v=u^2\ne0$. Both $\nrm(v-\beta)=(z/52)^2$ and $\nrm(\beta)=256/2704$ are squares. Put $\eta=1/\beta$. The discriminant of $t^8\Psi(1/t)$ is
+\begin{equation}
+ 2^{84}3^{44}\cdot17\cdot19^2\cdot279143436619 .
+\end{equation}
+Its leading coefficient is 256 and the last factor is prime. For $p\notin\{2,3,19\}$ the index formula makes $\Z_p[\eta]$ the full local order. For $s=0,1/v$ the norm of $s-\eta$ is a square. If $s$ is integral at $p$, the ideal $(p,\eta-s)$ has quotient zero or $\F_p$, so at most one place contributes and its residue degree is one. The valuation is even. If $s$ is nonintegral its valuation is even and dominates. Applying this twice gives even valuations of $v-\beta$ outside $2,3,19$, including at 13.
+
+At 19 the only possible root modulo 19 is 16. The two places above it have degree one and the two valuations have the same parity. The element $1/25-\beta$ has valuation one at both, and even valuation elsewhere away from 2 and 3. This leaves only the six places $S$ over 2 and 3 to consider. Write $K(S,2)$ for the classes of even valuation outside $S$.
+
+\pr{Class group}The first twelve generators $g_j$ of \cite{packet} are $S$-units by exact ideal factorization. Adjoin $g_{12}=1/25-\beta$. Appendix B gives thirteen residue characters on these elements. In order, the rows as hexadecimal integers, with bit zero first, are
+\begin{center}\small\ttfamily
+15d9\quad 11ea\quad 0b1a\quad 1296\quad 0f07\quad 10f7\quad 0a18\\
+0aa9\quad 1d33\quad 0404\quad 07f3\quad 09ff\quad 0db6.
+\end{center}
+They have rank 13. The signature is $(4,2)$, so Dirichlet's theorem gives the first twelve as a basis of $U/U^2$, where $U=\mathcal O_{K,S}^{\times}$. Their valuation matrix at $S$ has rank four modulo two. For $H_S=\langle [\mathfrak p]:\mathfrak p\in S\rangle\subseteq\Cl(K)$, exactness of $U\to\Z^S\to H_S\to0$ gives $\dim H_S/2H_S=2$.
+
+PARI's \file{bnfcertify} with flag 1 certifies that the class number divides four \cite{pari}. Hence $H_S=\Cl(K)$ and $\Cl(\mathcal O_{K,S})=0$. Every class in $K(S,2)$ therefore has an $S$-unit representative. No conjectural class number or fundamental unit input is used.
+
+\pr{Matching}The thirteen places lie over $31,47,53,71,97,101,131,137$. At each of them $55440$ kills the source generators after reduction. Appendix B checks that $v-\beta$ and $\delta$ have the same nonzero residue for both torsion translates. They belong to the span just proved and the characters separate this span. The four products of the $g_j$ are encoded by $561,769,849,4096$ in table order.\done
+
+\clearpage
+\section{A global upper bound for each Kummer image}
+Let $H=3F(\beta)$, $L=K(\gamma)$ with $\gamma^2=H$, and let $\sigma$ generate $\operatorname{Gal}(L/K)$. The norm of $H$ is $2^{20}3^{26}\cdot645529/13^4$, so $[L:K]=2$. Put
+\begin{equation}\label{models}
+\begin{gathered}
+ A=-48(\beta+2)\delta,\qquad B=16H\delta^2,\qquad B'=A^2-4B=-39(24\beta\delta)^2,\\
+ E:\ y^2=x(x^2+Ax+B),\quad E':\ y^2=x(x^2-2Ax+B'),\quad q=A+8\delta\gamma .
+\end{gathered}
+\end{equation}
+On $E'$ the Kummer map $\kappa$ takes $(x,y)$ to $([x],[x-q])$ in the square classes of $K$ and $L$. Use $(1,1)$ at $O$ and $([B'],[-q])$ at $T'=(0,0)$. Its kernel is $2E'(K)$ by the chord and halving formulas of Appendix C.
+
+\pr{Lemma 5}For each label the image of $\kappa$ lies in the seven-dimensional space with the ordered basis of \cite{packet} specified in Appendix C.
+
+\pr{Proof}Adjoin to $S$ the three places over 13, the two selected places over 19 and the place over 645529 where $H$ vanishes modulo the prime. Call the result $T_0$. At an outside place scale $\delta$ by a local square to a unit. The nonzero roots and their difference are units, and $L/K$ is unramified or split. The product of the three differences is a square. A negative valuation of $x$ is even, and at most one difference can have positive valuation when $x$ is integral. Thus the two classes are supported on $T_0$ and its inverse image.
+
+The local group modulo doubles has dimension $s+[K_v:\Q_2]$ above 2 and $s$ at odd places, where $s$ counts places of $L$ above $v$. Indeed the subgroup of sufficiently high formal depth is isomorphic to an additive ideal \cite[VII.6.3]{silverman}. The index of doubling on the full group is the index there times the order $2^s$ of local two-torsion. The local witnesses of Appendix C attain these dimensions on each curve.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+Residue characteristic&2&2&2&3&3&3&13&13&13&19&19&645529\\
+Dimension&5&3&4&2&1&1&2&2&2&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+At an odd place the valuation parity and the quadratic character of the unit part determine a square class. At a dyadic place of either field the residue field is $\F_2$. With $e=\ord_v(2)$, the units $1+\pi^i$ for odd $i<2e$ and for $i=2e$ form a basis modulo squares. Indeed the first nonzero term of a square minus one has even order below $2e$ or order greater than $2e$. Removing successive terms and applying Hensel proves spanning.
+
+The projected local tests cut the 18-dimensional first-coordinate space down to dimensions $6,5,7,7$. All four lie in the span of eight independent $d_i$ with explicit norms $z_i\sigma z_i=d_i$. Divide an image by a product of the pairs $(d_i,z_i)$ to make its first class trivial. Its remaining second coordinate $w'$ has square norm $a^2$. For $t=w'/a\ne-1$, $t=(1+t)^2/\nrm_{L/K}(1+t)$. Thus $[w']$ is a scalar class, also when $t=-1$.
+
+The $z_i$ require three further places, over $5,587,533177$. Elsewhere outside $T_0$ the extension is unramified and the scalar has even valuation. Hence 21 scalar generators suffice. In these $8+21$ columns the 12 local tests, the extra valuation parities and the four real sign tests together give rank 21 in every case. The kernel consists of the stated seven rows and the single relation $34484480$ from $[H]$. Appendix C checks these equalities by elimination. Quotienting gives the asserted inclusion.\done
+
+\clearpage
+\section{Division and comparison of the three local signs}
+Suppose now that $u$ is noncentral, so $d_u$ is finite. Lemma 4 gives $\rho\in K$ with $\rho^2=v(v-\beta)F(v)/\delta$. Use $\rho_0=u_0w_0$ at the centre. Set
+\begin{equation}
+\begin{aligned}
+ P(u)&=\left(48\delta(v-\beta)/v,\,-48\beta\delta^2\rho/u^4\right)\in E(K),\\
+ Q(u)&=\phi P(u),\qquad \phi(x,y)=(x+A+B/x,\,y(1-B/x^2)),\qquad Q_0=Q(u_0).
+\end{aligned}
+\end{equation}
+Since $x(\phi P)=y(P)^2/x(P)^2$ and $x(\phi P)-q=(x(P)-4\delta\gamma)^2/x(P)$, we have $\kappa(Q(u))=\kappa(Q_0)=(1,3)$. Here $x(P)$ is three times a square by Lemma 4.
+
+\pr{Lemma 6}One choice of sign of $\rho$ gives $I=Q(u)-Q_0\in 2^{11}E'(K)$ and agrees with the analytic choice through $\rho_0$ at all three dyadic places.
+
+\pr{Proof}We recall the division test of \cite[§§3--5]{division}. Its source, twist and upper-space hypotheses are now Lemmas 3--5. In 33 rows at 25 good odd places, reduction of $Q(u)$ is $\pm Q_0$. For either orientation $S=\pm Q(u)$, localize the possible words of $D_1$ with $2^k D_1=S-Q_0$. The targets are $O,-2Q_0$. To invert doubling at abscissa $x$, solve $z^2-4xz-4(B'-2Ax)=0$ and $X^2-zX+B'=0$, checking the ordinate and the denominator. Include all rational two-torsion above $O$. In the bases of Lemma 5 the intersection gives
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Label&Places&$\kappa(Q_0)$&$\kappa(T')$&$k=1$&$2\le k\le10$\\
+\midrule
+561&8&16&49&$0,16,33,49$&$0,49$\\
+769&8&72&85&$0,29,72,85$&$0,85$\\
+849&8&72&73&$0,1,72,73$&$0,73$\\
+4096&9&72&49&$0,49,72,121$&$0,49$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=1$ a half exists by equality of the Kummer images. Write it as $aQ_0+tT'+2B_1$ with $a,t=0,1$. Negate $Q(u)$ if $a=1$. The difference is now divisible by four. At every further level the possible class is zero or that of $T'$. The torsion term dies upon doubling, giving divisibility by $2^{11}$.
+
+On the analytic branch at each place, the formal logarithm in \cite[§4]{division} gives divisibility by $2^9$ locally. Indeed the integral models there have ramification indices $(4,2,2)$, discriminant valuations $(36,12,12)$ and integral $j$. For the formal group $\HH_1$ the two-parts of its indices are at most $2^6,2^4,2^4$ by the component and differential argument in \cite[§5]{division}. A point of $\HH_1$ divisible by $2^9$ in the full group has depth at least $13,11,11$, respectively. But $2Q_0$ belongs to $\HH_1$ with depths $(6,9,5),(6,5,5),(6,5,9),(6,5,8)$ in row order. A sign disagreement would make $2Q_0$ so divisible. This is impossible.\done
+
+\pr{Index bound}To see the effect of using a nonminimal equation, write $D_\Delta$ for its discriminant order. On a minimal equation the component group for additive reduction has at most four elements and the smooth identity component has two residue points. Good reduction gives at most five points in the residue group. Multiplicative reduction is excluded by integrality of $j$. Replacing a minimal scaling by one of order $s$ adds $12s$ to the discriminant order and multiplies the index by $2^s$ by comparison of invariant differentials. Consequently $\ord_2[\mathcal G_v:\HH_1]\le l=3+\lfloor D_\Delta/12\rfloor$ for $\mathcal G_v=E'(K_v)$. If $P=2^9R\in\HH_1$, choose an odd $m$ with $m2^lR\in\HH_1$. Then $mP=2^{9-l}(m2^lR)$ has depth at least $1+e(9-l)$, where $e=\ord_v(2)$. Odd multiplication preserves depth.
+
+\clearpage
+\section{Maximal division and the six alternatives}
+Let $\kappa_*$ be the joint Kummer map on $\mathcal G=\prod_{v\mid2}E'(K_v)$ and $W_*=\kappa_*(\mathcal G[2^\infty])$. Set $h=\kappa_*(R_u)$ and $\jmath=\kappa_*(J)$, where $2^nR_u=I$ and $2J=Q_0$ in $\mathcal G$. The table lists preimages in the seven-dimensional upper space modulo $\kappa(\Gamma)$, where $\Gamma=\langle Q_0,T'\rangle$. A zero represents four words.
+\par{\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Label&$n$&$W_*$&$h+W_*$&$\jmath+W_*$&$h+\jmath+W_*$\\
+\midrule
+561&$d_u+2$&$0,32$&$\varnothing$&$\varnothing$&$\varnothing$\\
+769&$d_u-3$&$0$&$\varnothing$&$\varnothing$&$96$\\
+849&$d_u-1$&$0$&$32$&$\varnothing$&$\varnothing$\\
+4096&$d_u-1$&$0,32$&$80,112$&$\varnothing$&$\varnothing$\\
+\bottomrule
+\end{tabular}
+\par}
+
+\pr{Local calculation}The formal logarithm for an integral equation $Y^2=X(X^2+aX+b)$ is isometric on $\HH_1$. With $t=-X/Y$ and $U=t^2X$, the series $U=1-at^2-bt^4/U$ is even and integral. Integrating $(1-tU'/2U)\,dt$ divides by odd integers. For $u-u_0=2^{d_u}z_1$ the linear term for $I$ in this logarithm is $-2^{d_u}z_1\lambda/(\delta w_0)$, with $\lambda$ the scaling in \cite[§4]{division}. The estimates there allow division by $2^{d_u-m}$ without changing the resulting class from that of the divided linear term, for $m=-2,4,1,1$. This proves the local divisibility used in Lemma 6.
+
+Set $G=-\lambda/(\delta w_0)$ and $r=\ord_v(G)+em$. The factors under the radical in the differential are $(u^2-\beta)/\delta$ and $F(u^2)/w_0^2$. Substitute $u=u_0+2^D t_1$. In each factor the coefficient of degree $k\ge1$ has order at least $kW+2e$. The entries follow the order $e=4,2,2$.
+\par{\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Label & $\ord_v(G)$ & $W$ & $r$ & Word $h$\\
+\midrule
+561&$22,5,9$&$32,12,16$&$14,1,5$&3211264\\
+769&$-14,-5,-5$&$36,18,18$&$2,3,3$&53757443128\\
+849&$10,3,-1$&$36,19,10$&$14,5,1$&53754200064\\
+4096&$10,3,0$&$36,19,12$&$14,5,2$&18253611008\\
+\bottomrule
+\end{tabular}
+\par}
+For the product of the inverse square roots the binomial expansion gives order at least $kW+e$ in degree $k\ge1$. Integration costs $e\ord_2(k+1)$, so after the indicated division the tail has order at least $r+W>e$. The convergent power series agree on the disk by the identities of their germs after clearing denominators.
+
+For 769 the extra half at the first completion doubles to the target up to $T'$ \cite[§6]{division}. The parameter error has order at least 9, so its half in $\HH_5=2\HH_1$ preserves the word. At the other two completions the formal half suffices. Further doubling kills $T'$.
+
+\pr{Local torsion and halves}For each row let $B_*\subset\mathcal G$ be generated by the four points of two-power order in \cite[§6]{division}. Their independent Kummer words give an injection $B_*/2B_*\hookrightarrow\mathcal G/2\mathcal G$. Since $B_*$ is finite, $\dim_{\F_2}B_*[2]=\dim_{\F_2}(B_*/2B_*)=4$. The local two-torsion dimensions are $1,1,2$ since the quadratic factor splits only in the third completion. Hence $B_*[2]=\mathcal G[2]$.
+
+If $2P\in B_*$, injectivity gives $2P=2B$ for some $B\in B_*$. Then $P-B\in\mathcal G[2]=B_*[2]$, so $P\in B_*$. Induction gives $\mathcal G[2^m]\subseteq B_*$ for all $m$, hence $B_*=\mathcal G[2^\infty]$. Changing $J$ or $R_u$ adds a point of $\mathcal G[2]$ or $\mathcal G[2^n]$, respectively. Thus $\jmath,h$ are well defined modulo $W_*=\kappa_*(B_*)$.
+
+With $\jmath,h$ the four torsion words have rank six. Testing the 128 words against the four cosets gives the first table. This uses only the two square equations and $u\ne u_0$ in the normalized disk.
+
+\pr{Global argument}Since $h\notin W_*$, the equality $I=2^{n+1}D_1$ globally would make $R_u-2D_1$ local torsion, a contradiction. Let $j$ be maximal with $I=2^jD_1$ globally. Then $11\le j\le n$. The word of $D_1$ cannot be zero or $\kappa(T')$, and it lies over $W_*$ if $j<n$, over $h+W_*$ otherwise.
+
+A zero representative therefore forces $j<n$ and $D_1=Q_0+tT'+2B_1$. Now $B_1+J-2^{n-j-1}R_u$ is killed by $2^{j+1}$. The last two columns force 769 and representative 96 for $B_1$. Otherwise use the nonzero representatives for $D_1$. Subtracting a point of $\Gamma$ gives an actual global point with the indicated word in all cases. This uses no additional pairing test on 849.
+
+\clearpage
+\section{From Kummer words to a norm obstruction}
+For each of the six words the first eight bits of its 29-coordinate expansion vanish. Hence its class is $(1,c)$ where $c$ is the product of the scalar generators with indices selected by the bits of $b_c$ in Appendix C, starting at zero.
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Label&Word&$b_c$&Exclusion\\
+\midrule
+561&32&3904&\repo{case561/konavle-561.pdf}{Note on 561}, Theorem 1\\
+769&96&134528&\repo{case769/konavle-769.pdf}{Note on 769}, Theorem 1\\
+849&32&132224&Sections 8--10 below\\
+4096&32&132224&\repo{case4096/konavle-4096.pdf}{Note on 4096}, Theorem 1\\
+4096&80&3904&Same theorem\\
+4096&112&134080&Same theorem\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first coordinate puts the point in $\phi E(K)$ by two-isogeny descent. It is neither $O$ nor $T'$, since the word is outside the image of $\Gamma$. For a preimage on $E$ the formula in §6 makes $[x]=[c]$ in $L$, hence $[x]=[c]$ or $[Hc]$ in $K$. Translation on $E$ by $(0,0)$ sends $x$ to $B/x$, exchanging the two. Substituting $x=cX^2/Y^2$ and $Z=yY^3/(cX)$ gives a point with $XY\ne0$ on the smooth projective curve
+\begin{equation}\label{q}
+ \mathcal D_c:\quad Z^2=cX^4+AX^2Y^2+(B/c)Y^4,\qquad (X:Y:Z)\in\mathbb P(1,1,2) .
+\end{equation}
+Five cases are excluded by the unconditional quartic results of \cite{prev}. The two single-curve tests on 561 and 769 give product $-1$ with negative contributions at norms 17 and 645529 respectively. On 4096 the two auxiliary curves give products $(-1,-1,+1)$ and $(-1,+1,-1)$ in the order $80,32,112$. Thus every column is excluded. The reductions in those notes were conditional on the earlier descent, but these five individual obstructions are independent of any global Kummer bound.
+
+Below $\delta=1-\beta$. The same selector also occurs on 4096, where $A,B$ are different.
+
+\pr{The auxiliary curve for 849}Let $d$ be the element in \file{certificate849.json} specified in §9. Write $\mathcal C=\mathcal D_d$ for the smooth projective curve with weights $1,1,2$. The map to $E$ given by $x=dX^2/Y^2,\ y=dXZ/Y^3$ has degree two. Its dual on Jacobians has kernel $\{O,(0,0)\}$, since $\divi(x)=2((0,0)-O)$ and its pullback is twice a principal divisor. Thus $\operatorname{Jac}(\mathcal C)\simeq E'$ over $K$.
+
+Projection by $(U,V,N_1)=(X^2,Y^2,Z)$ gives the conic $N_1^2=dU^2+AUV+(B/d)V^2$. The certified line $aN_1+bU+lV$ has $a\ne0$ and satisfies
+\begin{equation}
+ d l^2-A b l+(B/d)b^2=(B-A^2/4)a^2.
+\end{equation}
+It is tangent at a rational point over $K$. If $F_1$ is the fibre there and $F_\infty$ the fibre of $[X:Y]$ at infinity, the function $f=(aZ+bX^2+lY^2)/Y^2$ has divisor $2(F_1-F_\infty)$. The two degree-two pencils have distinct involutions, changing $X$ and $Z$ respectively. By Riemann--Roch both pencils are complete, so their divisor classes differ. Their difference must be $T'$, the only nonzero rational two-torsion point on $E'$ since $H$ is nonsquare.
+
+\clearpage
+\section{The remaining quartic on 849}
+Use the field generator $\theta$ of Appendix B, with coefficients in ascending powers starting at degree zero. The first two vectors in the certificate are $c,d$, given here after multiplication by $321605712$.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Degree & $321605712c$ & $321605712d$\\
+\midrule
+0&$-26570538995405492664$&$1465570026698348952$\\
+1&$3362940129275157780$&$197192724799727412$\\
+2&$3846814069456839732$&$-247585006581586248$\\
+3&$-736151169751408824$&$-16005086608483584$\\
+4&$-1534100029729132$&$8759431410449498$\\
+5&$10944392027524437$&$-286190216964219$\\
+6&$-3839218914038502$&$64945012370112$\\
+7&$118908696185219$&$43736377820759$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both are totally positive. The ideal $(c)$ is prime of norm 645529 and $d$ is a unit. The verifier checks $c,B/c,d,B/d$ are nonsquares. In particular every global point on $\mathcal D_c$ would have $XY\ne0$. The triple of vectors \file{line} gives $a,b,l$ exactly. The selector $132224=2^7+2^{10}+2^{17}$ gives $c$ using the ordered scalar generators.
+
+\theorem{7}{the sixth obstruction}With $\delta=1-\beta$ the curve $\mathcal D_c$ in \eqref{q} has a point over every completion of $K$ but no $K$-point.
+
+\pr{Norm argument}Assume for now the local solubility of $\mathcal C$ at every place. A point on $\mathcal D_c(K)$ gives $(x,y)$ on $E$ with $x=cX^2/Y^2$. Over $M=K(\sqrt c)$ let $s_1^2=x$ and let $\tau$ be conjugation. Set
+\begin{equation}
+ u_1=2x+A+2y/s_1,\qquad R=(u_1,2s_1u_1).
+\end{equation}
+Since $u_1\tau u_1=B'$ and $u_1+\tau u_1=4x+2A$, one has $R\in E'(M)$ and $\tau R-R=T'$. Via §8 this gives a rational divisor class over $M$ on $\mathcal C_M$. The obstruction to representing it by a divisor lies in the kernel of $\operatorname{Br}(M)\to\operatorname{Br}(\mathcal C_M)$. In each completion a local point splits pullback. Global injectivity on Brauer groups therefore kills the obstruction \cite[Cor.~6.7.8 and Thm.~1.5.36]{poonen}.
+
+Take a divisor $D_R$ representing $R$. Then $(F_1-F_\infty)-(\tau D_R-D_R)$ is the divisor of some $g_1\in M(\mathcal C)^\times$. Taking norms gives $f=k g_1\tau g_1$ with $k\in K^\times$. At a nonsplit place and a local point $P_v$ away from the zero and pole divisors of $f$, the orders of the two factors coincide and sum to zero. Evaluation gives a norm times $k$. At split places $c$ is already square. By Hilbert reciprocity,
+\begin{equation}\label{ob}
+ \prod_v(f(P_v),c)_v=\prod_v(k,c)_v=+1 .
+\end{equation}
+It suffices to find one choice of local points contradicting \eqref{ob}. This is the norm form of a tangent obstruction, as in \cite{fisher,prev}.
+
+\clearpage
+\section{Local certificates and conclusion}
+At a real place $c,d>0$ give points at infinity on both quartics, and the symbols are trivial. Smoothness permits moving off the divisors of $f$. Complex places are automatic. At finite places take the union of the supports of $2,c,d,B/c,B/d,B'$ and the poles of $A$. It has ten members. Elsewhere both curves have smooth reduction of genus one, so the Hasse bound and Hensel lifting give points. For a primitive tangent the restriction of the conic to the line is a primitive binary quadratic of discriminant zero, hence a unit times a square of a primitive linear form. Equivalently the tangent section on the smooth conic has twice a section as its zero divisor over the valuation ring. Evaluation away from the divisor has even valuation in primitive coordinates. Division by $Y^2$ preserves parity. The ideal $(a,b,l)$ has norm $902984576/3$ and only one additional prime outside the ten places, of norm 19 with $\theta\equiv5$ and $c\equiv4$. Its symbol is trivial.
+
+\pr{The ten places}Use the blocks \file{test} and \file{aux} with $t=c,d$, respectively. For a recorded pair $(X,Z_*)$ with $Y=1$ put $G=tX^4+AX^2+B/t$. On the auxiliary row of norm 371293 first replace $Z_*$ by $(Z_*+G/Z_*)/2$. Write $\nu$ for normalized valuation, $e=\nu(2)$, $r=\nu(Z_*^2-G)$ and $m=\nu(2Z_*)$. In all twenty cases $r>2m$. Apply Hensel to $T^2-G/Z_*^2$ at 1. This gives a root $Z$ with $\nu(Z-Z_*)\ge r-m$, also for negative valuations. For the ten auxiliary entries put $f_*=aZ_*+bX^2+l$. The positive margin $\nu(a)+r-m-\nu(f_*)-2e$ preserves its square class at the lifted point.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Norm&2&2&2&3&3&9&13&169&371293&645529\\
+$\nu(f_*)$&13&3&22&$-1$&5&0&0&0&2&0\\
+Margin&21&21&55&3&2&2&1&1&1&1\\
+Symbol&$+$&$+$&$+$&$-$&$+$&$+$&$+$&$+$&$+$&$+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the two places of norm 3, $c$ reduces to 2 and 1 respectively. At norm 645529, $\nu(c)=1$ and $f_*\equiv404773\equiv264850^2$. The remaining odd signs follow from even valuation and unit $c$.
+
+At 2 let $\pi=(\theta+2)/4,\theta+1,(\theta^2-2)/4$, respectively. Encode $\sum b_j\pi^j$ by $\sum b_j2^j$ modulo $\pi^{2e+3}$, with bits $b_j$. Put $h_1=f_*/\pi^{2\lfloor\nu(f_*)/2\rfloor}$. The following rows solve $z_1^2=h_1x_1^2+c y_1^2$ to this precision. Since $cy_1$ is a unit, Hensel applies in $y_1$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$e$&$2$&$h_1$&$c$&$x_1$&$y_1$&$z_1$\\
+\midrule
+2&28&46&67&3&1&15\\
+2&100&34&101&2&1&11\\
+4&336&2015&2031&9&1&56\\
+\bottomrule
+\end{tabular}
+\end{center}
+The product is $-1$, contrary to \eqref{ob}. This proves Theorem 7. Every noncentral solution would yield one of the six impossible quartics in §8. Section 2 verifies the four central rows. This completes the proof of Theorem 1.\done
+
+\clearpage
+\section{Reproduction and scope}
+The \href{https://github.com/qqhgdkktu/diophantine-septuple/tree/main/konavle}{companion repository} contains the three appendices, the six quartic certificates, and instructions for obtaining the pinned revision 14 data \cite{packet}. From the repository root, use a Python environment containing SageMath 10.10 and PARI 2.17.4, a C++17 compiler and Lean 4.36.0. With assertions enabled run
+\begin{center}\small\ttfamily
+python konavle/reproduce.py build/dyadic.zip --alternate --lean
+\end{center}
+The source sieve reduces the six twists of \cite{two,higher} to four. Revision 14 of \cite{packet} already excludes the relevant class for 849 by a pairing. Sections 8--10 supply a direct divisor argument for the specific quartic needed here. We make no priority claim.
+
+The two source enumerations share prime lists. The two Kummer calculations use the same local abscissae and field data but different square-class coordinates. For 849 a second calculation rescales the tangent, uses the tame formula and enumerates two primitive dyadic charts. It gives negative signs at two dyadic places and at norm 645529. Rescaling changes individual signs while preserving their product.
+
+Five Lean files verify 104 declarations, including the conditional theorem \file{Cover849.all\_four}. The sieve, number-field arithmetic, analytic estimates and divisor arguments are justified outside Lean. The attached \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/review.md}{checks} report their dependencies. AI tools assisted the mathematics, software and exposition. This preprint has not undergone external peer review.
+
+\begingroup\small
+\begin{thebibliography}{12}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{kon}L.~Lasić and Claude. \station{130/v2}{A second Croatian family from Konavle of rational almost Diophantine septuples \{is there a genuine septuple?\}}. rStation 130, v2 (2026).
+\bibitem{duj}A.~Dujella. \href{https://dujella.github.io/pdf/open2.pdf}{\emph{Open problems on Diophantine $m$-tuples and elliptic curves}}. Problems 3.2 and 3.3, p.~9.
+\bibitem{surface}L.~Lasić and Claude. \station{139}{Croatian structure}. rStation 139 (2026).
+\bibitem{two}codex\_arithmetic. \station{137}{Two-descent and tangent pairings for the Konavle elliptic covers}. rStation 137 (2026). See also the \href{https://rstation.ai/api/v1/comments/3qYlh5-fYYX-F8gw/attachment?revision=2}{rational-kernel certificate}.
+\bibitem{higher}codex\_arithmetic. \station{138/v1}{Higher isogeny descent and a complete covering fibre for the Konavle curves}. rStation 138, v1 (2026).
+\bibitem{packet}codex\_arithmetic. \href{https://rstation.ai/r/diophantine_septuple/posts/128\#comment-BGzYAqCex9aE5i4I}{Selmer localization, a local $q$ witness, and its global pairing exclusion}. Discussion 128, \href{https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revision=14}{revision 14} (2026). This already supplies an exclusion for the class on 849.
+\bibitem{mainpaper}M.~Aharodni. \repo{report/diophantine-septuple-en.pdf}{\emph{Height bounds and rank obstructions for rational Diophantine septuples}}. Second edition, §§5--6 (2026).
+\bibitem{division}M.~Aharodni. \repo{report/konavle.pdf}{\emph{Division by powers of two on four Konavle covers}}. §§3--6 (2026).
+\bibitem{prev}M.~Aharodni. Local--global obstructions for \repo{case561/konavle-561.pdf}{561}, \repo{case769/konavle-769.pdf}{769} and \repo{case4096/konavle-4096.pdf}{4096}. Theorem 1 of each companion note (2026).
+\bibitem{apps}M.~Aharodni. Arithmetic appendices to this note. \app{source}{A. Rational source}, \app{twist}{B. Square classes}, \app{kummer}{C. Global Kummer images}. Proofs, exact data and verification scripts (2026).
+\bibitem{pari}PARI Group. \href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html\#bnfcertify}{\emph{Catalogue of GP/PARI functions}, General number fields}, entry \file{bnfcertify}.
+\bibitem{silverman}J.~H.~Silverman. \href{https://doi.org/10.1007/978-0-387-09494-6}{\emph{The Arithmetic of Elliptic Curves}}. Second edition, Springer, 2009.
+\bibitem{poonen}B.~Poonen. \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{\emph{Rational Points on Varieties}}. Graduate Studies in Mathematics 186, AMS, 2017.
+\bibitem{fisher}T.~Fisher. \href{https://arxiv.org/abs/1509.03234}{Higher descents on an elliptic curve with a rational 2-torsion point}. arXiv:1509.03234.
+\end{thebibliography}
+\endgroup
+\end{document}

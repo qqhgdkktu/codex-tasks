@@ -1,0 +1,34 @@
+Seventh.transfer (a x D z t u : Rat) (hx : x = D * z ^ 2) (hz : z * t = 1) (hu : 1 + a * x = u ^ 2) :
+  t ^ 2 + a * D = (t * u) ^ 2
+'Seventh.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seventh.twist (a b c x D z t u v w : Rat) (hx : x = D * z ^ 2) (hz : z * t = 1) (ha : 1 + a * x = u ^ 2)
+  (hb : 1 + b * x = v ^ 2) (hc : 1 + c * x = w ^ 2) :
+  (t ^ 2 + a * D) * (t ^ 2 + b * D) * (t ^ 2 + c * D) = (t * u * (t * v) * (t * w)) ^ 2
+'Seventh.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seventh.denominator (m d u : Int) (h : u ^ 2 = 9 * d * (9 * d + 5 * m)) :
+  (18 * d + 5 * m - 2 * u) * (18 * d + 5 * m + 2 * u) = 25 * m ^ 2
+'Seventh.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seventh.integralModel (x : Rat) :
+  (1485 * x + 2673) * (1485 * x - 972) * (1485 * x - 1100) =
+    53460 ^ 2 * (1 - 55 * x / 36) * (1 - 27 * x / 20) * (1 + 5 * x / 9)
+'Seventh.integralModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seventh.linearNorm (A B f C D p : Int) :
+  (A + p * C) ^ 2 - f * (B + p * D) ^ 2 = A ^ 2 - f * B ^ 2 + 2 * p * (A * C - f * B * D) + p ^ 2 * (C ^ 2 - f * D ^ 2)
+'Seventh.linearNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seventh.quintic :
+  Seventh.modList (List.foldl (fun f a => Seventh.times f [1, a]) [1] [1020, 906, 389, 144, 794]) 1369 = Seventh.F
+'Seventh.quintic' does not depend on any axioms
+Seventh.norm :
+  Seventh.modList (Seventh.times Seventh.A Seventh.A) 1369 =
+    Seventh.modList (Seventh.plus Seventh.N (Seventh.times Seventh.F (Seventh.times Seventh.B Seventh.B))) 1369
+'Seventh.norm' does not depend on any axioms
+Seventh.monomial : Seventh.modList Seventh.N 37 = List.replicate 52 0 ++ [26]
+'Seventh.monomial' does not depend on any axioms
+Seventh.inverse :
+  Seventh.modList (List.take 51 (Seventh.times Seventh.F (Seventh.times Seventh.G Seventh.G))) 37 =
+    1 :: List.replicate 50 0
+'Seventh.inverse' does not depend on any axioms
+Seventh.obstruction : (List.zipWith (fun a b => a / 37 * b) (List.take 51 Seventh.N) Seventh.G.reverse).sum % 37 = 11
+'Seventh.obstruction' does not depend on any axioms
+Seventh.transverse : 26 * 36 % 37 = 11 ∧ 36 % 37 ≠ 0
+'Seventh.transverse' does not depend on any axioms

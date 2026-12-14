@@ -1,0 +1,35 @@
+m 3 graphs 4 labelled 1295 subsets 104 marked orbits 5 labelled marked 15120
+No cells for 3 edges and 10 unmarked triples.
+m 4 graphs 8 labelled 5355 subsets 52 marked orbits 5 labelled marked 17640
+No cells for 4 edges and 7 unmarked triples.
+m 5 graphs 14 labelled 15204 subsets 57 marked orbits 18 labelled marked 73080
+No cells for 5 edges and 5 unmarked triples.
+m 6 graphs 21 labelled 29344 subsets 357 marked orbits 100 labelled marked 434700
+Orbit 42 {'four': 2}
+Orbit 43 {'four': 1}
+Orbit 44 {'four': 8}
+Orbit 45 {'four': 2}
+Orbit 46 {'four': 4}
+Orbit 47 {'four': 8, 'integral': 1}
+Orbit 53 {'four': 2}
+Orbit 54 {'four': 1}
+Orbit 55 {'four': 2, 'three/mod9': 2}
+Orbit 72 {'four': 2}
+Orbit 73 {'four': 1}
+Orbit 74 {'four': 1}
+Orbit 76 {'four': 2, 'three/mod9': 1}
+Orbit 78 {'four': 1, 'three/discriminant': 1}
+Orbit 80 {'four': 1}
+Orbit 83 {'four': 1}
+Orbit 84 {'four': 2}
+Orbit 86 {'four': 1}
+Orbit 90 {'four': 1}
+Orbit 93 {'four': 1}
+Orbit 97 {'four': 2}
+Orbit 98 {'four': 2}
+Orbit 99 {'four': 1}
+Orbit 100 {'four': 1}
+Red counts {6: 58, 7: 42}
+Residual tests {'four': 50, 'integral': 1, 'three/discriminant': 1, 'three/mod9': 3}
+m 6 graphs 21 labelled 29344 subsets 1239 marked orbits 418 labelled marked 1917804
+PASS. Each residual cell is covered by a stated contradiction.

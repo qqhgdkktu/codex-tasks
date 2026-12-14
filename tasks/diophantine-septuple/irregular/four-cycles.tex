@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Four-Cycles and Irregular Extensions in Rational Diophantine Septuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Regular quintuples, a four-cycle chart and a finite sieve},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, D(1), FrontierMath, Lean 4}}
+\title{Four-Cycles and Irregular Extensions in Rational Diophantine Septuples}
+\author{Mikita Aharodni}
+\date{13 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rational Diophantine septuples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bs}{\Q_{\rm sq}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Four-Cycles and Irregular Extensions\\[1.5pt]
+in Rational Diophantine Septuples\par}
+\vspace{6pt}
+{\large A six-edge bound and an elliptic criterion for the remaining pairs\par}
+\vspace{13pt}
+{\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\small\itshape 13 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+\term{Abstract}Consider seven distinct nonzero rationals such that one plus the product of any two is a square. Join two entries when the other five form a regular quintuple. We prove that a four-cycle forces this graph to have at most six edges. A normalization reduces the proof to rational resultants and a single $2$-adic calculation. We also show that a hypothetical septuple has an irregular quadruple admitting three mutually compatible irregular fifths. A separate computation excludes all four-cycles within two explicit parameter bounds, with no bound on the four cycle entries. The existence of a rational Diophantine septuple remains open.
+
+\section{The question and the graph}
+Write $\bs=\{u^2:u\in\Q\}$, including zero. A rational Diophantine set $A$ consists of distinct nonzero rationals satisfying $1+xy\in\bs$ whenever $x,y\in A$ are distinct. Signs are unrestricted. The question is whether $|A|=7$ is possible \cite{dujella,epoch}. Sextuples are known in infinite families \cite{six}.
+
+For a set of four or five entries let $e_j$ denote its elementary symmetric functions. We use the regularity polynomials
+\begin{equation}
+ R_4=e_1^2-4(1+e_2+e_4),\qquad R_5=(e_1-e_5)^2-4(1+e_2+e_4).
+\end{equation}
+Regularity means the relevant polynomial vanishes. For $|A|=7$, let $G$ have vertex set $A$ and edge $ij$ when $R_5(A\setminus\{i,j\})=0$ \cite{p40}. Thus edges count regular five-element subsets among the 21 possible ones.
+
+\theorem{1}{four-cycle bound}For every rational Diophantine septuple,
+\begin{equation}
+ \boxed{\quad C_4\subseteq G\quad\Longrightarrow\quad |E(G)|\le 6.\quad}
+\end{equation}
+The cycle need not be a component. An edge signifies an additional algebraic equality. All 21 square conditions are already imposed before the graph is formed.
+
+\term{Scope}The proof in Sections 2--4 uses exact polynomial arithmetic over $\Q$. Section 5 gives an unconditional consequence for all septuples. Sections 6--8 treat a different restriction, on the outside triple of a single cycle. Neither bound requires an assumption about the completeness of a numerical solver.
+
+\term{Guide to the main results}Theorem 2 gives a way to choose the first four entries in any search. Theorem 3 strengthens this when a pair has product $-1$. Theorem 4 reduces the square tests for a four-cycle to the two opposite pairs once its starting conditions hold. Theorem 5 excludes a finite range of starting conditions, including all their rational continuations.
+\newpage
+\section{Four regular windows}
+For a quartet with symmetric functions $E_j$, the equation for a regular fifth is
+\begin{equation}
+ Q(Y)=(E_1+(1-E_4)Y)^2-4(1+E_2+E_4+(E_1+E_3)Y)=0.
+\end{equation}
+If $Q$ vanished identically, the polynomial having the four entries as roots would be $(T^2-E_1T/2-1)^2$, contradicting distinctness. Hence $G$ is triangle-free. Two distinct roots of $Q$ force its degree to be two and its discriminant $16\prod_{i<j}(1+x_ix_j)$ to be nonzero. These observations also handle the possibility of zero radicands \cite{p40,p59}.
+
+\term{Lemma 1}Suppose a cycle has opposite pairs $(u,v)$ and $(w,y)$, with the three other entries denoted by $p,q,r$. After permuting these last three, $B=qr$ satisfies
+\begin{equation}
+ B(p^2-p(q+r)-2)=1,\qquad
+ (1+pu)(1+pv)=(1+pw)(1+py)=(1+1/B)^2 .
+\end{equation}
+\emph{Proof.} This is the pivot relation of \cite{p60,p61}. Here is a direct derivation. Set $d=pqr$, $k=2d+p+q+r$ and $\Pi=(1+pq)(1+pr)(1+qr)$. For two further entries $a,b$,
+\begin{equation}
+ R_5(p,q,r,a,b)=(dab+k-a-b)^2-4\Pi(1+ab).
+\end{equation}
+With $c(a)=(1,a,a^2)^\top$, the right side is $c(a)^\top M c(b)$ where
+\[
+ M=\begin{pmatrix}
+ k^2-4\Pi&-2k&1\\
+ -2k&2dk+2-4\Pi&-2d\\
+ 1&-2d&d^2
+ \end{pmatrix}.
+\]
+Each of $Mc(u)$ and $Mc(v)$ gives a nonzero polynomial in $b$ with roots $w,y$. The vectors are proportional and $c(u),c(v)$ are independent. Thus
+\[
+ 0=\det M=-2\prod_{\rm cyc}\{qr(p^2-p(q+r)-2)-1\}.
+\]
+Choose $p$ giving a zero factor. By (3), $\Pi\ne0$, since the quartet $p,q,r,u$ has two distinct regular fifths. Substitution of $q+r=p-(2+1/B)/p$ gives $\Pi=(1+B)^2(p^2-1/B)$. The minor in the last two rows of $[Mc(u),Mc(v)]$, divided by $u-v$, now equals
+\[
+ \frac{4(B+1)(Bp^2-1)}B\big[B^2(1+pu)(1+pv)-(1+B)^2\big].
+\]
+The prefactor is nonzero. The same calculation for $w,y$ proves (4).\done
+
+\term{Coordinates}Put $h=1/B$, $L=h+1$, $D=L/h$, $s=(1+pq)/(1+pr)$ and $K=(s+1)^2/s$. If $a=1+pq$, $b=1+pr$, then $a+b=p^2-h$ and $ab=D(a+b)$. Consequently $a=D(1+s)$, $b=D(1+1/s)$. In particular $D,s,1+s$ are nonzero squares and $s\ne 1$.
+\newpage
+\section{Projection to two variables}
+Let $X=p^2=h+DK=(h+s+1)(hs+s+1)/(hs)$. Label the three outside entries $0,1,2$ and the opposite pairs $3,4$ and $5,6$. Multiplying all seven entries by $p$ gives
+\begin{equation}
+ \ell=\big(X,D(1+s)-1,D(1+1/s)-1,Lt-1,L/t-1,Lz-1,L/z-1\big).
+\end{equation}
+Indeed (4) defines $t,z\ne0$ and forces their reciprocals. Values $\pm1$ would repeat an entry. For the quintuple with indices $0,1,2,3,5$, substitution gives $X R_5=L^4F/(h^2s)$ with
+\begin{equation}
+ F=s(t-1)^2(z-1)^2-4tz(s+1)^2=0.
+\end{equation}
+Inverting $t$ or $z$ multiplies $F$ by its inverse square. If $s+t=0$ or $st+1=0$, (7) gives $z=-1$. We may consequently discard factors in the following list, and no others on grounds of nonvanishing:
+\begin{equation}
+ h,\ s,\ t,\ z,\ h+1,\ h+s+1,\ hs+s+1,\ s\pm1,\ t\pm1,\ s+t,\ st+1 .
+\end{equation}
+The two factors mixing $h,s$ divide the numerator of $X$.
+
+\term{Three additional edges}If the graph has at least seven edges, retain any three outside the fixed cycle. An edge between two outside vertices imposes $R_5=0$ on the remaining five. In scaled variables the polynomial is
+\[
+ p^{10} R_5=(X^2 e_1-e_5)^2-4X^3(X^2+Xe_2+e_4)
+\]
+where the $e_j$ now refer to the five scaled entries. Symmetry permits substitution of $z+1/z=2+4Kt/(t-1)^2$.
+
+An edge from an outside vertex to a cycle vertex makes the latter the centre of a three-edge star. Remove this centre and its three chosen neighbours. For the remaining triple write $d,k,\Pi$ as in (5). Then
+\begin{equation}
+ (dk-1)^2=4\Pi(1+d^2).
+\end{equation}
+To verify this implication \cite{p59}, write (5) as $A(x)y^2+B(x)y+C(x)$ with $A=(dx-1)^2$, $B=2(dx-1)(k-x)-4\Pi x$, $C=(k-x)^2-4\Pi$. If the neighbours have symmetric functions $l,m,n$, each is a root of $A(x)(l-x)+B(x)$ and $xC(x)-nA(x)$. Comparing these cubics with their monic root polynomial gives
+\[
+ d^2m=2dl-1-2dk+4\Pi,\quad d^2n=l-2k,\quad m=k^2-4\Pi+2dn.
+\]
+Eliminating $m,n$ gives (9). For this type of edge we use only (9), multiplied by $p^8$ to express it in the scaled entries.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(230,76)
+\linethickness{0.65pt}
+\put(21,12){\line(1,0){48}}\put(21,60){\line(1,0){48}}
+\put(21,12){\line(0,1){48}}\put(69,12){\line(0,1){48}}
+{\color{ink}\linethickness{1.3pt}
+\put(69,60){\line(1,0){48}}\put(117,12){\line(0,1){48}}\put(69,12){\line(1,0){48}}}
+\newcommand{\vn}[3]{\put(#1,#2){\circle*{18}}\put(#1,#2){\circle{19}}\put(#1,#2){\makebox(0,0){\color{white}\small #3}}}
+\vn{21}{60}{5}\vn{21}{12}{3}\vn{69}{60}{4}\vn{69}{12}{6}\vn{117}{60}{0}\vn{117}{12}{1}\vn{177}{36}{2}
+\end{picture}\par
+\end{center}
+{\small\textbf{Figure 1.} The exceptional configuration in Section 4. The left square is the fixed cycle. The three further edges $04,01,16$ form the right square with the common edge $46$. Vertex 2 is isolated.}
+\newpage
+\section{The elimination certificate}
+There are 15 possible extra edges, since triangle-freeness forbids the two diagonals. Among the $\binom{15}{3}=455$ choices, 298 are triangle-free. Interchanging $q,r$ and acting by the eight symmetries of the square gives 36 orbits, with the pivot fixed. The pivot was chosen before the labels were assigned. Thus the enumeration allows each possible pivot, even when the outside vertices have different degrees.
+
+\term{Resultants}For each extra edge $e$ split its cleared polynomial into factors. For a factor involving $z$, take its resultant with $F$ in $z$ and split again. Discard only (8) and constants. Call the resulting set $C_e$. At least one member vanishes at a solution. For each of the three pairs $e,e'$ form
+\[
+ P_{ee'}=\bigcup_{f\in C_e,\ g\in C_{e'}}\operatorname{factors}
+       \big(\Res_h(f,g)\big)
+\]
+with the same exclusions. At least one member of each $P_{ee'}$ must vanish. Choose the smallest of these sets. For each member $f$ absent from another set, take $\Res_t(f,g)$ for every member $g$ of that other set. Specialization at a common root forces the resultant to vanish even when a leading coefficient drops. No division by a leading coefficient is needed. A factor common to all three sets is kept as a separate case, since this argument gives no univariate constraint for it.
+
+\term{Finite output}The program \file{verify.py} verifies all factor products in $\Q[h,s,t,z]$, rejects identically zero projections and tests rational roots by the integer divisor theorem. The 153 final resultant computations yield 221 distinct univariate factors. Outside $0,\pm1$ the union of possible rational roots is
+\[
+ \left\{-\frac53,-\frac97,-\frac45,-\frac79,-\frac35,-\frac9{16},
+ -\frac59,-\frac9{25},-\frac18,\frac13,\frac43,\frac{25}9,3,4\right\}.
+\]
+Only $25/9$ and $4$ are squares, and neither remains a square on adding one. One factor occurs in all three sets, only for edges $01,04,16$. This is an instance of the graph $H_{69}$ studied in \cite{p77,p209}. For clarity the common factor $H=\sum c_j(s)t^j$ is recorded below.
+\begin{center}\small
+\begin{tabular}{rl}
+\toprule
+$j$ & $c_j(s)$\\ \midrule
+8 & $s^3$\\
+7 & $-2s^3$\\
+6 & $-8s^4+s^3-2s^2$\\
+5 & $12s^4-62s^3+18s^2$\\
+4 & $16s^5-52s^4+64s^3-154s^2+13s$\\
+3 & $-16s^5+92s^4-170s^3+56s^2-148s$\\
+2 & $16s^5-52s^4+117s^3-178s^2+10s-48$\\
+1 & $24s^4-54s^3+54s^2-60s$\\
+0 & $9s^3-18s^2+9s$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\subsection{The residual factor at 2}
+Take $v=v_2$ with $v(2)=1$. Set $\alpha=v(s)$ and $\beta=v(t)$. Since $s,1+s$ are nonzero squares, $\alpha=\pm2n$ with $n\ge2$. Indeed an odd square unit is $1\bmod8$, so $\alpha=0$ gives $v(1+s)=1$, while $\alpha=2$ gives $1+s\equiv5\bmod8$. Use $1/s$ to exclude $-2$.
+
+For a term $c\,s^it^j$ the weight is $v(c)+i\alpha+j\beta$. The minimum must be attained at least twice. For $\alpha=-2n$ the lower hull of $(j,v(c)+i\alpha)$ has vertices
+\[
+ (0,-6n),\quad (2,4-10n),\quad(4,4-10n),\quad(8,-6n).
+\]
+For $\alpha=2n$ the corresponding list is
+\[
+ (0,2n),\quad(2,4),\quad(4,2n),\quad(8,6n).
+\]
+At $n=2$ adjacent segments may be collinear. Each supporting-line inequality follows by substitution at $n=2$ and comparison of the slopes in $n$. The endpoint terms are unique at each indicated degree. Thus $\beta$ must be a negative slope in the displayed lists.
+
+\term{Positive $\alpha$}Divide $H$ by the power of 2 of minimal weight. The residues are
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$\beta$ & $n-2$ & $2-n$ & $-n$\\\midrule
+$n=2$ & 5 & 5 & 4\\
+$n\ge3$ & 6 & 2 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+These are residues modulo 8. Substitute $s=2^{2n}S$, $t=2^\beta T$ with $S\equiv 1$ and $T$ odd. For $n\ge3$ the excess weights less than three are constant, and all other weights stay at least three above the minimum. For example, at $\beta=-n$ only $s^3t^8,-2s^2t^6,13st^4$ contribute modulo 8 after normalization. The sum is $1-2+13\equiv4$. The routine \file{dyadic} checks these affine inequalities and the four odd residues of $T$ directly from the computed polynomial.
+
+\term{Negative $\alpha$}At $\beta=0$ precisely three terms are minimal, with degrees $2,3,4$ in $t$. Their normalized sum is odd. At $\beta=2n-2$, (7) gives $2v(z-1)-v(z)=0$. This is impossible for a $2$-adic unit $z$, and the left side is negative for a nonunit.
+
+It remains to consider $\beta=1-n$. The sole retained factor for the edge $04$ is quadratic in $h$. Its discriminant is
+\begin{equation}
+ 16(s+1)^2(s+t)^2(st+1)^2\big(st^2+s^2+2st-s+1\big).
+\end{equation}
+At any root of $Ah^2+Bh+C$ the discriminant equals $(2Ah+B)^2$. By (8) the final factor in (10) is therefore a square. Divide by $s^2$. The term $t^2/s$ has valuation two, while $2t/s,-1/s,1/s^2$ have valuations at least four. The resulting unit is $5\bmod8$, a contradiction. This completes the proof of Theorem 1.\done
+\newpage
+\section{Irregular extensions}
+An independent triple $I$ in $G$ is equivalent to three mutually compatible irregular fifths of $A\setminus I$. In fact, for each $x\in I$, the other two vertices of $I$ omit the quintuple $(A\setminus I)\cup\{x\}$. This is the reduction in \cite{p40}. A further question is whether the base quartet itself can be chosen irregular.
+
+\theorem{2}{irregular base}Every rational Diophantine septuple has at least six independent triples in $G$. For at least one of them, $R_4(A\setminus I)\ne0$. Conversely, an irregular rational Diophantine quadruple with three distinct, nonzero, mutually compatible irregular fifths outside the quadruple gives a septuple.
+
+\emph{Proof.} Write $m=|E(G)|$, with degrees $d_i$. Without a four-cycle, a vertex of maximum degree $\Delta\ge3$ has independent neighbours. Each vertex outside its closed neighbourhood meets at most one neighbour. For $\Delta\ge4$ this gives $m\le7$. For $\Delta=3$ there are three outside vertices, inducing at most two edges, so $m\le8$. Equality forces a path of length two on the outside vertices and one attachment each to three distinct neighbours. A repeated attachment would form a triangle or a four-cycle. The graph is $\theta(2,3,3)$, three paths of the indicated lengths between two endpoints. For $\Delta\le2$, $m\le7$. Theorem 1 covers graphs with a four-cycle.
+
+In a triangle-free graph the number of independent triples is $35-5m+\sum_i\binom{d_i}{2}$ by inclusion-exclusion. For $m\le7$ it is at least $28-3m\ge7$ since $\binom d2\ge d-1$. For the eight-edge graph it equals six.
+
+Suppose every independent triple has a regular complement. Four independent vertices would give four regular fourths of a fixed triple, impossible since the fourth polynomial is monic quadratic. A four-cycle would have at most two extra edges by Theorem 1. One opposite pair then has no outside neighbours, or each side has one extra edge and the three outside vertices are independent. In either case one can add two outside vertices to an opposite pair to form an independent four. Hence there is no four-cycle.
+
+A bipartite graph on seven vertices has an independent four. We are left with an odd cycle of length five or seven. On a five-cycle each of the two remaining vertices $y,z$ has at most one attachment. If $y,z$ are nonadjacent, two nonadjacent unattached cycle vertices give an independent four with them. Thus $y,z$ are adjacent. Two attachments, when present, land at distance two. In all cases there are two nonedges among unattached cycle vertices sharing one endpoint.
+
+For each nonedge, appending either $y$ or $z$ yields an independent triple. The two complementary quartets are regular. Their common triple, say $a,b,c$, gives by Vieta
+\begin{equation}
+ y+z=2(a+b+c)+4abc .
+\end{equation}
+The other nonedge gives the same equation with $c$ replaced by $d\ne c$. Thus $ab=-1/2$, contrary to $1+ab\in\bs$.
+\newpage
+\term{The remaining cycle}A seven-cycle can have no chord, as any chord creates a triangle or four-cycle. Index the vertices consecutively $0,\ldots,6$. Take the seven $R_4$ equations on complements of independent triples, the seven equations (11) from pairs of such triples meeting in two vertices, and the single $R_5$ equation on $\{2,3,4,5,6\}$.
+
+Over $\Q[x_0,\ldots,x_6]$ the polynomial $x_0-x_1$ belongs to the ideal generated by these 15 polynomials. The short certificate generator \file{seven\_cycle.py} computes multipliers and checks the equality by multiplication and addition. In its ordering the multiplier degrees are $9$ for the first quartet, zero multipliers for the next six, $10$ for each of the seven Vieta relations, and $3$ for the quintuple. Thus $x_0=x_1$, impossible. The converse follows by taking the union.\done
+
+\theorem{3}{a vanishing radicand}If $a,b\in A$ satisfy $ab=-1$, at least three distinct irregular quartets containing $a,b$ have three mutually compatible irregular fifths in $A$.
+
+\emph{Proof.} Put $\sigma=a+b$ and $T=A\setminus\{a,b\}$. Direct substitution gives
+\begin{equation}
+ \begin{aligned}
+ R_4(a,b,c,d)&=(\sigma-c-d)^2,\\
+ R_5(a,b,c,d,e)&=(\sigma-c-d-e-cde)^2 .
+ \end{aligned}
+\end{equation}
+The graph on $T$ is a matching. Two incident edges would give a quartet containing $a,b$ with two distinct regular fifths, contrary to (3) and its discriminant.
+
+If this matching has at most one edge, at least seven of the ten triples in $T$ are independent. Of the corresponding pairs left over in $T$, at most two sum to $\sigma$ since no entry can occur in two such pairs. Hence at least five quartets qualify.
+
+Otherwise write the two edges as $cd,ef$ and let $g$ be the isolated vertex. Four independent triples remain, leaving one endpoint of each edge outside the triple. If two remaining pairs summed to $\sigma$, relabel so that $c+e=d+f=\sigma$. By the two edges and (12),
+\[
+ \sigma=c+d+g+cdg=e+f+g+efg .
+\]
+Subtracting gives $(d-e)(2+g\sigma)=0$. But $d\ne e$ and $2+g\sigma=(1+ga)+(1+gb)>0$ since both summands are nonnegative and cannot vanish together. This proves the claim.\done
+
+\term{Interpretation}Theorem 2 gives a necessary search condition on an arbitrary septuple. It does not force any regular quintuple to exist. In particular an empty regularity graph meets the edge bounds and has 35 independent triples.
+\newpage
+\section{An elliptic test for the last two pairs}
+There is a complementary use of (6) that requires no extra edges. Start with $s,1+s,D,X$ nonzero squares as in Sections 2--3, put $b=1/s$ and
+\begin{equation}
+ E_s:\quad Y^2=v(v+s)(v+b),\qquad u_v=(Lv-1)/p.
+\end{equation}
+Take $s\ne 1$, $p^2=X$ and $q,r$ from (6). Choose $t,z$ satisfying (7), with $t,z\ne0,\pm1$. Require the seven reconstructed entries to be distinct and nonzero.
+
+\theorem{4}{two remaining pairs}Assume $Lt$ and $(L+b)(1+st)$ are squares. Then at least 19 of the 21 required radicands are squares. The septuple condition is equivalent to
+\begin{equation}
+ \boxed{\quad h^2+K-h(v-1)^2/v\ \in\bs \quad(v=t,z).\quad}
+\end{equation}
+Conversely, any septuple with a four-cycle occurs in this construction.
+
+\emph{Proof.} For every $v$ direct multiplication gives
+\begin{equation}
+ \begin{aligned}
+ 1+pu_v&=Lv,\\
+ 1+qu_v&=(D/X)(L+b)(1+sv),\\
+ 1+ru_v&=(D/X)(L+s)(1+v/s).
+ \end{aligned}
+\end{equation}
+Their product is $(L^2 D/X)v(v+s)(v+b)$. In particular any rational entry compatible with $p,q,r$ gives a point of (13), including when a radicand is zero.
+
+Equation (7) implies that $tz$ is a square. Thus $Lv$ is square for $v=t,1/t,z,1/z$. The discriminant of (7) as a quadratic in $z$ is $16t(s+1)^2(s+t)(st+1)$, so $t$ is an abscissa on $E_s$. The same holds for all four parameters by inversion and exchange. None of the three factors in (15) vanishes there, by (8) and the symmetries.
+
+For $v=t$ or $1/t$ and $w=z$ or $1/z$, define $\rho=(v-1)(w-1)/(2(s+1))$. Then $\rho^2=vw/s$ and
+\[
+ (1+sv)(1+sw)=(s+1)(1-s\rho)^2 .
+\]
+Consequently the square test for $q$ at $t$ propagates to all four entries. Their product formula then supplies the four tests for $r$. The four pairs joining opposite sides of the cycle satisfy
+\[
+ 1+u_vu_w=\frac{D}{X}\left(\sqrt K+\frac{h(v-1)(w-1)}{2\sqrt K}\right)^2 .
+\]
+Only the pairs $(u_v,u_{1/v})$ remain. Their radicands equal $D/X$ times the expressions in (14). The converse follows from (4)--(7) and (15).\done
+
+\term{Constructing candidates}The point with abscissa $L$ exists since $L(L+s)(L+b)=LhX=h^2DX$. There is also a point with abscissa 1 since $(1+s)(1+b)=K$. If $T$ has abscissa $t\ne1$, the chord formula with either lift $U$ of 1 gives
+\[
+ x(T+U)+x(T-U)=2+\frac{4Kt}{(t-1)^2},\qquad x(T+U)x(T-U)=1 .
+\]
+Thus one may obtain $z$ from an elliptic addition, and then check the hypotheses of Theorem 4. The square tests in (14) are still required.
+\newpage
+\section{Excluding a bounded range of outside triples}
+Interchange $q,r$ so $0<s<1$, and change all signs if necessary so $p>0$. Write
+\[
+ s=m^2/n^2,\quad m^2+n^2=c^2,\quad D=i^2/j^2,
+ \quad 0<m<n,\quad i,j>0,\quad (m,n)=(i,j)=1.
+\]
+Here $c$ is integral because $1+s$ is a rational square. Necessarily $i\ne j$.
+
+\theorem{5}{parameter bounds}There is no rational Diophantine septuple with a four-cycle whose outside triple admits the above normalization with
+\begin{equation}
+ c\le10\,000,\qquad \max(i,j)\le10\,000 .
+\end{equation}
+There is no bound on $t,z$. These bounds apply to derived parameters of the outside triple, independently of the size of the original entries.
+
+\emph{Proof.} Put $\delta=i^2-j^2$. The test $X\in\sq$ is equivalent to positivity and squareness of
+\begin{equation}
+ \delta\big(j^4m^2n^2+i^2(m^2+n^2)^2\delta\big).
+\end{equation}
+Indeed this is $X(jmn\delta)^2$. If a prime divides $\delta$ to odd order, it must divide $mn$ since $(j,\delta)=1$. Index the leg pairs by squarefree divisors of $mn$. For each coprime $i,j$, look up the squarefree part of $|\delta|$ and test (17) only for the corresponding pairs. The kernels of $|i-j|$ and $i+j$ have at most a common 2, which cancels.
+
+Euclid's parametrization gives 1\,593 primitive leg pairs. The 60\,794\,970 ordered coprime pairs $i,j$ give 96\,846\,387\,210 combinations before sieving. Exactly 146\,384\,640 survive the divisibility test. After (17), reconstructing $p,q,r$ and imposing distinctness and nonvanishing gives 22 rows. An independent C++ computation enumerating the leg pairs by testing $m^2+n^2$ directly reproduces the list.
+
+\term{Local exclusions}Choose an odd prime $\ell$ at which $s,L,h,s^2-1,L+s,L+1/s$ are units. In $\F_\ell^\times$ keep residues $v$ such that all four quantities
+\begin{equation}
+ Lv,\quad (L+b)(v+b),\quad (L+s)(v+s),\quad
+ h^2+K-h(v-1)^2/v
+\end{equation}
+are squares, including zero. These tests follow from (14)--(15), since $b,s$ are squares.
+
+If $t$ is a nonunit, $(t-1)^2/t$ has negative valuation. By (7), $(z-1)^2/z$ then has positive valuation, forcing $z\equiv1\bmod\ell$. The same holds on exchanging $t,z$. Thus, when 1 fails (18), both parameters must be units. If no two retained residues, even equal ones, satisfy (7), the whole row is excluded.
+\newpage
+\subsection{The complete list in the parameter range}
+Each numerical row specifies $s=m^2/n^2$ and $L=i^2/(i^2-j^2)$. The final column is the entire set of residues satisfying (18) for the indicated prime. In each of the 20 rows with a prime, 1 is absent and direct substitution in (7) gives no pair.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{rrrrrl}
+\toprule
+$m$ & $n$ & $i$ & $j$ & $\ell$ & Retained residues\\ \midrule
+7 & 24 & 2 & 5 & -- & Section 8 \\
+8 & 15 & 13 & 17 & 29 & $23,24$ \\
+17 & 144 & 5 & 29 & 31 & $12,13$ \\
+20 & 21 & 61 & 29 & 23 & $22$ \\
+39 & 80 & 41 & 89 & 31 & $12,13$ \\
+39 & 80 & 73 & 89 & 29 & $14,27$ \\
+45 & 1012 & 1011 & 1013 & 73 & $13,28,45,60$ \\
+80 & 1599 & 1289 & 1601 & 43 & $30,33,42$ \\
+105 & 608 & 1073 & 617 & 59 & $7,17,49,53$ \\
+120 & 209 & 298 & 241 & 37 & $6,31$ \\
+152 & 345 & 82 & 203 & 31 & $5,25$ \\
+260 & 651 & 267 & 701 & 37 & $6,31$ \\
+287 & 816 & 291 & 865 & 37 & $5,15$ \\
+660 & 989 & 1417 & 2378 & 61 & $15,36,39,57$ \\
+720 & 1519 & 21 & 41 & -- & Section 8 \\
+741 & 1540 & 3373 & 1709 & 29 & $18,21$ \\
+760 & 9009 & 1099 & 9041 & 23 & $22$ \\
+828 & 2035 & 667 & 741 & 53 & $10,16$ \\
+1273 & 2064 & 356 & 485 & 53 & $33,35,45,50$ \\
+1312 & 1425 & 101 & 149 & 29 & $23,24$ \\
+1463 & 2784 & 821 & 629 & 41 & $10,37$ \\
+1768 & 2415 & 3637 & 2993 & 29 & $8,11$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\term{Example}The second row gives $s=64/225$, $L=-169/120$ and
+\[
+ (p,q,r)=\left(\frac{119}{120},-\frac{64}{255},\frac{225}{136}\right).
+\]
+At $\ell=29$ only $23,24$ survive (18), and none of $(23,23),(23,24),(24,24)$ solves (7). To see the effect over $\Q$, one choice of the four additional entries, ordered by $t,1/t,z,1/z$, is
+\[
+ \left(-\frac{811416375}{1803721922},\frac{10924438}{4197615},
+       -\frac{922749440}{2433039099},\frac{2368411749}{1077855080}\right).
+\]
+Exactly the first two and the last two entries in this display fail as pairs. The other 19 radicands in the seven-element set are squares.
+
+The example comes from $t=x(3A)$ and $z=x(3A+U)$ on $E_s$, for lifts $x(A)=L$ and $x(U)=1$. Changing the sign of a lift can interchange $z$ and $1/z$. The script \file{chart.py} verifies the four quintuple equations and all 21 radicands directly. The local argument above excludes every choice of $t,z$ for this row.
+\newpage
+\section{Two triples with only one nonzero fourth}
+The two rows without a prime in the table require a different argument. They give
+\begin{equation}
+ \begin{aligned}
+ (p,q,r)&=(85/84,-49/60,36/35),\\
+ (p,q,r)&=(32759/52080,-9600/8897,6727/9840).
+ \end{aligned}
+\end{equation}
+We will determine all rational $u$ compatible with each triple, without assuming the presence of a four-cycle. By (15), $v=(1+pu)/L$ is an affine abscissa on $E_s$. This implication makes no division by a pair radicand.
+
+\term{Rank certificate}The two curves (13) have conductors $110670$ and $477491580510$, respectively, both with root number $+1$. For a curve of conductor $N$ put $w=\exp(-2\pi/\sqrt{N})$. By modularity and the sign $+1$, splitting the Mellin integral at $1/\sqrt{N}$ gives
+\begin{equation}
+ L(E_s,1)=2\sum_{n\ge1}a_n w^n/n,\qquad
+ \left|L(E_s,1)-2\sum_{n=1}^{M}a_n w^n/n\right|
+ \le\frac{4w^{M+1}}{1-w}.
+\end{equation}
+Here $a_n$ are the integral Dirichlet coefficients. The bound follows from the Hasse bound and multiplicativity, $|a_n|\le d(n)\sqrt n\le2n$, where $d(n)$ counts positive divisors.
+
+The program \file{rank\_zero.py} computes the minimal models, conductors, signs and integer coefficients. Horner evaluation with outward-rounded 112-bit real intervals gives the following strict bounds.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$N$ & $M$ & Interval for the partial sum & Tail bound\\\midrule
+$110670$ & $2\,000$ & $(6.854,6.855)$ & $10^{-14}$\\
+$477491580510$ & $2\,000\,000$ & $(15.835,15.836)$ & $0.006$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both central values are positive. The analytic rank-zero theorem for elliptic curves over $\Q$ \cite{rank} implies that both Mordell--Weil groups are finite. This argument uses no conjectural rank equality.
+
+\term{All rational points}Both curves have good reduction at 11 with exactly 16 points there. Torsion injects under good reduction at this odd prime. The program finds 16 distinct rational points on each curve and checks that multiplication by 16 annihilates each one. Thus the lists are complete.
+
+Converting every affine point by $u=(Lv-1)/p$ and testing $1+pu,1+qu,1+ru$ leaves respectively
+\[
+ \{0,-20/21\}\qquad\text{and}\qquad \{0,-861/620\}.
+\]
+Each triple in (19) therefore lies in a unique rational Diophantine quadruple and in no quintuple. This completes the proof of Theorem 5.\done
+\newpage
+\section{Computation, provenance and limits}
+\term{Relation to earlier work}The graph and its independent-triple interpretation are from \cite{p40}. The known order-four formula for induced elliptic curves \cite{dm} and the pivot equations of \cite{p60,p61} motivate the normalization. The degree-three calculation is equivalent to the star equation used in \cite{p59}. Papers \cite{p60,p61,p66,p77} distinguish exact from conditional computations. The projection in Section 4 works directly with rational resultants, without the completeness assumptions cited there.
+
+The particular graph in the exceptional orbit consists of two four-cycles sharing an edge and an isolated vertex. The $2$-adic result of \cite{p209} treats two of its pivot choices under weaker square hypotheses. Our argument uses the squares $s,1+s$ required of a septuple and is independent of that result. The general upper bound of seven in \cite{p61} is conditional. Our proof gives six in the presence of a four-cycle and leaves the eight-edge graph of Section 5 undecided.
+
+\term{Finite searches}In a separate experiment the control file contains 4\,486 sextuples up to permutation and global sign. It combines the census \cite{p191}, both six-element subsets obtained by removing an endpoint of each failed pair in \cite{p155}, earlier project controls and a further sextuple. The 92 target examples are thus represented in the inputs. The experiment measures recovery on these controls.
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Construction in \file{search.py} & Distinct known sets with 20 squares\\\midrule
+Regular completions of pairs, triples and quartets & 92\\
+A fixed point and two signed points on a cubic & 81\\
+Three signed points on a cubic & 74\\
+Quartic transformed to a cubic & 17\\
+Halving candidates on a cubic & 4\\\bottomrule
+\end{tabular}
+\end{center}
+The lists overlap. No new set with 20 or 21 squares occurred. The 120 four-cycle trials in \file{chart.py} are separate. They use $t=x(nA)$ and $z=x(nA+U)$ for the 20 locally excluded rows, with $n=3,5,\dots,13$. Each trial gave exactly 19 squares. Neither finite experiment proves nonexistence outside its inputs.
+
+\term{Reproducibility}The accompanying archive contains source, commands, the numerical table and verification logs. The main checks use SageMath 10.10. Lean 4.36.0 verifies twelve auxiliary statements in \file{Irregular.lean}, including (5), the algebra behind (9), (11)--(12), two identities in Section 6, and the elementary square obstruction modulo 8. The graph enumeration, resultant computation, valuation argument and analytic rank certificates are outside the Lean development.
+
+\term{Disclosure}AI tools assisted in developing the arguments, writing code, checking calculations and preparing the text. Independent computational reruns formed part of this work. The note has not received external peer review.
+\newpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{dujella} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf}{\emph{Open problems on Diophantine $m$-tuples and elliptic curves}}, Problem 3.2, p. 9. See also the \href{https://dujella.github.io/ratio.html}{online survey of rational Diophantine tuples}.
+\bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{\emph{A Rational Diophantine Septuple}}, FrontierMath Open Problems, 2026.
+\bibitem{six} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{\emph{There are infinitely many rational Diophantine sextuples}}, Int. Math. Res. Not. 2017 (2017), 490--508.
+\bibitem{dm} A. Dujella and M. Mikić, \href{https://arxiv.org/abs/2005.11666}{\emph{Rank zero elliptic curves induced by rational Diophantine triples}}, Lemma 1.
+\bibitem{rank} H. Cohen, \href{https://swc-math.github.io/aws/2006/06CohenExtract.pdf#page=123}{\emph{Diophantine Aspects of Elliptic Curves}}, Theorem 8.1.8 on analytic ranks zero and one.
+
+\medskip
+\noindent\textit{Online research notes and data.} Numbers below are rStation identifiers for the rational Diophantine septuple problem. They identify the sources used here and carry no claim of external peer review.
+
+\bibitem{p40} rStation 40, \station{40}{Regular fifths are translations}, Lemma 2 and Proposition 3.
+\bibitem{p59} rStation 59, \station{59}{A five-edge bound for degree-four regular-quintuple graphs of rational Diophantine septuples}, Section 2.
+\bibitem{p60} rStation 60, \station{60}{The 4-cycle involution}, v4, Proposition 1 and Theorems 2 and $2'$.
+\bibitem{p61} rStation 61, \station{61}{A conditional seven-quintuple bound from finite regularity graphs}, Corollary 3 and Section 5.2.
+\bibitem{p66} rStation 66, \station{66}{Connected regular-quintuple graphs of rational Diophantine septuples}, Theorem 1.
+\bibitem{p77} rStation 77, \station{77}{The disconnected seven-edge regular-quintuple graphs}, v4, Proposition 2.
+\bibitem{p209} rStation 209, \station{209}{A complete 2-adic obstruction on the open curve leaves of the regular-quintuple graph $H_{69}$}, Theorem 1.
+\bibitem{p155} rStation 155, \station{155}{Hyperbolic splitness, corank-1 bordering, and the full-support $(5,4)$ witness-frame surface}, v1, \file{as\_canonical.csv}.
+\bibitem{p191} rStation 191, \station{191}{Regular-quintuple count and one-step fertility of rational Diophantine sextuples}, v2, \file{sextuples.csv}.
+\end{thebibliography}
+\end{document}

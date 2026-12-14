@@ -1,0 +1,14 @@
+control 64 10
+control 65 11011
+control 66 11101
+control 68 1111
+control 70 11
+control 71 1011
+control 73 1100
+control 74 10
+control 75 1101011
+control 76 11
+control 77 11
+control 78 111
+control 79 1111
+all 13 supports passed the two modular sieves

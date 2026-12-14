@@ -1,0 +1,13 @@
+conditional on a nonzero extension, abs(numerator) > 10^(4*10^1438)
+every odd orbit index n with |n| >= 3 has abs(N) > 10^(10^142) for a nonzero extension
+Kummer dimension bound 2 for 65505 classes using 35 triples
+Individual Hilbert symbols 496740 with 35 triples
+All 31 supplementary upper bounds are zero
+All six five-factor Jacobians of S3457 have rank at least two.
+Verified the rank and local data excluding S4133 independently of height.
+Matched orders, local hypotheses and both coordinates 66
+Verified 65 exclusions (9 + 56). S3457 remains open.
+Seventh 11 theorems, 6 axiom-free. Axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+Disks 66 theorems, 0 axiom-free. Axioms used: ['propext']
+Antipodal 8 theorems, 5 axiom-free. Axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+Index verified: 67 distinct inputs up to sign, 66 excluded, S3457 open.

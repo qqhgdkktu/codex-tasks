@@ -1,0 +1,17 @@
+zero_radicand 3/80 -132/125 -80/3 -> -153439/6000
+zero_radicand 3/80 -132/125 -155/48 -80/3 -> -76/15
+product_one 33/280 77/270 384/385 2625/88 -> 179282364800/39748864347
+input universe 143546 seed sextuples 4485 near 92
+cliques [(1, 143546), (2, 1539310), (3, 570882), (4, 165995), (5, 54214)]
+all signed five-cliques 54214 known common neighbours [(0, 578), (1, 53452), (2, 184)]
+base counts [(3, 105049), (4, 75240)]
+canonical counts {'candidate incidence': 667642, 'canonical': 27107, 'extensions3': 26176, 'extensions4': 37835, 'paired': 92, 'product one': 1, 'roots3': 542122, 'roots4': 271050, 'routes3': 486699, 'routes4': 218877, 'some': 26585, 'successful incidence': 26672, 'two': 87, 'two known, fewer than two generated': 5, 'two known, neither generated': 0, 'zero in 3': 10, 'zero in 4': 12}
+accepted by route [((3,), 2589), ((3, 4), 13075), ((4,), 11008)]
+full sextuple classes 4485 seed classes 4485 missing 0 additional 0
+near classes 92 bank 92 reached sextuples 4479 unreached 6
+extensions outside the supplied vertex set: 0
+extra rules {'Gibbs accepted': 594, 'Gibbs beyond 45': 116, 'Gibbs candidates 1': 6, 'Gibbs candidates 2': 27101, 'Gibbs double': 6, 'Gibbs routes': 46445, 'Gibbs simple': 27101, 'routes 2': 135523, 'routes 3': 537789, 'two known, neither generated': 0, 'valid 2': 2, 'valid 3': 1095, 'with extension': 26710, 'with two': 90}
+all rule profiles [('-', 110), ('2,45', 2), ('3', 12), ('3,45', 1019), ('3,45,6', 34), ('3,6', 5), ('45', 25173), ('45,6', 444), ('6', 111)]
+sextuple classes reached 4485 unreached 0
+bases.txt SHA-256 a3cc0ad3aa3467fa3e510a3a69e47273f80399765b04e7b7d23e1624ddc34a7f
+outside extensions by additional rules: 0

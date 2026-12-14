@@ -1,0 +1,61 @@
+$ python verify.py --quartics prior/quartics.json
+SageMath 10.10   PARI 2.17.4
+SHA256 d4bc28f468b0fd97127ba58562d6284cecade11584d7fec2e92a8a1d0744b053
+Match to previous quartics.json confirmed.
+Field degree 8, four real places, norm(c) = 645529. Both axes excluded.
+Normalized plane 0 content (p, valuation) [(2, 1), (3, -1), (13, 1)]
+Normalized plane 1 content (p, valuation) [(3, 1)]
+Quartic: 12 finite Hensel witnesses. Good reduction outside the list.
+Dyadic witnesses (v(w), order, required) [(12, 8, 7), (7, 10, 7), (20, 17, 11)]
+p, residue degree, ramification, square stability margin, Hilbert bit
+2 1 2 2 0
+2 1 2 4 0
+2 1 4 13 0
+3 1 2 1 0
+3 1 2 2 0
+3 2 2 1 0
+13 1 1 1 0
+13 2 1 1 0
+13 5 1 1 0
+19 1 1 1 0
+1019 1 1 1 0
+3361 1 1 1 0
+30851 1 1 1 0
+645529 1 1 1 1
+Both curves have real points at all four real places.
+PASS: normalized Hilbert product -1, supported only at (c) over 645529.
+$ python independent.py
+SageMath 10.10   Konavle 769, word 96, N(c) = 645529
+Quartic: 12 finite local witnesses, including every bad place.
+C: p=2 e=2 f=1  v(function)=12  v(c)=0  bit=0
+C: p=2 e=2 f=1  v(function)=7  v(c)=0  bit=0
+C: p=2 e=4 f=1  v(function)=20  v(c)=0  bit=0
+C: p=3 e=2 f=1  v(function)=0  v(c)=0  bit=0
+C: p=3 e=2 f=1  v(function)=6  v(c)=0  bit=0
+C: p=3 e=2 f=2  v(function)=3  v(c)=0  bit=0
+C: p=13 e=1 f=1  v(function)=2  v(c)=0  bit=0
+C: p=13 e=1 f=2  v(function)=2  v(c)=0  bit=0
+C: p=13 e=1 f=5  v(function)=0  v(c)=0  bit=0
+C: p=19 e=1 f=1  v(function)=2  v(c)=0  bit=0
+C: p=1019 e=1 f=1  v(function)=0  v(c)=0  bit=0
+C: p=3361 e=1 f=1  v(function)=0  v(c)=0  bit=0
+C: p=30851 e=1 f=1  v(function)=0  v(c)=0  bit=0
+C: p=645529 e=1 f=1  v(function)=0  v(c)=1  bit=1
+Real places: four positive leading coefficients, four points on C.
+Sum = 1. Unique contribution at theta = 197352 modulo 645529.
+$ python negative.py
+ACCEPT original certificate
+REJECT zeroed X0 line 51
+REJECT missing finite place line 166
+REJECT duplicate finite place line 165
+REJECT failed local lift on quartic line 157
+REJECT failed local lift on C line 172
+REJECT unnormalized second plane line 164
+REJECT wrong real root chart line 194
+$ python bridge.py dyadic.zip --higher higher.zip --quartics prior/quartics.json
+0 [0, 29, 72, 85]
+53757443128 []
+118997744760 []
+99604234304 [40, 53, 96, 125]
+PASS: word 96 -> selector 134528 -> c, code 24
+PASS: verified the auxiliary coefficients from the revision 4 model.

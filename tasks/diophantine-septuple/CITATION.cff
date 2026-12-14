@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "For an individual paper cite its title, Mikita Aharodni, the date printed on the paper and the full Git commit identifier."
+title: "Rational Diophantine septuples: extensions of sextuples, the Konavle curve and rank obstructions"
+authors:
+  - given-names: "Mikita"
+    family-names: "Aharodni"
+version: "2.1-draft.review"
+repository-code: "https://github.com/qqhgdkktu/codex-tasks"
+url: "https://github.com/qqhgdkktu/codex-tasks/tree/main/tasks/diophantine-septuple"
+abstract: >-
+  The two square equations of the Konavle construction have exactly 32
+  rational affine solutions. All are degenerate. A separate rank criterion
+  excludes a dense family of ratios for Diophantine quadruples with equal
+  outer gaps. We rule out nonzero common extensions for 66 specified
+  sextuples and prove a divisibility condition on the genus-two Jacobian
+  for S3457. At most six quintuples in a septuple can be regular.
+  The unrestricted existence problem remains open.
+  This repository contains preprints, arithmetic certificates and partial
+  formalizations in Lean 4.
+
+keywords:
+  - Konavle
+  - rational Diophantine septuple
+  - rational Diophantine 7-tuple
+  - number theory
+  - elliptic curves
+  - genus-two Jacobians
+  - Selmer groups
+  - Cassels-Tate pairing
+  - Hasse principle
+  - SageMath
+  - Lean 4
+  - FrontierMath

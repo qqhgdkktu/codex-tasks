@@ -1,0 +1,10 @@
+SageMath 10.10
+48 complete local images, 100 independent witnesses across the 48 tests.
+561 x-space 6 pair kernel 8, quotient 7
+769 x-space 5 pair kernel 8, quotient 7
+849 x-space 7 pair kernel 8, quotient 7
+4096 x-space 7 pair kernel 8, quotient 7
+S above 2,3: size 6, S-unit rank mod squares 12, valuation rank mod 2 4.
+Certifying the class number bound with PARI...
+Class number divides 4. The S-prime image has 2-rank 2. Cl_S = 0.
+PASS: the four global Kummer images lie in the stated 7-dimensional spaces.

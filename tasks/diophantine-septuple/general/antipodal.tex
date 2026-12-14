@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={An Antipodal Quintuple and Restrictions on Rational Diophantine Septuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Extensions of a fixed rational quintuple and moving families},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, D(1), FrontierMath, Lean 4}}
+\title{An Antipodal Quintuple and Restrictions on Rational Diophantine Septuples}
+\author{Mikita Aharodni}
+\date{13 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rational Diophantine septuples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries An Antipodal Quintuple and Restrictions\\[1.5pt]
+on Rational Diophantine Septuples\par}
+\vspace{6pt}
+{\large A denominator bound, product sets and families of low genus\par}
+\vspace{13pt}
+{\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\small\itshape 13 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+\term{Abstract}We study a rational Diophantine quintuple containing two entries with product $-1$. Any common extension other than two specified values produces a rational septuple by a fractional linear involution. We compute the Mordell--Weil rank of the genus-17 extension Jacobian and impose simultaneous congruences on fifteen elliptic factors. The resulting denominator bound concerns this quintuple alone. For arbitrary septuples we give a restriction on product sets after a change of coordinates, and a genus obstruction for families with six projectively constant markings. In the extremal product case we exclude all rational progression ratios of height at most 160 and derive 68 necessary positive-rank conditions at arbitrary height. The existence of a rational Diophantine septuple remains open.
+
+\section{A quintuple with a companion}
+A Diophantine $m$-tuple is a set of $m$ distinct nonzero rationals with $1+xy$ a rational square for every two different entries. Both signs and the square zero are allowed \cite{epoch,dujella}. Call $t$ a \emph{common extension} of a set if all $1+xt$ are squares, allowing $t=0$ in this auxiliary definition. Put
+\begin{equation}\label{quint}
+\begin{aligned}
+A&=(a,q,d,e,c)\\[-2pt]
+ &=\left(\frac{79744}{3335},-\frac{3335}{79744},
+ \frac{4532352}{44778125},\frac{719565}{901784},\frac{2173875}{831082}\right),
+ & b&=\frac{245754057}{11562880}.
+\end{aligned}
+\end{equation}
+Let $H$ be the smooth projective curve with function field
+$\Q(t)(\sqrt{1+xt}:x\in A)$.
+
+\theorem{1}{computer-assisted}The six entries $(A,b)$ form a Diophantine sextuple. If $P/Q$ is a common extension of $A$ in lowest terms with $Q>0$, then
+\begin{equation}\label{main}
+ \boxed{\quad P/Q\in\{0,b\}\quad\text{or}\quad Q>10^{872}.\quad}
+\end{equation}
+Moreover, $g(H)=17$ and $\rk\Jac(H)(\Q)=57$. Any extension $t$ outside $\{0,b\}$ gives a septuple $A\cup\{t,(b-t)/(1+ct)\}$.
+
+\term{Context}Infinitely many sextuples are known \cite{six}. The construction and the method of proof here follow the companion mechanism of \cite{p75,p80} and the elliptic calculations of \cite{p76,p152} for a different quintuple. All models and ranks are recomputed for \eqref{quint}. The bound applies also when extending all six numbers. Replacing $b$ by two numbers requires fewer conditions than retaining $b$.
+\newpage
+\section{Construction and the exact reduction}
+The following are nonnegative square roots of $1+xy$ for \eqref{quint} and $b$. The upper triangle is a direct certificate for the sextuple.
+\begin{center}\small
+\begin{tabular}{@{}c rrrrr@{}}
+\toprule
+ & $q$ & $d$ & $e$ & $c$ & $b$\\\midrule
+$a$ & $0$ & $5317/2875$ & $38855/8671$ & $5317/667$ & $3272/145$\\
+$q$ && $15542/15575$ & $409/416$ & $9407/9968$ & $26585/79744$\\
+$d$ &&& $7771/7475$ & $80573/71645$ & $138242/77875$\\
+$e$ &&&& $60941/34684$ & $51125/12064$\\
+$c$ &&&&& $2174653/289072$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\term{How the entries arise}Write $D=38081=113\cdot337$ and let $S_D$ consist of positive rationals $z$ with $(1+z^2)/D\in\sq$. Use
+\[
+ B=\frac{184}{65},\qquad r=\frac{8099}{4370},\qquad s=\frac{3040}{667},\qquad
+ a=Brs,\qquad X(z)=\frac{a(z^2-1)}{a^2+z^2}.
+\]
+Here $B,Br,Bs,B/r,B/s,Brs\in S_D$, and
+\[
+  (d,e,c,b)=(X(r),X(s),X(rs),X(aB)).
+\]
+More generally, a common extension of $a,q$ in the open interval $(q,a)$ has the form
+\begin{equation}\label{phi}
+ t=\phi(m)=\frac{a^2-m^2}{a(1+m^2)},\qquad
+ m^2=\frac{a^2(1+qt)}{1+at},\qquad m>0.
+\end{equation}
+Indeed, $1+at=(1+a^2)/(1+m^2)$ and $1+qt=(m/a)^2(1+at)$. Since $X(z)=\phi(a/z)$ and
+\[
+ 1+\phi(m)\phi(n)=\frac{(1+a^2)(a^2+m^2n^2)}
+ {a^2(1+m^2)(1+n^2)},
+\]
+a rational $m>0$ gives a common extension of $A$ precisely when $m/f\in S_D$ for $f=1,r,s,rs$. Retaining $b$ adds $f=aB$.
+
+\term{Companion}Set $M(t)=(b-t)/(1+ct)$ and $N(x)=(c-x)/(1+bx)$. Direct substitution gives $aq=-1$, $a+q=b+c$, and $N$ interchanges $a,q$ and $d,e$ and $c,0$. Consequently
+\begin{equation}\label{partner}
+\begin{aligned}
+ (1+ct)(1+xM(t))&=(1+bx)(1+N(x)t),\\
+ (1+ct)(1+tM(t))&=(1+at)(1+qt).
+\end{aligned}
+\end{equation}
+Compatibility with $a,q$ forces $q\le t\le a$. For every $x\in A$ the rational $1+x^2$ fails the square test by direct reduction, so neither $t$ nor any common extension can be an entry of $A$. All five radicands are positive in $(q,a)$. Thus \eqref{partner} supplies the five companion roots and the mutual root. The involution $M$ exchanges $0,b$. A fixed point would have $(1+ct)^2=1+bc$, hence $1+ct=2174653/289072$. Its reduced denominator lies strictly between $537^2$ and $538^2$. This proves the asserted reduction without any additional excluded points.\done
+\newpage
+\section{Seventeen elliptic factors}
+Each radicand has a simple zero unique to it, so the five square classes are independent even over $\C(t)$. The cover of the $t$-line has degree 32 and six branch values, including infinity, with inertia two. Riemann--Hurwitz \cite{rh} gives $2g-2=-64+6\cdot16=32$.
+
+For each nonempty subset $I$ of the indices $0,\ldots,4$ take the smooth model of
+\[
+ Y^2=\prod_{i\in I}(1+A_i t),\qquad \text{with mask }m_I=\sum_{i\in I}2^i .
+\]
+The pullbacks of the regular differentials for different subsets belong to distinct characters of the sign-change group. The ten triples, five quadruples and one full product contribute respectively $10,5,2$ differentials. Their direct sum exhausts dimension 17, giving the corresponding isogeny over $\Q$.
+
+\term{Triples and quadruples}For a triple put $h=0$. For a quadruple take $h$ to be the entry of largest index and remove it from the list. Write $u_i$ for the three remaining entries and put $C=\prod_i(u_i-h)$. Then
+\begin{equation}\label{monic}
+ X=\frac{Ct}{1+ht},\qquad V=\frac{CY}{(1+ht)^2},\qquad
+ V^2=\prod_{i=1}^3(X-\alpha_i),\qquad
+ \alpha_i=-\frac C{u_i-h}.
+\end{equation}
+The formula also holds with $h=0$. These fifteen maps share the physical coordinate $t$.
+
+\term{Full product}Let $\ell_\pm=(-1\pm\sqrt{1+bc})/c$ and set
+\[
+ z=\frac{t-\ell_+}{t-\ell_-},\qquad z_x=\frac{1+x\ell_+}{1+x\ell_-},\qquad
+ D_0=\prod_{x\in A}(1+x\ell_-).
+\]
+In the order of \eqref{quint} the five $z_x$ are $\alpha,-\alpha,\beta,-\beta,-1$ with $\alpha=z_a,\ \beta=z_d$. Substitution gives
+\[
+ W^2=D_0(z^2-\alpha^2)(z^2-\beta^2)(z^2-1),\qquad W=(z-1)^3 Y.
+\]
+The maps $(z,W)\mapsto(z^2,W)$ and $(z,W)\mapsto(z^{-2},W/z^3)$ give the two elliptic curves
+\begin{equation}\label{split}
+\begin{aligned}
+ E_+:\quad V^2&=D_0(U-\alpha^2)(U-\beta^2)(U-1),\\
+ E_-:\quad V^2&=D_0(1-\alpha^2 U)(1-\beta^2 U)(1-U).
+\end{aligned}
+\end{equation}
+The two invariant differentials pull back to $2z\,dz/W$ and $-2\,dz/W$, respectively. They are independent. In particular both signs of the leading coefficients in \eqref{split} matter. To make a cubic monic multiply both coordinates by its leading coefficient, which is $-D_0\alpha^2\beta^2$ for $E_-$. This gives the last two factors \cite{p76}.
+\newpage
+\section{Rank certificates}
+For each monic model $V^2=\prod (X-\alpha_i)$ use full rational 2-descent \cite{silverman}. The following table gives, in each column, coincident lower and upper bounds. The index is the mask of the subset in Section 3, or the sign in \eqref{split}.
+\begin{center}\small
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+Triple & 7&11&19&13&21&25&14&22&26&28\\
+Rank   & 3&4&3&3&4&4&4&4&4&5\\\midrule
+Quadruple &15&23&27&29&30&&&&&\\
+Rank &2&4&3&4&3&&&&&\\\midrule
+Full product & $+$&$-$&&&&&&&&\\
+Rank &1&2&&&&&&&&\\\bottomrule
+\end{tabular}
+\end{center}
+We give the verification details since a rank lower bound alone would not justify an exhaustive sieve.
+
+\term{Lower bounds}Over a field $K$ of characteristic zero the Kummer map on $E(K)/2E(K)$ has coordinates $X-\alpha_i$ in $K^\times/K^{\times2}$. At a branch point replace the zero coordinate by the product of the other two. The origin has trivial image. The product class is trivial, so two coordinates suffice. For recall, the chord relation follows by evaluation of the cubic minus the square of a line at the three roots, with the derivative at a vanishing factor. Trivial image implies divisibility by two: take $r_i^2=X-\alpha_i$ with $r_1r_2r_3=-V$. A half has coordinates
+\[
+ X'=X+\sum_{i<j}r_i r_j,\qquad V'=-V-(r_1+r_2+r_3)(X'-X).
+\]
+The file \file{ranks.json} gives exact additional points found using SageMath and PARI. The verifier adds the three branch points and the marked points of \file{factors.py}. It checks the cubic equation for each point and computes binary rank using signs, valuation parities and, at odd primes below 127, the unit square characters. These are linear tests on square classes. Dimension $d$ proves rank at least $d-2$ because $E(\Q)[2]$ has dimension two.
+
+\term{Upper bounds}Translate one root to zero. Use both square-class coordinates supported on $-1,2$ and all primes in numerators or denominators of root differences. Elsewhere the three roots are integral and distinct modulo $p$. At most one integral factor can have positive valuation, which must be even. A nonintegral $X$ gives three equal valuations, again even.
+
+At each retained place enumerate local images until their dimension is 1 over $\R$, 3 over $\Q_2$, or 2 over $\Q_p$ for odd $p$. These are the full dimensions. Over $\R$ the cubic has two real components. Over $\Q_p$ use the finite-index open subgroup isomorphic to $\Z_p$ and $|E[2]|=4$, giving $|E(\Q_p)/2E(\Q_p)|=4|2|_p^{-1}$.
+
+The local tests use valuation parity and the odd unit modulo 8 at 2, or its Legendre symbol elsewhere. A trial abscissa is used only when the cubic is a local square. Reducing the global columns modulo each local span and taking the kernel gives dimension $d$ in every column. Subtracting two proves the upper bounds. The sum is $38+16+3=57$.\done
+\newpage
+\section{A sieve with a shared coordinate}
+We adapt the common-coordinate argument of \cite{p152}. Use all fifteen maps \eqref{monic} at modulus 8. Write $O_m$ for the point $(0,C)$ above $t=0$ on factor $m$, reserving the point at infinity for the group identity. For a common extension $t$ one has
+\[
+ \frac{X-\alpha_i}{-\alpha_i}=\frac{1+u_i t}{1+ht}.
+\]
+Thus every projected point $P_m$ lies in $O_m+2E_m(\Q)$. For a basis $G_{mj}$ of the quotient by doubles, all possibilities modulo $8E_m(\Q)$ have representatives
+\begin{equation}\label{classes}
+ O_m+2\sum_j n_{mj}G_{mj},\qquad 0\le n_{mj}<4.
+\end{equation}
+This follows by expanding twice modulo doubles. A point of order two contributes nothing after doubling. Points of order four are retained, even if the list has repetitions.
+
+\term{Local condition}Use all odd primes $p\le2500$ where the six entries are nonzero units and the first five are pairwise distinct modulo $p$. There are 346. These give good reduction in \eqref{monic}. Keep finite $\tau$ with $1+x\tau$ square or zero for every $x\in A$. Include $\infty$ when all $x/a$ are squares modulo $p$, as is necessary when $t$ is nonintegral. Evaluate $X=C\tau/(1+h\tau)$ projectively, retaining the group identity at a pole. At infinity this map takes the value $C/h$ for $h\ne0$.
+
+For each $(p,\tau,m)$ list the coefficient vectors in \eqref{classes} whose reductions in $E_m(\F_p)/8E_m(\F_p)$ agree with either point above $X$. Call this list $U_{p,\tau,m}$. Allowing independent signs can only enlarge the search. Start with all vectors $V_m$ and all residues $T_p$. Repeat the two deletions until stable:
+\begin{align*}
+ T_p&\longleftarrow\{\tau\in T_p: U_{p,\tau,m}\cap V_m\ne\varnothing\ \text{for all }m\},\\
+ V_m&\longleftarrow V_m\cap\bigcap_p\bigcup_{\tau\in T_p}U_{p,\tau,m}.
+\end{align*}
+Each deletion preserves the reductions and vectors of every genuine solution. The method does not require the converse.
+
+\term{Two branches}After propagation, 247 primes have two residues. In particular $T_{107}=\{0,13\}=\{0,\bar b\}$. Force each of these in turn and propagate again. For each boundary $z=0,b$, exactly 300 primes now force the single value $\bar z$. The two lists coincide and their product $L$ has 881 decimal digits. The lists are in \file{sieve.json}.
+
+Writing $z=n/d$ in lowest terms with $d>0$, one has $L\mid dP-nQ$. If $P/Q\ne z$, the open interval $(q,a)$ gives
+\[
+ Q>\frac{L}{d\max(|q-z|,|a-z|)}.
+\]
+The right side exceeds $3.34\cdot10^{879}$ for $z=0$ and $3.24\cdot10^{872}$ for $z=b$. This proves \eqref{main}. The independent replay projects to the 2-primary subgroup before taking the quotient and uses a different order of basis selection.\done
+\newpage
+\section{A restriction valid for arbitrary septuples}
+Call a member $b$ \emph{eligible} if $1+bx\ne0$ for every other member. At most one unordered pair has product $-1$: its positive entry must be the largest and its negative entry the smallest. Thus at least five choices of $b$ are eligible.
+
+For each eligible $b$ send the other six entries to the labels
+\begin{equation}\label{labels}
+ \lambda_b(x)=\frac{b-x}{b(1+bx)},\qquad
+ F_b(z)=\frac{1+b^2z}{1+b^2},\qquad x=\frac{b(1-\lambda)}{1+b^2\lambda}.
+\end{equation}
+Adjoin the label $1$ of the auxiliary entry $0$ to form $S$. The seven labels are distinct and nonzero. Direct substitution yields
+\[
+ 1+bx=1/F_b(\lambda),\qquad
+ 1+xy=\frac{F_b(\lambda\mu)}{F_b(\lambda)F_b(\mu)} .
+\]
+These identities also give sufficiency, provided $F_b(\lambda)$ for the six individual labels are nonzero squares. The pair products can give zero squares. The change of coordinates is related to the rotations in \cite{p85}.
+
+\theorem{2}{minimal product sets}Put $L_b=|\{uv:u,v\in S,\ u\ne v\}\setminus\{1\}|$. Then $L_b\ge10$. Equality can occur for at most one eligible $b$. If equality occurs, four of the original entries are strong, meaning that $1+x^2$ is a square.
+
+\term{Proof}First $-1\notin S$. Otherwise $(1-b^2)/(1+b^2)$ is a nonzero square, so $1-b^4$ is a positive square. The right triangle with legs $1-b^4,2b^2$ and hypotenuse $1+b^4$ has nonzero square area, contrary to Fermat's theorem \cite{fermat}.
+
+Order the labels as $x_0,\ldots,x_6$ by increasing absolute value, with ties allowed. Call a magnitude double if both signs occur. If both extremes are double and there are $k\ge4$ magnitudes, their products with the interior magnitudes give $4(k-2)$ distinct values. The two opposite-sign extreme squares and the two products between extremes add four. Otherwise the lists $x_0x_j$ for $j>0$ and $x_ix_6$ for $i<6$ overlap only at $x_0x_6$. There are at least eleven products before removing 1.
+
+Equality requires exactly eleven products, including 1. If only one extreme is double, its products give $2k-1$ values. Multiplying the opposite singleton by the four interior entries gives four more, strictly outside that range in modulus. Hence $k=4$, and all magnitudes except the singleton are double. Since $-1$ is forbidden, 1 must be the singleton extreme, which then cannot be a product of distinct labels.
+
+Both extremes are therefore single. The four products $x_1x_j$, $2\le j\le5$, have moduli strictly between $|x_0x_2|$ and $|x_1x_6|$. They must exhaust $x_0x_3,\ldots,x_0x_6$. Sorting gives $|x_{j+1}/x_j|=|x_1/x_0|>1$ for $2\le j\le5$. Reversing the order gives the missing equalities. There are now no ties, so the signed ratios also agree.
+\newpage
+It follows that $S=\{w^{-j},\ldots,w^{6-j}\}$ for rational $|w|>1$. As 1 is also a product, $1\le j\le5$. Each interior label satisfies $x_i^2=x_{i-1}x_{i+1}$. For the four interior labels other than 1 this gives the diagonal square by \eqref{labels}.
+
+\term{Uniqueness of the centre}The eight original markings, including the auxiliary zero, become the projective configuration $\{0,1,w,\ldots,w^6\}$ after \eqref{labels} and rescaling. The chosen centre goes to 0. For a cyclically ordered quadruple define
+\[
+ R(a,b,c,d)=\frac{(c-a)(d-b)}{(b-a)(d-c)} .
+\]
+This cross-ratio is projectively invariant and unchanged by reversing the order. The cyclic order on $\PP^1(\R)$ is preserved up to reversal by projective maps. Compute $R$ on each of the eight consecutive windows, with starting indices $0,\ldots,7$.
+
+For $w>1$ the four windows starting at $1,2,3,4$ have the same value $(w+1)^2/w$. These are the only repetitions. Their union omits just 0. For $w=-r<-1$ the order is
+\[
+ -r^5,-r^3,-r,0,1,r^2,r^4,r^6 .
+\]
+The only repeated windows start at 0 and 3. Their intersection is the singleton $\{0\}$. To check the finite comparison, for each pair of windows subtract the cross-products of their numerators and denominators as integer polynomials in $|w|$. After removing a monomial every nonzero difference has leading and constant coefficients $\pm1$. The rational-root test suffices. The exact coefficient calculation is in \file{cross\_ratios.py}. The patterns distinguish the two signs and determine the centre intrinsically.\done
+
+\term{A consequence for fixed labels}For a fixed $S$ impose $Y_z^2=F_b(z)$ for each of the $L_b$ products other than 1. Each function has two simple zeros unique to it over $\C$ and the same two poles $\pm i$. The classes are independent. At any branch point the inertia order is two, including the common poles. The normalization is connected and has genus
+\begin{equation}\label{genus}
+ 1+2^{L_b-1}(L_b-1).
+\end{equation}
+At a real finite $b$ at most one radicand vanishes. The affine lift is then smooth and presents no normalization issue. Thus a fixed admissible pattern gives only finitely many rational centres by Faltings \cite{faltings}. The lower bound is $4\,609$, and at least four eligible centres of a septuple give genus at least $10\,241$. There are infinitely many potential patterns. Finiteness for each one does not bound their union.
+
+\term{A diagnostic}For 4\,485 fixed sextuples from the sources described in Section 13, all eligible old centres had distinct products even when equal factors were allowed. We therefore also tested all extensions creating any such equality or a new zero edge. The finite computation is described below.
+\newpage
+\section{A finite ratio bound with no bound on the centre}
+\theorem{3}{geometric progressions, computer-assisted}Suppose $w,R\in\Q$ with $|w|>1$ and $R\ne0$. Let $D$ be a positive squarefree integer. If
+\begin{equation}\label{eleven}
+ 1+R^2 w^n \in D\Q^2 \qquad (-5\le n\le5),
+\end{equation}
+then $H(w)>160$, where $H$ is the maximum of the absolute reduced numerator and the positive denominator. In particular this bound applies to the ratio in Theorem 2. Indeed the eleven products have exponents $1-2j,\ldots,11-2j$. Take $R=bw^{3-j}$ and let $D$ represent the class of $1+b^2$.
+
+\term{Zero and support}A zero in \eqref{eleven} requires $w=-r<-1$ and $n=5$, since all terms must be nonnegative. Then the ratio of the terms with indices $-3$ and $1$ is $1+r^{-4}$, a square, contrary to Fermat's descent for $x^4+y^4=z^2$ \cite{fermat}. Thus all eleven terms are nonzero. In particular a septuple with a zero edge cannot realize equality in Theorem 2.
+
+Write $w=u/v$ in lowest terms with $v>0$. If $p\mid D$, the valuation of $1+R^2$ is odd, so $R$ is a $p$-adic unit and $R^2\equiv-1\bmod p$. The conditions at $n=\pm2$ imply that $w$ is a unit. The condition at $n=1$ now gives $w\equiv1\bmod p$. Thus $D$ is a squarefree divisor of $|u-v|$ supported at 2 and primes congruent to 1 modulo 4.
+
+\term{Two indices}For $i=0,1$ and $1\le h\le10$ let $J=\{n:-5\le n\le5-h,\ n\equiv i\bmod 2\}$, of size $k$. For each $n\in J$ we obtain a point on
+\begin{equation}\label{pairgp}
+ Y^2=X(X+w^i)(X+w^{i+h}),\qquad X=R^2w^{n+i+h}.
+\end{equation}
+Indeed, the last two factors are $w^i(1+R^2w^{n+h})$ and $w^{i+h}(1+R^2w^n)$. The total exponent $n+3i+2h$ is even. The $k$ distinct abscissae are nonbranch values. If the curve has rank zero it has at least $4+2k$ rational torsion points.
+
+\term{Three indices}For $0<j<h$ another projection, depending on $D$, is
+\begin{equation}\label{triplegp}
+ Y^2=\prod_{l\in\{i,i+j,i+h\}}(X+D w^l),\qquad
+ X=Dw^{i-n}/R^2 .
+\end{equation}
+Each factor is a nonzero square by \eqref{eleven}. Thus the $2k$ affine points are doubles by Section 4. In rank zero, counting also the identity in the image of doubling and the four points in its kernel gives at least $4(1+2k)$ rational torsion points.
+\newpage
+\term{Finite checks}At a good odd prime, rational torsion injects into the reduced group \cite{silverman}. In fact the kernel of reduction at such a prime over $\Q_p$ is torsion-free. We use only primes for which all three displayed roots are integral and distinct modulo $p$ and $w$ is a unit. A greatest common divisor of group orders smaller than the required size is a contradiction.
+
+For \eqref{pairgp}, torsion also implies that every displayed point stays off the branch locus after reduction. Otherwise twice that point would reduce to the identity and the original point would be 2-torsion. Consequently $R$ is a unit at the test prime. Enumerate all nonzero square residues for $R^2$. The nonvanishing residues in \eqref{eleven} must have one common quadratic character. Neither index of a projected pair may vanish. If no residue survives we have a second contradiction.
+
+Finally, if $D$ is a nonsquare unit modulo an odd prime with $w$ a unit, then $R$ cannot have negative valuation by the term at zero. In this case enumerate \emph{all} square residues for $R^2$, including zero, and retain every zero value of a radicand. The absence of a common solution excludes this $D$ directly.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Certificate accounting & Count\\\midrule
+Reduced signed ratios, $1<|w|,\ H(w)\le160$ & 15\,610\\
+Excluded by a two-index test before listing $D$ & 14\,970\\
+Ratios requiring a list of $D$ & 640\\
+Pairs $(w,D)$ on these lists & 1\,656\\
+Excluded by a direct local test on $D$ & 249\\
+Rank-zero checks across both stages & 16\,377\\
+Unresolved pairs in the displayed range & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two-stage accounting allows a two-index test found later to discharge an individual pair. Counting certificates this way need not count distinct elliptic curves. For each rank computation the verification code reconstructs the cubic, makes a minimal model in SageMath and requires the algebraic rank interval returned by PARI \file{ellrank} to be $[0,0]$ \cite{pari}. No analytic rank or assumption of the Birch and Swinnerton-Dyer conjecture enters the test. The verification enumerates the signed ratios and all required divisors again. It recomputes finite group orders by summing quadratic characters. The largest prime used to bound torsion in that replay is 29.\done
+
+\term{Limit}This proof is uniform in $R$ for each ratio checked. It does not show that some projection has rank zero for every rational $w$. A proof of such a claim would need to control simultaneous ranks in a varying collection of elliptic curves. Even a complete exclusion of \eqref{eleven} would leave the cases $L_b\ge11$ of Theorem 2.
+\newpage
+\section{Rank restrictions without a height bound}
+\theorem{4}{simultaneous positive ranks}Under \eqref{eleven}, every curve \eqref{pairgp} with $k\ge1$ and every curve \eqref{triplegp} with $k\ge2$ has positive rational rank. This gives 19 two-index and 49 three-index tests, counting the indices rather than isomorphism classes.
+
+\term{Proof}A rational elliptic curve with full rational 2-torsion has torsion group $\Z/2\Z\times\Z/(2m)\Z$ for $1\le m\le4$ by Mazur \cite{mazur}. In rank zero its group of doubles has size at most four. The $2k$ affine points of \eqref{triplegp} are all doubles and exclude the identity. This proves the assertion for these curves.
+
+For \eqref{pairgp} all $2k$ points have the same Kummer class
+\[
+  (w^h,\ D w^i,\ D w^{i+h})\quad \bmod\Q^{\times 2}.
+\]
+Thus $k\ge3$ is impossible in rank zero. For $k=2$ the same argument forces torsion of order 16 and a rational point of order eight. For $k=2$ the four index pairs $(i,h)$ are $(0,6),(0,7),(1,7),(1,8)$. Put $r=|w|$ and $A=w^i,\ B=w^{i+h}$.
+
+On a split cubic, a nonidentity 2-torsion point which is a double must be at the largest root, since the two differences from the other roots must be rational squares. When $A,B>0$, write $A=a^2,\ B=b^2$ with $a,b>0$. The double of an order-eight point has order four and abscissa $ab$. Indeed, doubling gives abscissa zero, so $X^2=AB$, and a double has nonnegative abscissa here. The three Kummer entries $ab,a(a+b),b(a+b)$ are squares. Thus $b/a=r^{h/2}$ and $1+b/a$ are squares. For $h=6$ this forces $r=s^2$, and for $h=7$ it forces $r=s^4$. For $h=8$ take $s=r$. In the three cases we obtain $1+s^m$ square for $m=6,14,4$, respectively. Clearing denominators contradicts Darmon--Merel \cite{dm}, since $s>1$ and the resulting solution is primitive.
+
+For $w<0$ and $h=7$ the largest-root differences are $r^7,1+r^7$ if $i=0$, or $r,r(1+r^7)$ if $i=1$. Both give $r=s^2$ and $1+s^{14}$ square. For $w<0$ and $(i,h)=(1,8)$ the differences are $r^9,r(r^8-1)$, forcing $r^8-1$ square, contrary to Fermat \cite{fermat}.
+\newpage
+\term{The remaining two-index tests}We prove that the four curves \eqref{pairgp} with $k=1$ also have positive rank. These are $(0,8),(0,9),(1,9),(1,10)$. We use
+\[
+ E_2:\ y^2=x(x+1)(x+4),\qquad E_*:\ y^2=x^3-108.
+\]
+Both have rank zero by the algebraic descent in \file{auxiliary\_sage.py}. The first has eight points, by listing the points with abscissae $0,-1,-4,\pm2$ and using $\#E_2(\F_5)=8$. The second has only the identity. Its orders at 5 and 7 are 6 and 3, and its 3-division polynomial is $3x(x^3-432)$. None of its rational roots gives a rational point.
+
+\term{Order three}A rational point of order three would give, after dividing the abscissa by $A$, a rational root $X$ of
+\[
+ 3X^4+4(1+\lambda)X^3+6\lambda X^2-\lambda^2=0,\qquad \lambda=B/A.
+\]
+The discriminant as a quadratic in $\lambda$ is $16X^3(X+1)^3$. Thus $s^2=(X+1)/X$ and, for one choice of sign, $\lambda=(2s-1)/((s-1)^3(s+1))$. Write $v=s-1$. If $h=8,10$ then $\lambda$ is square, so $v(v+2)(2v+1)$ is square. Hence $2v$ is an abscissa on $E_2$. Discarding $v=0,-2,-1/2$ leaves $v=\pm1$ and $\lambda=1$, impossible.
+
+For $h=9$ interchange $A,B$ if needed so that $A$ is square. The ratio $\lambda$ is a cube. A point of order three is a double, so its original abscissa and therefore $X$ are squares. Then $v(v+2)=1/X$ is square and we may put $u^2=(v+2)/v$. Substitution gives
+\[
+ \lambda=(u^2-1)^3\frac{u^2+3}{16u^2}.
+\]
+Thus $t^3=(u^2+3)/(16u^2)$ and $(12t,18/u)$ is an affine point of $E_*$, a contradiction.
+
+\term{Orders four and eight}For $A,B>0$, order eight is excluded as on the preceding page, with exponents $4,18,10$ for $h=8,9,10$. For $w<0$ and $h=9$, the largest-root differences force $r=s^2$ and $1+s^{18}$ square already for order four. For $w<0$ and $(1,10)$ they force $r=s^2$ and $s^{20}-1$ square. These are impossible.
+
+It remains to consider order four with $A,B>0$. The prescribed abscissa is positive, hence $\sqrt{AB}$. For $h=8,10$ this gives $R^2=1$. Necessarily $w>0$, and $w$ is square by the ratio of the terms at $1,-1$. Write $w=z^2$. For $h=9$ one gets $R^2=w^{\pm1/2}$, so $w=z^4$. In both cases the list includes $1+z^2$ and $1+z^6$. Their ratio forces $z^4-z^2+1$ square. But $x=(z-1/z)^2>0$ then has $x+1,x+4$ square, while the sole positive abscissa on $E_2$ is 2. This excludes every remaining nonbranch torsion order by Mazur.\done
+
+\term{An infinite set of ratios}Take $i=0,h=2$. Then $E_r:Y^2=X(X+1)(X+r^2)$ must have positive rank. In particular both signs of $w$ with $r=2P/Q$ are excluded whenever $P,Q,2P-Q,(2P+Q)/3$ are positive primes congruent respectively to $5,5,5,13$ modulo 24. This uses the rank-zero result of \cite[Theorem 3A]{prior}. That family is dense in $(1,\infty)$. Density does not establish exclusion of its complement.
+\newpage
+\section{A rank test for other product sets}
+The same counting argument can be used without a geometric progression. Write $T=1/b^2$ in \eqref{labels}. Use any nonzero member $b$ as centre and omit its possible partner $-1/b$ before forming the labels. Include the label 1 of the auxiliary zero. All pair products $uv$ of distinct labels have $T+uv$ in the square class of $T+1$, allowing a zero.
+
+\theorem{5}{three further labels}Choose any two distinct labels $u,v$. Suppose three other distinct labels $w$ belong to a single rational square class represented by $c\ne0$. Then
+\begin{equation}\label{othercurve}
+ Y^2=X(X+cu)(X+cv)
+\end{equation}
+has positive rational rank.
+
+\term{Proof}Use $X=cT/w$ for each of the three choices. The first coordinate is a nonzero square, and
+\[
+ X+cu=(c/w)(T+uw),\qquad X+cv=(c/w)(T+vw).
+\]
+Thus all three abscissae give points with Kummer class $(1,T+1,T+1)$. If one of the last two factors vanishes, use the product of the other two classes for its coordinate. There is at most one such occurrence since the original tuple has at most one zero edge. We have three distinct abscissae and at least five rational points in a single coset of the doubles. Rank zero would allow at most four by Mazur.\done
+
+\term{Antipodal septuples}Suppose a septuple contains $b,-1/b$. For each of its five remaining entries $x$,
+\[
+ \lambda_b(x)=\frac{1-x/b}{1+bx}\in\Q^{\times2}.
+\]
+Hence the label set consists of six distinct squares, including 1. Write $U$ for the set of their six positive square roots. For each of the fifteen pairs $s<t$ in $U$, take $u=s^2,v=t^2,c=1$. Rescaling \eqref{othercurve} by $X=s^2 X'$, $Y=s^3Y'$ shows that
+\[
+ \boxed{\quad\rk E_{t/s}(\Q)>0\quad\text{for all }s<t\text{ in }U.\quad}
+\]
+The same argument already applies to an antipodal sextuple, since then there are five labels. For a septuple this gives a necessary test for every proposed extra slope against all five existing ones. In particular the infinite rank-zero family above is forbidden in every such pair. The observation only restricts the ratios. A positive-rank curve can have points whose remaining required square conditions fail.
+
+This test also applies to an ordinary centre as soon as the indicated triple of further labels shares a square class. Nothing in the argument forces such a triple for an arbitrary centre.
+\newpage
+\section{Five square products on a real curve}
+The next restriction concerns a family, with no bound on the degrees of its functions. We work on smooth projective geometrically connected curves.
+
+\theorem{6}{five fixed marks}Let $C/\R$ have a real point and let $x,y\in\R(C)$ be distinct nonconstant functions. Suppose that for five distinct nonzero real constants $a$ the functions $(1+ax)(1+ay)$ are squares in $\R(C)$. Then $g(C)\ge2$.
+
+\term{Proof}Work first over $\C$. Mark the five values $-1/a$ and $\infty$ on the target line. At each point of $C$ the parity vector of the orders of the five functions $1+ax$ is zero, a coordinate vector, or the all-ones vector. A nonzero vector specifies the marked value and odd local degree. The vectors for $x,y$ coincide. Let $N$ count the points with nonzero vector, and let $d_x,d_y$ be the two degrees. Pulling back the diagonal by $(x,y)$ gives
+\[
+ N\le d_x+d_y.
+\]
+At a point above a mark the ramification contribution $e-1$ is at least $e/2$ for even local degree and at least $(e-1)/2$ for odd local degree. Summing over six fibres gives
+\[
+ 2g-2\ge d_x-N/2,\qquad 2g-2\ge d_y-N/2.
+\]
+Consequently $g\ge1$. At genus one equality holds throughout. Both degrees equal $d$, $N=2d$, all meetings are simple, the odd local degrees over marks are one and the even ones two. There is no ramification elsewhere.
+
+There must be a real meeting. Off the six marked values the sign vectors of the five real linear functions distinguish the six intervals in $\PP^1(\R)$. The image of each real component lies by continuity in the union of the six closed interval squares. Different squares meet only on the diagonal. Without a meeting the image of a component lies in just one square. In a projective chart finite on its interval the nonconstant $x$ attains distinct extrema. They are critical values and hence the two endpoints. At these extrema $x-y$ has opposite signs, a contradiction.
+
+At a real meeting above a finite mark both derivatives are nonzero and their ratio is positive, by the leading coefficient of the corresponding square. At infinity use $1/x,1/y$ and the leading pole coefficients. Put $f(T)=\prod_a(1+aT)$. The double cover $D$ obtained by adjoining $\sqrt{f(x)}$ is connected, ramifies at exactly the $2d$ odd points, and has genus $1+d$. It carries $\sqrt{f(y)}$ as well. Both maps to the genus-two curve $W^2=f(T)$ have degree $d$ and hence are unramified.
+
+The maps pull back the unique curvature $-1$ metric to the same metric on $D(\C)$ \cite{hyp}. They send the point above the real meeting to the same Weierstrass point. Their derivative ratio there has modulus one. In local coordinates for the two double covers, the derivative ratio of $x,y$ on $C$ is its square. It is positive, hence one. The meeting was simple, a contradiction.\done
+\newpage
+\section{Moving markings and the ordered-pair condition}
+\theorem{7}{moving sextuples of markings}Suppose $C/\R$ has a real point and genus at most one. Let seven distinct nonzero functions over $\R(C)$ satisfy the Diophantine conditions. Adjoin the eighth marking $0$. If any six of these eight have all cross-ratios constant, all seven entries are constant.
+
+\term{Proof}Write the six markings as $a_i=M(\beta_i)$ for a projective transformation $M$ over $\R(C)$ and distinct real constants $\beta_i$ on the projective line. This follows by fixing three of them. Choose a remaining nonzero entry $x$. Give a marking with $1+xa_i\ne0$ the parameter $\infty$. This is possible since at most one equals $-1/x$. Then
+\[
+ 1+xM(z)=k\frac{z-X}{z-Z},\qquad
+ X=M^{-1}(-1/x),\quad Z=M^{-1}(\infty),
+\]
+with $k$ a nonzero square and $X,Z$ finite and distinct. At each finite $\beta_i$, $(\beta_i-X)(\beta_i-Z)$ is a square. A constant translation makes the finite parameters nonzero. After division by their squares Theorem 6 excludes two nonconstant functions.
+
+If exactly one is constant, discard the possible matching parameter. Over $\C$ the other function would give a map to the curve obtained by adjoining four square roots of distinct linear factors in one variable. Its degree over the line is 16, with five branch values of inertia two, hence genus five. Riemann--Hurwitz forbids that map. Thus $X,Z$ are constant.
+
+Take $L(z)=1/(z-Z)$ and write $M(z)=U+V L(z)$ with $V\ne0$. All $L_i=L(\beta_i)$ are finite. For any $i$ with $a_i\ne0$ put $T_i=(-1/a_i-U)/V$. We have
+\[
+ 1+a_i a_j=Va_i(L_j-T_i)\qquad(j\ne i).
+\]
+If one such expression vanishes identically, $T_i=L_j$. Otherwise divide by the expression for a fixed $j_0\ne i$. If $T_i$ varies, the four ratios $(L_j-T_i)/(L_{j_0}-T_i)$ with $j\ne i,j_0$ yield four independent roots with five branch values, again impossible. Thus all these $T_i$ are constant.
+
+The transformation $z\mapsto -U/V-1/[V^2(z+U/V)]$ sends $L_i$ to $T_i$. Three such images determine it. Its pole and coefficient force $U/V$ and $V^2$ to be constant, hence $U,V$ are constant. So is $x$, since $X$ is constant. A remaining nonconstant marking would give a map to the genus-17 cover defined by five constant nonzero entries. This too is impossible.\done
+
+\term{Ordered versus unordered}If only $s=x+y$ and $p=xy$ are given, splitting requires $\sqrt{s^2-4p}$. For a nonsplit double cover with a real point and two nonconstant roots, Theorem 6 requires at least six odd branch points on a genus-zero base, or at least two on a genus-one base. This follows directly by Riemann--Hurwitz.
+\newpage
+\section{What the finite searches test}
+\term{Two individual roots}For $a\ne0$, $x\ne y$, the two conditions at $a$ are equivalent to the existence of rational $w,v$ with
+\[
+ w^2=1+a(x+y)+a^2xy,\qquad v^2=2+a(x+y)+2w,\qquad v\ne0 .
+\]
+Take the product and sum of the two roots. Conversely the roots are $(v\pm a(x-y)/v)/2$. The product equation alone loses essential information.
+
+\term{Product collisions}For a fixed sextuple, label the five other entries and the auxiliary zero about an eligible member. A collision of two unordered products, with factors allowed to repeat, involving a new label $\lambda$ requires $\lambda=h/u$ or $\lambda^2=h$, with $h$ an old product and $u$ an old label. A shared factor cancels. For an unknown centre $t$ take two distinct unordered pairs of old entries including the auxiliary zero, with sums and products $(s,p),(u,q)$. Equality of the rotated products reduces, after cancelling $1+t^2$, to
+\begin{equation}
+ (q-p)(t^2-1)+((1+p)u-(1+q)s)t=0.
+\end{equation}
+The verifier checks for identically zero equations and for pre-existing collisions. It also tests $t=-1/x$ separately. Among $2\,611\,598$ pairs of a sextuple and a candidate, the largest number of successful additional edges was four. Thus every genuine extension of these fixed bases would have no new zero edge and all 28 products distinct at every eligible centre. None of the 184 comparison endpoints of almost septuples was recovered. This diagnostic is a poor generator of near solutions.
+
+\term{Variable base}Choose an eligible $b=u/v$. Write $x=v(m^2-n^2)/(un^2)$ with coprime positive $m,n$ and discard $x=0,b$. The edge test for two vertices reduces to the integral square test on
+\[
+ (un_i n_j)^2+v^2(m_i^2-n_i^2)(m_j^2-n_j^2).
+\]
+Full neighbour intersections of four-cliques recover both sixth entries when they exist. A six-clique gives seven entries including $b$. There is no global cutoff in this parametrization. The runs below are finite controls with $\max(m,n)\le H$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$b$ & $H$ & Vertices & Edges & $K_4$ & $K_5$ & $K_6$\\\midrule
+$75/7$ &39&946&379&6&1&0\\
+$95/112$ &449&123\,026&150\,730&82&2&0\\
+$512/315$ &149&13\,634&6\,246&32&2&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $95/112$ the two endpoints are $196/45$ and $38269/6480$. Their test gives $1948081/72900$, a nonsquare. The two last rows recover examples in \cite{survey}.
+
+\section{Data and verification}
+The bank combines 4\,388 sign-normalized sextuples \cite{p191}, both sextuples of each of 92 almost septuples \cite{p155}, 72 signed height-bounded records \cite{base}, and the example of \cite{p75}. It contains 4\,485 sextuples up to simultaneous negation. The sextuple \eqref{quint} with $b$ is absent from this finite bank. No priority claim is intended.
+\newpage
+The archive includes the exact inputs or their checksums, code, transcripts and rerun commands. The first parameter search used $1<B$, $H(B)\le500$ and a second slope of height at most $10^7$, with $H(m/n)=\max(|m|,n)$ in lowest terms. Its $5\,877\,797\,366$ tests count ordered pairs of parameters, not septuples. A second run tested $500<H(B)\le1\,500$, $B>1$ and second slopes through $6\cdot10^6$, adding $9\,509\,074\,110$ pairs. The direct bound \eqref{main} does not depend on completeness of this search.
+
+\term{Verification}The arithmetic certificates use exact integers and fractions. The two implementations of the sieve share the rational models and point data. The second uses a different finite group calculation and a separate propagation routine. SageMath 10.10 and PARI 2.17.4 supplied points. The rank 57 in Theorem 1 can be checked without them. Sections 7 and 8 use PARI for rank-zero tests. Lean 4.36 verifies the sextuple, companion identities, a two-root criterion and two polynomial identities. It does not certify the rank calculation, finite sieves, geometric arguments or the unrestricted problem.
+
+\term{Status}This is a research note for technical review. AI systems assisted with the mathematical arguments, programs, checks and writing. No external peer review is claimed. A seventh rational entry is not known from this work.
+
+\begingroup\small
+\begin{thebibliography}{16}
+\setlength{\itemsep}{2pt}
+\bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{A rational Diophantine septuple}, FrontierMath, problem statement.
+\bibitem{dujella} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf}{Open problems on Diophantine $m$-tuples and elliptic curves}, Problem 3.2, p. 9.
+\bibitem{six} A. Dujella, M. Kazalicki, M. Mikić and M. Szikszai, \href{https://arxiv.org/abs/1507.00569}{There are infinitely many rational Diophantine sextuples}, arXiv:1507.00569.
+\bibitem{p75} rStation 75, \station{75}{Results from internal Station runs}, v1, §6.
+\bibitem{p80} rStation 80, \station{80}{Rigidity of automatic extensions over fixed Diophantine root curves and edge surfaces}, v2, Theorem 4.
+\bibitem{p76} rStation 76, \station{76}{Chabauty rank barriers for an antipodal Diophantine quintuple}, v3.
+\bibitem{p152} rStation 152, \station{152}{A Mordell--Weil sieve and a height bound for extensions of an antipodal Diophantine quintuple}, v1.
+\bibitem{rh} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz}, Tag 0C1B.
+\bibitem{silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, Chapters IV, VII, VIII and X.
+\bibitem{p85} L. Lasić and Claude, \station{85}{The circle behind the septuple}, rStation 85, v2, §5.
+\bibitem{fermat} K. Conrad, \href{https://kconrad.math.uconn.edu/ross2007/descent.pdf}{Proofs by descent}, Theorems 3.1 and A.1.
+\bibitem{faltings} B. Poonen, \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{Rational Points on Varieties}, Theorem 2.6.8.
+\bibitem{hyp} D. Calegari, \href{https://www.math.uchicago.edu/~dannyc/books/scl/scl.pdf}{scl}, discussion of uniformization.
+\bibitem{survey} A. Dujella, \href{https://dujella.github.io/ratio.html}{Rational Diophantine $m$-tuples}, §5.2.
+\bibitem{p191} rStation 191, \station{191}{Regular-quintuple count and one-step fertility of rational Diophantine sextuples}, v2, \file{sextuples.csv}.
+\bibitem{p155} rStation 155, \station{155}{Hyperbolic splitness, corank-1 bordering, and the full-support (5,4) witness-frame surface}, v1, \file{as\_canonical.csv}.
+\bibitem{base} M. Aharodni, \href{https://github.com/qqhgdkktu/diophantine-septuple/tree/1aec6bc9a3f6eb42936b76f9fc48bf148f05f27d/height}{Height census for rational Diophantine septuples}, data snapshot 1aec6bc.
+\bibitem{pari} PARI/GP, \href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html#ellrank}{Elliptic curves}, \file{ellrank}, algebraic rank bounds.
+\bibitem{mazur} B. Mazur, \href{https://www.numdam.org/item/PMIHES_1977__47__33_0/}{Modular curves and the Eisenstein ideal}, Publ. Math. IHÉS 47 (1977).
+\bibitem{dm} H. Darmon and L. Merel, \href{https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf}{Winding quotients and some variants of Fermat's Last Theorem}, Main Theorem, part 2.
+\bibitem{prior} M. Aharodni, \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/1aec6bc9a3f6eb42936b76f9fc48bf148f05f27d/report/diophantine-septuple-en.pdf}{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}, second edition, Theorem 3A.
+\end{thebibliography}
+\endgroup
+\end{document}

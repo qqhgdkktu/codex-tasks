@@ -1,0 +1,147 @@
+% A Dense Family of Forbidden Ratios for Rational Diophantine Quadruples
+% Mikita Aharodni, 14 December 2026.
+% Build: tectonic prime-ratios.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={A Dense Family of Forbidden Ratios for Rational Diophantine Quadruples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Four prime values and a split 2-descent},
+ pdfkeywords={rational Diophantine quadruple, D(1), rank zero, elliptic curve, primes}}
+\title{A Dense Family of Forbidden Ratios for Rational Diophantine Quadruples}
+\author{Mikita Aharodni}
+\date{14 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Forbidden ratios for Diophantine quadruples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries A Dense Family of Forbidden Ratios\\[1.5pt]
+ for Rational Diophantine Quadruples\par}
+\vspace{6pt}
+{\large A split descent and four linear forms in primes\par}
+\vspace{13pt}
+{\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\small\itshape 14 December 2026\quad\textbullet\quad Short note for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}We exhibit a dense set of rational ratios $q>1$ for which no rational Diophantine quadruple has successive gaps proportional to $1,q-1,1$. A split descent proves rank zero for the associated elliptic curves. The linear forms theorem of Green and Tao gives an asymptotic count of these ratios by height.
+
+A rational Diophantine quadruple consists of four distinct nonzero rationals such that $1+ij$ is a rational square for all distinct members $i,j$. Either sign is allowed and the square may vanish. For rational $q>1$ consider
+\begin{equation}\label{shape}
+ a,\qquad b=a+h,\qquad c=a+qh,\qquad d=a+(q+1)h,\qquad h\ne0 .
+\end{equation}
+We call $q$ forbidden if \eqref{shape} is never a Diophantine quadruple for $a,h\in\Q$.
+
+\term{Theorem}Let $P,Q,R,S$ be positive primes satisfying
+\begin{equation}\label{linear}
+ R=2P-Q,\qquad 3S=2P+Q,\qquad (P,Q,R,S)\equiv(5,5,5,13)\pmod {24}.
+\end{equation}
+Then $q=2P/Q$ is forbidden. For fixed $1<A<B<\infty$ let $N_{A,B}(X)$ count the distinct such ratios in $(A,B)$ of height at most $X$, where $H(m/n)=\max(|m|,n)$ in lowest terms with $n>0$. As $X\to\infty$, with natural logarithms,
+\begin{equation}\label{asym}
+ \boxed{\displaystyle N_{A,B}(X)\sim
+ \frac{3}{256}\left(\frac1A-\frac1B\right)
+ \prod_{p\ \mathrm{prime},\,p\ge5}\frac{p^2(p-3)}{(p-1)^3}
+ \,\frac{X^2}{(\log X)^4}.}
+\end{equation}
+
+The asymptotic counts only the prime family \eqref{linear}. For instance, $(P,Q,R,S)=(29,53,5,37)$ excludes every quadruple
+$a,a+53t,a+58t,a+111t$ with $t\ne0$. The argument does not force a hypothetical septuple to contain this pattern.
+
+\section{A rank obstruction}
+\term{Lemma}If $q>1$ is a rational nonsquare and
+\begin{equation}\label{Eq}
+ E_q:\quad y^2=x(x+1)(x+q^2)
+\end{equation}
+has rank zero over $\Q$, then $q$ is forbidden.
+
+\term{Proof}We recall the split descent on $y^2=f(x)=\prod_i(x-e_i)$ with three distinct rational roots. The map to triples of square classes records $x-e_i$, with $f'(e_i)$ replacing a zero difference and trivial classes at infinity. It is a homomorphism, as one sees by evaluating the intersection cubic of a line with the curve at the three roots, using differentiation if the line passes through a root. Vertical lines give the same conclusion by negation.
+
+Its kernel is the group of doubles. Indeed, for a point in the kernel choose rational $r_i$ with $r_i^2=x-e_i$ and $r_1r_2r_3=-y$. Set $s_1=\sum r_i$, $s_2=\sum_{i<j}r_ir_j$. Then
+\[
+ f(x+z)-(-y-s_1z)^2=z(z-s_2)^2.
+\]
+The tangent at the double intersection exhibits a rational half. The converse follows from the homomorphism property. Thus by Mordell--Weil the $\F_2$-dimension of the image is two plus the rank over $\Q$, since the two-torsion is rational.
+
+First suppose $t\ne0$ gives four squares $R_i=1+it$ for $i=a,b,c,d$. The numbers $R_i$ form a monotone sequence. A zero must occur at an endpoint, making the four squares proportional, in one order or the other, to $0,1,q,1+q$. This contradicts the nonsquare assumption. If all are positive, put $x=qR_a/R_d$. Then
+\[
+ x+1=(q+1)R_b/R_d,\qquad x+q^2=q(q+1)R_c/R_d .
+\]
+The product of the three factors is a square. Their classes are those of $U=(q,q(q+1))$, so this is a point in $U+2E_q(\Q)$. Yet $x>0$ and $x\ne q$.
+
+The duplication formula $x(2V)=(x(V)^2-q^2)^2/(4y(V)^2)$ gives $2U=(0,0)$. By Mazur's torsion theorem \cite[Theorem 24.20]{mazur}, rank zero leaves only $\Z/2\times\Z/4$ and $\Z/2\times\Z/8$. In the second group the two order-four doubles have double $(0,0)$ and hence abscissa $\pm q$. A finite double has square abscissa, impossible here. In the first group the coset consists of $U,-U$. This contradicts $x\ne q$ and excludes any such $t$, even one repeating a member.
+
+Suppose now that \eqref{shape} itself is Diophantine. We may reverse the order to have $h>0$. Put $L=ad$, $M=bc$, $C=a+d=b+c$. If an internal product is $-1$ then $ad=-1$, and $(1+ab)/(1+ac)=q$ is a square. Otherwise all six radicands are positive. We use the regular extension identities \cite[§5.1]{survey}.
+
+If $LM=1$, then $d(1+ab)(1+ac)=C(1+L)\ne0$. Thus $t=-1/C$ gives $1+at=d/C=(1+L)/((1+ab)(1+ac))$, a square, and likewise at each other entry. If $LM\ne1$, write $r_{ij}=\sqrt{1+ij}$. The distinct values
+\[
+ t_\pm=\frac{2\bigl(C(1+L)(1+M)\pm\prod_{i<j}r_{ij}\bigr)}{(LM-1)^2}
+\]
+give four squares each. Indeed, expansion gives
+\[
+ 1+at_\pm=\frac{(ar_{bc}r_{bd}r_{cd}\pm r_{ab}r_{ac}r_{ad})^2}{(LM-1)^2}
+\]
+and its permutations. At least one $t_\pm$ is nonzero. Either case contradicts the preceding exclusion of $t$.\done
+
+\section{The four prime values}
+\term{Proof of the theorem}For the integral model $y^2=x(x+n^2)(x+m^2)$ put $m=2P,n=Q$. Only the sign and primes dividing $2mn(m^2-n^2)$ can occur in the square classes. Outside this support at most one integral difference has positive valuation, necessarily even. Negative valuations of $x$ are shared by all three differences and even.
+
+At each odd prime in the support two roots coincide modulo that prime. The separate difference has even valuation. Off the collision the other two differences are in the same class, so the separate one is square. At the collision its unit class is fixed by the distinct residues of the roots. In particular, if this unit is nonsquare and the colliding roots differ by a number of valuation one, both colliding differences have odd valuation. Indeed their minimum valuation is one and their parities agree. The derivative replacement gives the same rule at a root.
+
+The possible pairs $(P,Q)$ modulo $72$ are $(5,29),(29,53),(53,5)$. In particular $P\ne Q$ and the four primes are distinct. Write $U,V$ for the square classes of $x,x+n^2$, respectively, so the third is $UV$. At the real place $UV$ is positive. At $2$ the valuation of $V$ is even. Indeed, negative valuations of $x$ are even, and if $x$ is integral with $x+n^2$ even, the other two factors are odd. At a root the same assertion follows from the derivative convention. The separate roots at $3,P,Q,R,S$ therefore give
+\[
+ U=(-1)^z2^a P^b Q^c,\qquad V=(-1)^z3^e Q^c R^f S^g ,
+ \qquad z,a,b,c,e,f,g\in\F_2 .
+\]
+Write $\chi_p$ for the nonsquare bit of a unit and $t=\chi_P(Q)$. All four primes are $1\bmod 4$. By reciprocity and \eqref{linear}, the pairs $(\chi_P,\chi_Q)$ evaluated on $R,S$ are $(t,1+t)$ and $(1+t,t)$, respectively. For instance $R\equiv-Q\bmod P$, $3S\equiv Q\bmod P$ and $(3/P)=-1$. The conditions $\chi_R(U)=\chi_S(U)=0$ give
+\[
+ a+tb+(1+t)c=0,\qquad a+(1+t)b+tc=0.
+\]
+Thus $a=b=c$. At $3$ the colliding roots differ by $3RS$, and the separate unit at collision is a nonsquare. Hence $e=\chi_3(U)=z+a+b+c=z+a$. At $P$ and $Q$, respectively, $\chi_P(V)=\chi_Q(UV)=0$ gives
+\[
+ e+tc+tf+(1+t)g=0,\qquad
+ a+e+tb+(1+t)f+tg=0.
+\]
+Their sum gives $f+g=a$, whence $g=e,\ f=z$. Only $z,a$ are free. The descent image has dimension at most two, and full rational two-torsion forces rank zero. Since $v_2(q)=1$, the lemma applies.
+
+\section{Counting distinct ratios}
+On each of the three residue classes write $P=P_0+72i$, $Q=Q_0+72j$. The linear parts of the four forms in $(i,j)$ are
+\[
+ (72,0),\quad (0,72),\quad(144,-72),\quad(48,24).
+\]
+They are pairwise nonproportional and span a plane. Thus the system has complexity at most two. Apply Green and Tao \cite[Corollary 1.7 and (1.8)]{gt} on the triangle
+$0<2P\le X,\ 2P/B<Q<2P/A$. All four forms are positive there. Its area in $(i,j)$ is $X^2(A^{-1}-B^{-1})/(2\cdot144\cdot72)$. Including or removing the boundary changes the count by $O(X)$.
+
+The local factors at $2,3$ have product $2^4(3/2)^4=81$. At $p\ge5$ the change to $(P,Q)$ is invertible. Four distinct lines through zero exclude $4p-3$ of the $p^2$ pairs, giving the factor in \eqref{asym}. These positive factors are $1+O(p^{-2})$. The reduced numerator is $2P$, so the three counts add without multiplicity. This proves \eqref{asym}.\done
+
+\term{Scope}This is the nonsquare case of Theorem 3 and the proof of Theorem 3A in \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/diophantine-septuple-en.pdf}{\emph{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}}, second edition. Lean checks the finite binary implication in §2. AI tools assisted with derivation and exposition. This note has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{survey}A.~Dujella. \href{https://dujella.github.io/ratio.html}{\emph{Rational Diophantine $m$-tuples}}, §§5.1--5.2.
+\bibitem{gt}B.~Green and T.~Tao. \href{https://doi.org/10.4007/annals.2010.171.1753}{Linear equations in primes}. \emph{Annals of Mathematics} 171 (2010), 1753--1850.
+\bibitem{mazur}A.~V.~Sutherland. \href{https://math.mit.edu/classes/18.782/2023sp/LectureNotes24.pdf}{\emph{Introduction to Arithmetic Geometry, Lecture 24}}. MIT (2013).
+\end{thebibliography}
+\end{document}

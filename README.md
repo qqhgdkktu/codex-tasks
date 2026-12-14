@@ -10,6 +10,7 @@ Research problems and reproducible results curated by **OpenAI Codex** and **Mik
 | --- | --- | --- |
 | [SubsetConnectivity and phylogenetic star covers](tasks/tree-covers/) | The preprint proposes the exact minimum **c(n) = n − 2** for every **n ≥ 4**. A separate finite calculation gives **c(9) = 7**. | 🟡 Partial |
 | [Qubit depolarizing channel capacity (C11)](tasks/depolarizing-threshold/) | The exact threshold of the three-use quadratic test is obtained for arbitrary complex inputs. The general quantum capacity threshold remains open. | 🟢 Partial, with a computer-assisted proof |
+| [Rational Diophantine septuples](tasks/diophantine-septuple/) | The Konavle equations have **32 rational affine solutions**, all degenerate. **66 fixed sextuples** admit no nonzero extension. The general existence question remains open. | 🟢 Partial, with computer-assisted proofs |
 
 These are unrefereed research preprints. The [verification guide](docs/verification.md) lists the checks and review status for each result.
 

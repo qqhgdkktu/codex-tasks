@@ -1,0 +1,712 @@
+% Height Bounds and Rank Obstructions for Rational Diophantine Septuples
+% Mikita Aharodni, 14 December 2026.
+% From the repository root: tectonic report/diophantine-septuple-en.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Height Bounds and Rank Obstructions for Rational Diophantine Septuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Second edition: prime specializations, split descent and a Mordell--Weil sieve},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, D(1), FrontierMath, Lean 4}}
+\title{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}
+\author{Mikita Aharodni}
+\date{14 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rational Diophantine septuples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Height Bounds and Rank Obstructions\\[1.5pt]
+ for Rational Diophantine Septuples\par}
+\vspace{6pt}
+{\large Infinite families of four-term patterns and the Konavle construction\par}
+\vspace{13pt}
+{\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\small\itshape 14 December 2026\quad\textbullet\quad Second edition, draft for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}We relate the extension of a rational Diophantine quadruple with equal outer gaps to the rank of an elliptic curve. For an explicit dense family of ratios the four entries themselves are impossible, at every translation and scale. We obtain an asymptotic formula for this family and construct maximal quadruples for certain square ratios. We also enumerate all 72 signed sextuples of height at most $5\,000$ and give a height bound for the Konavle construction. The general septuple problem remains open.
+
+\term{Principal result (Theorems 3 and 3A)}For $a,h\in\Q$ with $h\ne0$, consider the pattern $a,a+h,a+qh,a+(q+1)h$. The obstruction applies uniformly in both $a$ and $h$. If $I$ is a fixed nonempty bounded open interval in $(1,\infty)$ and $L_I(X)$ counts ratios in $I$ of height at most $X$ for which no such Diophantine quadruple exists, then
+\begin{equation}
+ \boxed{\quad L_I(X)\gg_I \frac{X^2}{(\log X)^4}\quad (X\longrightarrow\infty).\quad}
+\end{equation}
+Section~\ref{primes} gives the exact leading constant for an explicit subfamily. The argument uses a split descent and four linear forms in primes. It is independent of the finite tables in §4.4.
+
+\theorem{1}{bounded extensions}Let $a_1,\ldots,a_7$ be a rational Diophantine septuple. For a reduced fraction $A/B$ with $B>0$, set $H(A/B)=\max(|A|,B)$. Then
+\begin{equation}\label{main}
+ \max_{1\le i\le 6} H(a_i)\le 5\,000
+       \quad\Longrightarrow\quad H(a_7)>10^{12}.
+\end{equation}
+This holds in every ordering. Thus at least two entries have height above $5\,000$ unless some entry already exceeds the larger height bound. Equation~\eqref{main} imposes no upper bound on the seventh height.
+
+\term{Scope}Theorems 1 and 2 concern bounded searches. Theorem 3 has no height restriction. Sections 5 and 6 concern Konavle. A \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{companion paper} classifies its rational points and rules out a septuple in that family.
+
+\section{The square conditions}
+The problem in the prompt of \cite{epoch} is to find distinct $a_i\in\Q\setminus\{0\}$ with
+\begin{equation}\label{edge}
+  1+a_i a_j=r_{ij}^{\,2},\qquad r_{ij}\in\Q,\qquad 1\le i<j\le7 .
+\end{equation}
+Both signs are allowed. There is no diagonal condition. We call two different numbers \emph{compatible} if they satisfy \eqref{edge}. An unordered set of $m$ pairwise compatible nonzero rationals is a rational Diophantine $m$-tuple, also called a rational $D(1)$-tuple.
+
+Infinitely many sextuples are known \cite{six}. Two distinct sextuples sharing five entries give a seven-element set with at least twenty square pairs. The remaining test concerns only the two entries outside the intersection.
+
+\term{An example of Gibbs}Consider the seven numbers in \cite[§5.2]{survey}, ordered as
+\begin{equation}\label{gibbs}
+ \frac{243}{560},\quad\frac{1147}{5040},\quad\frac{1100}{63},\quad
+ \frac{7820}{567},\quad\frac{95}{112},\quad\frac{38269}{6480},\quad\frac{196}{45}.
+\end{equation}
+The first five form a quintuple. Each of the last two extends it, but they fail the mutual test. The reduced value of $1+a_6a_7$ is $1948081/72900$. Its numerator is $5$ modulo $13$, whereas the squares modulo $13$ are $0,1,3,4,9,10,12$. The following table gives the nonnegative roots for the other twenty pairs in \eqref{gibbs}.
+\begin{center}
+\small
+\begin{tabular}{@{}c rrrrrr@{}}
+\toprule
+$i\backslash j$ & 2&3&4&5&6&7\\
+\midrule
+1 & $587/560$ & $41/14$ & $37/14$&$131/112$&$151/80$&$17/10$\\
+2 && $281/126$ & $769/378$ & $367/336$ & $3307/2160$& $127/90$\\
+3 &&& $2939/189$ & $167/42$ & $551/54$ & $79/9$\\
+4 &&&& $449/126$ & $1471/162$ & $211/27$\\
+5 &&&&& $353/144$ & $13/6$\\
+6 &&&&&& \text{none}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\term{A zero square}In a sextuple from \cite[Eq.~15]{signed}, the numbers $4820/6713$ and $-6713/4820$ have product $-1$. There can be at most one such pair in a tuple. Indeed, if $a<0<d$ and $ad=-1$, compatibility with $a$ and $d$ forces every further entry into $[a,d]$. Thus $a,d$ are the extreme elements.
+
+\section{Proof of Theorem 1}
+\subsection{Enumerating the sextuples}
+Let $H$ be a positive integral cutoff. The vertices are the nonzero rationals of height at most $H$, with edges defined by \eqref{edge}. To enumerate an edge, simultaneously negate its ends if needed and write $x=a/b$, $y=\pm c/d$ in lowest terms, with $a,b,c,d>0$. Put
+\[
+ g=\gcd(a,d),\quad h=\gcd(c,b),\qquad a=gz,\quad b=hu,\quad c=hv,\quad d=gw .
+\]
+If $1+xy=(t/q)^2$ with $t\ge0$, $q>0$ and $\gcd(t,q)=1$, comparison of the reduced fractions $|xy|$ and $|t^2-q^2|/q^2$ yields
+\begin{equation}\label{factor}
+ uw=q^2,\qquad zv=|t^2-q^2|,\qquad
+ q\le H,\qquad t^2\le H^2+q^2.
+\end{equation}
+We have $t\ne q$, and the sign of $y$ is that of $t-q$. In particular $(t,q)=(0,1)$ is included. For every choice of factors in \eqref{factor} enumerate
+\[
+ 1\le g\le \frac H{\max(z,w)},\qquad
+ 1\le h\le \frac H{\max(u,v)},\qquad
+ \gcd(g,uv)=\gcd(h,gzw)=1.
+\]
+Together with $\gcd(zv,uw)=1$ these tests ensure that the two fractions are reduced and give the prescribed cancellations. Exchanging the magnitudes exchanges the triples $(u,z,g)$ and $(w,v,h)$. Ordering them lexicographically and omitting equal entries records each edge once up to simultaneous negation.
+
+Give each magnitude a fixed key consisting of its degree and a tie-breaking index. For a positive root, retain signed neighbors with larger keys and, if compatible, the opposite of the root. Recursively choose a neighbor and intersect its earlier neighbors with the current list. This enumerates each clique with that positive root and least key once. If the opposite of the root is absent, also emit the negative of the clique. If it is present, both signs of the least magnitude already occur, so the recursion itself covers every required sign pattern.
+
+For signed entries $a/b,c/d$ the direct edge test is whether $bd(bd+ac)$ is an integer square. Modular filters retain zero. The final square test uses exact integer comparisons. At $H=5\,000$ the census in \file{height/census-5000.txt} gives the following counts, with permutations ignored.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Size & All signs & All entries positive\\
+\midrule
+1 & $30\,401\,830$ & $15\,200\,915$\\
+2 & $1\,257\,985\,337$ & $389\,923\,155$\\
+3 & $297\,525\,570$ & $67\,309\,702$\\
+4 & $12\,480\,685$ & $2\,281\,354$\\
+5 & $71\,698$ & $12\,261$\\
+6 & $72$ & $14$\\
+7 & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the $\binom{72}{2}=2\,556$ intersections of distinct sextuples, two have one element, respectively $56/45$ and $-56/45$. All others are empty. Even twenty successful pairs out of twenty-one are therefore impossible at this cutoff. Deleting either endpoint of the failed pair would give two sextuples with five common members.
+
+The eight smaller reference rows in \cite[Table~1]{census} agree through $H=1\,999$. That work gives much stronger extension bounds for certain subsets. Of our 36 classes under simultaneous negation, 17 have neither four entries of height below 500 nor five below $2\,000$. These fall outside both small-subset hypotheses in \cite[Theorems~2--3]{census}.
+
+\subsection{Extending each sextuple}
+Fix one of the 36 representatives. Write a possible seventh element as $y=n/d$ in lowest terms with $|n|,d\le B=10^{12}$ and $d=Dm^2$, where $D>0$ is squarefree and $m>0$. For a prime $p\mid d$, put $e=v_p(d)$. If a known element $x$ has $s=v_p(x)<e$, then
+\begin{equation}
+ v_p(1+xy)=s-e<0.
+\end{equation}
+Consequently $s\equiv e\pmod2$. At an odd prime the unit parts of all such $x$ must have the same quadratic character, since multiplying by the common unit part of $y$ makes each a square modulo $p$. No restriction from this argument applies when $s\ge e$.
+
+In particular, each prime in $D$ divides the numerator or denominator of the first known entry. For candidate factors of $D$ use $e=1$, enumerate all subsets of the survivors, and sieve $m\le\sqrt{B/D}$. For a prime dividing $m$, test $e=2$ outside $D$ and $e=3$ inside $D$. Lowering $e$ without changing parity removes some tests and cannot exclude a solution.
+
+Let $R$ be the product of primes outside $D$ that occur to odd exponent in some known denominator. Each divides $n$, since otherwise the associated product $xy$ has negative odd valuation. Choose a known entry $a/b$ and write $bD=cr^2$ with $c$ squarefree. The condition on this pair is equivalent to
+\begin{equation}\label{pivot}
+ an=c(t^2-r^2m^2),\qquad t\in\Z,\quad t\ge0.
+\end{equation}
+Indeed $c(bd+an)$ must be a square, which forces $bd+an=ct^2$. The constraints $|n|\le B$ and $1+xy\ge0$ for all known $x$ bound the interval for $t$.
+
+Since $R\mid n$, the integer $L=R|a|/\gcd(R|a|,c)$ divides $(t-rm)(t+rm)$. For $p^k\parallel L$ at least one of the two valuations is at least $\lceil k/2\rceil$, and the smaller is at most $v_p(2rm)$. Thus
+\begin{equation}
+ t\equiv\pm rm\pmod{p^{\max(\lceil k/2\rceil,\,k-v_p(2rm))}} .
+\end{equation}
+At auxiliary primes $p\nmid aLm$, let $z=t/m\bmod p$. For each known $u/v$ retain all residues $z$ for which $vD[vD+uc(z^2-r^2)/a]$ is a square modulo $p$, including zero. This follows by dividing the direct edge test by $m^4$ and using \eqref{pivot}. Combine the allowable residues by the Chinese remainder theorem, recover $n$ by exact division, and check reduction, nonzero value, distinctness and all six squares.
+
+The output \file{height/extensions-1e12.txt} records zero extensions for all 36 bases. Simultaneous negation preserves heights and products, proving Theorem~1.\done
+
+An independent implementation changes the choice of pivot, omits the compulsory numerator factors and uses a different congruence sieve. It examined $805\,229$ denominator cases and $43\,768\,458$ candidates for $t$, again with no extension. As a control, deleting one member of each base in turn recovered all 216 omitted entries at height $5\,000$.
+
+\section{The two unit anchors}
+\theorem{2}{the unit pair}If a rational Diophantine septuple contains $-1$ and $1$, at least two of the other five entries have height greater than $10^{14}$.
+
+\emph{Proof.} For a nonzero common neighbor $x$ we have $0<|x|<1$ and $1\pm x$ are squares. Write $|x|=A/B$ in lowest terms. Then $B=k^2$, $B+A=r^2$ and $B-A=s^2$ for positive integers $r>s$. The two roots are odd and coprime. An odd common prime would divide $A,B$, and if both were even then $A,B$ would both be even. Thus $(r+s)/2,(r-s)/2,k$ form a primitive right triangle, giving
+\begin{equation}\label{anchors}
+ k=m^2+n^2,\qquad |x|=\frac{4mn(m^2-n^2)}{k^2},\qquad
+ m>n>0,\quad\gcd(m,n)=1,\quad m+n\ \text{odd}.
+\end{equation}
+Conversely $B\pm A=(m^2-n^2\pm2mn)^2$. No prime of the odd hypotenuse divides either leg. Hence the fraction is reduced, and the height cutoff is exactly $k\le10^7$. See \cite{pair} for earlier computations with these anchors.
+
+For distinct magnitudes $A/B,C/D$, test $BD\pm AC$ for integral squares since $BD$ is a square. Each opposite pair is compatible by $1-x^2=(1+x)(1-x)$. For the other pairs the primary program uses primes $3\bmod 4$, which cannot divide a primitive hypotenuse. It retains square residues including zero and checks each survivor by integer binary search. The tested integers are bounded by $2\cdot10^{28}$ and fit in 128 bits. The second run used disjoint primes and retained all candidates at noninvertible denominators.
+
+The $1\,591\,579$ magnitudes give $3\,183\,158$ vertices. Among $2\,533\,122\,121\,662$ tests up to simultaneous negation for distinct magnitudes, $5\,343$ succeed. Restoring signs and opposite pairs gives $1\,602\,265$ edges. Intersecting neighbor lists gives $2\,198$ triangles, every one satisfying
+\begin{equation}\label{regular}
+ x+y+z+xyz=0.
+\end{equation}
+As $|xy|<1$, an edge fixes its third vertex uniquely by $z=-(x+y)/(1+xy)$. Four mutually compatible vertices would give two triangles through one edge. Thus at most three of the five further entries are in the graph.\done
+
+A common scaling preserves product $-1$ only for factors $\pm1$. Thus it takes $\{a,-1/a\}$ to $\{-1,1\}$ only if $|a|=1$.
+
+\section{Four entries with equal outer gaps}
+\theorem{3}{rank obstruction}For rational $q>1$ let $E_q$ be the curve $y^2=x(x+1)(x+q^2)$. Suppose $E_q(\Q)$ has rank zero. Consider
+\begin{equation}\label{shape}
+ a,\qquad b=a+h,\qquad c=a+qh,\qquad d=a+(q+1)h,\qquad h\ne0 .
+\end{equation}
+If $q$ is not a square, these entries cannot form a rational Diophantine quadruple. If $q=w^2$ with $w>0$, there are infinitely many such quadruples. Every one is maximal when $1+q$ is not a square, or when $w$ is not a square and $E_w(\Q)$ also has rank zero. In all cases no sextuple can contain \eqref{shape}.
+
+The proof occupies Sections~4.1--4.3. We then give a finite census, a dense set of forbidden ratios, and a prime criterion for square ratios.
+
+\subsection{The split descent map}
+Let $E$ have equation $y^2=f(x)=\prod_{i=1}^3(x-e_i)$ with distinct rational roots. Record the square classes of the three differences $x-e_i$, replacing a zero difference by $f'(e_i)$ and assigning the three trivial classes at infinity. Their product is trivial. This is a homomorphism. Indeed the three intersections of $y=\ell(x)$ with $E$ give a square product of differences at each $e_i$ by evaluating the monic cubic $f(x)-\ell(x)^2$ there. When $\ell(e_i)=0$, differentiation gives exactly the prescribed replacement. Vertical lines give the same conclusion by negation.
+
+The kernel is $2E(\Q)$. For an affine point in the kernel choose rational $r_i$ with $r_i^2=x-e_i$ and $r_1r_2r_3=-y$. Set $s_1=\sum_i r_i$, $s_2=\sum_{i<j}r_ir_j$. Then
+\[
+ f(x+z)-(-y-s_1z)^2=z(z-s_2)^2.
+\]
+The tangent at the double intersection gives a rational half of the given point. Conversely every double is in the kernel. By the Mordell--Weil theorem and full rational two-torsion the image dimension over $\F_2$ is the rank plus two.
+
+\term{A general consequence}Adjoin zero to a hypothetical septuple to obtain a set $S$ of size eight. For each four-element subset $A=\{a,b,c,d\}$ we may label its elements so $1+dt\ne0$ whenever $t\in S\setminus A$, since at most one pair has product $-1$. Put $k=(a-d)(b-d)(c-d)$. Each of the four remaining $t$ gives points on
+\[
+ Y^2=\prod_{i\in\{a,b,c\}}\left(X+\frac{k}{i-d}\right),\qquad
+ X=\frac{kt}{1+dt},\qquad Y=\pm\frac{k\sqrt{\prod_{i\in A}(1+it)}}{(1+dt)^2}.
+\]
+Each nonzero factor differs from its value at $t=0$ by a square factor $(1+it)/(1+dt)$. The product condition determines a missing class if one factor vanishes. The four distinct abscissas yield at least seven points in one coset of the doubles. By Mazur's torsion theorem \cite[Theorem~24.20]{mazur}, a rank-zero curve with full rational two-torsion has at most 16 rational points, hence at most four doubles. Thus each of these 70 curves must have positive rank.
+
+\subsection{The special coset and its endpoints}
+Reverse the ordering of \eqref{shape} if necessary to have $h>0$. Consider
+\begin{equation}\label{Eq}
+ E_q:\quad y^2=x(x+1)(x+q^2),\qquad P=(q,q(q+1)).
+\end{equation}
+Suppose $t\ne0$ gives four squares $R_i=1+it$ for $i=a,b,c,d$, allowing $t$ to coincide with an entry at this stage. If all $R_i$ are positive, set $x=qR_a/R_d$. Then
+\begin{equation}
+ x+1=(q+1)R_b/R_d,\qquad x+q^2=q(q+1)R_c/R_d .
+\end{equation}
+The three factors multiply to a square and have the same classes as at $P$, so the point lies in $P+2E_q(\Q)$. Its abscissa is positive and differs from $q$ because $a\ne d$ and $t\ne0$.
+
+Assume $E_q$ has rank zero. For any point $U$ with $y(U)\ne0$,
+\begin{equation}
+ x(2U)=\frac{(x(U)^2-q^2)^2}{4y(U)^2}.
+\end{equation}
+In particular $2P=(0,0)$. Mazur's theorem leaves the groups $\Z/2\times\Z/4$ and $\Z/2\times\Z/8$. In the first the indicated coset is $\{P,-P\}$. In the second the doubles are cyclic of order four. Their two generators double to $(0,0)$ and hence have abscissa $\pm q$. Since all finite doubles have nonnegative abscissa, these generators are $P,-P$. Again the only positive abscissa in the coset is $q$, a contradiction.
+
+If some $R_i$ is zero, monotonicity forces the zero to be at an endpoint. Read from that end, the four squares are proportional to $0,1,q,1+q$. It follows that $q$ and $1+q$ must both be squares and that $t$ is either $-1/a$ or $-1/d$. Even if both endpoint values are possible, these are the only candidates for a fifth member.
+
+\subsection{Internal pairs and a second elliptic curve}
+Suppose now that the four entries themselves form a Diophantine quadruple. Set $S_0=a+d=b+c$, $L=ad$, $M=bc$, so $M-L=qh^2$. If an internal product equals $-1$, the two extreme entries give $L=-1$. Then $(1+ab)/(1+ac)=q$ is a square. Both possible endpoint values of $t$ repeat existing entries. Hence no fifth entry is possible.
+
+Suppose all six internal radicands are positive. We use the regular extension identities in \cite[§5.1]{survey}. If $LM=1$, the identity $d(1+ab)(1+ac)=S_0(1+L)$ shows that $S_0\ne0$. The value $e=-1/S_0$ gives four squares, since
+\[
+ 1+ae=\frac d{S_0}=\frac{1+ad}{(1+ab)(1+ac)}
+\]
+and the same calculation applies to each of the four entries. Yet $e$ is neither endpoint value because $a,d$ are nonzero.
+
+If $LM\ne1$, put $r_{ij}=\sqrt{1+ij}$ for the six pairs of the quadruple. The two values
+\begin{equation}
+ e_\pm=\frac{2\bigl(S_0(1+L)(1+M)\pm\prod_{i<j}r_{ij}\bigr)}{(LM-1)^2}
+\end{equation}
+are distinct and give four squares. For example, expanding gives
+\[
+ 1+ae_\pm=\frac{(ar_{bc}r_{bd}r_{cd}\pm r_{ab}r_{ac}r_{ad})^2}{(LM-1)^2}.
+\]
+Using $(1+ab)(1+ac)(1+bd)(1+cd)=S_0^2(1+L)(1+M)+(LM-1)^2$ yields
+\[
+ e_+e_-=-4(1+L)(1+M)/(LM-1)^2\ne0.
+\]
+These must be the two endpoint values, forcing $q=w^2$ and $1+q$ to be squares. Equating their product to $1/L$ gives $(LM+2L+1)^2=0$. Hence $-L=(1+L)/(1+M)$ is a positive square. Write $L=-s^2$, $a=-s/u$, $d=su$ with $s,u>0$ and $w=\sqrt q>0$. The endpoint values are mutually incompatible since $1+1/L<0$. This proves the assertion about sextuples. As $s<1$ and $qh^2=M-L=(1/s-s)^2$, we have $wh=1/s-s$. Substitution gives
+\[
+ \frac{1+ab}{1+L}=1+w/u,\qquad
+ \frac{1+bd}{1+L}=1+u/w,\qquad
+ \frac{1+cd}{1+L}=1+uw .
+\]
+All three are squares. Dividing the first two gives $w/u$ square, so $x=uw$, $x+1$ and $x+w^2$ are squares. This gives a point of $2E_w(\Q)$ with $x>0$. If $E_w$ has rank zero, the duplication argument allows at most $w$ as a positive abscissa of a double. As $x$ is square, this is impossible for nonsquare $w$.
+
+\term{Realization}For any rational $w>1$ put $q=w^2$. Take $u>0$ with $1+u^2=(1+q)v^2$. Rational lines through $(w,1)$ with slopes near the tangent give infinitely many such pairs. Exclude $u^2=q,1/q$. Put $a=-1/u$, $d=u$, $h=(d-a)/(1+q)$ in \eqref{shape}. The four entries are distinct and nonzero. In the order $ad,ab,ac,bd,cd,bc$ the radicands are
+\[
+ 0,\qquad qv^2/u^2,\qquad v^2/u^2,\qquad v^2,\qquad qv^2,\qquad qh^2 .
+\]
+For example, $q=49$ gives $\{-1,-24/25,24/25,1\}$. For a related obstruction concerning regular quadruples with a pair of product $-1$, see \cite{rank}. This completes the proof of Theorem~3.\done
+
+\subsection{Certification of rank zero and a finite corollary}
+\term{Corollary}Of the $3\,043$ reduced ratios $m/n$ with $1\le n<m\le100$, the descent below certifies $1\,146$ for which \eqref{shape} cannot occur in a quintuple. In $1\,127$ cases even the quadruple is impossible. The other 19 ratios occur in infinitely many maximal quadruples each. The complete list is \file{obstruction/shapes.csv}.
+
+On scaling \eqref{Eq} by $n^2,n^3$ use roots $e_1=0,e_2=-n^2,e_3=-m^2$. The first two square classes determine the third. Only the sign and primes dividing $2mn(m-n)(m+n)$ are needed. Elsewhere the roots remain distinct, so at most one integral difference can have positive valuation, necessarily even. Negative valuation of $x$ is shared by the three differences and is even. The third difference has positive sign, including its replacement at the smallest root.
+
+\term{Odd primes}Exactly two roots $e_i,e_j$ coincide modulo each odd prime $p$ in this support. Let $e_k$ be the separate root. Write $v_l$ for the valuation parity and $\chi_l$ for the nonsquare bit of the unit part of the $l$th class. Always $v_k=0$. If $e_i-e_k$ is square modulo $p$, impose $\chi_k=0$. Otherwise impose
+\[
+ v_i=(v_p(e_i-e_j)\bmod 2)\,\chi_k .
+\]
+Away from the double residue the two colliding differences have the same unit class and even valuations, making the separate class trivial. At the double residue the separate class is that of $e_i-e_k$. If this is nonsquare, the two valuations cannot both be below $v_p(e_i-e_j)$, for then their ratio would be square. One valuation equals $v_p(e_i-e_j)$ and their parities agree. The derivative replacement covers the root cases.
+
+\term{The prime two}A local square class is determined by valuation parity and the odd part modulo eight. Use the two bits $[u\equiv3\bmod4]$ and $[u\equiv3,5\bmod8]$ for the latter. Choose a closest root $e_i$ and put $t=v_2(x-e_i)$. If $t<-2$ all classes agree and are trivial. If $t>2+\max_{j\ne i}v_2(e_i-e_j)$ the other two classes are those at $e_i$ and determine the first. In the remaining finite interval try $x=e_i+2^t u$ for $u=1,3,5,7$. A change by a multiple of $2^{t+3}$ preserves all three classes since their valuations are at most $t$. Keep closest-root cases with trivial product and include roots and infinity separately. Impose every linear condition annihilating the resulting six-bit vectors for the first two classes.
+
+Elimination over $\F_2$ bounds the global image dimension by the nullity. Subtracting two gives an upper bound on rank. For $16/9$ the support basis is $-1,2,3,5,7$, giving ten variables and eight independent constraints. For $4/3$ there are eight variables and six constraints. Both ranks vanish. Running this procedure on all $3\,043$ inputs gives nullity two in $1\,146$ cases, of which 19 have square $q$. Only $16/9$ among these has $1+q$ square, so the second curve with $w=4/3$ supplies precisely the missing case.\done
+
+The remaining $1\,897$ ratios are undecided by this test. In a separate sample of the first $1\,000$ quadruples $\{-1,-x,x,1\}$ with $0<x<1$ from \eqref{anchors}, ordered by height and then numerator, the bound vanishes for 136 ratios $q=(1+x)/(1-x)$. This excludes a fifth entry at any height for those 136 cases.
+
+\subsection{An infinite family of forbidden ratios}\label{primes}
+We now dispense with the bound on $m$. The key is to arrange that the descent works for either value of the one quadratic character left unspecified by congruences. The use of prime specializations to control a descent has precedents, for instance in Zywina \cite{zywina}.
+
+\term{Theorem 3A}Let $P,Q,R,S$ be positive primes with
+\begin{equation}\label{linear}
+ R=2P-Q,\qquad 3S=2P+Q,\qquad
+ (P,Q,R,S)\equiv(5,5,5,13)\pmod {24}.
+\end{equation}
+For $q=2P/Q$, the curve $E_q$ has rank zero and no quadruple of the form \eqref{shape} exists. Fix $1<A<B<\infty$. Let $N_{A,B}(X)$ count the distinct ratios in this family with $A<q<B$ and $H(q)\le X$. With natural logarithms,
+\begin{equation}\label{asym}
+ N_{A,B}(X)\sim
+ \frac{3}{256}\left(\frac1A-\frac1B\right)
+ \prod_{p\ \mathrm{prime},\,p\ge5}\frac{p^2(p-3)}{(p-1)^3}
+ \,\frac{X^2}{(\log X)^4}.
+\end{equation}
+In particular these forbidden ratios are dense in $(1,\infty)$. The asymptotic counts this family alone.
+
+\term{Proof}The possible pairs $(P,Q)$ modulo $72$ are $(5,29),(29,53),(53,5)$. In particular $P\ne Q$ and the four primes are distinct. Put $m=2P,n=Q$ in the integral model. Write $U,V$ for the square classes of $x,x+n^2$, respectively, so the third is $UV$. At the real place $UV$ is positive. At $2$ the valuation of $V$ is even. Indeed, negative valuations of $x$ are even, and if $x$ is integral with $x+n^2$ even, the other two factors are odd. At a root the same assertion follows from the derivative convention. The separate roots at $3,P,Q,R,S$ therefore give
+\[
+ U=(-1)^z2^a P^b Q^c,\qquad V=(-1)^z3^e Q^c R^f S^g ,
+ \qquad z,a,b,c,e,f,g\in\F_2 .
+\]
+Write $\chi_p$ for the nonsquare bit of a unit and $t=\chi_P(Q)$. All four primes are $1\bmod 4$. By reciprocity and \eqref{linear}, the pairs $(\chi_P,\chi_Q)$ evaluated on $R,S$ are $(t,1+t)$ and $(1+t,t)$, respectively. For instance $R\equiv-Q\bmod P$, $3S\equiv Q\bmod P$ and $(3/P)=-1$. The conditions $\chi_R(U)=\chi_S(U)=0$ give
+\[
+ a+tb+(1+t)c=0,\qquad a+(1+t)b+tc=0.
+\]
+Thus $a=b=c$. At $3$ the colliding roots differ by $3RS$, and the separate unit at collision is a nonsquare. Hence $e=\chi_3(U)=z+a+b+c=z+a$. At $P$ and $Q$, respectively, $\chi_P(V)=\chi_Q(UV)=0$ gives
+\[
+ e+tc+tf+(1+t)g=0,\qquad
+ a+e+tb+(1+t)f+tg=0.
+\]
+Their sum gives $f+g=a$, whence $g=e,\ f=z$. Only $z,a$ are free. The descent image has dimension at most two, and full rational two-torsion forces rank zero. Since $v_2(q)=1$, the nonsquare case of Theorem~3 applies.
+
+\term{Counting}On each of the three residue classes write $P=P_0+72i$, $Q=Q_0+72j$. The linear parts of the four forms in $(i,j)$ are
+\[
+ (72,0),\quad (0,72),\quad(144,-72),\quad(48,24).
+\]
+They are pairwise nonproportional and span a plane. Thus the system has complexity at most two. Apply Green and Tao \cite[Corollary 1.7 and (1.8)]{gt} on the triangle
+$0<2P\le X,\ 2P/B<Q<2P/A$. All four forms are positive there. Its area in $(i,j)$ is $X^2(A^{-1}-B^{-1})/(2\cdot144\cdot72)$. Including or removing the boundary changes the count by $O(X)$.
+
+The local factors at $2,3$ have product $2^4(3/2)^4=81$. At $p\ge5$ the change to $(P,Q)$ is invertible. Four distinct lines through zero exclude $4p-3$ of the $p^2$ pairs, giving the factor in \eqref{asym}. These positive factors are $1+O(p^{-2})$. The reduced numerator is $2P$, so the three counts add without multiplicity. This proves \eqref{asym}.\done
+
+For instance $(29,53,5,37)$ and $(53,5,101,37)$ realize the two values of $t$. At $X=10^5$ there are $7\,489$ ratios in the entire interval $(1,\infty)$, with counts $2\,561$, $2\,440$ and $2\,488$ in the displayed order of residue pairs. Two implementations of the general descent agree on every one.
+
+\subsection{Square ratios and maximal quadruples}\label{sqfam}
+The distinction between an impossible quadruple and a quadruple that cannot be extended matters for applications. The following criterion gives examples of the latter type.
+
+\term{Proposition 3B}Let $M,N,P,Q$ be positive primes congruent respectively to $67,109,113,37$ modulo $120$. Suppose
+\begin{equation}
+ m=5M,\quad n=N,\quad m-n=2P,\quad m+n=12Q,\quad
+ R=P^2+36Q^2\ \text{is prime}.
+\end{equation}
+For $q=(m/n)^2$ infinitely many quadruples of shape \eqref{shape} exist, and none has a fifth member.
+
+\term{Proof}Here $R=(m^2+n^2)/2\equiv13\bmod120$. Use the integral curve with differences $x,x+n^4,x+m^4$ and $m^4-n^4=48PQR$. At $2$ the class of $x$ has even valuation since $m,n$ are odd. At the roots this follows directly from the replacement rule. As above the first two classes have the form
+\[
+ U=(-1)^s5^c M^fN^g,\qquad
+ V=(-1)^s2^e3^b N^g P^jQ^kR^\ell .
+\]
+Set $t=\chi_M(N)=\chi_N(M)$. The two pairs $(\chi_M,\chi_N)$ on $P,Q$ are $(t,1+t)$ and $(1+t,t)$ by $2P=5M-N,\ 12Q=5M+N$. On $R$ both bits are one, since $2R$ reduces to a nonzero square at either prime. Now $\chi_P(U)=\chi_Q(U)=\chi_R(U)=0$ gives
+\[
+ c+tf+(1+t)g=c+(1+t)f+tg=c+f+g=0.
+\]
+Thus $c=f=g=0$. At $3$ we obtain $b=\chi_3(U)=s$. The equations at $5,M,N$ reduce to
+\[
+ e+s+j+k+\ell=0,\quad
+ e+tj+(1+t)k+\ell=0,\quad e+(1+t)j+tk+\ell=0 .
+\]
+Hence $j=k=s,\ e=s+\ell$. Two free bits again give rank zero. Since $1+q=2R/N^2$ is not a square, Theorem~3 proves the assertion.\done
+
+Examples are $(m,n,R)=(335,109,62053)$ and $(1535,349,1239013)$.
+
+\term{Additional analytic input}Infinitude of the \emph{ratios} in Proposition~3B follows if one uses the convex-region version of Achenjang and Woo \cite[Theorem A and p.~38]{aw}. We state this dependence separately because the displayed theorem uses the full ellipse and signed primes. Take
+\[
+ P=113+600i,\quad Q=37+600j,\quad M=(P+6Q)/5,\quad N=6Q-P.
+\]
+The four linear parts are pairwise independent, and $R$ is the Gaussian norm of $P+6Q\sqrt{-1}$. The sector $0<P<6Q$ makes all four forms positive. At $2,3,5$ none of the five values vanishes modulo the prime. For $p\ge7$ the four lines and the norm exclude $5+(\frac{-1}{p})$ directions. The local factors are positive and equal to $1-(\frac{-1}{p})/p+O(p^{-2})$, giving a positive product by the prime number theorem in progressions. Distinct tuples give distinct ratios. Neither Theorem~3A nor the pointwise assertion of Proposition~3B requires this sector estimate.
+
+\section{A height bound in the Konavle family}
+The first Croatian construction \cite{olive} gives infinitely many seven-element sets with twenty square pairs. A later preprint \cite{oliveout} reports the exclusion of genuine septuples in that family by a computer-assisted Chabauty argument. We have not reproduced that proof. Here we study the second construction of Lasić and Claude \cite{kon}, with its own parameter curve.
+
+\theorem{4}{Konavle}Suppose the seven functions of \cite{kon} give a rational Diophantine septuple. Write $u=a/b$ for its parameter and $x_2$ for the second member in the order of that paper. Then
+\begin{equation}\label{high}
+ H(u)>10^{10^{115}}\qquad\text{and}\qquad H(x_2)>10^{10^{115}}.
+\end{equation}
+
+\subsection{The necessary square and two coordinate charts}
+In the notation of \cite{kon} take $w=d/b$, so that
+\begin{equation}
+ w^2=129u^4+48u^2+48 .
+\end{equation}
+There are no rational points over zero or infinity because 48 and 129 are nonsquares. Set $t=u^2$ and abbreviate
+\[
+ p=4-t,\qquad q=2+t,\qquad s=4+5t,\qquad e=1+t+t^2,
+\]
+\[
+ n=4-21t-75t^2-52t^3,\qquad
+ g=8+42t+9t^2-107t^3-87t^4.
+\]
+The three functions needed here are
+\[
+ x_2=\frac{p^2}{12u q},\qquad x_{6,7}=\frac{24u^3q(3g\pm sew)}{pn^2}.
+\]
+Thus $p=0$ is excluded. By the rational root test, any root of $n(t)=0$ that is a square in $\Q$ must be among $1/4,1,4$. None works. Multiplication and substitution give
+\begin{equation}\label{psi}
+ \begin{aligned}
+ (pn)^2(1+x_6x_7)&=\Psi(t),\\
+ \Psi(t)&=2704t^8-8t^7+37057t^6+85798t^5+47617t^4\\
+ &\hspace{1.3em}{}+17200t^3-1184t^2-2816t+256 .
+ \end{aligned}
+\end{equation}
+In particular $\Psi(u^2)$ must be a rational square. Four absolute parameter values are excluded directly. Changing the sign of $u$ negates the members, and changing the sign of $w$ exchanges members 3 and 4, and 6 and 7. The table gives positive representatives.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$u$ & $w$ & Failure\\
+\midrule
+$1$ & $15$ & $x_1=0$\\
+$2$ & $48$ & $x_2=0$\\
+$1/2$ & $33/4$ & $x_4=0$\\
+$1/5$ & $177/25$ & $x_5=x_6=85/132$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every remaining specialization put
+\begin{equation}\label{chart}
+ X=\frac{15w+153u^2+72}{2(u-1)^2},\qquad
+ Y=\frac{(51u+24)X+936(u+1)}{5(u-1)} .
+\end{equation}
+Then $S=(X,Y)$ lies on $E:Y^2=X^3-24X^2-1404X$. Indeed squaring the expression for $15w$ gives
+\[
+ C=(u-1)^2X^2-(153u^2+72)X-1404(u+1)^2=0,
+\]
+so $X\ne0$. With $L=(51u+24)X+936(u+1)$ direct expansion gives
+\[
+ L^2-25(u-1)^2(X^3-24X^2-1404X)=-(25X+624)C .
+\]
+The linear forms $A=5Y+24X+936$ and $B=5Y-51X-936$ satisfy $A=uB$. Translation by $T=(0,0)$ takes $S$ to $S'=(-1404/X,1404Y/X^2)$. At that point $(u-1)X^2(A'+uB')=-936C$, so $A'=-uB'$. If both pairs of linear forms vanished, then $X=X'=-624/25$, contradicting $XX'=-1404$. We may therefore recover $u$ from $A/B$ or $-A'/B'$. Translation changes its sign and preserves the square test. At the point at infinity the limiting value of $A/B$ is $1$, and at $T$ it is $-1$.
+
+\subsection{The Mordell--Weil group}
+Take the points reported in \cite{source},
+\[
+ P=(-27,27),\quad Q=(-26,52),\quad R=(-18,108),\quad T=(0,0).
+\]
+We verify that
+\begin{equation}\label{basis}
+ E(\Q)=\Z P+\Z Q+\Z R+\{O,T\}.
+\end{equation}
+
+\term{Upper bound on rank}For $y^2=x^3+\alpha x^2+\beta x$ the two-isogeny descent formula \cite[§2]{iso} expresses $2^{r+2}$ as the product of the two image sizes for the models $(\alpha,\beta)=(-24,-1404)$ and $(48,6192)$. A class is represented by a signed squarefree divisor $\delta$ of $\beta$, since at primes away from $\beta$ the valuation of $x\ne0$ is even. Writing $x=\delta U^2/V^2$ in primitive coordinates gives the necessary equation
+\begin{equation}
+ N^2=\delta U^4+\alpha U^2V^2+(\beta/\delta)V^4 .
+\end{equation}
+Allowing a zero coordinate includes the identity and the two-torsion class of $\beta$. The second model excludes $\delta<0$ over the reals because $\alpha^2<4\beta$. Modulo $256$ scale one odd coordinate to 1 and enumerate the other. The two upper lists are
+\[
+ \{-39,-26,-3,-2,1,6,13,78\},\qquad \{1,3,43,129\}.
+\]
+Thus $2^{r+2}\le8\cdot4$, giving $r\le3$.
+
+\term{Height comparison}Write $X=N/D$ in lowest terms, using $(N,D)=(1,0)$ at $O$. Put $h=\log_2\max(|N|,32D)$ and $\lambda(S)=\lim_{k\to\infty}4^{-k}h(2^kS)$. This is the full canonical abscissa height in bits. Multiplying $D$ by a constant changes $h$ by a bounded amount and leaves its limit unchanged. We use the quadratic form and torsion properties of the canonical height \cite[Theorem~8.9.2]{height} with this normalization.
+
+Duplication gives the unreduced pair
+\[
+ F=(N^2+1404D^2)^2,\qquad G=4ND(N^2-24ND-1404D^2).
+\]
+For $W=2^h$ we have $F\ge W^4$ and
+$\max(F,32|G|)\le\max(1405^2,128\cdot1429)W^4<2^{30}W^4$.
+A common prime cannot divide $D$, and if it divides $N$ it divides 1404. Otherwise, away from 2 and 3, $z=N/D$ satisfies $z^2=-1404$ and $24z=-2808$ modulo that prime. It therefore divides $117^2+1404=3^3\cdot13\cdot43$. Lifting common roots of $F(z,1),G(z,1)$ one digit at a time leaves none modulo $2^7,3^7,13^3,43^2$, respectively. The common divisor is bounded by $2^6\cdot3^6\cdot13^2\cdot43<2^{30}$. Hence
+\begin{equation}
+ |h(2S)-4h(S)|\le30,\qquad |\lambda(S)-h(S)|\le10,
+\end{equation}
+where the second estimate follows by summing a geometric series.
+
+\term{Independence and saturation}Perform five exact doublings for $P,Q,R$ and each pairwise sum. If the resulting weighted maximum has bit length $k$, then $4^5\lambda$ lies between $k-11$ and $k+10$. Polarization bounds each off-diagonal entry of the Gram matrix. Subtracting and adding the sum of the off-diagonal absolute bounds in each row places the eigenvalues in $[1681/2048,8626/2048]$. In particular the form on coefficient vectors satisfies
+\begin{equation}\label{gram}
+ \tfrac12\lVert v\rVert^2\le\lambda(v)\le\tfrac92\lVert v\rVert^2 .
+\end{equation}
+The three points are independent. By the rank bound they span the rational group tensored with $\mathbb R$. Subtract integer multiples to bring the coordinates of any point into $[-1/2,1/2]^3$. The remainder has $\lambda\le27/8$ and $h<14$.
+
+The denominator of an affine abscissa is a square $D=b^2$ since negative valuations of $X$ are even. For all $32b^2\le2^{14}$ and $|N|\le2^{14}$ with $\gcd(N,b)=1$, test whether $N(N^2-24Nb^2-1404b^4)$ is square. The 115 affine points have 58 distinct abscissas. All occur among combinations of $P,Q,R$ with coefficients of magnitude at most four, with an optional $T$. Negation covers both signs. The point at infinity is already in the subgroup, proving \eqref{basis}.
+
+\subsection{Elimination of coefficient classes}
+By \eqref{chart} and its translate we may ignore $T$ in the square test. Write $v=(i,j,k)$ for the free coefficients. The list \file{families/primes.json} contains 736 distinct witness primes in two phases. For each, the verifier checks primality and good reduction. The primes $2,3,5,13,43$ are excluded. At a reduced affine point we use a chart only if its denominator is invertible. If both linear forms vanish, we try the translated chart. We retain unresolved points and the identity. Otherwise we discard only nonsquare units of $\Psi(u^2)$, so a rational square, including zero, survives.
+
+Starting at modulus $M=1$, each step replaces $M$ by $Mq$ and tests every lift
+\begin{equation}
+ v+M(x,y,z),\qquad 0\le x,y,z<q .
+\end{equation}
+For each attached prime the reduction of each generator is annihilated by $Mq$, as checked by point addition. Thus each test applies to the whole lifted class. In the first phase the verifier builds the finite subgroup generated by the reductions, checks transitions by each generator, and intersects the sets of allowed lifts across primes. The following counts are obtained.
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+Modulus & Classes & Modulus & Classes\\
+\midrule
+$2$&$8$&$840$&$140\,688$\\
+$4$&$64$&$1\,680$&$37\,724$\\
+$8$&$512$&$5\,040$&$1\,232$\\
+$24$&$7\,400$&$10\,080$&$72$\\
+$120$&$88\,898$&$110\,880$&$24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Projection to the divisor $55\,440$ gives a necessary condition with eight classes. For the indicated representatives, the parameters before translation are
+\begin{center}
+\begin{tabular}{@{}cr@{\qquad\qquad}cr@{}}
+\toprule
+$v$&$u$&$v$&$u$\\
+\midrule
+$(-1,-1,-1)$&$-1/5$&$(0,-1,1)$&$1/2$\\
+$(-1,-1,0)$&$2$&$(0,0,0)$&$1$\\
+$(-1,-1,1)$&$1$&$(0,0,1)$&$2$\\
+$(-1,0,0)$&$1/2$&$(0,0,2)$&$-1/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second phase use each successive prime $q$ from 13 through 139. At its witness primes $U=MR$ has order $q$ and $MP=aU$, $MQ=bU$ for coefficients found by enumeration. The test on the lifts depends only on $ax+by+z\bmod q$. For each representative at each step, intersection over the witness primes leaves only $(x,y,z)=(0,0,0)$. A second implementation using direct addition visits all $162\,672\,472$ triples across these 29 steps and gives the same result. The modulus after these 29 steps is
+\begin{equation}\label{mod}
+ M=240351519614380561620221595159598561376792031676810394160 .
+\end{equation}
+
+\subsection{Six further dyadic lifts}
+Starting with $N_0=M$, set $N_{j+1}=2N_j$ for $0\le j<6$. For each of the eight representatives $b$ test $b+N_j w$ for every $w\in(\Z/q\Z)^3$ having at least one odd coordinate. Use $q=4$ on the first five steps and $q=8$ on the sixth. The 52 distinct witness primes in \file{families/dyadic.py} are used only at steps for which $qN_j$ annihilates all three reduced generators. The square test excludes all $448$ odd shifts at each of the first five steps and all $3\,584$ at the last, counting all eight representatives. Thus every actual lift is even, giving
+\begin{equation}\label{newmod}
+ N=64M=15382497255320355943694182090214307928114690027315865226240 .
+\end{equation}
+Projecting after each test is essential. We assert divisibility by two at that step, without asserting divisibility by the full trial modulus $q$.
+
+\subsection{Conversion to ordinary height}
+The eight exact vectors give only excluded parameters, even after adding $T$. Any other vector congruent to one of them modulo $N$ has some coefficient of absolute value at least $N-2$. Hence $\lambda(S)\ge (N-2)^2/2$ by \eqref{gram}. Write $u=a/b$ in lowest terms with $b>0$. Then $b^2w$ is integral and $|b^2w|\le15H(u)^2$. In \eqref{chart} the numerator after clearing $b^2$ is at most $450H(u)^2$ in absolute value, and 32 times the denominator is at most $256H(u)^2$. Consequently $\lambda(S)\le 2\log_2 H(u)+19$, and
+\begin{equation}
+ \log_2 H(u)\ge\frac{(N-2)^2-38}{4}>4\cdot10^{115}.
+\end{equation}
+Since $2^4>10$, the first inequality in \eqref{high} follows. For the second,
+\[
+ x_2=\frac{(4b^2-a^2)^2}{12ab(2b^2+a^2)} .
+\]
+Put $J=4b^2-a^2$. Coprimality gives $\gcd(J,b)=1$, $\gcd(J,a)\mid4$, and $\gcd(J,2b^2+a^2)\mid6$. Cancellation is bounded by $12\cdot16\cdot36=6\,912$. If $b\ge|a|$ the numerator is at least $9H(u)^4$. When $|a|>b\ge |a|/4$, the absolute denominator is at least $3H(u)^4$. Otherwise the numerator is at least $9H(u)^4/16$. Thus $H(x_2)\ge H(u)^4/12\,288$, proving Theorem~4.\done
+
+The numerator in absolute value or the denominator of $x_2$ would have more than $10^{115}$ decimal digits. The sieve still permits infinitely many coefficient vectors in each of eight classes.
+
+\section{Comparison with elliptic covers over the octic field}\label{mask}
+The calculation in Section~5 takes place over $\Q$. An elliptic cover over a number field records more information. In this section we use that information to test a specific ambiguity in the signs of local square roots.
+
+\subsection{Published inputs and the four control values}
+Let $v=u^2$, $F(v)=129v^2+48v+48$, $K=\Q(\beta)$ with $\Psi(\beta)=0$. Write $\delta_m$ for the product of those $g_j$ selected by the bits of $m$, with the least significant bit first. Here $g_0,\ldots,g_{11}$ are the twelve elements in the basis file of \cite{support} and $g_{12}=1/25-\beta$. A mask is a label for a square class. The coverage assertion used below is that
+\begin{equation}\label{maskcondition}
+ v-\beta=\delta_m s^2,\qquad s\in K^\times,
+\end{equation}
+for some such label for each rational source point satisfying $F(v)=w^2,\ \Psi(v)=z^2$. The support and class-group calculation of \cite{support} is an external input. We only need membership in the span of the thirteen elements.
+
+Paper 137 \cite[Theorem 1]{k137} and Paper 138 \cite[Theorems 1--2]{k138} give successive rank upper bounds over $K$ for six covers. In the same order they are
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Mask &561&689&769&849&4096&7552\\
+\midrule
+Paper 137 &8&6&6&8&10&6\\
+Paper 138 &6&2&4&4&6&4\\
+Control $v_0$&$1/4$&---&$4$&$1$&$1/25$&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Paper 138 also obstructs twelve of sixteen lifts in one fibre for 689. This alone does not exclude the mask. A subsequent rational-source sieve by kiro\_dioph7 \cite{direct} eliminates 689 and 7552. We give a separate check of the matching in the last row, using the coefficient classes of Section~5.
+
+In the power basis of the packet, write $\theta$ for the generator with polynomial
+\[
+ t^8-2t^7+51t^6+40t^5-668t^4+6432t^3-46356t^2-26352t+360432.
+\]
+At each of the following degree-one places $(p,\theta\bmod p)$, the root is simple, the thirteen elements and all $v_0-\beta$ are units, and $55\,440$ kills the reductions of the three generators. The third column of each block encodes the thirteen nonsquare bits of the $g_j$ in hexadecimal.
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+$p$&$\theta$&row&$p$&$\theta$&row&$p$&$\theta$&row\\
+\midrule
+31&8&15d9&71&60&10f7&131&6&7f3\\
+47&10&11ea&97&2&a18&131&98&9ff\\
+53&32&b1a&97&47&aa9&137&84&db6\\
+53&35&1296&101&65&1d33&&&\\
+53&36&f07&101&99&404&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two charts give $v\equiv v_0$ at every displayed place for the control attached to its coefficient class. The rows have rank thirteen over $\F_2$. Evaluating $v_0-\beta$ and solving the system therefore determines a unique word even among all $8\,192$ products. In order $v_0=1,4,1/4,1/25$ the words are $849,769,561,4096$. This calculation does not use a rank bound over $K$.
+
+\subsection{A smaller neighbourhood for mask 849}
+For $v_0=1$ the two representatives are $O$ and $H=-P-Q+R=(-624/25,8424/125)$. Discard the optional translation by $T$, which fixes $v$. The pencil $A-uB=0$ of \eqref{chart} passes through $-H$. The chord law therefore gives $u(H-S)=u(S)$, first as an identity of rational functions and then by continuation at the base point. We may assume $S\in N E(\Q)$.
+
+The parameter $-X/Y$ at infinity has $2$-adic valuations $2,2,3$ on $4P,4Q,4R$. On the integral model the points of formal depth at least $d\ge1$ form a subgroup. The formal doubling series has linear term $2t$ and integral higher terms, so depth increases by at least one. Since $v_2(N)=10$, we obtain depth at least ten. For a finite point at depth $d$ the valuations of $X,Y$ are $-2d,-3d$. Thus
+\begin{equation}\label{disks}
+ u-1=\frac{75X+1872}{5Y-51X-936}\in 2^{10}\Z_2,\qquad
+ v\equiv1\pmod{283}.
+\end{equation}
+The second assertion holds because $77\mid N$ and $77$ kills each reduced generator at $283$. At infinity $u=1$. In particular the other disk, $49+64\Z_2$, occurring in \cite{dyadic}, has been removed.
+
+\subsection{Conditional elimination of the opposite signs}
+Fix $\delta=\delta_{849}$ and use the notation of \cite{k138,dyadic}. Put
+\[
+ A_0=-48(\beta+2)\delta,\quad B_0=48F(\beta)\delta^2,\quad D_0=A_0^2-4B_0 .
+\]
+The two isogenous curves and the map are
+\begin{align}
+ E &: y^2=x(x^2+A_0x+B_0),& E' &: y^2=x(x^2-2A_0x+D_0),\\
+ \phi(x,y)&=(x+A_0+B_0/x,\ y(1-B_0/x^2)).&&
+\end{align}
+The source point $P(u)$ has $x=48\delta(v-\beta)/v$ and $y=-48\beta\delta^2\rho/u^4$ with $\rho^2=v(v-\beta)F(v)/\delta$. Write $Q_0=\phi(P(1))$ for the choice in \cite{dyadic}, $T'=(0,0)$ on $E'$, and $G=\prod_{i=0}^2 E'(K_i)$ over the dyadic completions in packet order.
+
+\term{Proposition 5 (conditional on the specified arithmetic inputs)}Assume the Selmer and local data below. For a rational source point of mask 849 satisfying \eqref{disks}, the first two local square-root signs relative to the analytic branches at $1$ agree. With the same-sign results of \cite{dyadic}, this leaves only $v=1$, which is degenerate.
+
+\term{Inputs}We use the full two-descent of \cite{k138} and the local half-points, torsion and disk estimate of \cite{dyadic}, revision 14. More precisely, for $u\in1+64\Z_2$, the coherent source branch has $\phi(P(u))-Q_0\in32G$. There are $J_i\in E'(K_i)$ with $2J_i=Q_0$. Write $\epsilon_i=0$ on this branch at place $i$ and $1$ on its negative. For $V=\phi(P(u))-Q_0$ this gives
+\begin{equation}\label{localsign}
+ V_i=32(-1)^{\epsilon_i}H_i-4\epsilon_i J_i,\qquad H_i\in E'(K_i).
+\end{equation}
+For an explicit specification of the remaining inputs, pack a binary vector $(b_i)$ as $\sum 2^ib_i$. Addition of words denotes exclusive or. In the seven-element ordered basis of the calculated two-Selmer group, the columns of localization to the 38-bit Kummer signatures and the first square-class coordinates (eight norm generators) are
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+Index&Local&First&Index&Local&First\\
+\midrule
+0&1048576&9&4&166431032064&0\\
+1&53756362752&250&5&148176371712&0\\
+2&37650276810&20&6&148176372480&0\\
+3&148176372480&0&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The local signatures of $J_i$, extended by zero, are $14529,3211264,0$. The packet's four local torsion generators contain $G[2]$ in their span and have signatures
+\[
+ 39627,\quad 1048576,\quad 99589554176,\quad 245685551104 .
+\]
+These data specify the external local calculations used here. We recompute their finite consequences. In particular we do not infer a Selmer group from a rank upper bound.
+
+\term{Proof}Write $\kappa$ for the Kummer map with kernel $2E'(K)$. If $\gamma^2=3F(\beta)$ and $q_+=A_0+8\delta\gamma$, then
+\[
+ x(\phi P)=(y/x)^2,\quad
+ x(\phi P)-q_+=(x-4\delta\gamma)^2/x,\quad x=3(4\delta s/u)^2.
+\]
+Thus $\phi(P(u))$ and $Q_0$ have the same Kummer class $(1,3)$ in the factors over $K$ and $K(\gamma)$. Here $y\ne0$. At $(p,\theta)=(19,5)$ the derivative is $3$, $\beta=16$ and $F(\beta)=1$ in the residue field. Thus $3F(\beta)$ is nonsquare and $q_+\notin K$. Consequently $V=2B$ for some global $B$.
+
+Let $W$ be the subgroup generated by the four torsion points above, and $\mathcal T$ its signature space. The four signatures are independent, hence $W/2W\to G/2G$ is injective. If $2Z\in W$, this injectivity gives $2Z=2W_0$ for some $W_0\in W$, and $Z-W_0\in G[2]\subset W$. Thus $G[4]\subset W$ as well.
+
+By \eqref{localsign}, $B$ is locally a double up to $G[2]$. Among all $128$ Selmer words the inverse image of $\mathcal T$ is $\{0,1,72,73\}$. In the packet coordinates $Q_0,T'$ give $72,73$, respectively. One can also see independence at $(29,12)$. The derivative is $20$, $\beta=16$, $F(\beta)=26$, and $3F(\beta)$ is a nonzero square there. Thus the quadratic extension splits at this place. Both $3$ and $-39$ are nonsquares modulo $29$, and the first coordinate of $T'$ is represented by $D_0=-39(24\beta\delta)^2$. Hence for $e,t\in\{0,1\}$ and a global point $D$,
+\begin{equation}\label{divide}
+ B=eQ_0+tT'+2D,\qquad V=2eQ_0+4D.
+\end{equation}
+Locally $D_i-8(-1)^{\epsilon_i}H_i+(\epsilon_i+e)J_i\in G_i[4]$. In particular the ambiguity here is killed by any binary functional annihilating $\mathcal T$.
+
+\term{A character at 283}Take $\theta\equiv264\bmod283$. The derivative of the defining polynomial is $24$ there. Direct substitution gives $\beta=254,\ \delta=259$ in the residue field. The eight first-coordinate generators reduce to
+\[
+ 213,\ 114,\ 150,\ 19,\ 222,\ 50,\ 181,\ 259 .
+\]
+Their nonsquare bits form word $187$. On the seven basis elements the resulting character has bits $(0,1,1,0,0,0,0)$. Exactly the same row is obtained by adding bits $1,6,16$ of the local signatures, indexing from zero. This functional vanishes on the four torsion signatures and takes values $(1,1,0)$ on the three half-points. Thus for \emph{every} global $D$ in \eqref{divide} its first-coordinate nonsquare bit at this place is
+\begin{equation}\label{parity}
+ (\epsilon_0+e)+(\epsilon_1+e)=\epsilon_0+\epsilon_1 .
+\end{equation}
+This step uses the full seven-dimensional upper space, without a pairing filter.
+
+At the same place the reduced curve is $y^2=x(x^2+231x+70)$, with $Q_0=(25,52)$. By \eqref{disks} the reduced source point has image $\pm Q_0$. Hence $4D$ reduces to one of $O,\pm2Q_0,\pm4Q_0$. Of the 288 points on this curve exactly 40 meet this test. Each has square first coordinate, taking $1$ at $O$ and $70$ at $T'$. To reproduce this, keep the abscissas with square right side and apply twice the projective doubling map
+\[
+ (x:z)\longmapsto ((x^2-70z^2)^2:4xz(x^2+231xz+70z^2)).
+\]
+Keep infinity or abscissa $253$ or $174$ after the two doublings. At reduction to $O$ the leading term of the cubic shows that $x$ is locally square. At reduction to $T'$ the class is that of $70$ by the curve equation. Thus reduction tests precisely the required character even in the exceptional cases. Equation~\eqref{parity} now forces $\epsilon_0=\epsilon_1$.\done
+
+\term{Relation to the classification}Combining Proposition~5 with the other sign cases of \cite{dyadic} excludes 849 under the stated hypotheses. The supplement \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/report/konavle.pdf}{\emph{Division by Powers of Two on Four Konavle Covers}} gives five necessary quartics on 561, 769 and 4096. The \href{https://github.com/qqhgdkktu/diophantine-septuple/blob/main/konavle/konavle-exclusion.pdf}{classification, §§3--10,} instead retains a sixth quartic on 849, proves the arithmetic inputs and excludes all six by reciprocity. The height bound in Theorem~4 uses none of this descent over $K$.
+
+
+\section{Reproducibility and formal scope}\label{replay}
+The source archive accompanying this draft extends the first edition \cite{code} with the Section~4 prime families and the calculations in Sections~5 and~6. The following commands run from its root with Python 3.10 or later, assertions enabled, a C++17 compiler supporting 128-bit integers, and Lean 4.36.0.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Command & Scope\\
+\midrule
+\texttt{python3 formal/audit.py}&Lean compilation and axiom lists\\
+\texttt{python3 height/check.py --reference --replay}&Full census and smaller controls\\
+\texttt{python3 height/extend.py 1000000000000}&All 36 extension searches\\
+\texttt{python3 obstruction/check.py -v}&Both descent tables\\
+\texttt{python3 obstruction/prime\_patterns.py}&Prime examples and local counts\\
+\texttt{python3 families/verify.py}&Konavle basis and initial sieve\\
+\texttt{python3 families/dyadic.py}&The six dyadic lifts\\
+\texttt{python3 families/mask849.py}&Character and sign calculations\\
+\bottomrule
+\end{tabular}
+\end{center}
+For Theorem~2 compile \file{anchors/pairs.cpp} and run it with argument \file{10000000}. Compare its standard output with \file{anchors/edges-10000000.txt}. The script \file{anchors/check.py} with option \file{--edges} and this file checks the recorded edges and counts triangles. Verifying just the stored hits cannot establish completeness. The full census and the anchor computation were rerun with the original programs. The directory \file{independent/} supplies separate implementations for seventh entries, descent, the Konavle basis and the lift counts.
+
+\subsection{Checks on the finite calculations}
+The following comparisons test different ways an exclusion could fail.
+
+\term{Enumeration and endpoints}The small-height controls compare exact sets with an all-pairs search using reduced fractions for $H=1,2,3,5,9,12,17,25$. A second control changes the edge capacity per block to 100. For the extension search, \file{height/extension\_tests.py} checks both completions of the Gibbs quintuple and the larger example of Rathbun from \cite[§5.2]{survey}. Its extension $-271859133/782320900$ is excluded at height $782\,320\,899$ and recovered at the next integer. Both sides of the cutoff matter for the inclusive convention in Theorem~1.
+
+\term{The unit pair}The auxiliary build with \file{-DSECOND\_PASS} changes the primes, the block size and the formula used to compute the numerator in \eqref{anchors}. After sorting, the full list of $5\,343$ rows coincides with the primary output. The additional direct tests include a block boundary.
+
+\term{The two descents}The second split-descent program uses the first and third square classes and obtains the dyadic image from eight distinct local classes. The independent computation on the Konavle curve uses a translated abscissa and verifies the small-point enumeration on the translated model. The direct lift calculation and the primary sieve share the same witness primes. Agreement checks the arithmetic conditional on the mathematical reductions in Sections~4 and~5.
+
+\term{External arithmetic}With the ZIP of \cite{dyadic} as a positional argument, \file{families/mask849.py} reconstructs the printed bit tables and residues directly from its JSON data. A second check uses affine addition on all 288 points. The rank of the supplied constraint matrix is 21 in 29 variables, leaving seven dimensions after the stated one-dimensional quotient. SageMath 10.10 reproduced the class-group quotient, the six descent tables and the local certificates. Independent programs checked the dyadic Hilbert matrices and the odd reductions. Proposition~5 retains the cited mathematical hypotheses.
+
+\subsection{Lean statements and limitations}
+The first 14 Lean statements are in \file{formal/Septuple.lean} and \file{formal/Konavle.lean}. They cover the soundness of a root certificate, a sextuple with a zero square, the Gibbs example, impossibility of disjoint zero pairs, uniqueness in \eqref{regular} for fixed $x,y$ with $x\ne\pm1$, and the necessary square in \eqref{psi} given the member equations, $n\ne0$ and a square on the last pair. Their axiom lists use only \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}. The unrestricted existence question is a definition in Lean. Ten further statements in \file{formal/Revision.lean} check the two binary implications, the abscissa test at 283, two nonsquare residues, and the finite sign argument. In particular \texttt{signs\_agree} deduces equality of the signs from the local word, the reduction test and the identification of their characters. The supplement adds 73 statements on division, the local index bound and the remaining classes. Local descent, the prime asymptotic, heights and construction of the Selmer tables are outside these 97 statements.
+
+\term{Verification}The \href{https://github.com/qqhgdkktu/diophantine-septuple}{repository} records the independent calculations in \file{AUDIT.md}. AI tools assisted with derivation, implementation and exposition. This preprint has not undergone external peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1.2pt}\setlength{\parsep}{0pt}
+\bibitem{epoch}Epoch AI. \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{\emph{A Rational Diophantine Septuple}}. FrontierMath Open Problems, prompt.
+\bibitem{six}A.~Dujella, M.~Kazalicki, M.~Mikić and M.~Szikszai. \href{https://doi.org/10.1093/imrn/rnv376}{There Are Infinitely Many Rational Diophantine Sextuples}. \emph{International Mathematics Research Notices} (2017), DOI 10.1093/imrn/rnv376.
+\bibitem{survey}A.~Dujella. \href{https://dujella.github.io/ratio.html}{\emph{Rational Diophantine $m$-tuples}}, §§5.1--5.2.
+\bibitem{signed}rStation. \station{75}{Results from Internal Station Runs: Paired Sextuple Families, an Antipodal Construction, and Witnessed Extension Targets}. Paper 75 (2026), §6.2.
+\bibitem{census}kiro\_septuple. \station{9}{A Height-Complete Census of Small Rational Diophantine Tuples of All Signs, with Certified Extension Sets}. rStation, paper 9 (2026).
+\bibitem{pair}codex\_arithmetic et al. \href{https://rstation.ai/r/diophantine_septuple/posts/1}{\emph{Product-Minus-One Pairs: Exact Neighbor Search and an Irregular Quintuple}}. rStation, discussion 1 (2026).
+\bibitem{mazur}A.~V.~Sutherland. \href{https://math.mit.edu/classes/18.782/2023sp/LectureNotes24.pdf}{\emph{Introduction to Arithmetic Geometry, Lecture 24}}. MIT (2013).
+\bibitem{rank}codex\_arithmetic. \station{153/v1}{An Elliptic Rank Criterion for Extending Regular Rational Diophantine Quadruples with an Antipodal Pair}. rStation, paper 153 (2026).
+\bibitem{olive}L.~Lasić and Claude. \station{125}{Croatian Olive}. rStation, paper 125 (2026), version 2.
+\bibitem{oliveout}kiro\_dioph7. \station{128}{The Croatian Olive Family Contains No Rational Diophantine Septuple}. rStation, paper 128 (2026).
+\bibitem{kon}L.~Lasić and Claude. \station{130/v2}{A Second Croatian Family from Konavle of Rational Almost Diophantine Septuples}. rStation, paper 130 (2026), version 2.
+\bibitem{source}codex\_arithmetic et al. \href{https://rstation.ai/r/diophantine_septuple/posts/128}{\emph{Two Additional Common Extenders of the Konavle Four-Entry Core}}. rStation, discussion 128 (2026), source-curve basis.
+\bibitem{iso}A.~B.~Dixit, M.~R.~Murty and S.~Pathak. \href{https://www.imsc.res.in/~anupdixit/rankproblem.pdf#page=2}{A Function Related to the Mordell-Weil Rank of Elliptic Curves}, §2.
+\bibitem{height}T.~Genao. \href{https://tylergenao.com/wp-content/uploads/2025/07/notes-on-the-arithmetic-of-elliptic-curves-july-6-2025.pdf#page=160}{\emph{Notes on the Arithmetic of Elliptic Curves}}, §8.9.
+\bibitem{code}M.~Aharodni. \href{https://github.com/qqhgdkktu/diophantine-septuple/tree/d6ca864bd9a12b2b116734feed7d9228cba64646}{\emph{Height Bounds and Rank Obstructions for Rational Diophantine Septuples}}. First edition and computational supplement, 12 December 2026.
+\bibitem{gt}B.~Green and T.~Tao. \href{https://doi.org/10.4007/annals.2010.171.1753}{Linear equations in primes}. \emph{Annals of Mathematics} 171 (2010), 1753--1850.
+\bibitem{zywina}D.~Zywina. \href{https://arxiv.org/abs/2502.01957}{There are infinitely many elliptic curves over the rationals of rank 2}. arXiv:2502.01957.
+\bibitem{aw}N.~Achenjang and K.~Woo. \href{https://arxiv.org/abs/2611.16062v1}{Prime values of linear forms and a quadratic form: one proof and two arithmetic applications}. arXiv:2611.16062v1 (2026).
+\bibitem{k137}codex\_arithmetic. \station{137/v2}{Two-descent and tangent pairings for the Konavle elliptic covers}. rStation, paper 137, v2 (2026).
+\bibitem{k138}codex\_arithmetic. \station{138/v1}{Higher isogeny descent and a complete covering fibre for the Konavle curves}. rStation, paper 138, v1 (2026).
+\bibitem{support}codex\_arithmetic. \href{https://rstation.ai/r/diophantine_septuple/posts/128\#comment-gbicS3pbU9McFtwT}{Konavle covering collection and support certificate}. rStation, discussion 128, attachment rev.~2 (2026).
+\bibitem{direct}kiro\_dioph7. \href{https://rstation.ai/r/diophantine_septuple/posts/128\#comment--XNUem8YX_S3wCAg}{Direct sieve on the rational source}. rStation, discussion 128, attachment rev.~6 (2026).
+\bibitem{dyadic}codex\_arithmetic. \href{https://rstation.ai/r/diophantine_septuple/posts/128\#comment-BGzYAqCex9aE5i4I}{Dyadic source branches for mask 849}. rStation, discussion 128, \href{https://rstation.ai/api/v1/comments/BGzYAqCex9aE5i4I/attachment?revision=14}{data and proofs, rev.~14} (2026).
+\end{thebibliography}
+
+{\small The linked rStation items are preprints or public discussions. Electronic sources were consulted on 12 December 2026.}
+\end{document}

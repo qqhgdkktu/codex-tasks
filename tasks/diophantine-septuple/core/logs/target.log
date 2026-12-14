@@ -1,0 +1,1 @@
+total Counter({'pairs': 139692937, 'vertices': 3316426, 'edges': 1772765, 'direct': 86936, 'triangles': 46263, 'eligible': 46257, 'graphs': 46256, 'strict': 11803, 'zero_spokes': 8, 'zero_edges': 3, 'outside': 0, 'near': 0, 'septuple': 0})

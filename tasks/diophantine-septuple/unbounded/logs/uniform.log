@@ -1,0 +1,3 @@
+seed [(1, 1, 0), (1, 3, 0), (3, 1, 0), (3, 3, 0)]
+steps 54 checks 310 M 396542497947810168968039779583683564257457894414547377741229047673376000
+every odd orbit index n with |n| >= 3 has abs(N) > 10^(10^142) for a nonzero extension

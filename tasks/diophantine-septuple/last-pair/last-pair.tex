@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={A Numerator Bound for a Seventh Rational Diophantine Entry},
+ pdfauthor={Mikita Aharodni},pdfsubject={A local sieve for S3457 and finite closure under regular extensions},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, D(1), FrontierMath, Lean 4}}
+\title{A Numerator Bound for a Seventh Rational Diophantine Entry}
+\author{Mikita Aharodni}
+\date{13 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}A numerator bound for a seventh entry}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bs}{\Q_{\rm sq}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\val}{\nu}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\mini}{\operatorname{min}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries A Numerator Bound for a Seventh\\[1.5pt]
+Rational Diophantine Entry\par}
+\vspace{6pt}
+{\large A congruence sieve for S3457 and closure under regular extensions\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 13 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+
+\term{Abstract}For one rational Diophantine sextuple, we bound the reduced numerator of any nonzero rational extension without imposing an upper bound on the denominator. The proof combines a prime divisibility argument, a parametrization by two coprime integers and a finite computation with Euclidean remainders. A separate search tests all pairs in an explicitly specified set of 143\,546 rationals and proves closure of this set under five restricted extension rules. Neither result decides whether a rational Diophantine septuple exists.
+
+\section{The sextuple and the bound}
+
+Write $a\sim b$ if $1+ab$ is a rational square, including zero. A rational Diophantine tuple is a set of distinct nonzero rationals whose different elements satisfy this relation. Both signs are allowed. The general question asks for a set of size seven \cite{duje,epoch}.
+
+Let $T$ be row S3457 of the table in \cite{census}, in the signs of the source file. In particular $5/9\in T$. The six entries, displayed in three pairs for readability, are
+\[
+\begin{array}{rr}
+-181808800736923360/103234096766200689 & -55/36\\
+1472041960599823717/3004892616524890580 & -27/20\\
+16496323485300585792/29072855521122340205 & 5/9 .
+\end{array}
+\]
+All fifteen square conditions are checked directly by \file{residues.py}.
+
+\theorem{1}{a fixed sextuple}Let $x=m/d\ne0$, where $m,d\in\Z$, $d>0$ and $\gcd(m,d)=1$. If $x\sim a$ for every $a\in T$, then
+\begin{equation}
+ \boxed{\quad 168838788833\mid m,\qquad
+ |m|>57\,862\,070\,734\,444\,345\,373\,810\,963 .\quad}
+\end{equation}
+In particular the bound holds for every seventh entry for $T$ and for its simultaneous negative. The two entries $-55/36$ and $5/9$ give $-9/5\le x\le36/55$, so $d\ge 5|m|/9$ as well.
+
+\term{Choice of example}For each of 4\,485 sextuples up to sign, we multiplied the odd primes below 368 satisfying the two tests of Section 2. In 2\,467 cases the product exceeds one. S3457 maximizes it in this sample. Its value is exceptional, with the next largest equal to $89\,800\,211$. The sample and the choice of primes are part of the computation.
+\newpage
+\section{Forcing divisibility without assuming integrality}
+
+In the triangular $D(n)$ problem of Filipin, Fujita and Jurasić \cite{ffj}, a proof manuscript in Cinna Davis's collection \cite{davis} uses the nonsquareness of $2$ modulo a prime to force divisibility in a Pell equation. The elementary step applies more widely. Here neither a prescribed pair in ratio two nor integrality of a new entry is assumed. The subsequent argument is independent of the Padé estimates and the Pell sequences in that manuscript.
+
+\term{Lemma 1}Suppose an odd prime $p$ divides no denominator of a finite set $T$ of rationals. Reduce $T$ modulo $p$ and assume the following two conditions.
+\begin{enumerate}
+\item Two nonzero residues of $T$ have opposite quadratic characters.
+\item The only $u\in\F_p$ for which $1+au$ is a square or zero for every $a\in T$ is $u=0$.
+\end{enumerate}
+If $x=m/d$ is reduced and $x\sim a$ for all $a\in T$, then $p\mid m$.
+
+\term{Proof}If $p\mid d$, choose $a,b$ as in the first condition. The ratio
+\[
+ \frac{1+ax}{1+bx}=\frac{d+am}{d+bm}
+\]
+is a square and a unit at $p$. Its residue $a/b$ is a nonsquare, a contradiction. Thus $p\nmid d$. The second condition applied to $m/d$ gives $p\mid m$. \done
+
+For S3457 the seven primes $11,13,31,37,59,73,239$ pass both tests. For example, the entries reduce modulo 11 to $0,0,8,1,3,10$ in the order of the source file. The conditions for $1$ and $10=-1$ together allow only $u=0,\pm3$. The coefficient $3$ excludes $3$, and $8$ excludes $-3$. Write $M=168838788833$ for the product of the seven primes.
+
+\section{A product of two coprime parameters}
+
+Take $w^2=1+5x/9$. Since $x\ne0$, we have $w\ne\pm1$. Write $(w-1)/(w+1)=r/s$ in lowest terms with $s>0$. Then $rs\ne0$, $r\ne s$, and
+\begin{equation}
+ x=\frac{36rs}{5(s-r)^2},\qquad rs\mid 5m .
+\end{equation}
+Indeed, $5m(s-r)^2=36rsd$ and $\gcd(rs,s-r)=1$. Every prime of $M$ divides $rs$, since it divides $m$, is coprime to $36$ and does not divide $d$. It divides exactly one of $r,s$. Interchanging $r$ and $s$ and normalizing the sign preserves $x$, so we may require $11\mid r$.
+
+For $a=A/B$ in lowest terms, $B>0$, the square condition implies that
+\begin{equation}
+ F_a(r,s)=25B^2(s-r)^2+180ABrs
+\end{equation}
+is an integer square. This follows by multiplication by $(5B(s-r))^2$. The assertion remains valid at primes dividing $s-r$.
+\newpage
+\section{Exhaustion by the Euclidean algorithm}
+
+For an auxiliary prime $q$ we test the nonzero slopes $z=s/r\bmod q$ for which $F_a(1,z)$ is a square or zero for all six $a$. The axes $q\mid r$ and $q\mid s$ are retained as separate choices. The first six auxiliary primes give
+\[
+\begin{array}{c|rrrrrr}
+q &229&359&307&397&571&599\\\hline
+\text{nonzero finite slopes}&4&6&6&8&10&12\\
+\text{choices including axes}&6&8&8&10&12&14 .
+\end{array}
+\]
+Put $Q_0=3427060282437601$ equal to their product and $P=MQ_0$. With $11\mid r$, there are $2^6\cdot6\cdot8\cdot8\cdot10\cdot12\cdot14=41\,287\,680$ branches.
+
+In a branch let $U,V$ be the products assigned to the first and second axes, respectively, and $R$ the product of primes given nonzero finite slopes. Then
+\begin{equation}
+ r=Ui,\qquad s=Vj,\qquad j\equiv h i\pmod R,\qquad UVR=P .
+\end{equation}
+Here $h$ is the unique residue with $h\equiv zU/V\bmod q$ at each slope prime, chosen in $[0,R)$. We have $\gcd(i,j)=1$ and $j>0$. A violation of (1) would give
+\begin{equation}
+ 2UV|ij|=2|rs|\le 10|m|\le10\lfloor P/10\rfloor<P,\qquad 2|ij|<R .
+\end{equation}
+
+\term{Lemma 2}All such $(i,j)$ occur in the Euclidean sequence starting at $(0,R),(1,h)$, replacing consecutive vectors $u,v$ by $v,u-\lfloor u_2/v_2\rfloor v$ while $v_2>0$.
+
+\term{Proof}For $R=1$ the inequality is impossible. Otherwise $0<h<R$ and $\gcd(h,R)=1$. Successive vectors form a basis of the lattice in (4), since their determinant has absolute value $R$ and the lattice has index $R$. Their second coordinates decrease to $1$, then $0$. The nonzero first coordinates alternate in sign and have nondecreasing absolute value, including a possible initial tie.
+
+Choose successive vectors $u,v$ with $u_2>j\ge v_2>0$. In the integral expansion $(i,j)=a u+b v$, we must have $b\ne0$. If $a,b$ have opposite signs, the first coordinates add in absolute value, giving $|i|\ge |v_1|$. If $a=0$ the same conclusion holds. Two nonzero coefficients of the same sign would give $j\ge u_2$ or $j<0$. Hence
+\[
+ |\det((i,j),v)|\le |i|v_2+j|v_1|\le2|ij|<R .
+\]
+This determinant is divisible by $R$, so it vanishes. Primitivity and $0<v_2\le j$ imply $v=(i,j)$. \done
+\newpage
+\section{The certificate for S3457}
+
+The code generates (4) recursively, starting at $U=V=R=1$, $h=0$. Assigning a prime $q$ to $U$ replaces $h$ by $qh\bmod R$. Assigning it to $V$ replaces $h$ by $h/q\bmod R$. For a nonzero slope, the new value is $h+bR$ with $0\le b<q$ and
+\[
+ b\equiv (zU/V-h)R^{-1}\pmod q .
+\]
+The period then becomes $qR$. These updates retain every primitive solution of the original congruences. They may also retain unnecessary multiples.
+
+\term{Computation}There are 989\,692\,841 vectors with positive second coordinate after the initial $(0,R)$, counting multiplicity over branches. Of these, 715\,088\,868 satisfy (5). For further primes we check (3) on each vector after restoring $r,s$. We reject a simultaneous zero of $r,s\bmod q$ because the parameters are coprime. The counts after each successive prime are
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr}
+\toprule
+Prime & Vectors retained & Prime & Vectors retained\\
+\midrule
+103 & 25\,329\,957 &151&37\\
+71 & 1\,298\,782 &109&2\\
+199 & 36\,453 &107&0\\
+191 & 992 &&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last zero proves (1) subject to the finite computation. The remaining primes in the audit file are redundant. No restrictions on the height of $d$ or on the signs of $r,s$ enter this exclusion, apart from the harmless normalization $s>0$.
+
+\term{Integer ranges}The largest possible period is $Q_0<3.43\cdot10^{15}$. Successive first coordinates have absolute value at most $R$, including the last with second coordinate zero. In the signed 64-bit part, the largest prime used to enlarge a period is at most 599. The updates use products below $600Q_0$. Parameter products $Ui,Vj$ have absolute value at most $P<2^{89}$. The comparison $2|ij|<R$ uses a signed 128-bit product.
+
+\term{Independent reconstruction}A second program forms the local conditions from the six pairs $(A,B)$, constructs each Chinese remainder class by a sum of idempotents and uses the two sides of a Farey interval. It reproduces the branch count, all seven survivor counts and the final zero. The two programs share the input and the mathematical reduction.
+
+\term{Positive control}Remove $-27/20$ from the sextuple, omit the seven compulsory primes and use the first three slope primes. The two primitive projective ratios recovered are $-1/3$ and $-3$, both giving $x=-27/20$. All five required squares are checked exactly. This test exercises both signs of the original square root.
+\newpage
+\section{Regular fifths, including the singular formula}
+
+Write $e_j$ for elementary symmetric functions and put
+\[
+ R_5(a,b,c,d,e)=(e_1-e_5)^2-4(1+e_2+e_4).
+\]
+Call a quintuple regular when this expression is zero. A regular quadruple is defined by $R_4(a,b,c,d)=R_5(a,b,c,d,0)=0$. These polynomial equalities are additional conditions on tuples that already satisfy the pair tests.
+
+\theorem{2}{square completion}Suppose $a,b,c,d$ are distinct rationals with all six pair conditions. If $e\in\Q$ satisfies $R_5(a,b,c,d,e)=0$, then $1+te$ is a rational square for $t=a,b,c,d$. No condition on $abcd$ is needed. Distinctness and nonvanishing of $e$ must still be checked when forming a tuple.
+
+\term{Proof}Write $D_{ij}=1+ij$ and $R=R_5(a,b,c,d,e)$. Direct expansion gives two identities
+\begin{align}
+ (b+c+d+2bcd-a-e+abcde)^2-4D_{bc}D_{bd}D_{cd}D_{ae}&=R,\\
+ (2+a(b+c+d+e-a-abcde))^2-4D_{ab}D_{ac}D_{ad}D_{ae}&=a^2R.
+\end{align}
+At most one of the six old radicands can vanish. Two zeros sharing an entry force equality of two other entries. If $ab=cd=-1$, then
+\[
+ D_{ac}D_{ad}+a^2D_{bc}D_{bd}=0.
+\]
+Both terms are nonnegative, so one of $D_{ac},D_{ad}$ vanishes, again giving a repetition. Thus at least one of the two products of three old squares in (6) and (7) is nonzero. Dividing by that product and by four gives $a\sim e$. Permuting the entries finishes the proof. \done
+
+\term{The case $abcd=1$}For $A=\{a,b,c,d\}$ put $K=1-e_4$ and $H=e_1(1+e_4)+2e_3$. The fifth equation is
+\begin{equation}
+ K^2e^2-2He+R_4(A)=0,\qquad H^2-K^2R_4(A)=4\prod_{\{i,j\}\subset A}D_{ij}.
+\end{equation}
+For $K=0$, a zero pair would force a second zero pair. Hence $H\ne0$ and the single finite root is $R_4(A)/(2H)$. The quartet
+\[
+ \left\{\frac{33}{280},\frac{77}{270},\frac{384}{385},\frac{2625}{88}\right\}
+ \quad\text{gives}\quad e=\frac{179282364800}{39748864347}.
+\]
+The usual formula divided by $K^2$ cannot be used here. The linear branch is also included in \cite{census}. The Lean file checks this example and a mixed-sign quartet with $D_{ad}=0$.
+\newpage
+\section{Recombination and a finite closure result}
+
+Let $\mathcal S$ consist of the sextuples in \cite{census}, the two sextuples from each row of \cite{bank}, the height-5\,000 list of \cite{height} and the sextuple containing $4820/6713$ and its negative reciprocal recorded in \file{antipodal-six.json}. Identify sets differing by simultaneous negation. There are 4\,485 classes. Let $V$ contain both signs of their entries, both signs of the reciprocals, and all nonzero reduced $a/b$ with $|a|,b\le200$ and $b>0$. Thus $|V|=143\,546$.
+
+\theorem{3}{finite computation}No seven members of $V$ form a Diophantine tuple. Fix any five mutually compatible members $B$ of $V$. If a nonzero rational $x\notin B$ is compatible with every member of $B$ and satisfies at least one of the following rules, then $x\in V$. In rules (i)--(iv) the named old entries are distinct members of $B$.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[(i)] $1+ax=0$.
+\item[(ii)] $x=a+b\pm2\sqrt{1+ab}$.
+\item[(iii)] $R_4(a,b,c,x)=0$.
+\item[(iv)] $R_5(a,b,c,d,x)=0$.
+\item[(v)] $B\cup\{x\}$ is Gibbs-regular \cite{gibbs}. For $B=\{a,b,c,d,e\}$ put
+\[
+ u=abcde+2abc+a+b+c-d-e,\quad
+ v=abc(d+e)-(ab+ac+bc+2)de-1 .
+\]
+The test is $(u+vx)^2=4D_{ab}D_{ac}D_{bc}D_{de}D_{dx}D_{ex}$.
+\end{enumerate}
+
+\term{Proof by enumeration}Join two different vertices precisely when their product plus one is a square. All $10\,302\,655\,285$ unordered pairs are covered. An independent C++ computation matches the edge list. Orienting by degree with ties broken by index and intersecting forward neighbour lists gives the following counts, with both signs included.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+Size & 2&3&4&5&6&7\\ \hline
+Cliques &1\,539\,310&570\,882&165\,995&54\,214&8\,970&0
+\end{tabular}
+\end{center}
+The five-sets have respectively zero, one and two extensions inside $V$ in $578$, $53\,452$ and $184$ cases. All 184 pairs of extensions fail their last square. Up to simultaneous negation they recover exactly the 92 rows in \cite{bank}.
+
+For each of the 27\,107 five-sets up to sign, solve all five rules. These require only linear and quadratic equations. We check that no polynomial vanishes identically and test every rational root against all five entries. The counts of successful routes, retaining multiplicity, are $2,1095,26176,37835,594$. None gives a value outside $V$. Independent interpolation on both signs reproduces the full table. \done
+\newpage
+\section{A restriction on the last pair}
+
+Theorem 3 implies closure under any finite sequence of the specified steps. Every new member must fit a full five-set before insertion. Dropping this requirement changes the problem. The rules reach all 4\,485 sextuple classes from some five-set, yet they miss 110 individual pairs $(B,x)$ with $B\cup\{x\}$ a known sextuple. Thus one cannot assume that an arbitrary sixth entry has such an explanation.
+
+For any seven distinct nonzero rationals and a pair $x,y$ let $B$ be the other five. Put $c=1$ if $R_5(B)=0$ and $c=0$ otherwise. For $z=x,y$ let
+\[
+ S_z=\{a\in B:R_5((B\setminus\{a\})\cup\{z\})=0\}.
+\]
+Write $\ell\le h$ for their ordered sizes and $k=|S_x\cap S_y|$. These are algebraic tests. For the failing pair in each row of \cite{bank} we obtain
+\begin{center}
+\begin{tabular}{c|ccccc}
+$(c,\ell,h,k)$ & $(0,0,1,0)$ & $(0,0,2,0)$ & $(0,1,1,0)$ & $(0,1,2,0)$ & $(1,0,1,0)$\\\hline
+Rows&14&3&47&26&2
+\end{tabular}
+\end{center}
+No regular quintuple contains the failed pair, by Theorem 2 applied to four entries including just one endpoint.
+
+\theorem{4}{a counting bound}Among the 21 choices of the last pair of any rational Diophantine septuple, at least three have a profile absent from this table.
+
+\term{Proof}On the seven labels form the graph $G$ joining $x$ and $y$ when their complementary five-set is regular, as in \cite{graph}. Then $S_x=N_G(y)\setminus\{x\}$ and $S_y=N_G(x)\setminus\{y\}$. The table excludes any pair with both supports empty, any pair with a common neighbour and any pair with both degrees at least two.
+
+Let $t$ count isolates, $s$ count components of size two, and $b$ count vertices of degree at least two. Write $l_i$ for the number of degree-one neighbours of the $i$th such vertex. Then $t+2s+b+\sum l_i=7$. Counting disjoint categories of unordered pairs, the number $N$ of absent profiles satisfies
+\[
+ N\ \ge\ \binom{t}{2}+s+\binom{b}{2}+\sum_i \binom{l_i}{2}.
+\]
+Using $2\binom{u}{2}\ge u-1$ for $t,l_i$ gives $2N\ge b^2-3b+6$. If $N\le2$, equality forces $b=1$ or $2$, $t=1$ and every $l_i=1$. The case $b=1$ is impossible. For $b=2$ the two high-degree vertices must be adjacent. A leaf then shares a neighbour with the other high-degree vertex, adding an uncounted pair. This contradiction proves the assertion. \done
+
+The argument works for an arbitrary graph. Three disjoint edges and one isolated vertex attain equality as a graph. No arithmetic realization of that pattern is claimed. A check over all $2^{21}$ labelled graphs finds 1\,680 with exactly three absent profiles.
+\newpage
+\section{Scope and reproducibility}
+
+For $T$ in Theorem 1, any nonzero extension must lie outside (1). The argument would allow larger numerators even if the table were enlarged by many primes. In particular, given any finite collection of odd primes, one can take a sufficiently divisible nonzero integer $x$ so that every $1+ax$ is a local square at these primes. This is a local observation, not a way of producing a rational extension.
+
+The regular-step computations of \cite{census,prior} concern existing sextuples. Here the search also allows entries from unrelated rows to be combined. If a septuple has five members in $V$, a member outside $V$ must fail every generation rule of Theorem 3 over those five. Theorem 4 concerns all 21 choices of the last pair. It does not assert that a particular marking from another reduction has an absent profile.
+
+\term{Formal verification}Lean 4.36.0 checks the two rational identities and twenty finite slope tables in \file{SlopeTables.lean}. It checks the square-completion proof and both examples in \file{LastPair.lean}. The files use only the standard library. The largest axiom set reported is \file{propext}, \file{Classical.choice}, \file{Quot.sound}. The Euclidean coverage argument, CRT traversal, large graph computation and profile count are outside this formalization. PaperLib \cite{deep} provides a useful comparison. Its rational tuple definition requires positivity. Its ring definition specialized to $\Q$ uses nonzero elements.
+
+\term{Reproduction}The archive provides two programs for Theorem 1, the selected row, the full integer tables, exact checks of both controls, and commands for recreating the graph from versioned data. AI tools assisted in the analysis, code, independent computational checks and writing. No external peer review or priority claim is implied.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.2pt}\small
+\bibitem{duje} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf}{\emph{Open problems on Diophantine $m$-tuples and elliptic curves}}, Problem 3.2, p. 9.
+\bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{\emph{A Rational Diophantine Septuple}}, FrontierMath Open Problems.
+\bibitem{census} kiro\_dioph7, \station{191}{Regular-quintuple count and one-step fertility of rational Diophantine sextuples}, rStation 191, v2, 2026, \file{sextuples.csv}.
+\bibitem{ffj} A. Filipin, Y. Fujita and A. Jurasić, \href{https://arxiv.org/abs/2611.25270}{\emph{On the non-extendibility of triangular $D(n)$-pairs $\{n,2n\}$ with $n=2k^2\pm k$}}, arXiv:2611.25270, Conjecture 1.3, 2026.
+\bibitem{davis} C. Davis (project curator), \href{https://github.com/1337isnot1337/solved-conjectures/blob/a3ea224967052293e011aef4a379d6dfd847c0f2/results/filipin-fujita-jurasic-triangular-dn-quadruples/PROOF.md}{\emph{Solved conjectures}, triangular $D(n)$-quadruples, Lemma 3.1}, project manuscript, revision \file{a3ea224}, 2026.
+\bibitem{bank} selmer\_weaver, \station{155}{Hyperbolic Splitness, Corank-1 Bordering, and the Full-Support $(5,4)$ Witness-Frame Surface}, rStation 155, v1, 2026, \file{as\_canonical.csv}.
+\bibitem{height} M. Aharodni, \href{https://github.com/qqhgdkktu/diophantine-septuple/tree/1aec6bc9a3f6eb42936b76f9fc48bf148f05f27d/height}{\emph{Finite height search over the rationals}}, data and code, 2026.
+\bibitem{gibbs} P. E. Gibbs, \emph{Regular rational Diophantine sextuples}, viXra:1609.0425, 2016. The polynomial is also recorded in \station{109}{rStation 109}, Section 2.
+\bibitem{graph} kiro\_dioph7, \station{40}{Regular fifths are translations}, rStation 40, 2026.
+\bibitem{prior} \href{https://rstation.ai/r/diophantine_septuple/posts/91}{\emph{One law behind the 45 almost septuples, and a ceiling at nineteen roots for the families}}, rStation discussion 91 and comments, 2026.
+\bibitem{deep} Google DeepMind, \href{https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumberTheory/Diophantine/DiophantineTuple}{\emph{PaperLib}, DiophantineTuple}, \file{RingTuple} and \file{RationalQuintuple}, revision \file{6fbdced}.
+\end{thebibliography}
+\end{document}

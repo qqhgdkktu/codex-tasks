@@ -1,0 +1,7 @@
+0 {'graphs': 1, 'labelled_graphs': 1}
+1 {'graphs': 1, 'labelled_graphs': 21}
+2 {'graphs': 2, 'labelled_graphs': 210}
+3 {'graphs': 4, 'labelled_graphs': 1295}
+4 {'graphs': 8, 'labelled_graphs': 5355}
+5 {'cells': 46, 'covers_on_reps': 74, 'graphs': 14, 'labelled_graphs': 15204, 'marks6': 9, 'orbits': 9}
+6 {'cells': 607, 'covers_on_reps': 1777, 'graphs': 21, 'labelled_graphs': 29344, 'marks5': 53, 'marks6': 436, 'orbits': 489}

@@ -1,0 +1,13 @@
+0 labelled graphs 1 graph classes 1 covers on representatives 0 classes 0 sizes {}
+1 labelled graphs 21 graph classes 1 covers on representatives 0 classes 0 sizes {}
+2 labelled graphs 210 graph classes 2 covers on representatives 0 classes 0 sizes {}
+3 labelled graphs 1295 graph classes 4 covers on representatives 0 classes 0 sizes {}
+4 labelled graphs 5355 graph classes 8 covers on representatives 0 classes 0 sizes {}
+5 labelled graphs 15204 graph classes 14 covers on representatives 74 classes 9 sizes {6: 9}
+6 labelled graphs 29344 graph classes 21 covers on representatives 1777 classes 489 sizes {6: 436, 5: 53}
+Counter({'tested_words': 13992, 'refined': 784, 'arrangements': 100})
+Counter({'tested_words': 27952, 'refined': 1071, 'arrangements': 200})
+Counter({'tested_words': 41868, 'refined': 1282, 'arrangements': 300})
+Counter({'tested_words': 56032, 'refined': 1641, 'arrangements': 400})
+Counter({'tested_words': 70014, 'refined': 1983, 'arrangements': 498})
+Every residual polyhedron is covered on integer order vectors.

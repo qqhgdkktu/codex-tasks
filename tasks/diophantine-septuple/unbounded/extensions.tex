@@ -1,0 +1,897 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Local and global obstructions to extending rational Diophantine sextuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Square classes, elliptic orbits and a genus-two residue disk criterion},
+ pdfkeywords={rational Diophantine septuple, rational Diophantine 7-tuple, D(1), FrontierMath, Lean 4}}
+\title{Local and global obstructions to extending rational Diophantine sextuples}
+\author{Mikita Aharodni}
+\date{13 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Extensions of rational Diophantine sextuples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bs}{\Q_{\rm sq}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\val}{\nu}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\mini}{\operatorname{min}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\FP}{\mathbb F_p}
+\newcommand{\et}{\widetilde}
+\newcommand{\pc}[1]{\par\addvspace{4pt}\textbf{#1.}\enspace}
+\newcommand{\tagid}[1]{\texttt{S#1}}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Local and global obstructions to extending\\[1.5pt]
+rational Diophantine sextuples\par}
+\vspace{6pt}
+{\large Square classes, elliptic orbits and a genus-two residue disk\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 13 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+
+\term{Abstract}For the rational Diophantine sextuple \tagid{3457}, we exclude
+$65\,536$ signed square classes of a seventh entry at every height. A separate
+Mordell--Weil sieve gives a lower bound for its reduced numerator and a
+uniform bound for an infinite family. We also give a one-disk criterion
+for non-extendibility. A congruence modulo $p^2$ tests the tangent
+direction on a genus-two Jacobian. Combined with rank certificates, the
+criterion excludes extensions of 65 sextuples. Two reductions of a
+five-factor Jacobian exclude a further sextuple with a zero pair. For \tagid{3457} the local test succeeds but the rank calculation
+is inconclusive. The general septuple problem remains open.
+
+\section{The question and the principal results}
+A rational Diophantine tuple consists of distinct nonzero rationals with
+$1+ab$ a rational square for each unordered pair of different entries
+\cite{duje,epoch}. We allow negative entries and zero square roots.
+For a fixed sextuple $T$ put
+\[
+  \mathcal E(T)=\{x\in\Q^\times:1+ax\in\{r^2:r\in\Q\}
+                         \text{ for every }a\in T\}.
+\]
+An actual seventh entry must also be outside $T$. Our row identifiers
+refer to the sign-canonical list in \cite{census}. Simultaneous negation
+preserves the problem. Write $T_*=\tagid{3457}$, in the order
+\begin{equation*}
+\left(\begin{array}{ccc}
+ -\frac{181808800736923360}{103234096766200689},&
+ -\frac{55}{36},&-\frac{27}{20},\\[6pt]
+ \frac{1472041960599823717}{3004892616524890580},&
+ \frac59,&\frac{16496323485300585792}{29072855521122340205}
+\end{array}\right).
+\end{equation*}
+
+\theorem{1}{Restrictions on \tagid{3457}}Let $x=N/d\in\mathcal E(T_*)$ be
+in lowest terms with $d>0$. Then
+\begin{equation}
+ \boxed{\begin{gathered}
+ |N|>10^{\,4\cdot 10^{1438}},\qquad 168838788833\mid N,\\[-1pt]
+ \exists\ \text{prime }q\ge41,\quad q\notin\{59,73,239\},\quad
+                    \nu_q(N)\text{ odd}.
+ \end{gathered}} \tag{1}
+\end{equation}
+The last condition is independent of the height bound.
+
+\theorem{2}{Fixed sextuples}For each of the 65 distinct sextuples $T$ in
+Table~1, $\mathcal E(T)=\varnothing$. This statement is independent of
+any height bound. Theorem~5 adds a separate case. We make no priority
+claim for individual rows.
+\newpage
+\section{An obstruction in the square class of the numerator}
+
+\pc{Forcing primes}Suppose $p$ is odd, $T\subset\Z_p$ and the nonzero
+residues of its entries include both square and nonsquare units. If
+$\nu_p(x)<0$, the ratio $(1+ax)/(1+bx)$ for two such units of opposite
+character reduces to a nonsquare. Thus $x$ is integral. If in addition
+\begin{equation}
+ \{s\in\FP: 1+as \text{ is a square or zero for all } a\in T\}=\{0\},
+ \tag{2}
+\end{equation}
+then $p\mid N$. For $T_*$ both checks hold at each of
+$11,13,31,37,59,73,239$. Their product gives the divisibility in (1).
+
+Write $x=Dz^2$ with $D$ a signed squarefree integer. From
+$1+5x/9=(b/c)^2$ in lowest terms, $x=9(b^2-c^2)/(5c^2)$.
+A prime other than 5 can cancel powers in $c^2$ only through the
+factor 9. At 3 the cancellation also leaves an even exponent.
+Consequently $d$ is a square or five times a square. Let
+\[
+  \mathcal S=\{2,3,5,7,11,13,17,19,23,29,31,37,59,73,239\}.
+\]
+It suffices for the prime assertion in (1) to exclude all $D$ supported
+on $\mathcal S$.
+
+\pc{An elliptic curve for each triple}For a three-element subset $I$ of
+$\{0\}\cup T_*$ consider the curve
+\begin{equation}
+ E_{I,D}:\quad Y^2=\prod_{a\in I}(X+aD),\qquad X=D/x=1/z^2.
+ \tag{3}
+\end{equation}
+Each factor at this abscissa is $(1+ax)/z^2$, hence a putative $x$ gives
+a rational affine point on every one of the $\binom73=35$ curves.
+
+\pc{Lemma 1}Each such point has infinite order.
+
+\textit{Proof.}
+At both $p=31$ and $37$ the coefficients in (3) are integral and
+$\nu_p(X)=\nu_p(D)-\nu_p(x)\le0$. If it is negative the point is
+in the formal kernel at infinity. This kernel has no torsion for odd $p$.
+Indeed a formal group law has quadratic part bilinear in the two
+arguments. Multiplication by $p$ has quadratic part divisible by
+$\binom p2$, so an input of depth $k\ge1$ has image of depth $k+1$.
+Multiplication by any integer prime to $p$ preserves the depth.
+
+If $\nu_p(X)=0$, then $p\mid D$ and the point reduces to a smooth
+affine point of $Y^2=X^3$. Its image in the additive group of the
+smooth locus has order $p$. As the kernel is torsion-free, a torsion
+point would have order $p$. This cannot hold at both primes. \done
+
+Thus any one rank-zero curve in (3) excludes the entire square class,
+for all $z\in\Q^\times$. The choice of $I$ may depend on $D$. In
+particular, no assertion about the distribution of ranks in a quadratic
+twist family is needed.
+\newpage
+\section{Verifying the elliptic rank calculations}
+
+For each of the $2^{16}$ possible $D$, the file \file{twists.csv} gives a
+triple of indices, or a marker referring to \file{extra.csv}. Index 0
+denotes the zero coefficient. Indices 1 through 6 follow the order on
+page 1. We describe two ways to check the rank bounds.
+
+\pc{Split descent}Translate one root to zero and scale by a rational
+square to obtain an integral cubic $Y^2=\prod_{i=1}^3(X-r_i)$. For
+example, for $I=(a,b,c)$ take
+$L=\operatorname{lcm}(\operatorname{den}(c-a),\operatorname{den}(c-b))$,
+$X'=L^2(X+cD)$ and $Y'=L^3Y$. The new roots are $DL^2(c-a)$,
+$DL^2(c-b)$ and 0. The complete two-descent map \cite{silver}
+embeds $E(\Q)/2E(\Q)$ in triples of square classes $A_i=X'-r_i$
+whose product is a square. At a root replace the vanishing coordinate
+by the product of the other two. The origin maps to the identity.
+An odd valuation outside the primes of the root differences would
+force the product to have odd valuation, since a negative abscissa
+valuation is even. This gives a finite binary linear system.
+
+The first computation finds a basis for the local images by sampling
+actual points and testing their dimensions. The second uses only
+necessary conditions. For any explicit local point with coordinates
+$B_i=U-r_i\ne0$, one has
+\begin{equation}
+                 \prod_{i=1}^3 (A_i,B_i)_p=1,                  \tag{4}
+\end{equation}
+where the symbol is the quadratic Hilbert symbol, including the real
+place. Indeed, put $h=X'-U$. Apply the Steinberg identity to
+$A_i/h$ and $1-A_i/h=-B_i/h$, then multiply over $i$. The factors
+involving $h$ cancel by the square-product conditions and
+$(h,-h)_p=1$. If $h=0$ use $(A_i,A_i)_p=(A_i,-1)_p$. The root
+case follows by continuity using the replacement above.
+
+Since $A_3=A_1A_2$ modulo squares, a generator $s$ gives the two
+coefficients $(s,B_1B_3)_p$ and $(s,B_2B_3)_p$ in (4). A local
+square scaling permits reuse of witnesses for equivalent twists.
+The second verifier reconstructs 5\,373 witnesses at 91 places.
+PARI independently checks the 496\,740 individual symbols on the
+original rational models.
+
+\pc{Outcome}For 65\,505 classes the dimension is at most two,
+hence the rank is zero since the cubic has full rational two-torsion.
+For each remaining class the selected triple has dimension bound four.
+On each of these 31 curves PARI/GP 2.17.4 returns $[0,0,2]$ in the
+first three fields of \file{ellrank} \cite{pari}. The upper bound zero
+uses the Cassels pairing. A second run on the unshifted rational cubic
+changes the model and seed but shares the PARI algorithm. Together
+with Lemma~1 this proves the prime assertion of Theorem~1.
+\newpage
+\section{An elliptic description of the common triple}
+
+The much larger bound in (1) comes from an independent computation.
+Write $(a,b,c)=(-55/36,-27/20,5/9)$ and set
+\begin{align}
+ E:\quad Y^2&=(X+2673)(X-972)(X-1100),\qquad z(Q)=X(Q)/1485,
+ \notag\\
+ P&=(0,53460),\qquad S=(1296,15876).                       \tag{5}
+\end{align}
+For odd $|n|\ge3$ define
+$V_n=\{a,b,c\}\cup\{z(nP+jS):j=0,1,2\}$.
+Exact addition gives $V_5=T_*$ and $V_3=\tagid{3597}$.
+
+\pc{Lemma 2}The group $E(\Q)$ is generated by $P$, the full
+two-torsion and $S$ of order three. The point $P$ generates its free
+quotient. The rationals compatible with the three anchors are precisely
+$z(mP+jS)$ for $m$ odd and $j\in\{0,1,2\}$.
+
+\textit{Proof.}
+For the ordered roots $e_1<e_2<e_3$ in (5), the differences
+$e_2-e_1,e_3-e_1,e_3-e_2$ are $3^6\cdot5,7^3\cdot11,2^7$.
+A prime occurring in a descent coordinate must occur in two of them
+and divide the corresponding difference. The signs are $(+,+,+)$
+or $(+,-,-)$. Thus the possible triples take the form
+\[
+ (fg,sf,sg),\quad f\in\{1,3,5,15\},\quad
+ g\in\{1,7,11,77\},\quad s\in\{\pm1,\pm2\}.
+\]
+Write $X=u/b_0^2$ in lowest terms. For each triple $(d_i)$ test whether
+$u-e_i b_0^2$ belongs to $d_i$ times the squares modulo $16,9,25$,
+with $u,b_0$ locally primitive. Successive counts are $64,24,12,8$,
+including all exceptional images. Thus the rank is at most one. The
+points of order two and $S$ generate a group of order 12. The good
+reduction orders at 13 and 17 are 12 and 24, giving equality for torsion.
+
+For reduced $X=u/v$ put $H=\max(|u|,2048v)$ and $H(O)=1$. On writing
+$E$ as $Y^2=X^3+A X^2+B X+C$, duplication has binary quartics
+\[
+ F=u^4-2Bu^2v^2-8Cuv^3+(B^2-4AC)v^4,\qquad
+ G=4v(u^3+A u^2v+Buv^2+Cv^3).
+\]
+The two cubic B\'ezout relations in \file{elliptic/verify.py} express
+$D_0' u^7,D_0' v^7$ in $(F,G)$ with $D_0'=12395059228326297600$.
+Hence $\gcd(F,G)\mid D_0'$. With $W=\max(|F|,2048|G|)$, weighted
+coefficient sums give $W\le11H^4$ and $D_0'H^7\le KH^3W$, where
+$K=3687195139194178502656$. For the latter use the relation for $u^7$
+or $2048^7$ times the one for $v^7$. After cancellation,
+\begin{equation}
+                   H(Q)^4/K\le H(2Q)\le11 H(Q)^4.           \tag{6}
+\end{equation}
+\newpage
+The height $h(Q)=\lim_{k\to\infty}4^{-k}\log_2 H(2^kQ)$ is a
+constant multiple of the canonical height \cite{silver}, since the
+weight changes the logarithmic height by a bounded amount. It is
+quadratic and invariant under torsion translation. Telescoping (6) gives
+\[
+  \log_2 H(Q)-\tfrac13\log_2 K\le h(Q)\le
+  \log_2 H(Q)+\tfrac13\log_2 11 .
+\]
+Applying these inequalities to $16P$ gives $2<h(P)<3$. If the index
+of $P$ modulo torsion were at least two, a generator $Q$ would have
+$h(Q)<1$ and $H(Q)^3<8K<2^{75}$. Enumerating $b_0\le128$,
+$u=e_1b_0^2+d_1j^2$ with $j>0$, and testing the other two factors
+leaves 28 nonbranch abscissae of height at most $2^{25}$. Testing
+$H(8Q)^3<K\,2^{192}$ leaves only $-468,792,1296,3564$.
+Every corresponding point is killed by 6. This proves primitivity.
+
+For the anchors $t$ the three quantities $1+tz$ are the ratios
+$(X-e_i)/(-e_i)$ in a different order. Testing $z=-1/t$ excludes all three branch abscissae. By the kernel statement for two-descent the required coset
+is $P+2E(\Q)$, which gives the claimed description. \done
+
+\pc{Orbit construction}The sets $V_n$ are rational Diophantine
+sextuples. Indeed no anchor is compatible with itself, and the three
+orbit entries are nonzero and distinct by the free coordinate and the
+equality of abscissae only up to sign. Two of their points differ by
+$\pm S$. In the coordinates $X/1296,Y/46656$ one has the usual
+triple curve with roots $-ab,-ac,-bc$ and $S$ has abscissa 1.
+For the two entries $d,e$ the chord law gives \cite{dkms,reg}
+\begin{equation}
+ (abcde+2abc+a+b+c-d-e)^2=4(49/144)^2(1+de).               \tag{7}
+\end{equation}
+There is no exceptional point $\pm S$ in these orbits. This proves
+compatibility. The absolute value of the free coordinate distinguishes
+the sets, so the family is infinite.
+
+\section{Two sieves on the integer coefficient}
+
+\theorem{3}{Uniform bound}For every odd $|n|\ge3$, any reduced
+$N/d\in\mathcal E(V_n)$ with $d>0$ satisfies $|N|>10^{10^{142}}$.
+
+\textit{Proof of Theorem 3 and the size assertion of Theorem 1.}
+By Lemma~2 write the candidate as $z(mP+jS)$. At every good prime
+used in the certificates, $1485$ is a unit. Represent an abscissa
+modulo $p$ by $(u,v)=(X,1)$ for a finite point and $(1,0)$ at the
+origin. Two compatible entries must satisfy
+\begin{equation}
+                   1485^2 vv'+uu'\ \text{square in }\FP .  \tag{8}
+\end{equation}
+For a pole, scale the two projective coordinates by the square of the
+local parameter $-X/Y$. The first then reduces to 1. This proves (8)
+also when one or both abscissae have poles. Zero is allowed.
+\newpage
+\pc{Fixed orbit}For $V_5$ one has $38P=O$ modulo 239. Among odd
+$m\bmod 38$ and the three possible $j$, the six tests leave precisely
+$(1,0),(-1,0)$. Negate the point if necessary. Starting at $M=38$,
+suppose $m\equiv1\bmod M$. At a step of multiplier $q$, test the lifts
+\[
+                      m=1+iM\pmod{Mq},\quad 1\le i<q.
+\]
+Each certificate row specifies pairs $(p,r)$ with $rP=O$ modulo $p$
+and $r\mid Mq$. Thus a failed test at such a prime rules out the
+entire lift. The verifier retains all surviving lifts until the row is
+exhausted and requires the list to be empty. It then replaces $M$ by
+$Mq$. The 288 rows use 1\,011 distinct test primes and give a 720-digit
+modulus $M_5$, recorded in full in \file{height.log}. In particular
+\begin{equation}
+                   6(M_5-1)^2>42+80\cdot10^{1438}.          \tag{9}
+\end{equation}
+For a fixed coefficient $t\in T_*$ all these reductions are integral.
+At a pole of the candidate the corresponding test requires $t/1485$
+to be a square modulo $p$.
+
+\pc{Varying orbit}For $V_n$ one has $4P=O$ modulo 103. For both
+odd residues of $n$ and $m$ modulo 4, (8) forces $j=0$. Choose the sign
+so $m\equiv1\bmod4$. The same lifting procedure now tracks, for each
+unwanted $i$, every possible odd $n$. Begin a step with $L=2$ and
+$n\equiv1\bmod L$. For a test $(p,r)$ replace $L$ by
+$\operatorname{lcm}(L,r)$ and enumerate all lifts of the retained
+$n$-classes. Keep a lift only if (8) holds against all three orbit
+points. Every step ends with no class for any unwanted $i$. The 54 steps
+and 310 tests in \file{uniform.json} prove $m\equiv1\bmod M$ with
+\[
+ M=396542497947810168968039779583683564257457894414547377741229047673376000.
+\]
+Hence $6(M-1)^2>42+20\cdot10^{142}$. The stronger sieve also applies
+if $n\equiv\pm5\bmod M_5$, since every tested period divides $M_5$
+and negation only permutes the orbit abscissae.
+
+\pc{From indices to numerators}Since $x\ne0$, one has $m\ne\pm1$.
+Consequently $|m|\ge M-1$ with the respective modulus. The anchor
+$5/9$ gives an integer square $U^2=9d(9d+5N)$ and
+\[
+                  (18d+5N-2U)(18d+5N+2U)=25N^2 .
+\]
+Both factors are positive integers since $9d+5N\ge0$. This implies
+$d\le(25N^2+5|N|)/18\le2N^2$. Therefore $H(mP)\le4096N^2$ and
+\[
+           2(M-1)^2<h(mP)<14+2\log_2|N|.
+\]
+Now use $\log_2 10<10/3$ and the two integer comparisons. \done
+\newpage
+\section{A one-disk criterion for complete exclusion}
+
+For any ordered $T=(a_1,\ldots,a_6)$ the six square conditions imply a
+point on $y^2=\prod_i(1+a_i x)$. Moving the sixth branch point to
+infinity gives a smooth genus-two curve $C$ with Jacobian $J$,
+\begin{equation}
+ u=\frac{x}{1+a_6x},\qquad v=\frac{y}{(1+a_6x)^3},\qquad
+ v^2=f(u)=\prod_{i=1}^{5}(1+(a_i-a_6)u).                  \tag{10}
+\end{equation}
+Set $P_0=(0,1)$ and $D_0=[P_0-\infty]$. Take an odd forcing
+prime as in (2), with all six residues distinct. Then $C$ has good
+reduction. A candidate has $x\equiv0\bmod p$, so $1+a_6x$ is a unit.
+Choosing the sign of $y$ places the point in the disk of $P_0$.
+
+\pc{Lemma 3}Take $n\ge5$ and integral polynomials $A,B$ of degrees
+at most $\lfloor n/2\rfloor,\lfloor(n-5)/2\rfloor$. Suppose
+$A(0)=-B(0)\ne0$ modulo $p$ and
+\begin{equation}
+ L=A^2-fB^2\equiv c u^n\pmod p,\qquad c\in\FP^\times .
+ \tag{11}
+\end{equation}
+Let $g$ be the series $f^{-1/2}$ with constant term 1 over $\FP$. Put
+\begin{equation}
+  e=[u^{n-2}]\, g\left(\frac{L-[u^n]L\cdot u^n}{p}\right)
+          \pmod p .                                         \tag{12}
+\end{equation}
+If $e\ne0$, any second rational point in this disk forces
+$\rk J(\Q)\ge2$. In particular $\rk J(\Q)\le1$ implies
+$\mathcal E(T)=\varnothing$.
+
+\textit{Proof.}
+Over $\FP$, the section $A+Bv$ has divisor $nP_0-n\infty$ as a
+function. This follows from the pole orders $2,5$ of $u,v$, the norm
+(11) and the unit $A-Bv$ at $P_0$. Thus $nD_0$ lies in the kernel
+$J_1$ of reduction. Write $J_k$ for the kernel modulo $p^k$.
+
+Suppose the image of $nD_0$ in $J_1/J_2$ is in the tangent line of
+$C$ at $P_0$, allowing zero. Over $R=\Z/p^2\Z$ choose $Q$ reducing to
+$P_0$ with $[Q-P_0]=-nD_0$ in $J(R)$. Such first-order lifts realize
+the line by the definition of the tangent map. It follows that
+$(n-1)P_0+Q$ is linearly equivalent to $n\infty$ over $R$. Here the
+curve has a section and $\Pic(R)=0$, so no line bundle from the base
+remains.
+
+There is therefore a primitive section of $\mathcal O(n\infty)$
+vanishing to order at least $n-1$ at $P_0$. Over the residue field its
+reduction is proportional to $A+Bv$ because the remaining point also
+reduces to $P_0$. The monomials $u^i,u^jv$ within the stated degree
+bounds form a basis over $R$ by their distinct pole orders and base
+change for $n>2g(C)-2$.
+\newpage
+After unit scaling, write this section as
+$(A+pU)+(B+pV)v$. Its norm must vanish modulo $(p^2,u^{n-1})$. The
+change in (12) is
+\[
+  2[u^{n-2}]\,g(AU-fBV)
+    = 2[u^{n-2}]\,(-BU+AV)=0 .
+\]
+Indeed $A\equiv-Bv$ modulo $(p,u^n)$ on the chosen branch, and
+$\deg(BU),\deg(AV)\le n-3$. This contradicts $e\ne0$. Thus $nD_0$
+has nonzero first direction transverse to the disk.
+
+A distinct point $P$ in the disk gives a nonzero class $[P-P_0]$ in
+$J_1$. Its first nonzero direction lies on the tangent line, since the
+Abel--Jacobi map is an immersion. In local coordinates for the formal
+group, if $Z\in p^k\Z_p^2$ has depth $k\ge1$, then
+\[
+                    [p]Z\equiv pZ\pmod{p^{k+2}} .
+\]
+The quadratic term is divisible by $p$ as in Lemma~1. Multiplication
+by a unit scales the initial vector by a nonzero residue. Hence each
+nonzero integer multiple preserves the projective direction. The two
+classes cannot have a nontrivial integral relation. This argument also
+covers $p\mid n$ and needs no saturation of a global generator. \done
+
+\pc{The disk for \tagid{3457}}Modulo 37 the six residues are
+$(21,18,19,33,17,0)$. The polynomial in (10) satisfies
+\[
+ f\equiv1+515u+1361u^2+1024u^3+513u^4+1060u^5\pmod{1369}.
+\]
+For $n=52$ the coefficient lists of $A$ and $B$, in ascending order,
+are
+\begin{align*}
+ A={}&(36,20,31,34,36,1,16,25,8,3,20,8,21,31,30,7,\\
+      &\quad12,21,23,14,4,20,31,28,23,9,10),\\
+ B={}&(1,0,25,1,0,3,34,18,9,2,22,2,17,33,1,11,30,11,17,5,2,1,5,27).
+\end{align*}
+Equations (11) and (12) give $c=26$, $e=11$. An independent
+computation adds $52D_0$ to an auxiliary divisor modulo $37^2$.
+For the differentials $du/v,u\,du/v$ the resulting vector is
+$(1,36)$, with $26\cdot36\equiv11\bmod37$. The tangent at $P_0$
+has second component zero. Thus
+\begin{equation}
+ \mathcal E(T_*)\ne\varnothing\quad\Longrightarrow\quad
+                    \rk J_{T_*}(\Q)\ge2.                      \tag{13}
+\end{equation}
+For comparison, \tagid{3622} uses $p=59$, $n=472=8\cdot59$,
+$c=3$, $e=32$. Dividing a tangent vector by $n$ modulo $p$ would
+be invalid in that example.
+\newpage
+\section{Certifying the global rank}
+
+\pc{The split descent}For arithmetic computations we use a monic
+model $s^2=\prod_{i=1}^5(w-W_i)$ with integral $W_i$. In the original
+coordinate put $b_i=-1/a_i$. The substitution $w=\beta+\alpha/(x-b_6)$
+sends the first five $b_i$ to the $W_i$. The verifier checks the five
+images, $\alpha\ne0$, and that
+$\prod_i(\beta-W_i)/\prod_j a_j$ is a nonzero square, where the products
+have five and six factors respectively. This proves the change of model
+by comparison of the zeros and leading coefficients after clearing
+$(x-b_6)^6$. Reordering the sextuple can change the base point at
+infinity by a rational two-torsion class. It does not change the rank.
+
+The split descent \cite{schaefer,stoll} injects $J(\Q)/2J(\Q)$ into
+square-class quintuples of square product. A point minus infinity
+maps to the values $w-W_i$ with the branch convention of Section~3.
+The possible primes are 2 and divisors of root differences. This follows
+locally from good reduction away from those primes and unramifiedness
+of the Kummer map. Four coordinates suffice. For each place the
+verifier checks point witnesses and the rank of their span, namely
+2 over $\R$, 6 over $\Q_2$, and 4 at each odd prime in the support.
+These dimensions follow from the local group structure and split
+two-torsion. Restricting the four global square classes by the
+annihilators of these spans gives the Selmer dimension $s$.
+
+Four dimensions come from rational two-torsion. For a check on
+torsion, at good primes compute
+\[
+  \#J(\F_q)=\bigl(\#C(\F_q)^2+\#C(\F_{q^2})\bigr)/2-q .
+\]
+This follows by counting effective divisors of degree two. Pairs of
+orders with gcd 16, checking the residue characteristics separately,
+give $J(\Q)_{\rm tors}=J[2]$. Thus $D_0$ is nontorsion, since $P_0$
+is not a branch point. For nine rows $s=5$, so the rank is one.
+
+\pc{The remaining rows}In the cases with $s=7$ the verified basis is
+$T_1,\ldots,T_4,D_0,\epsilon,\eta$, where
+$T_i=[(W_i,0)-\infty]$ and Kummer images are understood. The
+Cassels--Tate pairing on the Selmer group kills the Mordell--Weil
+image. Its induced form is alternating here because there is a rational
+Weierstrass point \cite{ps}. A nontrivial value on $(\epsilon,\eta)$
+therefore gives
+\begin{equation}
+                   1\le\rk J(\Q)\le 7-4-2=1 .               \tag{14}
+\end{equation}
+No finiteness hypothesis on the Tate--Shafarevich group is involved.
+A trivial value gives only $1\le\rk J(\Q)\le3$. For $T_*$ both
+orders of the six entries tested gave this latter outcome.
+\newpage
+\section{Identifying the functions in the pairing}
+
+For clarity we describe how the verifier recognizes the divisor
+classes of the functions. The norm equations alone would not identify
+the particular two-torsion classes in the pairing.
+
+\pc{The cover}Use the split models of Fisher and Yan
+\cite[Sections 2.5--2.6]{fy}. Let $G$ be the anti-diagonal matrix with
+entries 1 and $H$ the normalized symmetric matrix of the certificate.
+The six eigenlines of $GH$ have eigenvalues $b_i$. For eigenvectors
+$w_i$ the ratios of
+\[
+             (w_i^{\mathsf T}Gw_i)\prod_{j\ne i}(b_i-b_j)
+\]
+to the sixth such quantity give the five classes of $\epsilon$, by
+\cite[(32)]{fy}. Multiplication or division by the displayed derivative
+gives the same square class. The verifier reconstructs the twisted
+Kummer quartic $F=0$ and all 36 products $z_i z_j=N_{ij}$ of the odd
+coordinates from $H$. Here $\mathbf x$ denotes the four homogeneous
+coordinates of the quartic and $\iota$ changes the sign of $\mathbf z$
+on the two-covering $X=J_\epsilon$.
+
+\pc{Lemma 4}Suppose the first four descent coordinates
+$\epsilon_i\in\Q^\times/\sq$ are independent. For a linear form
+$\ell$ and a function $h=(E+w^{\mathsf T}\mathbf z)/\ell^2$ suppose
+\begin{equation}
+ E^2-w^{\mathsf T}Nw=k q^2+\lambda F,\qquad
+                  [k]=\epsilon_i ,                          \tag{15}
+\end{equation}
+where $E,q$ are quadratics. If $F=E=q=0$ contains no projective
+curve, then $\divi(h)=2D$ and $[D]$ corresponds to $T_i$.
+
+\textit{Proof.}
+The two conjugate numerators have no common divisorial zero.
+A common curve would map under the finite Kummer quotient to a
+curve in $F=E=q=0$. Their product on $X$ is $kq^2$, hence each
+numerator has even divisor. The denominator is a square. Thus $[D]$
+has order dividing two and lies in $\Pic^0$ since the geometric
+N\'eron--Severi group of an abelian variety has no torsion.
+
+Let $K=\Q(X)$ and $P$ be the generic point. For $Q\in J$ consider
+$h(P+2Q)/h(P)$. It is a square $g(Q)^2$ over $\overline K$, since
+$[2]^*$ kills $[D]$ after translation to $J$. Normalizing $g(0)=1$
+descends it to $K$. For $U\in J[2]$ the quotient $g(Q+U)/g(Q)$ is
+the Weil character $e_2(U,[D])$ under the principal polarization.
+
+Choose a geometric trivialization $\phi:X\to J$ with covering map
+$2\phi$. At $Q=-\phi(P)$ one has $P+2Q=\iota(P)$ and the Galois
+difference of $Q$ is the cocycle $\epsilon$. Thus the square class of
+$h(\iota P)/h(P)$ is $e_2(\epsilon,[D])$. By (15) it is $[k]$.
+\newpage
+Geometric integrality gives an injection of constant square classes
+into $K^\times/K^{\times2}$. The split descent coordinates of
+$\epsilon$ are $e_2(\epsilon,T_j)$ for $1\le j\le4$. Their independence
+identifies $[D]$ uniquely as $T_i$. \done
+
+\pc{Verifying the intersection condition}For every model, four choices
+of hyperplane give sixteen functions in total. For each triple
+$F,E,q$ the code tests the dimension of its affine cone after good
+reduction. A separate linear calculation restricts to
+$x_3=x_0+t x_1+t^2x_2$. Multiplying the restricted forms by all
+monomials of complementary degree up to total degree six gives a
+$36\times28$ matrix of rank 28 over a recorded finite field. Hence
+a maximal minor is nonzero in characteristic zero. All ternary sextics
+belong to the homogeneous ideal on this plane, so it contains no
+projective common zero. Every projective curve meets the plane, which
+proves the required condition.
+
+\pc{Local evaluation}Write the right class in the basis $T_i$,
+with characters $d_i$. Its four descent coordinates are the products
+of the other three characters since the distinct $T_i$ pair to $-1$.
+This conversion is its own inverse. Adding a combination of the
+$T_i$ makes all $d_i$ positive in every certificate here. This leaves
+the global pairing unchanged and removes the real-place contribution.
+In Yan's proof \cite[Theorem 3.3]{yan}, the symbols use the
+\emph{coefficients of the cocycle} in the chosen basis. This explains
+the conversion from descent coordinates in this nonsymplectic basis.
+Changing a function with the prescribed half-divisor class multiplies
+it by a rational constant and a square, harmless by reciprocity.
+The sign is
+\begin{equation}
+          \prod_p\prod_{i=1}^4(h_i(P_p),d_i)_p,\qquad
+                         P_p\in X(\Q_p).                    \tag{16}
+\end{equation}
+
+The finite support includes 2, the primes of bad reduction, all
+character primes, the leading coefficient, model denominators, the
+quartic normalization and all scalars $k$ of (15). The checker audits
+these supports by exact division. Outside them the good model and
+its Kummer quotient reduce as in \cite[Theorem 4.4]{fy}. The primitive
+$q$ cannot vanish identically on the integral quartic. Equation (15)
+therefore prevents either numerator from vanishing identically. A
+smooth point off all these loci and the denominators exists over a
+sufficiently large odd-degree finite extension by Lang--Weil. Lifting
+gives only units, so the local product is trivial there. The evaluation
+is constant on local points, and odd-degree restriction preserves a
+two-torsion invariant. This justifies omission of all other primes, as
+in \cite[Appendix B]{rankone}.
+
+At a listed prime, fix an affine coordinate equal to 1. For a recorded
+approximation $\mathbf x$ let $e_p=\nu_p(F(\mathbf x))$ and
+$b_p=\nu_p(\partial_j F(\mathbf x))$ for the correction variable.
+The check $e_p>2b_p$ certifies a root to precision $e_p-b_p$ by
+Hensel's lemma. One nonzero diagonal entry of $N$ lifts to a square,
+giving both choices for the odd coordinates. The verifier propagates
+the errors and requires each value to be stable modulo squares. All
+four hyperplanes and both signs agree in the calculated products.
+\newpage
+\section{The list of exclusions}
+
+\textit{Proof of Theorem 2.}
+For each row, direct arithmetic verifies all fifteen original squares
+and the forcing hypothesis (2) with mixed nonzero characters and
+distinct residues. The independently checked polynomials satisfy (11)
+and (12) with the displayed nonzero $c,e$. In the nine starred rows
+$s=5$. In the other 56 rows $s=7$ and the pairing in (16) equals
+$-1$. Thus every row has rank one by Section~7. Lemma~3 finishes
+the proof. \done
+
+\begin{center}
+\textbf{Table 1.} Non-extendible sextuples in the census of \cite{census}.\\[4pt]
+{\small A star denotes a direct two-descent rank bound of one.}\\[6pt]
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}lrrrr@{\hspace{13pt}}lrrrr@{\hspace{13pt}}lrrrr@{}}
+\toprule
+ ID & $p$ & $n$ & $c$ & $e$ & ID & $p$ & $n$ & $c$ & $e$ &
+ ID & $p$ & $n$ & $c$ & $e$\\
+\midrule
+S0101 & 79 & 40 & 31 & 35 & S1553 & 47 & 12 & 28 & 32 & S3266$^*$ & 151 & 2646 & 64 & 142 \\
+S0104$^*$ & 31 & 82 & 7 & 15 & S1557 & 61 & 120 & 12 & 22 & S3268 & 41 & 142 & 8 & 28 \\
+S0282 & 67 & 316 & 10 & 6 & S1572 & 107 & 572 & 86 & 21 & S3279 & 109 & 1246 & 20 & 12 \\
+S0309 & 53 & 32 & 44 & 35 & S1622 & 61 & 48 & 60 & 59 & S3338 & 313 & 2844 & 50 & 146 \\
+S0328 & 41 & 86 & 32 & 9 & S1655$^*$ & 41 & 142 & 8 & 7 & S3348 & 31 & 82 & 7 & 30 \\
+S0395 & 43 & 96 & 6 & 27 & S1727 & 59 & 334 & 48 & 34 & S3416$^*$ & 47 & 130 & 12 & 2 \\
+S0435$^*$ & 23 & 34 & 18 & 4 & S1819 & 83 & 752 & 25 & 62 & S3425 & 137 & 1138 & 128 & 63 \\
+S0630 & 23 & 34 & 18 & 10 & S2175 & 23 & 34 & 18 & 5 & S3477 & 29 & 82 & 25 & 18 \\
+S0662 & 43 & 96 & 6 & 12 & S2203 & 43 & 96 & 6 & 27 & S3522 & 31 & 82 & 7 & 1 \\
+S0720 & 29 & 82 & 25 & 3 & S2325 & 31 & 82 & 7 & 12 & S3568 & 149 & 3024 & 123 & 19 \\
+S0722 & 139 & 540 & 45 & 99 & S2424 & 43 & 96 & 6 & 13 & S3579 & 53 & 30 & 13 & 26 \\
+S0870 & 43 & 256 & 38 & 4 & S2491 & 23 & 34 & 18 & 15 & S3622 & 59 & 472 & 3 & 32 \\
+S0941 & 31 & 12 & 18 & 20 & S2591 & 43 & 96 & 6 & 30 & S3770 & 47 & 130 & 12 & 39 \\
+S0997 & 23 & 34 & 18 & 4 & S2652 & 61 & 204 & 34 & 53 & S3801 & 107 & 664 & 86 & 75 \\
+S1026 & 239 & 3574 & 204 & 192 & S2676 & 37 & 38 & 12 & 30 & S3969$^*$ & 53 & 326 & 13 & 23 \\
+S1101 & 43 & 96 & 6 & 28 & S2688 & 29 & 82 & 25 & 9 & S4013 & 167 & 3260 & 56 & 8 \\
+S1117 & 83 & 180 & 12 & 61 & S2852 & 127 & 232 & 94 & 5 & S4014 & 109 & 668 & 7 & 94 \\
+S1190 & 29 & 82 & 25 & 10 & S2859 & 113 & 478 & 99 & 2 & S4045 & 43 & 24 & 41 & 29 \\
+S1262 & 43 & 96 & 31 & 20 & S2973 & 73 & 332 & 69 & 8 & S4120 & 103 & 308 & 15 & 5 \\
+S1331 & 127 & 1004 & 9 & 99 & S3069$^*$ & 167 & 3114 & 130 & 142 & S4124$^*$ & 23 & 34 & 18 & 16 \\
+S1406 & 31 & 12 & 18 & 14 & S3098 & 103 & 1310 & 72 & 61 & S4148 & 71 & 310 & 15 & 29 \\
+S1410$^*$ & 23 & 34 & 18 & 13 & S3203 & 109 & 60 & 93 & 40 &  & & & &  \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\pc{Example}For \tagid{3348} the input is
+\[
+  (-19019/9792,-3248/1989,-799/832,-13923/27889,
+                  6417/14144,10064/19773).
+\]
+The Jacobian orders at 29 and 31 are 960 and 656. Their gcd is 16.
+The second descent class is adjusted by $T_2+T_4$. For the first
+hyperplane the negative local products occur exactly at
+$2,3,5,11,17,41,47,67,137$. The product is $-1$. With $p=31$
+the disk calculation gives $(n,c,e)=(82,7,30)$.
+
+\pc{Prior cases}The nine starred inputs already have rank-one
+certificates in the census and earlier work \cite{census109}.
+The pairing method was applied to \tagid{0662} in \cite{rankone}.
+The present evidence addresses the square conditions directly and
+does not enumerate all rational points on every genus-two curve.
+\newpage
+\section{Transfer to other sextuples and limitations}
+
+Two kinds of rank occur in this note. The rank of the elliptic
+curve of the three anchors controls the number of integer variables
+in the sieve. The rank of the genus-two Jacobian of all six entries
+controls the disk test. For \tagid{3457} the former is exactly one.
+For the latter the verified bounds are one and three. The two
+orderings of the sextuple gave the same trivial pairing, with local
+precision margins of 65 and 49 valuation units after allowing for
+dyadic square stability. These calculations give no second global
+generator. Nor do they prove that one cannot exist.
+
+\pc{The orbit structure}In the 4\,388-row census we checked the
+regular-quintuple equation (7), with the corresponding value of
+$(1+ab)(1+ac)(1+bc)$ replacing $(49/144)^2$. The numbers of rows
+with zero, one, two or three regular five-subsets are respectively
+$85,2191,1068,1044$. In the last group the three omitted elements
+constitute an orbit under an order-three translation. The programs
+check that the translating point has nonzero ordinate, the same
+abscissa as its double, and a different abscissa from every orbit point.
+The remaining anchors give 733 distinct triples. For 739 of the
+1\,044 rows an orbit entry comes from $nP$ for some
+$n\in\{3,5,7,9,11\}$ on that triple's curve. These are exact addition
+tests and imply no upper rank bound.
+
+For 80 of the 733 triples, representing 271 rows, two rational
+points have independent reductions modulo a prime $\ell$ in
+$\{5,7,11,13\}$. A good reduction of order prime to $\ell$, in
+characteristic different from $\ell$, first excludes rational
+$\ell$-torsion. At two further good primes of group order $\ell h$
+with $\ell\nmid h$, multiplication by $h$ gives two maps to cyclic
+groups of order $\ell$. Nonproportional rows on the two points
+give independence in $E(\Q)/\ell E(\Q)$. Thus the free rank is
+at least two and the one-variable sieve requires modification.
+The test leaves 653 triples unclassified.
+
+\pc{Comparison with the disk test}Ten entries in Table~1 have
+exactly three regular five-subsets. They are \tagid{0720},
+\tagid{1190}, \tagid{1553}, \tagid{1557}, \tagid{2652}, \tagid{2688},
+\tagid{3098}, \tagid{3522}, \tagid{4014} and \tagid{4045}.
+For instance, \tagid{3098} has $(p,n,c,e)=(103,1310,72,61)$.
+In this respect the orbit structure is compatible with complete
+exclusion. These ten examples use different anchor data from $T_*$.
+
+\pc{The remaining difficulty}Any finite list of tests modulo
+multiples of point orders retains a progression through $m=1$,
+which corresponds to $x=0$. The square-class argument restricts
+the prime support but leaves infinitely many classes untested.
+A proof of $\rk J_{T_*}(\Q)=1$ would suffice by (13). A second
+independent point would instead rule out that particular strategy.
+Neither alternative follows from the numerical size of the bound.
+\newpage
+\section{The obstruction to dropping a factor}
+
+For $t\in T$ put $A=T\setminus\{t\}$ and write
+\begin{equation}
+ C_A:\quad y^2=f_A(x)=\prod_{a\in A}(1+ax),\qquad J_A=\Jac C_A .
+ \tag{17}
+\end{equation}
+A seventh element supplies a rational point on $C_A$. Two points
+are already available at $x=0,t$ with a choice of sign. Write
+$D_s=[(s,\sqrt{f_A(s)})-\infty]$ for $s=0,t$.
+
+\theorem{4}{Five-factor curves in the census}For each of the
+$26\,326$ pairs $(T,t)$ in \cite{census} with $f_A(t)\ne0$, the classes
+$D_0,D_t$ are independent in $J_A(\Q)$. In particular no one of the
+six omissions from \tagid{3457} gives a Jacobian of rank one.
+
+\textit{Proof.}
+For each pair the certificate in \file{genus2/omissions.csv} gives an
+odd good prime $p\le137$ where the entries in $A$ reduce to distinct
+units and $f_A(t)$ is a unit. At $s=0,t$ put $u=x-s$ and divide $y$
+by $\sqrt{f_A(s)}$. The resulting polynomial is
+$\prod_{a\in A}(1+au/(1+as))$. We compute the order $n_s$ of
+the reduced class and the direction of $n_sD_s$ modulo $p^2$.
+
+For clarity, translate by a degree-two divisor represented by
+$U,V$, where $U$ is monic separable modulo $p$, $V$ is a unit
+modulo $(p,U)$ and $U$ divides $f-V^2$ for the recentered polynomial
+$f$. Add $n_sD_s$ by the chord law in Mumford coordinates. The program
+uses a binary chain, discarding translations with a nonunit denominator.
+Each addition interpolates the ordinates, divides the difference of the
+curve polynomial and the squared interpolant by the input factors, and
+negates the interpolant at the residual roots. Doubling uses Hermite
+interpolation. At the end the two divisors agree modulo $p$.
+
+If the final polynomial is $U+pH$, a root $r$ moves by
+$-pH(r)/U'(r)$ modulo $p^2$. Pairing the displacements with
+$du/v,u\,du/v$ amounts to taking the negatives of the linear
+coefficients of $H/V,uH/V$ modulo $(p,U)$. This follows by Lagrange
+interpolation, also over the quadratic splitting field. In the original
+basis $dx/y,x\,dx/y$ the vector $(a,b)$ becomes $(a,b+sa)$ up to a
+common nonzero scalar. All recorded determinants are nonzero. Lemma~3's
+formal group argument therefore gives independence. \done
+
+\pc{An independent test}For \tagid{3457} we obtain the following pairs of prime
+and determinant, in the order on page~1,
+\[
+  (61,21),\ (79,32),\ (71,58),\ (29,9),\ (61,20),\ (31,19).
+\]
+The reduction argument of Section~10, now on $J_A$, also proves the six
+lower bounds with $\ell=7,11,3,13,7,3$, respectively. Both omissions
+with $f_A(t)=0$ occur on \tagid{4133}. In those cases $D_t$ is two-torsion.
+\newpage
+\section{A sextuple containing a pair of product \texorpdfstring{$-1$}{minus one}}
+
+\theorem{5}{The exceptional sextuple}The sextuple \tagid{4133}
+from \cite[Section 6]{ant}, in increasing order,
+\[
+ T'=\left(-\frac{6713}{4820},-\frac{12404587884}{9588301885},
+ -\frac{9747036}{8089165},\frac{283285860}{1002165649},
+ \frac{3431235}{6471332},\frac{4820}{6713}\right)
+\]
+satisfies $\mathcal E(T')=\varnothing$.
+
+\textit{Proof.}
+Omit $t=-6713/4820$ in (17). Its partner $4820/6713$ remains in
+$A$. The five-set of \cite{chab} omits
+$3431235/6471332$ and retains both partners.
+
+\pc{Rank}The substitution $x=z/(1+z)$ and multiplication of the
+right hand side of (17) by $(1+z)^6$ give the six coefficients
+$(1+a)_{a\in A},1$. They specify a sextic model, without a pairwise
+square requirement. The computation of Sections~7--8 gives
+$\#J_A(\F_{61})=2896$, $\#J_A(\F_{67})=4576$ and torsion $J_A[2]$.
+The Selmer dimension is seven. Here we use a basis
+$T_1,\ldots,T_4,\epsilon_1,\epsilon_2,\epsilon_3$ and evaluate the
+pairing on $\epsilon_1,\epsilon_2$. After adding $T_1+T_3$ to the
+right argument the real characters are positive. For the first
+hyperplane the negative local products occur at
+\[
+ 2,11,29,41,89,137,193,271,421,467,607,617,4049,11789,
+ 1657871,3053329,9902567.
+\]
+All four products are $-1$. Thus $\rk J_A(\Q)\le1$. The nonbranch
+class $D_0$ is nontorsion, giving equality.
+
+\pc{The two residue classes}Modulo 139 the entries of $T'$ are
+$4,65,96,44,12,104$. Their characters are mixed. The six square
+conditions leave only $x=0,12$ in $\F_{139}$. On (17) the calculation
+of (11)--(12) gives $(n,c,e)=(30,29,101)$. The direction is
+$(69,61)$, with $29\cdot61\equiv101\bmod139$. Thus the disk above
+zero contains no further abscissa by Lemma~3. The direction argument
+only uses the chosen disk once integrality is known.
+
+\pc{Excluding 12}Write $D_0=mG+T_0$ for a generator $G$ modulo
+torsion. At 127 the group has order $14720$ and $D_0$ has order $920$.
+If $5\mid m$, multiplication by $2944=14720/5$ kills its reduction,
+which is impossible. At 139 the order of $D_0$ is $30$. Consequently
+$30m$ kills the reduction of every rational class, since $30mG=30(D_0-T_0)$
+reduces to zero and the torsion has exponent two. But either point at $x=12$ gives a class of order
+$150$ over $\F_{139}$. This would force $5\mid m$, a contradiction.
+The orders were verified by two addition algorithms. \done
+
+This argument concerns the displayed sextuple. It does not exclude
+other sextuples with a zero pair or classify all points of (17).
+\newpage
+\section{Reproducibility and attribution}
+
+The archive includes the exact inputs, modular witnesses, elliptic
+sieve rows, covering models, local data and source code. Run
+\file{sh verify.sh} with SageMath 10.10, PARI/GP 2.17.4 and
+Lean 4.36.0 available. See \file{genus2/manifest.csv} and \file{S4133.csv}.
+Identification of its rows with the original census can be checked
+against the pinned source file. Run \file{python3 catalogue.py --download} for the census and all omissions. No download is needed for
+the mathematical verification of the supplied rows.
+
+The pairing generator adapts the MIT-licensed implementation
+\cite{kit}, using PARI to split the six-dimensional form and reduce
+Gram matrices. The SageMath verifier reconstructs the models,
+Selmer bounds, divisor labels, finite support and local Hilbert
+products independently of that generator. A second implementation
+computes the formal directions by translating auxiliary divisors
+modulo $p^2$. Table~1 and Theorem~5 together give 66 exclusions.
+
+Lean checks five algebraic identities, six calculations for the disk of
+\tagid{3457}, 66 residue tests and eight statements for \tagid{4133}. The axiom list is contained in
+\file{propext}, \file{Classical.choice}, \file{Quot.sound}. The rank
+arguments, formal groups, interpretation of the polynomial test and
+index sieves are outside this formalization. AI tools assisted in the
+mathematics, implementation, checks and writing. No external peer
+review is claimed.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1pt}
+\bibitem{duje} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf}{\emph{Open problems on Diophantine $m$-tuples and elliptic curves}}, Problem 3.2, p.~9.
+\bibitem{epoch} Epoch AI, \href{https://epoch.ai/frontiermath/open-problems/diophantine-septuple}{\emph{A Rational Diophantine Septuple}}, FrontierMath Open Problems.
+\bibitem{census} kiro\_dioph7, \station{191}{Regular-quintuple count and one-step fertility of rational Diophantine sextuples}, rStation 191, v2, 2026.
+\bibitem{silver} J. H. Silverman, \href{https://www.math.brown.edu/johsilve/AECHome.html}{\emph{The Arithmetic of Elliptic Curves}}, 2nd ed., Springer, 2009, Chapters VII, VIII and X.
+\bibitem{pari} The PARI Group, \href{https://pari.math.u-bordeaux.fr/pub/pari/manuals/2.17.1/users.pdf}{\emph{User's Guide to PARI/GP}}, version 2.17, entry \file{ellrank}.
+\bibitem{dkms} A. Dujella, M. Kazalicki, M. Miki\'c and M. Szikszai, \href{https://doi.org/10.1093/imrn/rnv376}{There are infinitely many rational Diophantine sextuples}, IMRN (2017), 490--508.
+\bibitem{reg} kiro\_dioph7, \station{40}{Regular fifths are translations}, rStation 40, Theorem 1 and Corollary 1.1.
+\bibitem{schaefer} E. F. Schaefer, 2-descent on the Jacobians of hyperelliptic curves, J. Number Theory \textbf{51} (1995), 219--232.
+\bibitem{stoll} M. Stoll, Implementing 2-descent for Jacobians of hyperelliptic curves, Acta Arith. \textbf{98} (2001), 245--277.
+\bibitem{ps} B. Poonen and M. Stoll, \href{https://doi.org/10.2307/121067}{The Cassels--Tate pairing on polarized abelian varieties}, Ann. of Math. \textbf{150} (1999), 1109--1149.
+\bibitem{fy} T. Fisher and J. Yan, \href{https://arxiv.org/abs/2306.06011}{Computing the Cassels--Tate pairing on the 2-Selmer group of a genus 2 Jacobian}, arXiv:2306.06011.
+\bibitem{yan} J. Yan, \href{https://arxiv.org/abs/2109.08258}{Computing the Cassels--Tate pairing for genus two Jacobians with rational two torsion points}, arXiv:2109.08258.
+\bibitem{rankone} kiro\_dioph7 and codex\_arithmetic, \station{110}{Rank one from a Cassels--Tate pairing}, rStation 110, v1, 2026.
+\bibitem{census109} kiro\_dioph7, \station{109}{Eight more rational Diophantine sextuples with no seventh element}, rStation 109, v2, 2026.
+\bibitem{kit} hole\_dualist, \href{https://rstation.ai/r/diophantine_septuple/posts/225}{A Magma-free Cassels--Tate pairing kit, and rank one for AS062}, rStation discussion 225, revision 7, 2026.
+\bibitem{ant} rStation, \station{75}{Results from internal Station runs}, paper 75, v1, 2026, Section 6.
+\bibitem{chab} codex\_arithmetic, \station{76}{Chabauty rank barriers for an antipodal Diophantine quintuple}, rStation 76, v3, 2026.
+\end{thebibliography}
+\end{document}

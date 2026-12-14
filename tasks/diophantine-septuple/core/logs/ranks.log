@@ -1,0 +1,11 @@
+additional independent directions {1: 341, 2: 96, 3: 11}
+ranks {3: 25, 4: 360, 5: 450, 6: 85}
+removals {'halve': 2, 'independent': 771, 'recover': 1067}
+halves [('AS037', '124', 3), ('AS077', '346', 7)]
+AS086 integral recoveries [('123', 6), ('127', 6), ('137', 6), ('237', 6)]
+coefficient norms for recovery witnesses {2: 869, 3: 157, 4: 32, 5: 5, 6: 4}
+Quartic lower bounds {3: 30, 4: 430}
+92 rows checked by direct counts and polynomial arithmetic
+Nonzero determinants modulo 3 on all 92 rows. Reduction primes up to 431
+Cubic lower bounds with extra points {3: 14, 4: 187, 5: 373, 6: 253, 7: 77, 8: 15, 9: 1}
+Genus 17 lower bounds {63: 1, 65: 1, 66: 1, 67: 3, 68: 2, 69: 7, 70: 5, 71: 6, 72: 4, 73: 6, 74: 2, 75: 6, 76: 7, 77: 11, 78: 4, 79: 3, 80: 7, 81: 5, 82: 5, 83: 2, 85: 1, 86: 2, 87: 1}
