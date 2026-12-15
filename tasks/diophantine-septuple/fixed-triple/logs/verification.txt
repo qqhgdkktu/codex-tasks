@@ -1,0 +1,29 @@
+verified 3 250
+verified 3 500
+verified 3 750
+verified 3 1000
+verified 3 1250
+verified 3 1500
+h 3 steps 1511 tests 6904 exponent 10446
+S3457: h > 5.792 * 10^10446 under the stated sieve and height bounds
+S3457: 15 pair tests, 3 regular pairs in the orbit, 6 branch exclusions
+nodal False absolute primitive slopes up to interchange [(1, 1), (2, 1)]
+nodal True absolute primitive slopes up to interchange [(1, 1), (2, 1)]
+order 31951 functions 31952 norm degree at most 32000
+primitive F, coefficients by increasing X exponent [58440620010926715548022229758673330949239167013689803208000, -176844738900012559623876844462393453560210613339454917832400, 30046021399752884531695908269792317676710993134916536397740, 234257407184254896620301696885336144123508310812169037663217, -23625290806050127125994736189233238928300009633049799260975, -119341223160625099241706389078382300748763807056419085322400, -32780737053647029150042644541866485641766340616867683072000, 0]
+squarefree parts [1, 1, 5, 5, 1, 5] R 435250696882993259895094462772797830285684045172234623274299750
+h(F) < 136.8, log(R)/2 < 144, 2.301 < log(10) < 2.3026
+log10 |N| > 2.476 * 10^10446 and log10 d > 2.515 * 10^10446
+C <= 4.20 * 10^10444 would suffice; no such bound proved here
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FixedTriple.regularFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTriple.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTriple.duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTriple.slopeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTriple.rootZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTriple.rootOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTriple.rootR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTriple.smallSlopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedTriple.ramificationCost' depends on axioms: [propext, Quot.sound]
+'FixedTriple.noTwoFibres' depends on axioms: [propext, Quot.sound]
+'FixedTriple.onTwoGraphs' depends on axioms: [propext, Classical.choice, Quot.sound]

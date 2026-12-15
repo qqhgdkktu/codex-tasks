@@ -1,0 +1,5 @@
+7 model digests match. The runs share 28 quadratic elements and 16 identical conic solutions.
+112 exact norm identities over the seven sets of quadratic subextensions
+168 quadrics, 672 coordinate sections: all excluded at split odd primes <= 79
+112 exact norm identities over the seven sets of quadratic subextensions
+168 quadrics, 672 coordinate sections: all excluded at split odd primes <= 101

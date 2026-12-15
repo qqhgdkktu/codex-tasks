@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Rational Diophantine septuples through a fixed triple},
+ pdfauthor={Mikita Aharodni},pdfsubject={Irregular quintuples on a double cover of an abelian surface},
+ pdfkeywords={rational Diophantine septuple, D(1), S3457, Bombieri--Lang, double cover, irregular quintuple}}
+\title{Rational Diophantine septuples through a fixed triple}
+\author{Mikita Aharodni}
+\date{15 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Rational septuples through a fixed triple}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Rational Diophantine septuples\\[1.5pt]
+through a fixed triple\par}
+\vspace{6pt}
+{\large Irregular quintuples on a double cover of an abelian surface\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 15 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+
+\term{Abstract}Fix a rational Diophantine triple. We prove that infinitely many irregular quintuples through it would give a Zariski dense set of rational points on a specified surface of general type. The argument includes a pair with product $-1$. Assuming non-density for this one surface, only finitely many septuples contain the triple. Independently of this assumption, an auxiliary function gives a stronger lower bound for the numerator of any seventh entry for S3457. Neither result decides whether S3457 extends.
+
+\section{A question with three entries prescribed}
+A rational Diophantine set consists of distinct nonzero rationals with $1+ab$ a rational square for every pair of distinct entries. Zero is a square. Sextuples occur in infinite families \cite{dkms}. The existence of a septuple remains open \cite{dujella}. Fix a triple $T=\{a,b,c\}$ and write
+\[
+ s=a+b+c,\quad k=ab+bc+ca,\quad C=abc,\quad
+ \Pi=(1+ab)(1+bc)(1+ca).
+\]
+Call a quintuple $T\cup\{d,e\}$ \emph{regular} if
+\begin{equation}
+        (Cde+2C+s-d-e)^2=4\Pi(1+de).                 \label{eq:reg}
+\end{equation}
+For the translation criterion see \cite{reg}. Equation (1) is the symmetric identity $(e_1-e_5)^2=4(1+e_2+e_4)$ in elementary symmetric functions. Let $\mathcal I_T$ denote the irregular quintuples through $T$ and $\mathcal S_T$ the septuples through $T$, counted as sets.
+
+\theorem{1}{Fixed triple}For the smooth projective surface $X_T$ constructed in \S2, of general type over $\Q$, one has
+\begin{equation}
+ \boxed{\quad \overline{X_T(\Q)}^{\,\mathrm{Zar}}\ne X_T
+     \quad\Longrightarrow\quad
+     \#\mathcal I_T<\infty\quad\Longrightarrow\quad
+     \#\mathcal S_T<\infty .\quad}                       \label{eq:main}
+\end{equation}
+If $\Pi=0$, the middle condition implies finiteness of the sextuples through $T$ as well. In fact the lifts of irregular pairs meet every proper closed subset of $X_T$ in finitely many points, with the convention in \S2.
+
+\term{Status}The implications in \eqref{eq:main} are the result proved here. The first hypothesis is a special case of weak Bombieri--Lang. Theorem C(i) of \cite{lang} would supply it with empty boundary, over $\Q$. We keep that input explicit. Finiteness for each fixed triple supplies neither a list of exceptions nor a uniform bound as $T$ varies.
+
+\newpage
+\section{The surface and its branch curve}
+
+Use the elliptic curve and points
+\begin{equation}
+ E:\ y^2=f(x)=(x+ab)(x+bc)(x+ca),\quad
+ P=(0,C),\qquad S=(1,\sqrt{\Pi}).                     \label{eq:e}
+\end{equation}
+Thus $f(x)=x^3+kx^2+Csx+C^2$. The three roots are distinct. A number $d$ compatible with $T$ gives a rational point $A$ with $x(A)=Cd$, since
+$f(Cd)=C^2(1+ad)(1+bd)(1+cd)$. Write $B$ for the point belonging to $e$. On $E\times E$ take the double cover
+\begin{equation}
+                    w^2=C^2+x(A)x(B).                 \label{eq:double}
+\end{equation}
+The right side equals $C^2(1+de)$ on the indicated points. A lift uses either available sign of each square root.
+
+\term{Finite exceptions}For four fixed distinct nonzero rational entries $v_i$, the equations $z_i^2=1+v_i t$ define a geometrically connected cover of the $t$-line of degree 16. The four finite zeros are distinct and certify independence modulo squares. The four zeros and infinity each have inertia two. Riemann--Hurwitz gives $2g-2=-32+5\cdot8=8$. Faltings' theorem \cite{falt} gives finitely many rational fifth entries. Thus we may omit all pairs meeting any fixed finite list of vertices. In particular we omit the finitely many possible branch abscissae of $x$ on either factor. The lifts considered below are over the smooth locus of \eqref{eq:double}.
+
+For each root $\rho$ of $f$ the quotient $(x(A)-\rho)/(-\rho)$ is a square. By the split two-descent map \cite[Ch.~X]{silver},
+\begin{equation}
+             A,B\in P+2E(\Q),\qquad A\pm B\in2E(\Q).    \label{eq:coset}
+\end{equation}
+The converse for nonbranch finite points follows from the same three quotients.
+
+\term{Geometry}Let $L$ be the sum of the two axes at the origin. The branch divisor $H$ in $|2L|$ is the pullback of the graph of $x\mapsto-C^2/x$ under $x\times x$. The poles in \eqref{eq:double} have even order. Over the first projective line the two quadratic covers have branch sets
+\[
+ \{\infty,-ab,-bc,-ca\},\qquad \{0,Ca,Cb,Cc\}.
+\]
+They are different, so their fibre product is geometrically integral. When $\Pi\ne0$ the sets are disjoint, since equality at matching indices would require a rational square equal to $-1$. When $ab=-1$, put $r=-ac,\ t=-bc$. Then $rt=-C^2<0$, the roots are $1,r,t$ and exactly $r,t$ are shared. There are two ordinary nodes $(T_r,T_t),(T_t,T_r)$, where $T_u=(u,0)$, as the two local parameters enter quadratically. There are no other singularities.
+
+We have $L^2=2$ and $H^2=8$. By adjunction the arithmetic genus is five. The normalization $\widetilde H$ has genus five or three. In the nodal case blow up both nodes on the base, with exceptional sum $D$, and use the smooth branch transform in $|2(\pi^*L-D)|$. In the smooth case take $\pi$ to be the identity and $D=0$. The resulting smooth double cover is $X_T$. The canonical divisor formula gives the pullback of $K_{\rm base}+\pi^*L-D=\pi^*L$, which is big since $L$ is ample. This proves general type.
+
+\newpage
+\section{Elliptic curves supporting infinitely many lifts}
+
+Suppose a proper closed subset of $X_T$ contains infinitely many irregular lifts. Some irreducible curve in it contains infinitely many of them. We can take a geometrically integral component defined over $\Q$, since distinct conjugate curves have finite intersection. After normalization its genus is at most one by Faltings. Its image in $E^2$ is a curve, and both projections are nonconstant by the finite-exception argument. A rational curve cannot map nontrivially to $E$. Hence our source is an elliptic curve over $\Q$ after choosing a rational point.
+
+\term{Slopes}The image is a translate of an elliptic subgroup. Indeed the two maps minus their values at the origin are isogenies. Precompose with the dual of the first isogeny. Both resulting homomorphisms are integers since $\operatorname{End}_{\Q}E=\Z$ (a real scalar preserving the period lattice acts integrally on its real periods). Cancelling their common factor, the image is a fibre of
+\begin{equation}
+  \eta(A,B)=[v]A-[u]B,\qquad
+  u,v\in\Z\setminus\{0\},\quad \gcd(u,v)=1 .          \label{eq:slope}
+\end{equation}
+Its parametrization up to translation is $Z\mapsto([u]Z,[v]Z)$. The restriction of $H$ to this fibre must be even as a divisor. Indeed the source elliptic curve maps to the image by an unramified isogeny up to translation. Its pullback of the section cutting out $H$ is a square by \eqref{eq:double}, including at the poles after local trivialization. The image is not $H$, by genus.
+
+Put $q=u^2+v^2$. The induced map $\eta:\widetilde H\to E$ has degree $2q$ by intersection with the two axes. Its total ramification is 8 in the smooth case and 4 in the nodal case. An even intersection consists of at most $q$ points on $H$. If it meets $j$ nodes, there are at most $q+j$ points after normalization. Hence this fibre uses at least $q-j$ units of ramification. It follows that $q\le8$ or $q\le6$, respectively. Primitivity leaves only
+\begin{equation}
+                 (|u|,|v|)=(1,1),(1,2),(2,1).         \label{eq:list}
+\end{equation}
+
+\term{Slope two, smooth case}After interchanging the factors or negating one, take $B=2A+D_0$. Simultaneous negation preserves $H$. If $D_0\ne-D_0$, the two distinct even fibres would use at least ten units. Hence $2D_0=O$. The map $x(A)\mapsto x(2A+D_0)$ is defined on the projective line and has degree four. Its agreement with $-C^2/x$ has degree five, counted with multiplicities. At least one multiplicity is odd. It cannot occur at a branch value of $x$, since the map sends the four branch values into themselves and inversion takes them to a disjoint set. This odd multiplicity persists on $E$, a contradiction.
+
+\newpage
+\section{The nodal calculation and the two remaining graphs}
+\term{Slope two, nodal case}Here a fibre of slope two must meet a node, as otherwise $5>4$. Thus $D_0=T_r$ after possibly exchanging $r,t$. Put
+\[
+         g=(r-t)(r-1),\qquad \ell=(x-r)^2-g .
+\]
+Duplication followed by translation by $T_r$ gives
+\[
+ x(2A)-r=\ell^2/(4f(x)),\qquad x(2A+T_r)=r+4g f(x)/\ell^2 .
+\]
+The two polynomials $f,\ell$ are coprime by distinctness of $r,t,1$. Clearing homogeneous coordinates in $x\,x(2A+T_r)=rt$ gives, up to a nonzero constant,
+\begin{equation}
+           (x-t)\bigl\{\ell^2+(4g/r)x(x-r)(x-1)\bigr\}.       \label{eq:quartic}
+\end{equation}
+The monic quartic does not vanish at $r$ or $1$. All its roots away from $t$ must have even multiplicity, since the double map $x$ is unramified there except at $r,1,\infty$. Its multiplicity at $t$ is then even by degree. Thus the quartic is a square $Q^2$ with $Q$ monic. Factoring $(Q-\ell)(Q+\ell)$ and comparing leading coefficients gives
+\[
+ \ell=(x-j)(x-k')-(g/r)(x-i),\qquad \{i,j,k'\}=\{0,r,1\}.
+\]
+For $i=0$ this gives $g=r(r-1)$ and $t=0$. For $i=1$ it gives $g=r^2$ and $r^2-g=g/r$, impossible. For $i=r$ we get $g/r=2r-1$ and $r^2=2g$, hence $r=2/3,\ t=4/3$, contrary to $rt<0$.
+
+\term{Slope one}We may now take $\eta=A-B$. The involution $(A,B)\mapsto(-B,-A)$ preserves the fibres and has exactly four fixed points on $\widetilde H$, with $x(A)=\pm iC$, $i^2=-1$. Indeed the nodes, if present, are exchanged. The quotient has genus two in the smooth case and one in the nodal case. The map $\eta$ factors through two maps of degree two. Over any value $D_0\in2E(\Q)$ the first map is unramified. Otherwise $2A=D_0$ at a fixed point, yet all four halves of $D_0$ are rational by rationality of $E[2]$. This contradicts $x(A)=\pm iC$.
+
+In the smooth case an even fibre over such a value requires ramification of the second map. Its total ramification is two. Both branch values are already forced by $D_0=\pm S$ from \eqref{eq:e}. Indeed $S\in2E(\Q)$ by the three square tests and these points are distinct. For $A-B=\pm S$, intersect the line through $A,-B$ with $E$. Its three abscissae are $Cd,Ce,1$. Comparing coefficients gives
+\[
+ (Cs-Cd-Ce-C^2de)^2=4(C^2+C^2de)(k+Cd+Ce+1).
+\]
+This is \eqref{eq:reg} after rearrangement. Since $\Pi$ is a nonzero square, \eqref{eq:double} restricts to a square of a rational function. The calculation holds generically, hence on the graph as a polynomial identity in finite abscissae.
+
+In the nodal case the second map is unramified. An even intersection over a double must therefore pass through a node, forcing $D_0=T_r+T_t=(1,0)=S$. The same chord identity gives regularity. We have contradicted irregularity in all cases. This proves the proper-closed-subset assertion, and hence the first implication in \eqref{eq:main}.
+
+\newpage
+\section{Cliques and the orbit family}
+For fixed $d$ the equation \eqref{eq:reg} has degree at most two in $e$ with leading coefficient $(Cd-1)^2$. Omit $d=1/C$ by the finite-exception argument, which applies also when extending a fixed quadruple by several entries. For $\Pi=0$ the equation is a squared linear equation, giving at most one neighbour. Thus four additional mutually compatible entries cannot have all pairs regular. For $\Pi=0$ even three cannot. If there are only finitely many irregular pairs, their possible completions are finite by the same four-entry argument. This finishes Theorem~1. \done
+
+\term{A sharper description}In the argument above, every curve supporting infinitely many lifts with varying finite entries has $A\pm B=\pm S$. Consequently, assuming non-density, all but finitely many pairs arise from these graphs. This follows by applying the curve argument to pairs outside the graphs. If $3S\ne O$, even sextuples through $T$ are then finite. Indeed, after changing signs the two neighbours of $A$ in a triangle must be $A+S$ and $A-S$. Their mutual edge requires $2S=\pm S$ or $2A=\pm S$. The latter gives only finitely many $A$. Conversely, if $3S=O$ and $E(\Q)$ has positive rank, the three points $A,A+S,A-S$ with $A\in P+2E(\Q)$ give infinitely many such sextuples by \eqref{eq:reg} and \eqref{eq:coset}. Here $\Pi\ne0$ and the excluded zeros, coincidences and poles have finite preimage. This is the order-three construction of \cite{dkms}. In Remark~5 there, the authors observe that $A+2S=A-S$ gives no new entry. The surface argument addresses additional pairs outside those translations.
+
+\term{The case of S3457}Take $T=\{-55/36,-27/20,5/9\}$. In the scaled coordinates $X=1296x,\ Y=46656y$ the curve becomes
+\begin{equation}
+ Y^2=(X+2673)(X-972)(X-1100),\quad
+ P=(0,53460),\quad S=(1296,15876).
+\end{equation}
+For odd $|n|\ge3$ let $V_n=T\cup\{X(nP+jS)/1485:0\le j\le2\}$. The case $n=5$ is S3457. Here $3S=O$ and $P$ has infinite order \cite{base}. The family is infinite, even after identifying $n$ and $-n$. Theorem~1 under its surface hypothesis would leave only finitely many \emph{members} with any extension to seven. It would not tell us whether $V_5$ is among them.
+
+\section{A height estimate independent of non-density}
+\theorem{2}{Size of an extension}If a reduced $z=N/d$ with $d>0$ extends S3457 to a rational septuple, then
+\begin{equation}
+ \boxed{\quad \log_{10}|N|>2.476\cdot10^{10446},\qquad
+                  \log_{10}d>2.515\cdot10^{10446}.\quad}        \label{eq:size}
+\end{equation}
+Here and below $\log$ without subscript is the natural logarithm. This improves the coefficient $1$ in the earlier bound for $\log_{10}|N|$ \cite{orbit}. The congruence input is unchanged.
+
+\newpage
+\term{Height of the point}Write $h=\log\max(|N|,d)$ and $L_0=10^{10446}$. The sieve in \cite[\S3]{orbit} gives $z=X(mP)/1485$ with $m\equiv1\bmod M$ after a sign choice. The modulus $M$ is 12 times the product of the 1,511 multipliers of \file{lift3.txt}. Since $m=1$ gives zero, $|m|\ge M-1$. Exact multiplication gives $(M-1)^2>3.482 L_0$.
+
+For $X(Q)=u/v$ reduced put $H(Q)=\max(|u|,2048v)$. Write $\lambda(Q)$ for the limit of $4^{-j}\log_2 H(2^jQ)$. We use \cite[\S4]{base},
+\[
+ \log_2 H(Q)-\tfrac13\log_2 K\le\lambda(Q)\le\log_2 H(Q)+\tfrac13\log_2 11,
+ \qquad K=3687195139194178502656.
+\]
+Eight duplications give $2^{157312}\le H(256P)<2^{157313}$. As $K<2^{72}$, quadraticity gives $\lambda(P)>(157312-24)/256^2>2.4$. Using $H(mP)\le2048\exp(h)$ directly yields
+\begin{equation}
+            h>(2.4(M-1)^2-13)\log 2>5.792 L_0.              \label{eq:h}
+\end{equation}
+The two signs in $T$ imply $-9/5\le z\le36/55$, so $\log d\ge h-\log2$. This gives the second part of \eqref{eq:size}.
+
+\term{An auxiliary function at zero}Let $t_i=A_i/B_i$ be the six entries of $V_5$ in lowest terms with $B_i>0$. They satisfy $|t_i|<2$ and $D=\prod B_i<10^{62}$. We prove
+\begin{equation}
+ \log |N|\ge(1-500/31951)h-10^{13}\log10 .              \label{eq:aux}
+\end{equation}
+The case $|z|\ge1/4$ is immediate. Otherwise take $s_i(Z)=\sqrt{1+t_i Z}$ with value 1 at zero. Use the functions
+\[
+ Z^j\prod_{i\in I}s_i(Z),\qquad j\ge0,\quad I\subseteq\{1,\ldots,6\},
+                         \qquad 2j+|I|\le1000 .
+\]
+They are linearly independent over $\Q$. Indeed, distinct simple zeros give six independent square classes over $\Q(Z)$. The 64 square-root monomials form a basis, and distinct powers of $Z$ are independent over $\Q$. The number of functions is
+\[
+    \sum_{i=0}^6 {6\choose i}\bigl(1+\lfloor(1000-i)/2\rfloor\bigr)
+          =31952=m_0+1 .
+\]
+Put $l=m_0$. Impose vanishing of the first $l$ Taylor coefficients. Multiplication by $(4D)^l$ clears all denominators, since $4^n{1/2\choose n}$ is integral by the Catalan formula. On the circle of radius $1/4$ each function has modulus at most $(3/2)^3<4$. Cauchy's estimate bounds the scaled entries by $4(16D)^l<10^{65l}$. Maximal nonzero minors give a nonzero integral solution with coefficients at most $l!\,10^{65l^2}<10^{66l^2}$. For rank below $l$, use independent rows and one column beyond a basis of the column space.
+
+\newpage
+Denote the corresponding function by $G$. On the circle each conjugate obtained by sign changes has modulus at most $10^{67l^2}$. Applying the maximum principle to $G(Z)/Z^l$ gives
+\[
+                        |G(z)|\le 10^{68l^2}|z|^l.
+\]
+We must rule out $G(z)=0$. The polynomial
+\[
+         R(Z)=D^{32}\prod_{\epsilon\in\{\pm1\}^6}G_\epsilon(Z)
+\]
+is nonzero by independence. Only even powers of each radical survive, with exponent at most 64. Thus it has integral coefficients and degree at most $32000$ by the weight bound. Cauchy's estimate bounds each coefficient by
+$4^{32000}D^{32}10^{64\cdot67l^2}<10^{4300l^2}$.
+A rational root in lowest terms would have denominator at most this bound. This contradicts $\log d\ge h-\log 2$ and \eqref{eq:h}, since $4300l^2<10^{13}$.
+
+The values $s_i(z)$ are rational. Each term in $G(z)$ has squared denominator dividing $D d^{1000}$, as is seen by squaring a monomial. The same divisibility holds for the square of the least common denominator. Thus
+\[
+             D^{-1/2}d^{-500}\le |G(z)|\le10^{68l^2}|N/d|^l .
+\]
+Since $h=\log d$ in this case, rearrangement gives \eqref{eq:aux}. Equations \eqref{eq:h} and \eqref{eq:aux} with $\log10<2.3026$ prove \eqref{eq:size}. \done
+
+\section{What an upper estimate would have to prove}
+There is a numerical way of testing another recent proposal \cite[Theorem B]{abc}. Put
+\[
+      F(U,V)=V\prod_{i=1}^{6}(A_iU+B_iV),\qquad
+      \operatorname{rad}(n)=\prod_{p\mid n}p\quad(n\ne0).
+\]
+This form is primitive and squarefree. Direct substitution excludes the six roots as possible extensions. Let $b_i$ be the squarefree part of $B_i$. The denominator $d$ is a square by \cite{density}. Hence $A_iN+B_i d$ is $b_i$ times an integer square. For $\alpha=bq^2\ne0$ with $b$ positive squarefree one has $\operatorname{rad}(\alpha)\le b|q|$. It follows that
+\begin{equation}
+ \log\operatorname{rad} F(N,d)\le \tfrac72 h+
+              \tfrac12\sum_i\log\bigl(b_i(|A_i|+B_i)\bigr)<\tfrac72 h+144 .
+\end{equation}
+The coefficient height $h(F)$, the logarithm of the largest absolute coefficient, is below $136.8$. Thus it would suffice to prove, even just for this form and these candidates,
+\begin{equation}
+       \tfrac92 h\le\log\operatorname{rad}F(N,d)+C_*(1+h(F)),
+       \qquad 0\le C_*\le4.20\cdot10^{10444}.                \label{eq:gap}
+\end{equation}
+Indeed this gives $h<144+137.8C_*<5.792 L_0$, contradicting \eqref{eq:h}. The moving binary forms theorem with degree seven and $\eta=1/2$ has the required shape. The authors do not claim an effective error constant there (p.~4). We have no proof of the numerical upper bound in \eqref{eq:gap}.
+
+\newpage
+\section{Verification and scope}
+The file \file{verify.sh} runs the earlier congruence replay, the exact height calculation, the numerical bounds and the Lean file. The replay in \file{torsion3457} uses 1,511 lifting steps and 6,904 tests beyond the nine initial tests. The height check uses integers and rational lower bounds for the logarithms. The Taylor matrix in \S6 is bounded by an argument with minors. Its entries need not be generated. Using \file{S3457.csv}, the code also checks the orbit, the 15 pair conditions and the six exceptional abscissae.
+
+\file{Fibres.lean} checks eleven subsidiary statements in Lean 4.36.0, including the chord identity, the algebra of the nodal calculation, and the small slope list under the numerical hypotheses. The axiom reports contain only \file{propext}, \file{Classical.choice} and \file{Quot.sound}. The geometry, arithmetic descent, analytic estimates and external statements are outside this formalization.
+
+For the surface implication, only non-density over $\Q$ is used. The declared formal scope in \cite{lang} includes strong Bombieri--Lang. For revision \file{0a7d702ba75d}, Sutherland \cite{mit} reports successful kernel replays and a failed comparator test involving auxiliary proofs. The source links below use revision \file{d8a83e95f278}. We have not rebuilt that external proof or identified its formal objects with this surface in Lean. Theorem~2 is independent of both recent OpenAI manuscripts, as is the implication from \eqref{eq:gap} to a contradiction.
+
+AI tools assisted with the arguments, independent computational checks and exposition. This note has not received external peer review. The calculation of a higher Cassels--Tate pairing for S3457 is a separate problem. No value of that pairing is assumed here.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{3pt}
+\bibitem{dujella} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf\#page=9}{Open problems on Diophantine $m$-tuples}, Problem 3.2.
+\bibitem{dkms} A. Dujella, M. Kazalicki, M. Miki\'c and M. Szikszai, \href{https://doi.org/10.1093/imrn/rnv376}{There are infinitely many rational Diophantine sextuples}, Int. Math. Res. Not. IMRN (2017), 490--508.
+\bibitem{reg} kiro\_dioph7, \station{40}{Regular fifths are translations}, rStation 40, Theorem 1 and Corollary 1.1.
+\bibitem{silver} J. H. Silverman, \href{https://doi.org/10.1007/978-0-387-09494-6}{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, Chapters VIII and X.
+\bibitem{falt} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent. Math. 73 (1983), 349--366.
+\bibitem{base} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/blob/e3c60dd238b94ed91a4975b7cc0aa6d00c6a922b/tasks/diophantine-septuple/unbounded/extensions.pdf}{Local and global obstructions to extending rational Diophantine sextuples}, 2026, \S4.
+\bibitem{orbit} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/blob/e3c60dd238b94ed91a4975b7cc0aa6d00c6a922b/tasks/diophantine-septuple/torsion3457/orbits.pdf}{Torsion and elliptic orbits for the rational Diophantine sextuple S3457}, 2026.
+\bibitem{density} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/blob/e3c60dd238b94ed91a4975b7cc0aa6d00c6a922b/tasks/diophantine-septuple/density3457/density.pdf}{Denominator primes in a family of rational Diophantine sextuples}, 2026, Theorem 5.
+\bibitem{lang} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang}, December 2026, Theorem C(i). \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md}{Scope of the formalization}.
+\bibitem{abc} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{The $abc$ conjecture}, December 2026, Theorem B and the discussion of error constants.
+\bibitem{mit} A. V. Sutherland, \href{https://math.mit.edu/\string~drew/vojta/}{Vojta's conjecture and strong Bombieri--Lang: verification status}, MIT, accessed 15 December 2026.
+\end{thebibliography}
+\end{document}

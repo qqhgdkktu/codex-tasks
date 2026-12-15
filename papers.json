@@ -548,5 +548,30 @@
     "abstract": "For each rational Diophantine sextuple in an elliptic orbit family, the primes admitting a local extension of negative valuation have density 1/32. For S3457 a stronger necessary test has density 301/55296 and all prime divisors of the denominator must be at least 47947.",
     "keyword": "rational Diophantine septuple, S3457, denominator primes, elliptic curve, Chebotarev density",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/density3457/density.pdf"
+  },
+  {
+    "id": "aharodni-2026-fixed-triple",
+    "type": "manuscript",
+    "title": "Rational Diophantine septuples through a fixed triple",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          15
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "For a fixed rational Diophantine triple, infinitely many irregular quintuples containing it would give a Zariski dense set of rational points on a surface of general type. Non-density implies finiteness of septuples through the triple. Independently, an auxiliary function strengthens the numerator and denominator bounds for S3457.",
+    "keyword": "rational Diophantine septuple, S3457, irregular quintuple, Bombieri–Lang, elliptic curve, height bound",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/fixed-triple/triple.pdf"
   }
 ]

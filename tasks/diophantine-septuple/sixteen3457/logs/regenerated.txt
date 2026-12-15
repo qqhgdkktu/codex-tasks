@@ -1,0 +1,38 @@
+Regenerated intermediate certificates. The search was rerun in stages.
+Quartic conics solved: 112
+classes 0 [456, 440, 450]
+classes 1 [470, 456, 442, 463]
+basis 0 47 211 456 265 179
+basis 0 50 197 440 258 171
+basis 0 38 199 450 269 181
+basis 1 34 187 470 296 200
+basis 1 37 204 456 269 180
+basis 1 43 193 442 262 179
+basis 1 42 193 463 287 201
+product 1906 731 713 713
+witness 0 47 [(76, 3781), (68, 3194), (74, 3529), (81, 3879)]
+witness 0 50 [(75, 3654), (55, 2696), (70, 3607), (67, 3536)]
+witness 0 38 [(61, 3492), (55, 3094), (39, 2362), (58, 3296)]
+witness 1 34 [(64, 3649), (66, 3867), (58, 3057), (56, 3573)]
+witness 1 37 [(62, 3855), (54, 3528), (64, 4238), (70, 4650)]
+witness 1 43 [(37, 2736), (45, 3473), (35, 2672), (52, 3805)]
+witness 1 42 [(40, 3161), (39, 3000), (54, 4169), (40, 3309)]
+classes 0 [456, 440, 450]
+classes 1 [470, 456, 442, 463]
+verified 0 47 180 primes, 4960 local symbols
+verified 0 50 174 primes, 4752 local symbols
+verified 0 38 140 primes, 4000 local symbols
+verified 1 34 155 primes, 4256 local symbols
+verified 1 37 144 primes, 4112 local symbols
+verified 1 43 130 primes, 3856 local symbols
+verified 1 42 133 primes, 3952 local symbols
+four rational norm identities and 29888 local symbols verified
+112 exact norm identities over the seven sets of quadratic subextensions
+verified quartic 0 47 80 primes, 1200 split symbols
+verified quartic 0 50 80 primes, 1248 split symbols
+verified quartic 0 38 80 primes, 1320 split symbols
+verified quartic 1 34 80 primes, 1152 split symbols
+verified quartic 1 37 80 primes, 1344 split symbols
+verified quartic 1 43 80 primes, 1272 split symbols
+verified quartic 1 42 80 primes, 1056 split symbols
+28 quartic witnesses, 8592 split symbols, all positive
