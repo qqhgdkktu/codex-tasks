@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=21mm,bottom=26mm,headheight=14pt,headsep=18pt,footskip=33pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{1B405B}
+\newcommand{\authorname}{Mikita Aharodni}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}Explicit block lengths for Dicke inputs}
+\fancyhead[R]{\small\authorname}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{unicode-math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Shorter Dicke blocks for the qubit depolarizing channel},pdfauthor={Mikita Aharodni},pdfsubject={Finite-length certificates for positive coherent information}}
+\setlength{\emergencystretch}{2em}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\IC}{I_{\mathrm c}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\tfrac12\|\tau_{M,D}-\tau_D\|_1}
+\begin{document}
+\thispagestyle{plain}
+\input{dicke-results}
+
+\section{A finite channel and a common output}
+Let the input be purified as $\sum_{n<N}c_n\otimes\ket{M;n}$, where $c_n$ are reference vectors and $\sum_n\|c_n\|^2=1$. The normalized vector $\ket{M;n}$ is uniform on binary words of weight $n$. We identify it with the number vector $\ket n$ when using the limiting channel. Set
+\[
+  t=1-4q/3,\quad r=(1-t)/(1+t),\quad a=1-r,\quad T=ta.
+\]
+At the receiver measure the spin $s/2$, discard its multiplicity space and identify level $m$ in every spin space with the same $\ket m$. Forget the spin. The cutoff map keeps levels $m<D$ and replaces the orthogonal complement by one incoherent flag. Write $\tau_{M,D}$ for the resulting joint state with the reference. Write $\tau_D$ for its counterpart under pure loss of transmissivity $T$ followed by a quantum-limited amplifier of gain $1/a$ and the same cutoff. For any joint output $\tau$, set $F(\tau)=S(\tau_B)-S(\tau_{RB})$ in bits. Data processing gives $\IC(\rho_M,\D_q^{\otimes M})\ge F(\tau_{M,D})$.
+
+\subsection{The exact mixture}
+We give the finite identity in the normalization of \cite[Sec.~5]{first}. See also \cite[Theorem~4.5]{spin} and \cite[Sec.~6]{yu}. Draw $k\sim\bin(M,(1-t)/2)$ and set $s=M-2k$. Negative $s$ gives a zero vector. Otherwise draw $\ell\mid s\sim\bin(s,r)$ and put $L=s-\ell$. Given $0\le b\le n$, $v\ge0$, let $u=n-b$ and $m=u+v$. The squared amplitudes are
+\begin{align}
+ p_M&=\frac{s+1}{M-k+1}
+ \frac{\binom L u\binom{M-L}b}{\binom M n}
+ \frac{\binom L u\binom\ell v}{\binom s m},\label{finite}\\
+ p_0&=\binom n b T^u(1-T)^b\binom m u a^{u+1}r^v.\label{limit}
+\end{align}
+Set $p_M=0$ for impossible indices, in particular $m>s$. The weights $p_M$ may be unnormalized at fixed $k,\ell$. With a temporary cutoff $J\ge D$, define
+\[
+ w=\sum_{n,b,v:\,m<J}\sqrt{p_M}\,c_n\otimes\ket{m,b,v},
+ \qquad z=\sum_{n,b,v:\,m<J}\sqrt{p_0}\,c_n\otimes\ket{m,b,v}.
+\]
+The two retained substates at $J$ are obtained by tracing out $b,v$ from $\E ww^\dagger$ and $zz^\dagger$. Each flag carries the missing reference substate. The smaller cutoff follows by processing this output. Here and below $\E$ averages over $k,\ell$.
+
+To verify \eqref{finite}, apply the channel to $\ket{\xi}^{\otimes M}$ with $\|\xi\|=1$. For $\nu=(1-t)/2$, $\lambda=1-\nu$ its output is $B^{\otimes M}$, $B=t\xi\xi^\dagger+\nu I$. Schur--Weyl duality gives the action $(\lambda\nu)^k B^{\otimes s}|_{\Sym^s}$ in the two-row representation $(M-k,k)$, with multiplicity $\binom Mk-\binom M{k-1}=\binom Mk(s+1)/(M-k+1)$. In the expansion of $B^{\otimes s}$, placements of $\ell$ identity factors have identical symmetric compressions. The remaining scalar satisfies
+\[
+ \binom Mk(\lambda\nu)^k\binom s\ell t^L\nu^\ell
+ =\binom Mk\nu^k\lambda^{M-k}\binom s\ell(1-r)^L r^\ell.
+\]
+The remaining map traces out $M-L$ sites, tensors with $I^{\otimes\ell}$ and compresses to $\Sym^s$. Splitting a Dicke vector across the two groups of sites gives the square roots of the two hypergeometric factors. The identity extends to all input matrix units by extracting coefficients of $x^n\bar x^{n'}$ from projectors on $(\ket0+x\ket1)^{\otimes M}$. This also proves positivity of the missing reference block. Formula \eqref{limit} is the product of the loss and amplifier laws.
+
+\section{A one-sided estimate before tracing out the environment}
+Write $\av{f}$ for the mean over the full probability law $\|c_n\|^2 p_0$ with all $m\ge0$. Since $n=m+b-v$ is determined by the output and environment labels together, $\|z\|^2=1-\eta$ with $\eta=\av{\mathbf1_{m\ge J}}$.
+
+\begin{lemma}\label{test}
+For $d=\E w-z$,
+\[
+ \dist \le \|d\|-\operatorname{Re}(z^\dagger d)+\eta .
+\]
+\end{lemma}
+\begin{proof}
+Before discarding $b,v$, keep the retained substate and the flag as a direct sum. The two full states have equal trace. Trace distance is the maximum of the limiting minus finite expectation of a test $0\le E\le I$. Off-diagonal blocks of the test do not contribute. The flag contributes at most $\eta$. On the retained part, positivity of the covariance gives
+\[
+ \E ww^\dagger \succeq (z+d)(z+d)^\dagger .
+\]
+The difference of expectations on this part is at most
+\[
+ -2\operatorname{Re}(z^\dagger E d)
+ =-\operatorname{Re}(z^\dagger d) +\operatorname{Re}(z^\dagger (I-2E)d)
+ \le -\operatorname{Re}(z^\dagger d)+\|d\|,
+\]
+because $\|I-2E\|\le1$ and $\|z\|\le1$. Tracing out the retained environment and reducing the cutoff are channels, so the bound persists.
+\end{proof}
+The sign of the test is important. It lets us discard a positive operator at the cost of the limiting tail alone. This is why the mean of the amplitudes can be used without equating a mixture of pure states with the outer product of its mean vector.
+
+\section{A joint expansion with a uniform remainder}
+Put $h=1/M$, $x=s/M$, and take $y=\ell/s$ for $s\ge M/2$ and $y=r$ otherwise. This convention for $y$ concerns deviations only. Set $U=x(1-y)$ and $[w]_{j,h}=\prod_{i=0}^{j-1}(w-ih)$. On a neighborhood of $(t,r,0)$ the smooth continuation of \eqref{finite} is
+\begin{equation}\label{smooth}
+ p(x,y,h)=\frac{2(x+h)}{1+x+2h}\binom n b\binom m u
+ \frac{[U]_{u,h}^2[1-U]_{b,h}[xy]_{v,h}}{[1]_{n,h}[x]_{m,h}} .
+\end{equation}
+It equals $p_0$ at the center. For $G=\ln(p/p_0)$ let all derivatives below be evaluated there. With $C_i=i(i-1)/2$, differentiation gives
+\begin{align*}
+ G_x&=(1+u)/t-1/(1+t)-ba/(1-T),\\
+ G_y&=-2u/a+bt/(1-T)+v/r,\\
+ G_{xx}&=-(1+u)/t^2+1/(1+t)^2-ba^2/(1-T)^2,\\
+ G_{yy}&=-2u/a^2-bt^2/(1-T)^2-v/r^2,\\
+ G_h&=1/t-2/(1+t)-2C_u/T-C_b/(1-T)+C_n-C_v/(tr)+C_m/t.
+\end{align*}
+Define $V_x=1-t^2$, $V_y=ra/t$ and the diagonal multiplier
+\begin{equation}\label{P}
+ P(n,u,v)=\frac{G_h}{2}+
+ \sum_{i=x,y} V_i\left(\frac{G_{ii}}4+\frac{G_i^2}8\right).
+\end{equation}
+Here $G_h$ captures sampling without replacement and the spin multiplicity. The remaining terms incorporate fluctuations of the two binomial variables. We add them before taking a norm.
+
+\begin{lemma}\label{taylor}
+For $M\ge10^{100}$, $N\le2100$, $D\le J=10000$ and $0.72\le t\le0.73$,
+\[
+ \|d-hPz\|\le 10^{-3}h,\qquad \eta<10^{-2400}.
+\]
+\end{lemma}
+\begin{proof}
+For the tail, condition on $u$. Since $r<1/5$, $v\ge m-2100$ and $\binom m u\le2^m$, the sum over $m\ge J$ is at most $5^{2100}(2/5)^J/(1-2/5)<10^{-2400}$.
+
+The deviations $x-t,y-r$ have mean zero. Conditioning on $s$ shows that their mixed moment vanishes. The first variance is $hV_x$. The second is $hra\,\E[\mathbf1_{x\ge1/2}/x]$, with the integrand defined as zero outside the event. It differs from $hV_y$ by at most $10h^{3/2}$, since the integrand differs from $1/t$ by at most $10|x-t|$ and $\E|x-t|\le\sqrt h$.
+
+Let $\omega=h^{23/50}$. Call the event that both deviations have absolute value at most $\omega$ good. Hoeffding's inequality for $k$ and then conditionally for $\ell$ gives failure probability at most $4\exp(-M^{2/25}/2)\le h^6$. The last bound holds at $10^{100}$ and the ratio to $h^6$ decreases thereafter.
+
+On the good event the segment from the center to $(x,y,h)$ stays in $|x-t|,|y-r|\le10^{-3}$. All terms inside variable logarithms in \eqref{smooth} exceed $1/10$, including $xy-ih\ge0.719\cdot0.155-10^4h$. There are at most $2+2n+2m<25000$ terms. Each argument has first derivatives bounded by $10^4$, second derivatives bounded by one and zero third derivatives. With $C=10^5$, the bounds on first, second and third derivatives of each logarithm are $C,C^2+10,2C^3+30C$. Thus every mixed partial of $G$ of order $j=1,2,3$ has magnitude at most $10^{10j}$. Since $|G|\le3\cdot10^{10}\omega$, the corresponding bounds on $e^{G/2}$ are $10^{11j}$ by the chain rule.
+
+Expand $e^{G/2}$ through degree two. The third-order remainder is at most $10^{33}(3\omega)^3/6$. Quadratic terms involving $h$ cost at most $3\cdot10^{22}h\omega$. Extending the Taylor polynomial to the entire probability space costs at most $10^{24}h^6$, as $|x-t|\le2$, $|y-r|\le1$ and the polynomial is bounded by $1+6\cdot10^{11}+18\cdot10^{22}$ there. Its expectation, after the variance replacement costing at most $5\cdot10^{22}h^{3/2}$, gives $1+hP$ by \eqref{P}. Each scalar error multiplies the corresponding component of $z$, of total norm at most one. For the actual vector on the bad event, Cauchy--Schwarz and $\E\|w\|^2\le1$ give an additional $h^3$. After division by $h$, the sum is at most
+\[
+ 5\cdot10^{33}h^{19/50}+3\cdot10^{22}h^{23/50}
+ +5\cdot10^{22}\sqrt h+10^{24}h^5+h^2<10^{-3}.
+\]
+\end{proof}
+
+\section{From moments to block lengths}\label{mom}
+The law of $n$ is $\|c_n\|^2=(g_0(n)^2+g_1(n)^2)/2$, by purifying with two orthogonal reference vectors. For each of $t=0.7213,0.722$ the following inequalities hold for every $n\ge0$:
+\begin{align}
+  \av{P^2\mid n}&\le 0.832+1.099 n+0.36403\binom n2,\nonumber\\
+  \av{-P\mid n}&\le 0.28+0.35235 n .\label{coef}
+\end{align}
+Here are finite rational instructions to check the cancellations in \eqref{coef}. The polynomial $P$ has total degree at most two in $n,u,v$. From \eqref{limit},
+\[
+ \av{\binom vj\mid u,n}=\binom{u+j}j(r/a)^j,
+ \qquad \av{\binom uj\mid n}=\binom nj T^j .
+\]
+These follow by differentiating $(a/(1-rz))^{u+1}$ and $(1-T+Tz)^n$ at $z=1$. Neither substitution increases total degree. Thus five values at $n=0,\ldots,4$ determine both polynomials. For $f=P^2,-P$, compute
+\[
+ b_n=\sum_{u=0}^n\binom nu T^u(1-T)^{n-u}
+ \sum_{j=0}^4 (\Delta_v^j f)(n,u,0)\binom{u+j}{j}(r/a)^j .
+\]
+Here $\Delta$ is the forward difference. In the basis $\binom nj$ the coefficients $\Delta^j b_0$ are nonnegative and bounded termwise by the coefficients in \eqref{coef}, including zeros. In particular the cubic and quartic terms cancel exactly. The fractions are in \texttt{evidence/dicke.log}.
+
+\paragraph{Input moments.}
+The next bounds include the first paper's unmodified input as a check. In that row replace $24/25$ by $97/100$, omit the edge term and set $(N,D)=(2100,1950)$.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\mu$ & $\av n$ & $\av{\binom n2}$ & $\sqrt{\av{P^2}}$ & $-\av P$ & $K$\\
+\midrule
+550 & 550.01 & 151250 & 236 & 194.08 & 431\\
+800 & 800.01 & 320000 & 342.60 & 282.17 & 625\\
+960 & 961 & 461000 & 411 & 339 & 760\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each middle entry is a strict upper bound. Multiply the unnormalized squared amplitudes by $e^{-1}$ and write them as $e^{-1024x}$, where
+\[
+ x=\big(1+(n-\mu)^2/(2\sigma^2)-(2/5)^{n+1}\big)/1024,
+ \quad \sigma^2=(24/25)^2\mu .
+\]
+For $\mu=960$ apply the replacements just stated. For each allowed $n$ let $L=\lfloor 2^{72}x\rfloor/2^{72}$ and $U=L+2^{-72}$. Both endpoints lie in $[0,1]$. With $T_k(y)=\sum_{j=0}^k(-y)^j/j!$ we have $T_{17}(U)\le e^{-x}\le T_{16}(L)$. Round outwards on the same grid, square ten times with outward rounding, and divide upper moment numerators by lower normalizations in each residue. Average the two results. This proves the first two bounds by integer arithmetic. Substitution in \eqref{coef} gives the next two.
+
+\paragraph{Uniform distance.}
+From Lemmas~\ref{test} and \ref{taylor}, using Cauchy--Schwarz on the discarded mean of $P$,
+\begin{align*}
+ \dist &\le h\left(\sqrt{\av{P^2}}-\av P+
+                   \sqrt{\eta\av{P^2}}+0.002\right)+\eta\\
+       &\le h\left(\sqrt{\av{P^2}}-\av P+0.003\right)+10^{-2400}.
+\end{align*}
+The two errors of size $0.001h$ enter the norm and the inner product separately. For any fixed $10^{100}\le M_b\le10^{240}$ and \emph{all} $M\ge M_b$ the right side is below $e=K/M_b$. Indeed $M_b10^{-2400}\le10^{-2160}$ fits in the slack. This argument retains the constant tail term when $M$ is unbounded.
+
+\paragraph{Continuity and rates.}
+The reference has dimension two. Applying Winter's conditional entropy inequality \cite[Lemma~2]{winter} to $F=-S(R|B)$ bounds the loss by
+\[
+ g(e)=2e+\frac{(1+e)\ln(1+e)-e\ln e}{\ln 2}
+ \le (j+4)e \quad\text{if}\quad 2^{-j}\le e\le1/3 .
+\]
+Use monotonicity of $g$, $\ln(1+e)\le e$ and $\ln2\ge2/3$. For example, at $M_b=4.2\cdot10^{139}$ the cost is at most $460\cdot431/M_b$, leaving more than $8\cdot10^{-137}$ bits from the shifted lower endpoint.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & $M_b$ & $j$ & $\delta$ (bits) & guaranteed gap (bits)\\
+\midrule
+Shifted & $4.2\cdot10^{139}$ & 456 & $4.80420\cdot10^{-135}$ & $8\cdot10^{-137}$\\
+Shifted & $8.4\cdot10^{139}$ & 457 & $4.80420\cdot10^{-135}$ & $2.438\cdot10^{-135}$\\
+C2, direct & $8.4\cdot10^{197}$ & 649 & $4.88319\cdot10^{-193}$ & $2\cdot10^{-195}$\\
+C2, direct & $1.7\cdot10^{198}$ & 650 & $4.88319\cdot10^{-193}$ & $2.47\cdot10^{-193}$\\
+C2, edge & $7\cdot10^{198}$ & 652 & $5.98573\cdot10^{-194}$ & $10^{-195}$\\
+C2, edge & $1.4\cdot10^{199}$ & 653 & $5.98573\cdot10^{-194}$ & $3\cdot10^{-194}$\\
+First paper & $10^{232}$ & 762 & $7.15\cdot10^{-227}$ & $10^{-227}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row $\delta$ is a strict lower bound on $F(\tau_D)$ from Section~\ref{spectral}. The last column is strictly below $\delta-(j+4)K/M_b$. All decimal constants in the inequalities are exact rationals. Thus $\IC$ exceeds the gap for every $M\ge M_b$ at the indicated noise. For the last row $q=0.2085$, so the earlier sufficient length can also be reduced by eight decimal orders without changing the input.
+
+For $0\le q\le q_0$ the channel at $q_0$ is obtained by following the one at $q$ by depolarization with visibility $t(q_0)/t(q)$. Data processing extends each bound to this interval. At $M=M_1$, divide the gap by $M_1$ and apply the coding theorem \cite[Proposition~7]{devetak} to independent repetitions of the block. This proves Theorem~\ref{main} given the spectral enclosures below. No monotonicity in block length of the actual coherent information is used.
+
+\section{Interval certificates for the entropy differences}\label{spectral}
+All inputs have finite support by definition. We construct the retained matrices directly from \eqref{limit}, with no truncation of an infinite input and no imported spectral data. The overflow probability stays in the entropy estimate.
+
+\paragraph{Matrix entries.}
+Put $f_n=(g_0(n)+g_1(n))/\sqrt2$. For the joint matrix entry at $(i,j),(i',j+d)$ with $d\ge0$, impose $i'\equiv i+d\pmod3$. Other entries vanish apart from transpose symmetry. Write $k$ for the smaller surviving level in the pair. Summing first over losses and then over additions gives
+\begin{align*}
+ L_k &=\frac{a(Ta)^{k+d/2}}{k!(k+d)!}
+  \sum_{\substack{k\le n<N-d\\n\equiv i\pmod3}}
+  f_n f_{n+d}\sqrt{n!(n+d)!}\frac{(1-T)^{n-k}}{(n-k)!},\\
+ B_{i,j;i',j+d}&=\sqrt{j!(j+d)!}
+ \sum_{k=0}^{\min(j,N-1-d)} L_k\,\frac{r^{j-k}}{(j-k)!}.
+\end{align*}
+The shared environment labels in the two factors are $b=n-k$ and $v=j-k$. This explains the two convolutions in \texttt{audit/edge.py}. The joint matrix splits by $j-i\bmod 3$. The reference trace splits by $j\bmod3$. The flag is orthogonal to every retained level.
+
+\paragraph{Certified lower eigenvalues.}
+For each retained positive semidefinite block $H$ a pivoted factorization proposes a thin dyadic matrix $A$. We enclose $\epsilon\ge\|H-AA^\top\|_F$ against the original interval matrix. Put $C=A^\top A$. A numerical eigensolver proposes a dyadic matrix $V$ of trial columns. Bound
+\[
+  \alpha\ge\|V^\top V-I\|_F,\quad
+  \beta\ge\|\operatorname{offdiag}(V^\top CV)\|_F,\quad
+  h_i=(V^\top CV)_{ii}.
+\]
+Weyl's inequality bounds the ordered eigenvalues of $V^\top CV$ from below by the ordered $h_i-\beta$. The nonzero spectrum also equals that of $C^{1/2}VV^\top C^{1/2}\preceq(1+\alpha)C$. Comparing $C$ to $AA^\top$ and applying Weyl once more shows that
+\[
+ \ell_i=\max\{0,(h_i-\beta)/(1+\alpha)-\epsilon\},
+\]
+rounded down, are lower bounds after sorting and padding by zeros. Only the certified residuals matter. In particular approximate eigenvectors need no accuracy assumption.
+
+\paragraph{Trace deficit.}
+Pool the lower bounds for each full state separately. Include zeros for flag directions. The dimensions are $d_B=D+1$ and $d_{RB}=2(D+1)$. Write $\phi(x)=-x\log_2 x$, $\phi(0)=0$. For $0\le x\le x+y\le1$,
+\[
+ -y/\ln2\le\phi(x+y)-\phi(x)\le\phi(y).
+\]
+Integrate the derivative for the lower bound and use scalar subadditivity for the upper bound. With $\Delta\ge1-\sum_i\ell_i$ and $0<\Delta<0.1$, concavity and normalization give
+\[
+ \left|S-\sum_i\phi(\ell_i)\right|\le \Delta\log_2(d/\Delta).
+\]
+This covers all omitted eigenvalues, any deficit on retained eigenvalues, and both reference components of the flag. The two entropy intervals are subtracted with outward rounding.
+
+\paragraph{Numerical results.}
+For the shifted example both deficits are below $5.057\cdot10^{-155}$. The table reports strict outer intervals for $F(\tau_D)$ in bits. The listed precision applies to the primary computation. We round the four endpoints used in Section~\ref{mom} downwards.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Case & $t$ & $\mu$ & $(N,D)$ & bits & $F(\tau_D)$\\
+\midrule
+Shifted & .722 & 550 & $(1350,1155)$ & 640 & $(4.80420,4.80421)\cdot10^{-135}$\\
+Larger cutoffs & .722 & 550 & $(1900,1629)$ & 640 & $(4.80420,4.80421)\cdot10^{-135}$\\
+Control & .722 & 500 & $(1350,1155)$ & 640 & $(-4.53,-4.51)\cdot10^{-123}$\\
+C2, direct & .722 & 800 & $(1900,1629)$ & 768 & $(4.88319,4.88320)\cdot10^{-193}$\\
+C2, edge & .7213 & 800 & $(1900,1629)$ & 768 & $(5.98573,5.98574)\cdot10^{-194}$\\
+First paper & .722 & 960 & $(2100,1950)$ & 864 & $(7.15227,7.15229)\cdot10^{-227}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We selected $\mu=550$ after a finite search. The wider cutoffs define another finite input and decoder. They provide a sensitivity check. The negative control says only that this particular decoded limit at $\mu=500$ has negative coherent information. It gives no converse for other inputs or decoders.
+
+\paragraph{A second computation for the shifted example.}
+A separate implementation uses translated polynomials and builds the probabilities before taking square roots. For each offset put $s_k=\sqrt{(k+d)!/k!}$ and $h=D-1-d$. With $X_k=[z^k]X(z)$ define
+\begin{align*}
+ X(z)&=\sum_{\substack{0\le n<N-d\\ n\equiv i\pmod3}}
+             s_n f_n f_{n+d}(z+1-T)^n,\\
+ Y(z)&=\sum_{k=0}^{h}\binom hk X_k\,T^{k+d/2}a^{k+1+d/2}
+                      (z+r)^{h-k}/s_k^2 .
+\end{align*}
+The entry is $s_j[z^{h-j}]Y(z)/\binom hj$. This follows by the binomial theorem and $\binom hk\binom{h-k}{h-j}=\binom hj\binom jk$. The second program orders the joint basis by output level first.
+
+For a block $H$ we form a thin factor $W$ and put $G=WW^\top$. A complete trial decomposition $U\Lambda U^\top$ of $G$ uses a square $U$ and diagonal entries clipped to $[0,1]$. If $\alpha=\|U^\top U-I\|_F<1$, the orthogonal polar factor $O$ satisfies $\|O-U\|_2\le\alpha$ by the singular values, and $\|U\|_2\le2$. Thus $\|U\Lambda U^\top-O\Lambda O^\top\|_2\le3\alpha$. By Weyl, including zero padding, each eigenvalue error is below $u=10^{-150}$ once we check
+\[
+  \|H-W^\top W\|_F+\|G-U\Lambda U^\top\|_F+3\alpha<u.
+\]
+The flag mass, bounded by subtracting the retained trace from one, is below $u$ on both sides. The scalar inequality above bounds the combined entropy error by $3(D+1)\phi(u)$. This calculation at 704 bits confirms the same open interval for the shifted example. Both programs use FLINT ball arithmetic \cite{arb}.
+
+\section{Scope and reproducibility}
+The companion archive contains the full commands and transcripts. Run \texttt{audit/dicke.py} for the rational estimates and \texttt{audit/edge.py} with each case in the table for the entropy intervals. The separate program is \texttt{audit/dicke\_alternative.py}. Small-system tests compare a direct application of the qubit channel with the spin formula for $1\le M\le6$. For all excitation counts through $M=12$, exact fractions verify the trace of the finite mixture at both visibilities. Other tests check the expansion by direct multiplication and compare both matrix constructions with Kraus sums.
+
+The file \texttt{formal/Dicke.lean} checks twelve declarations in Lean 4.36.0. These include scalar inequalities under explicit hypotheses and the final rational budgets. The spin identity, Taylor argument, evaluation of moments and spectra, entropy continuity and coding theorem are outside that formalization. A preliminary attempt to isolate every root of the Gram matrix at 704 bits was inconclusive. The residual checks in Section~\ref{spectral} need no eigenvalue separation. The computer-assisted proof relies on the stated mathematics and the arithmetic implementations. It has not undergone independent peer review.
+
+\paragraph{Attribution.}
+The modified comb and the C2 comparison point are due to Yi Yu. I used OpenAI Codex to assist with the derivation, the parameter search, implementation, checks and preparation of the manuscript.
+
+\begin{thebibliography}{9}\small
+\bibitem{yu} Y. Yu. An explicit block length for positive coherent information of Dicke codes on the qubit depolarizing channel: $M_0\le10^{193.96}$ at $p\le0.20835$. Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25221988}{doi:10.5281/zenodo.25221988}. See especially (C2) and Sections 10--11.
+\bibitem{spin} Y. Yu. The quantum capacity of the qubit depolarizing channel is positive for $p\le0.2061$: a finite-block certificate. Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25074176}{doi:10.5281/zenodo.25074176}.
+\bibitem{choir} R. G. Ahmed, S. Bhalerao, S. Lee, F. Leditzky, D. Leung, L. Schaeffer and G. Smith. A depolarizing choir sings in Gaussian harmony (2026). \href{https://arxiv.org/abs/2609.39747}{arXiv:2609.39747}, Theorem 6.
+\bibitem{henry} K. Henry. Improved lower bounds on the quantum capacity threshold of the qubit depolarizing channel (2026). \href{https://doi.org/10.5281/zenodo.24990550}{doi:10.5281/zenodo.24990550}.
+\bibitem{first} M. Aharodni. Positivity of the quantum capacity of the qubit depolarizing channel (2026). \href{https://github.com/qqhgdkktu/depolarizing-threshold/blob/c396ef6f771e432eb99e3e8458dbebfa7a4c610d/paper/preprint.tex\#L157-L241}{Section 5, revision c396ef6}.
+\bibitem{winter} A. Winter. Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints. \emph{Commun. Math. Phys.} 347, 291--313 (2016). \href{https://arxiv.org/abs/1507.07775}{arXiv:1507.07775}.
+\bibitem{devetak} I. Devetak. The private classical capacity and quantum capacity of a quantum channel. \emph{IEEE Trans. Inf. Theory} 51, 44--55 (2005). \href{https://arxiv.org/abs/quant-ph/0304127}{arXiv:quant-ph/0304127}.
+\bibitem{arb} F. Johansson. Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. \emph{IEEE Trans. Comput.} 66, 1281--1292 (2017). \href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+\end{thebibliography}
+\end{document}

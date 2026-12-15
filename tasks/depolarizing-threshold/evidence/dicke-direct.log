@@ -1,0 +1,27 @@
+python-flint 0.9.0 FLINT 3.6.0 precision 768 t = 7220 /10000 mu, N, D, exponent = 800 1900 1629 211
+offset 0
+offset 300
+offset 600
+offset 900
+offset 1200
+offset 1500
+channel formed 58.9
+charge 0
+dimension=543, factor rank=305, residual<=[6.25013e-211 +/- 7.02e-218]
+dimension=305, retained=300, gram<=[6.15468e-230 +/- 2.24e-236], residual<=[2.43608e-230 +/- 8.47e-237]
+dimension=1086, factor rank=313, residual<=[1.62037e-211 +/- 3.87e-217]
+dimension=313, retained=307, gram<=[2.14837e-222 +/- 2.14e-228], residual<=[2.02103e-230 +/- 4.82e-236]
+charge 1
+dimension=543, factor rank=305, residual<=[7.55708e-211 +/- 1.39e-217]
+dimension=305, retained=300, gram<=[6.14537e-230 +/- 4.71e-237], residual<=[2.01283e-230 +/- 7.97e-238]
+dimension=1086, factor rank=312, residual<=[2.88584e-211 +/- 2.11e-217]
+dimension=312, retained=306, gram<=[1.63486e-229 +/- 1.84e-235], residual<=[2.44516e-230 +/- 2.05e-236]
+charge 2
+dimension=543, factor rank=304, residual<=[1.36784e-210 +/- 3.47e-216]
+dimension=304, retained=300, gram<=[4.38020e-222 +/- 4.01e-228], residual<=[6.83061e-231 +/- 2.72e-237]
+dimension=1086, factor rank=312, residual<=[1.44899e-210 +/- 2.70e-217]
+dimension=312, retained=306, gram<=[2.46081e-229 +/- 3.09e-235], residual<=[3.76816e-230 +/- 4.36e-236]
+dimension 1630 deficit <= [2.640613492333e-207 +/- 2.34e-220]
+dimension 3260 deficit <= [2.393167367017e-207 +/- 1.38e-220]
+{"case": "direct", "Ic": "[4.8831977802e-193 +/- 4.12e-204]", "seconds": 234.29}
+PASS 4.88319e-193 < Ic < 4.88320e-193

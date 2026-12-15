@@ -1,0 +1,14 @@
+test_convolution (test_dicke.TestDicke.test_convolution) ... ok
+test_exact_factors (test_dicke.TestDicke.test_exact_factors) ... ok
+test_exact_spin_mass (test_dicke.TestDicke.test_exact_spin_mass) ... ok
+test_guardrails (test_dicke.TestDicke.test_guardrails) ... ok
+test_newton (test_dicke.TestDicke.test_newton) ... ok
+test_parameters_across_proofs (test_dicke.TestDicke.test_parameters_across_proofs) ... ok
+test_small_spins (test_dicke.TestDicke.test_small_spins) ... ok
+test_spectral_residual (test_dicke.TestDicke.test_spectral_residual) ... ok
+test_weights (test_dicke.TestDicke.test_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.644s
+
+OK

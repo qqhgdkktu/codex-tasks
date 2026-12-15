@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-15
+
+- Added [Shorter Dicke Blocks for the Qubit Depolarizing Channel](tasks/depolarizing-threshold/reports/dicke-blocks-en.pdf) as an unrefereed C11 preprint. At q ≤ 0.2085 a shifted Dicke input suffices for every integer M ≥ 4.2 × 10¹³⁹. The [verification record](tasks/depolarizing-threshold/DICKE-AUDIT.md) separates the fixed-input comparison, new input, two spectral checks and partial Lean formalization. The general threshold remains open.
+
 ## 2026-12-14
 
 - Included the [caterpillar construction](tasks/gyarfas-lehel/), [product triples](tasks/diophantine-septuple/affine/) and the two S3457 papers on [torsion](tasks/diophantine-septuple/torsion3457/) and [eight-descent](tasks/diophantine-septuple/mixed3457/) in the published catalogue as work for review. The general questions remain open.

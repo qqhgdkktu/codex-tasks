@@ -47,3 +47,7 @@ cp build/unrestricted.pdf build/three-use-threshold-en.pdf
 python paper/report.py build --unrestricted
 soffice --headless --convert-to pdf --outdir build build/three-use-threshold.docx
 ~~~
+
+## Shorter Dicke blocks, 15 December
+
+The English [entry point](dicke.tex) includes the [opening section](dicke-results.tex). The [Russian source](dicke-ru.md) and [Word generator](dicke_ru.py) produce the editable companion. The [verification guide](../DICKE-AUDIT.md#rebuilding-the-papers) gives the build versions, commands and scope. The [standalone archive](../reports/dicke-blocks-reproducible.zip?raw=true) contains the manuscripts, programs and original transcripts.

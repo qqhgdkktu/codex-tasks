@@ -1,0 +1,16 @@
+translated 0
+translated 300
+translated 600
+translated 900
+order 385 rank 235 eigenvalue error <= [5.5407408e-163 +/- 4.97e-171]
+order 385 rank 235 eigenvalue error <= [3.9715837e-163 +/- 4.88e-171]
+order 385 rank 235 eigenvalue error <= [3.7667450e-163 +/- 3.46e-171]
+order 770 rank 247 eigenvalue error <= [1.1591234e-162 +/- 4.94e-170]
+order 770 rank 247 eigenvalue error <= [6.9922408e-163 +/- 5.08e-172]
+order 770 rank 248 eigenvalue error <= [3.1435914e-163 +/- 2.16e-171]
+charge 0 ranks 235 247
+charge 1 ranks 235 247
+charge 2 ranks 235 248
+traces overlap True flag [5.056475950e-155 +/- 4.94e-165]
+Ic [4.80420266e-135 +/- 1.90e-144] seconds 77.1
+PASS
