@@ -14,6 +14,12 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Research in progress
 
+**[Denominator primes in a family of rational Diophantine sextuples](density3457/).** The local test admits a set of primes of density 1/32 for each sextuple in the family. For S3457 a stronger necessary test has density 301/55296. Every prime divisor of a rational seventh entry’s reduced denominator must be at least 47,947.
+
+[Preprint](density3457/density.pdf) · [LaTeX](density3457/density.tex) · [Checks and Lean scope](density3457/#reproduction) · [Reproduction archive for both notes](density3457/S3457-2026-12-15.zip?raw=1)
+
+**[Explicit lifts and a multinorm reduction for S3457](higher3457/).** Among 64 specified number fields, seven are necessary and sufficient for the four norm conditions on the shifted covering. The next Cassels–Tate pairing remains unevaluated. [Argument](higher3457/NOTES.md) · [Independent checks](higher3457/logs/audit.txt)
+
 **[An eight-descent on the genus-two Jacobian of S3457](mixed3457/).** The mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192. The rank remains between one and three. The [separate bound on forcing primes](mixed3457/FORCING.md) completes the local list for the orbit family, including the prime 7.
 
 [Paper](mixed3457/mixed.pdf) · [LaTeX](mixed3457/mixed.tex) · [Audit](mixed3457/AUDIT.md) · [Lean 4](mixed3457/Mixed.lean) · [Run record](mixed3457/logs/full.txt) · [Reproduction archive](mixed3457/Mixed-reproduction.zip?raw=1) · [По-русски](mixed3457/RESULT-RU.md) · [Word](mixed3457/Mixed-RU.docx?raw=1)
@@ -115,6 +121,8 @@ python3 report/check_extensions.py
 sh unbounded/verify.sh
 sh rank3457/verify.sh
 sh mixed3457/verify.sh
+sh density3457/verify.sh
+sh higher3457/check.sh
 ```
 
 See the [extension verification record](unbounded/VERIFICATION.md), [four-descent audit](rank3457/AUDIT.md) and [eight-descent audit](mixed3457/AUDIT.md) for precise dependencies. Formal verification covers selected lemmas and finite tables. The geometric arguments and the full descents are outside Lean.
@@ -128,6 +136,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 Русские изложения и дополнительные материалы сгруппированы по темам.
 
 * **Структура семёрки.** [Пятёрка с парой произведения −1](general/RESULT-RU.md), [четырёхциклы](irregular/RESULT-RU.md), [регулярные пятёрки](theta/RESULT-RU.md), [исключение семиугольника](heptagon/RESULT-RU.md) и [общая тройка](core/RESULT-RU.md).
+* **Знаменатели седьмого числа.** [Русское изложение](density3457/Density-RU.pdf) · [Word](density3457/Density-RU.docx?raw=1) · [Препринт](density3457/density.pdf).
+* **Следующее спаривание.** [Условие на нормы из семи полей](higher3457/RESULT-RU.md).
 * **Спуск уровня 8.** [Смешанное спаривание и роль локального теста](mixed3457/RESULT-RU.md) · [Русское изложение в Word](mixed3457/Mixed-RU.docx?raw=1) · [Препринт](mixed3457/mixed.pdf).
 * **Новая оценка для S3457.** [Сито и 48 направлений](torsion3457/RESULT-RU.md) · [Текст на русском в Word](torsion3457/S3457-RU.docx?raw=1) · [Препринт на английском](torsion3457/orbits.pdf).
 * **Поиск седьмого числа.** [Семь простых делителей](last-pair/RESULT-RU.md), [66 исключённых шестёрок](unbounded/RESULT-RU.md) и [условие делимости в якобиане S3457](rank3457/RESULT-RU.md).

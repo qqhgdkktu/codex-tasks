@@ -2,6 +2,8 @@
 
 ## 2026-12-15
 
+- Added the [denominator sieve](tasks/diophantine-septuple/density3457/) and [multinorm calculation](tasks/diophantine-septuple/higher3457/) for rational Diophantine sextuples. The prime bounds are necessary conditions. The rank for S3457 remains between one and three.
+
 - Added the [triangular height argument](tasks/triangular-split/height/) to the existing research entry. It counts parameters allowing a small third entry and gives a proposed exclusion of quadruples for every odd p between 3 and 1999. The general split-prime question remains open.
 
 ## 2026-12-14

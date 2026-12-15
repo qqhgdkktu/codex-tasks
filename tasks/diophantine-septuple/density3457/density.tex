@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Denominator primes in a family of rational Diophantine sextuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={Local conditions and a divisibility test on an elliptic curve},
+ pdfkeywords={rational Diophantine septuple, D(1), S3457, denominator, Chebotarev, elliptic curve}}
+\title{Denominator primes in a family of rational Diophantine sextuples}
+\author{Mikita Aharodni}
+\date{15 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Denominator primes in rational Diophantine sextuples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Denominator primes in a family of\\[1.5pt]
+rational Diophantine sextuples\par}
+\vspace{6pt}
+{\large Local conditions and a divisibility test on an elliptic curve\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 15 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{12pt}
+
+\term{Abstract}In an infinite family of rational Diophantine sextuples the five ratios to one entry are independent modulo squares. For each member, the primes admitting a local extension of negative valuation have natural density $1/32$. We give an exact test at the exceptional places. For a rational extension, the denominator must be a square. A further necessary test using division by twelve on an elliptic curve has density at most $161/27648$ in the family and exactly $301/55296$ for S3457. For S3457 every denominator prime is at least $47947$, and the seventh entry would give an independent square class. Existence remains undecided.
+
+\section{The local question}
+
+For a set $T$ of six distinct nonzero rationals with $1+ab$ a rational square whenever $a,b\in T$ are distinct, an extension must satisfy
+\[
+                  1+ax=y_a^2\qquad (a\in T).
+\]
+A seventh entry must be nonzero and outside $T$. Signs are unrestricted and zero is a square \cite{duj}. Write $\normal(T)$ for the odd primes $p$ at which every $a$ is a unit and there exists $x\in\Q_p$ with $v_p(x)<0$ satisfying these equations over $\Q_p$.
+
+Put $e=(-2673,972,1100)$, and define
+\begin{align}
+ E:\quad Y^2&=\prod_{\ell=1}^3(X-e_\ell),\qquad P=(0,53460),\qquad S=(1296,15876), \label{eq:E}\\
+ V_n&=\left\{-\frac{55}{36},-\frac{27}{20},\frac59\right\}
+ \cup\left\{\frac{X(nP+jS)}{1485}:0\le j<3\right\},\qquad
+ n\text{ odd},\ |n|\ge3. \label{eq:V}
+\end{align}
+These are the sextuples of \cite[\S4]{orbit}. In particular $V_5$ is S3457. Davis \cite{davis} observed the necessary common-character condition and derived restrictions from the three fixed entries.
+
+\theorem{1}{Denominator primes}For each $n$ in \eqref{eq:V},
+\begin{equation}
+ \boxed{\quad\dim_{\F_2}\langle a/(5/9):a\in V_n\rangle_{\Q^\times/\sq}=5,
+ \qquad \operatorname{dens}\normal(V_n)=\frac{1}{32}.\quad} \label{eq:main}
+\end{equation}
+The density is over primes for fixed $n$. Theorem~2 fixes $p$ instead. The stronger necessary condition for a rational extension is Theorem~5.
+
+\newpage
+\section{From primes to square classes}
+
+For $p$ away from $2$ and the numerators and denominators of $T$, division of two square conditions for $v_p(x)<0$ shows that every ratio $a/b$ reduces to a square. Conversely, if all ratios are squares modulo $p$, choose $b\in T$ and $x=p^{-2m}/b$ for any $m\ge1$. Then $p^{2m}(1+ax)=p^{2m}+a/b$ is a square unit by Hensel's lemma. Thus $\normal(T)$ is exactly the set of completely split primes of
+\[
+                 \Q\left(\sqrt{a/b}:a\in T\right)
+\]
+away from the excluded places. Its density is $2^{-r}$ by Kummer theory and Chebotarev \cite[Theorem 28.9 and Remark 28.12]{cheb}, with $r$ the dimension of the ratio classes. No claim is made about actual global denominators attaining this density.
+
+For $V_n$ use $b=5/9$. The other two fixed ratios have classes $-11$ and $-3$. Hence the remaining task is to exclude
+\begin{equation}
+ d\prod_{j\in I}\frac{X(nP+jS)}{825}\ \in\ \sq,
+ \quad \varnothing\ne I\subseteq\{0,1,2\},\quad
+ d\in\{1,-3,-11,33\}. \label{eq:rel}
+\end{equation}
+The point $S$ has order three by the tangent law. The reductions of $P$ at $13$ and $181$ have orders $6$ and $51$. Good reduction is injective on rational torsion at these odd primes \cite{sil}, so $P$ has infinite order. No point under consideration is torsion or has abscissa zero, since the latter would be $\pm P$.
+
+\term{Why finiteness is easier}As functions of $Q$ on $E$, each $X(Q+jS)$ has two simple zeros at $\pm P-jS$ and a double pole at $-jS$. The zeros are pairwise distinct and disjoint from the poles. For each relation the corresponding double cover of $E$ has genus $1+|I|$ by Riemann--Hurwitz. Faltings' theorem \cite{fal} gives finitely many exceptional indices, but does not identify them. The next three sections exclude all of them.
+
+\section{Eleven split cubics}
+
+Set $Q=nP+j_0S$, $x=X(Q)$. Choose $j_0$ so that for $h=|I|=1$ the selected point is $Q$, and for $h=2$ the omitted point is $Q$. For $h=3$ take $j_0=0$. For each $\ell$,
+\begin{equation}
+                 (x-e_\ell)/(-e_\ell)\in\sq . \label{eq:anchors}
+\end{equation}
+Indeed $Q-P\in2E(\Q)$, since $n$ is odd and $S$ has order three. Apply the split two-descent map \cite{sil}.
+
+Write $a=-1056=X(P+S)$, $b=3861/4=X(P-S)$, $s=1296$ and
+\[
+             H(x)=\frac{x(x-a)(x-b)}{(x-s)^2}.
+\]
+The two chord slopes with endpoints $Q,\pm S$ give
+\begin{equation}
+          X(Q+S)X(Q-S)=s^2\frac{(x-a)(x-b)}{(x-s)^2}. \label{eq:prod}
+\end{equation}
+
+\newpage
+With $w=( -3993,507,33275)/4$ and $b'=(792,-468,3564)$, expansion gives
+\begin{equation}
+     H(x)-w_\ell=(x-e_\ell)\left(\frac{x-b'_\ell}{x-s}\right)^2 .
+\end{equation}
+Here $w_\ell=H(e_\ell)$ and $b'_\ell=X((e_\ell,0)+S)$, so none of the additional factors vanishes. Moreover $w_\ell/e_\ell$ is a nonzero square by setting $x=0$. Thus \eqref{eq:anchors} holds for $H(x),w$ in place of $x,e$.
+
+For $h=1,2,3$ respectively, let $u=x,x,H(x)$ and take the list $L$ to be $(0),(a,b),(0)$. Write $f=e$ for $h<3$ and $f=w$ for $h=3$. For the subset $J$ in the table let $U$ be $L$ followed by $(f_j)_{j\in J}$. By \eqref{eq:rel}--\eqref{eq:prod} there must be a point with $y\ne0$ on
+\begin{equation}
+ y^2=D\prod_{z\in U}(u-z),\qquad
+ D=\operatorname{sf}\left(d\,33^{h\bmod2}\prod_{j\in J}(-f_j)\right).
+\end{equation}
+Here $\operatorname{sf}$ takes a signed squarefree representative. The values $x=a,b$ are impossible since they require $n=\pm1$. Replacing $(u,y)$ by $(Du,Dy)$ makes the cubic monic. Translate the first root to zero and scale by a rational square to obtain the listed integral roots.
+
+\begin{center}\small
+\begin{tabular}{rrcrrl}
+\toprule
+$h$&$d$&$J$&$D$& roots & descent counts\\
+\midrule
+1&1&13&$-11$&$(-100,0,243)$&32, 8, 4\\
+1&$-3$&13&33&$(-729,0,300)$&64, 16, 8, 4\\
+1&$-11$&12&33&$(-121,0,44)$&64, 16, 8, 4\\
+2&1&1&33&$(-4,0,5)$&16, 4\\
+2&$-3$&1&$-11$&$(-15,0,12)$&32, 8, 4\\
+2&$-11$&2&33&$(0,29645,29744)$&256, 64, 32, 16, 8, 4\\
+2&33&2&$-11$&$(-89232,-88935,0)$&512, 128, 32, 16, 8, 4\\
+3&1&13&$-11$&$(-25,0,3)$&32, 8, 4\\
+3&$-3$&12&1&$(-3993,0,507)$&128, 32, 8, 4\\
+3&$-11$&12&33&$(-14641,0,1859)$&128, 32, 16, 8, 8, 8, 4\\
+3&33&12&$-11$&$(-5577,0,43923)$&256, 64, 16, 8, 8, 8, 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $13$ in the third column means $\{1,3\}$. To verify the last column, write the ordered roots as $r_i$. The Kummer classes of $z-r_i$ have signs $+++ $ or $+--$. Each prime appearing to odd order occurs in two positions and divides the corresponding root difference. At a root replace the zero coordinate by the product of the other two. Include the identity with trivial classes.
+
+Test these triples successively modulo $2^8,3^6,5^4,7^4,11^4,13^3$, stopping at four. For integral $z$ require $z-r_i$ to belong to the indicated classes times squares modulo the modulus, allowing zero. For negative valuation the valuation is even, and each factor is a local square by their square product and equal unit classes, except possibly at $2$ with valuation $-2$. In that case test $4z-4r_i$ for all odd $4z$. Four classes bound the rank by zero. Good reductions in \file{rational.py} bound torsion by a power of two. No root has both its differences to the others square, so none is a double. Only the identity and the three roots remain.
+
+\newpage
+\section{The remaining square abscissa}
+
+When $h=1$ and $d=33$, equation~\eqref{eq:rel} says that $x=X(nP+jS)$ is a square. We show that this is impossible. Replacing $(n,j)$ by $(-n,-j)$ if necessary gives $n\equiv1\bmod4$.
+
+\term{A finite sieve}Start with the $3780$ pairs $(n\bmod 5040,j\bmod3)$ subject to this sign convention. At each prime in the table the order of $P$ divides $5040$. Retain infinity, zero and nonzero square abscissae. In particular a pole never causes rejection. The last row gives the successive numbers of pairs remaining.
+\begin{center}\small
+\setlength{\tabcolsep}{3.35pt}
+\begin{tabular}{lrrrrrrrrrrrrrr}
+\toprule
+$p$&19&23&29&31&43&53&61&67&79&83&89&107&113&431\\
+$\ord(P)$&12&12&18&9&24&30&8&7&42&42&48&60&30&70\\
+pairs&2520&1680&1120&560&140&84&42&30&18&12&6&4&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sole survivor in \file{orbit.py} is $(1,0)$. Thus $Q=P+2R$ with
+\[
+ R=\frac{n-1}{2}P,\qquad R\equiv O\quad\text{at }p=13,29,59,61,79,
+\]
+since the respective orders are $6,18,12,8,42$, all divisors of $2520$. This congruence will fix signs simultaneously at the five primes.
+
+\term{A consistent choice of roots}Let $T(X)$ be the ordinate on the tangent at $R$ and $L(X)$ the ordinate on the line through $P,2R$. No vertical line or collision occurs since $|n|\ge3$ is odd, $n\equiv1\bmod5040$ and $P$ has infinite order. For $e$ any root in \eqref{eq:E} set
+\[
+              v_e=\frac{L(e)(X(R)-e)}{(-e)T(e)} .
+\]
+Intersecting the lines with $E$ gives $T(e)^2=(X(R)-e)^2(X(2R)-e)$ and $L(e)^2=(-e)(X(2R)-e)(x-e)$, whence $v_e^2=1-x/e$. At each of the five primes use the local parameter $z=-X(R)/Y(R)$ at infinity. As $z$ tends to zero,
+\[
+ T(e)=\tfrac12 z^{-3}+O(z^{-2}),\quad
+ L(e)=-\tfrac12 e z^{-1}+O(1),\quad X(R)=z^{-2}+O(1).
+\]
+These leading terms follow from the tangent slope and $z(2R)=2z+O(z^2)$. The coefficients are integral at the selected primes and $2e$ is a unit. Thus $v_e\equiv1$ at all five places.
+
+\term{A conic parameter}Set $i=1100$, $j'=-2673$, $k=972$, $c=i/j'=-100/243$,
+$u=v_i$, $v=-v_{j'}$ and $t=(v-1)/(u-1)$. Since $x\ne0$, $t$ is finite and has negative valuation at all five primes. From $v^2-1=c(u^2-1)$ one obtains
+\begin{equation}
+ u=1+\frac{2(c-t)}{t^2-c},\qquad
+ x=\frac{4i\,t(t-1)(t-c)}{(t^2-c)^2}.
+\end{equation}
+
+\newpage
+\section{A descent over the real quadratic field}
+
+Both $it(t-1)(t-c)$ and $h=(t^2-c)^2-4(i/k)t(t-1)(t-c)$ are nonzero squares by the preceding formula and $v_k^2=1-x/k$. In $K=\Q(\theta)$ with $\theta=\sqrt{22}$, write
+\begin{equation}
+ g=t^2-\frac{40\theta+550}{243}t-\frac{4000\theta+30700}{59049},
+ \qquad h=g\bar g,\qquad \alpha=it g .
+\end{equation}
+The norm of $\alpha$ is a rational square $s_0^2$. Therefore $\alpha$ represents a rational class in $K^\times/K^{\times2}$, since
+$\alpha=(\alpha+s_0)^2/(\operatorname{Tr}\alpha+2s_0)$ after choosing the sign with $\alpha+s_0\ne0$.
+
+Outside $2,3,5,7,11$ the valuation of $t$ is even whenever it is nonzero, by the square $it(t-1)(t-c)$. At a pole $g$ has twice this valuation. At integral $t$ the two factors $g,\bar g$ are coprime locally, since their resultant is $2^{11}5^4 7^3 11/3^{20}$. Thus the valuation of $g$ is even as well. Since $K$ is unramified outside this list, a rational representative of $\alpha$ may be taken to be a signed squarefree product of the five primes.
+
+At $13,29,59,61,79$, all split in $K$, the quantity $\alpha/(it(t-1)(t-c))$ reduces to $1$ because $t$ has a pole. The five Legendre tests leave exactly $1,22$ among the $64$ representatives. Both are squares in $K$. With $D_*=(220+70\theta)/27$, the point $(it/D_*^2,i\sqrt{\alpha}/D_*^3)$ has nonzero first coordinate on
+\begin{equation}
+       C:\quad y^2=x^3+Ax^2+Bx,\qquad A=10\theta-55,\quad B=100\theta-475.
+\end{equation}
+
+\term{Two isogenies}For $C$ and its two-isogenous curve with coefficients $(-2A,A^2-4B)$ use the descent map taking a nonzero abscissa to its square class, $(0,0)$ to the constant coefficient of the quadratic factor, and infinity to $1$. The product of the image sizes is $2^{2+\operatorname{rank} C(K)}$ \cite[Ch.~X, \S4]{sil}.
+
+The ring $\Z[\theta]$ is principal. The Minkowski bound $\sqrt{22}$ requires only the primes above $2,3$, generated by $14+3\theta$, $\pi=-5-\theta$, $\rho=\theta-5$. Modulo squares the units are generated by $-1$ and $\epsilon=197+42\theta$ by Dirichlet's unit theorem. Indeed $\epsilon$ has norm one and is totally positive but not square, since the rational part of a square root would have square $98$ or $99$. Also $5$ is inert, $B=-25\pi^2/\epsilon$ and $A^2-4B=125\pi^3\rho/\epsilon$.
+
+\newpage
+For coefficients $(a_0,b_0)$ a class $d_0$ is supported on the prime divisors of $b_0$ and the units. This follows by considering valuations of $x$ outside that support. Substitute $x=d_0 (m/l)^2$ to obtain the necessary square
+\begin{equation}
+       d_0 m^4+a_0m^2l^2+(b_0/d_0)l^4 .
+\end{equation}
+This includes the images of the root and infinity by setting $m=0$ or $l=0$. Locally take $m=1$ or $l=1$ and enumerate the other variable over the quotient ring. On the second curve $x$ must be positive at both embeddings when nonzero, since the quadratic discriminant is $16B<0$ there. The table gives the successive counts in \file{quadratic.py}.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrl}
+\toprule
+ & start & real & $\pi^5$ & $\rho^5$ & $25$ & $32$ & representatives\\
+\midrule
+$C$ &16&16&8&4&2&2&$1,-\epsilon$\\
+$C'$ &32&16&8&8&8&2&$1,15\epsilon$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the rank is zero. The orders of the two reductions of $C$ above $13$ are $12,16$, and above $29$ they are $24,24$. The torsion order divides four. Since $A^2-4B$ is nonsquare, only $(0,0)$ has order two. It is not a double because $B$ is negative at both embeddings and a double with abscissa zero would require a square root of $B$ by duplication. Hence $C(K)=\{O,(0,0)\}$, a contradiction. This proves Theorem~1. \done
+
+\section{Fixing the prime instead}
+
+Let $p\ge13$. Unless $-3,-11$ are both squares modulo $p$, the three fixed entries already rule out $p$ from every denominator. Otherwise $825=25\cdot33$ is a square. In $E(\Fq)$ write
+\[
+ H_0=\langle2P\rangle,\qquad r=|H_0|,\qquad
+ \eta=\begin{cases}
+ |H_0\cap\langle S\rangle|&\text{if $-2,13$ are both nonzero squares modulo $p$,}\\
+ 0&\text{otherwise.}
+ \end{cases}
+\]
+Let $N_p$ count the odd classes $n\bmod 2r$ for which each finite nonzero $X(nP+jS)/825$ is a square modulo $p$. Zeros and poles are ignored here. This remains a necessary condition by using the ratio to $5/9$ at every unit entry, even when some other entry is not a unit.
+
+\theorem{2}{Index count}Under the two fixed-entry conditions above,
+\begin{equation}
+                 \boxed{\quad\left|N_p-\eta-\frac{r}{8}\right|
+                         \le 3\sqrt p.\quad} \label{eq:bound}
+\end{equation}
+For $r$ small relative to $\sqrt p$ this estimate can be weaker than the trivial interval $[0,r]$.
+
+\newpage
+\textit{Proof.} The odd classes run through $P+H_0$ once. On $E$ take $f_j(Q)=X(Q+jS)/825$ for $j=0,1,2$. Assign the quadratic character $\chi_j$ of a value, with $0$ at a zero and $+1$ at a pole, where its leading coefficient is square. The other two values at such a pole are $1296/825$, also squares. The six zeros are distinct. Indeed $P$ is not two-torsion and $X(2P)-1296=-3744/25$, so a collision outside the small primes could occur only at $13$, which fails the anchor conditions. A pole cannot be a zero of a different function since $P\notin\langle S\rangle$.
+
+For a nonempty subset $I$ of the three indices put $S_I=\sum_{Q\in P+H_0}\prod_{j\in I}\chi_j(Q)$. Factor Frobenius minus the identity as
+\[
+             E\xrightarrow{\ \pi\ }E/H_0\xrightarrow{\ \phi\ } E .
+\]
+The first map is the quotient, and both are separable isogenies \cite{sil}. Put $m=\deg\phi=\#E(\Fq)/r$. In the reverse order $\pi\phi$ is Frobenius minus the identity on the quotient, by surjectivity of $\pi$. Consequently $\phi(R)\in H_0$ if and only if $R$ is rational over $\Fq$, with exactly $m$ such preimages for each element of $H_0$.
+
+The smooth double cover of $E/H_0$ obtained by adjoining a square root of $\prod_{j\in I}f_j(P+\phi(R))$ has $2m|I|$ simple branch points and genus $1+m|I|$. Its point count minus that of $E/H_0$ equals $mS_I$, including the two points over each pole with square leading term. Pullback embeds the base Jacobian up to isogeny, since pullback followed by pushforward multiplies by two. The Weil bound on the complementary factor gives
+\[
+                  |m S_I|\le 2m|I|\sqrt p .
+\]
+Equivalently one can subtract the two Frobenius traces on first cohomology \cite{weil}. Expand $\prod(1+\chi_j)/8$ and sum on the coset. The sum differs from $r/8$ by at most $3\sqrt p$, since $\sum_{I\ne\varnothing}|I|=12$.
+
+Each accepted zero contributes $1/2$ instead of $1$. At a zero the other two values are $-32/25$ and $117/100$. Thus all zeros on the coset pass exactly when $-2$ and $13$ are squares. For either sign, $\pm P-jS$ is in the coset exactly when $jS\in H_0$. The total missing weight is precisely $\eta$. This proves \eqref{eq:bound}. \done
+
+\term{Example}At $181$ one has $17P=-S$, $r=51$, $N_p=15$ and $\eta=0$. The possible classes are $0,\pm5,\pm7\bmod17$. Thus $181$ passes this test for $V_5$ but fails it for $V_{43}$ and $V_{71}$, even though all three share the same seven forcing primes for the numerator \cite{davis}.
+
+\newpage
+\section{An additional obstruction for S3457}
+
+\theorem{3}{Signed independence}Let $T=V_5$ and let $x\ne0$ be a rational number with $1+ax$ square for all $a\in T$. Then the eight elements of $\{-1,x\}\cup T$ are independent in $\Q^\times/\sq$.
+
+\textit{Proof.} The signed products of subsets of $T$ yield $128$ distinct square classes, as checked by exact factorization in \file{seventh.py}. It remains to exclude
+\[
+                 x=Dz^2,\qquad z\in\Q^\times,
+\]
+for each of their signed squarefree representatives $D$. This test uses the twist construction in \cite[\S\S2--3]{orbit} with a different set of classes. For every three-element subset $I$ of $\{0\}\cup T$ we would have a point on
+\begin{equation}
+      Y^2=\prod_{a\in I}(X+aD),\qquad X=D/x=1/z^2.
+\end{equation}
+Each factor is $(1+ax)/z^2$. The point must have infinite order. Indeed at both $p=31,37$ all entries of $T$ are integral and $v_p(x)>0$ by the numerator test \cite{davis}. These two prime tests are repeated directly. Thus $v_p(X)\le0$. If it is negative the point is in the torsion-free formal kernel. If it is zero, $p\mid D$ and the reduction is a smooth affine point on $Y^2=X^3$. Its order in the additive group of the smooth locus is $p$, and the reduction kernel is torsion-free. A torsion point could not have orders both $31$ and $37$.
+
+The table \file{seventh.csv} supplies one rank-zero triple for each $D$, using $19$ different triples. Bit zero in the mask selects $-1$, followed by the entries in the order of \file{S3457.csv}. In the triple code, index zero denotes the zero coefficient. For each curve translate and scale the roots to integers as in Section 3. Use two square classes generated by the sign and primes dividing twice the product of root differences, with the third class given by their product.
+
+For an actual local point of abscissa $U$ off the roots, the classes $A_i$ of a global point satisfy
+\begin{equation}
+                    \prod_{i=1}^3(A_i,U-r_i)_p=1
+\end{equation}
+in quadratic Hilbert symbols. For abscissa $Z\ne U$ multiply the Steinberg identities for $(Z-r_i)/(Z-U)$ and $1-(Z-r_i)/(Z-U)$, using both square products. The equality at $Z=U$ follows from $(a,a)_p=(a,-1)_p$ and at a root by continuity. The script reuses the verifier in \cite{orbit}, with the twist support recomputed for the present list. The constraint space has dimension two in every row. The Kummer image of a split cubic has dimension two plus its rank, so the rank vanishes. A separate PARI calculation on the original cubics also gives $128$ upper bounds of zero. This proves the assertion. \done
+
+The conclusion restricts the square class of an extension of S3457. There are infinitely many classes outside this span. The theorem supplies no height bound for those classes.
+
+\newpage
+\section{Exact local conditions at the remaining places}
+
+Write $L_p(n)$ for the existence of $x\in\Q_p$ with $v_p(x)<0$ and all six squares, now allowing nonunit entries. Put $c_0=5/9$ and $a_0=-55/36$, $b_0=-27/20$. In this section a denominator exponent is $h=-v_p(x)>0$.
+
+\theorem{4}{Local lifts}At $2,3,5$ the only possible positive exponents are $2,2,1$, respectively, and each occurs locally. The primes $7,11$ are impossible. At $p\ge13$ require the two fixed ratios to be squares modulo $p$ and the index to pass the test defining $N_p$. Then $L_p(n)$ holds exactly when no moving abscissa has valuation one. The number of admissible odd classes modulo $2rp$ is
+\begin{equation}
+ L_p^*=\begin{cases}
+ pN_p & [2r]P=O\pmod{p^2},\\
+ pN_p-2\eta(p-1)&\text{otherwise}.
+ \end{cases} \label{eq:lifts}
+\end{equation}
+
+\textit{Proof.} At $2$ the unit $c_0$ forces $h$ even. For $h\ge4$ comparing $a_0$ and $c_0$ would make $4a_0/c_0=-11$ a square modulo $8$. At $3$ the entry $c_0$ forces $h$ even, and $h\ge4$ gives odd valuation $3-h$ at $b_0$. At $5$ the entry $b_0$ forces $h$ odd. If $h\ge3$ then $25b_0/c_0=-243/4$ would be a square modulo $5$. The local witnesses $a_0,c_0,b_0$ respectively work by pair compatibility and the fact that $1+x^2$ is a local square in each case. At $7,11$ use the unit ratios of classes $-11,-3$ respectively.
+
+For $p\ge13$ under the stated tests, $h$ is even by $c_0$. A pole of $X$ has negative even valuation and square leading unit. Thus $X/825$ at a pole is itself a local square. By Section~6 at most one moving entry can have positive valuation $w$. If $w=1$ the corresponding equation has odd valuation $1-h$. Otherwise take $x=u^2/(c_0p^2)$ with $u$ a unit. All finite units and poles work, as does a zero with $w>2$. At $w=2$ choose $u$ so $1+Cu^2$ is a nonzero square modulo $p$, where $C=X/(825p^2)$ reduced modulo $p$. There are at least $p-5$ pairs of nonzero residues $u,y$ with $y^2-Cu^2=1$ by the split or nonsplit norm count.
+
+There are $2\eta$ accepted zero classes. At one of them $Q=nP+jS$ equals $\pm P$ modulo $p$. Since $2Y(P)$ is a unit, $w\ge2$ means exactly $Q=\pm P$ modulo $p^2$ with the same sign. The $p$ lifts differ by multiples of $[2r]P$ in the order-$p$ reduction kernel. If this element is nonzero exactly one lift works. Otherwise $[3](Q\mp P)=3(n\mp1)P$ vanishes modulo $p^2$, since $3(n\mp1)$ is an even annihilator of $P$ modulo $p$, hence a multiple of $2r$. Multiplication by three is injective on the kernel. All lifts then work. \done
+
+\newpage
+\section{The denominator of a rational extension}
+
+Let $K_n=\Q(\sqrt{a/c_0}:a\in V_n)$ and let $\mathcal D_n$ consist of primes $p\ge13$ outside the support of $V_n$ that split completely in $K_n$ and satisfy $P\in12E(\F_p)$. The support comprises prime divisors of all six numerators and denominators.
+
+\theorem{5}{A global necessary condition}If $x=N/d$ is a nonzero rational extension in lowest terms with $d>0$, then $d$ is a square. Each prime dividing $d$ is at least $3853$, and each outside the support belongs to $\mathcal D_n$. For S3457 every prime dividing $d$ is outside the support and is at least $47947$. Moreover
+\begin{equation}
+ \boxed{\quad\operatorname{dens}\mathcal D_n\le\frac{161}{27648},
+ \qquad\operatorname{dens}\mathcal D_5=\frac{301}{55296}.\quad} \label{eq:global}
+\end{equation}
+These are statements about a necessary test. Passing the test supplies no rational point.
+
+\textit{Proof.} By \cite[\S4, Lemma 2]{orbit}, $x=X(mP+jS)/1485$ for odd $m$. Recall the first steps of the sieve of \cite[\S5]{orbit}. For two abscissae written projectively as $(u:v)$ and $(u':v')$, compatibility requires $1485^2vv'+uu'$ to be square modulo a good prime, using $(X:1)$ at finite points and $(1:0)$ at a pole. The latter follows on multiplying by a square of the formal parameter. From the $108$ possible triples $(m,j,n)$ modulo $(12,3,12)$ the primes $103,199,13,23$ leave $36,28,24,12$ in succession. The survivors have $j=0$ and $m=\pm1\bmod12$. Negate $m$ if necessary.
+
+Set $R=(m-1)P$, nonzero since $x\ne0$. At $2,3,5$ the parameter $z=-X/Y$ at $12P$ has valuation $3,2,1$ respectively. At any nonzero multiple $R$ these are lower bounds by the integral formal group. With $U=X(R)$ and $z=z(R)$, we have $v_p(U)=-2v_p(z)$, and the chord formula gives
+\[
+ X(P+R)=\frac{-4469256}{U}+\frac{2\cdot53460^2}{U^2}
+                              +\frac{2\cdot53460}{zU}.
+\]
+Thus $x$ is integral at all three places. Theorem~4 excludes $7,11$. All other denominator exponents are even by $c_0$. If $p\mid d$, reduction gives $mP=O$ at $p$. Thus $k_p=\ord(P\bmod p)$ divides $m$, so $(k_p,6)=1$. This implies $P\in12E(\F_p)$, and the unit condition gives the required splitting by Section~2.
+
+\newpage
+\section{A cubic test and the nine thirds of the point}
+
+\term{A preliminary test}Every $p\mid d$ has $3$ a cube modulo $p$. To see this let $F(X)$ be the cubic in \eqref{eq:E} and $\ell(X)=15876+67(X-1296)$. Then $F(X)-\ell(X)^2=(X-1296)^3$. On $\langle P\rangle$ the class of $Y-\ell(X)$ modulo cubes, set equal to $1$ at $O$, is a homomorphism. Indeed the subgroup does not contain $S$, since its order is prime to three. On the three intersections of a line $Y=L(X)$ with the curve, the product of the values is
+\[
+              \prod_{F(x)=L(x)^2}(L(x)-\ell(x))
+                    = (L(1296)-\ell(1296))^3 ,
+\]
+counting multiplicities. This follows by evaluating the monic cubic at the zero of $L-\ell$, with the constant case immediate. On a vertical line the product at the two finite points is $-(X-1296)^3$. The image of $\langle P\rangle$ is trivial, hence $53460-\ell(0)=2^9 3^5$ is a cube.
+
+The field $K_n$ contains $F_\zeta=\Q(\sqrt{-3})=\Q(\zeta_3)$. Therefore the ratio and cube tests alone give density $1/96$ by adjoining $\sqrt[3]{3}$ to $K_n$. The latter has degree $32$ and cannot contain a cubic subfield. For example $181$ passes the local test for S3457 but $3^{60}\equiv132\bmod181$, so a rational extension cannot have $181$ in its denominator.
+
+\term{The full test at three}Let $L_3$ be the field of the nine points $R$ with $3R=P$. It contains the three-torsion by taking differences, hence $F_\zeta$ by the Weil pairing. Over $F_\zeta$ use one third as origin and $S$ as the first basis vector of the translation space. The determinant on the three-torsion is one. The action is therefore contained in the group of $27$ transformations
+\begin{equation}
+                 (x,y)\longmapsto(x+ty+a,y+b),\qquad t,a,b\in\F_3 .
+\end{equation}
+
+Two Frobenius elements generate this group. Both primes split in $F_\zeta$ and the inverse image of $P$ under $[3]$ is finite \'etale at them by good reduction. At $13$ the curve has $12$ points, so the linear part is nontrivial, i.e. $t\ne0$. At $97$ let $u^3=2$, irreducible over $\F_{97}$. In this cubic field put
+\[
+            R=(21+2u+13u^2,\ 30+86u+24u^2).
+\]
+Direct addition gives $3R=P$ and $\operatorname{Frob}_{97}R-R=(8,20)$. This rational three-torsion point is independent of $S=(35,65)$ modulo $97$. Hence the linear part is trivial and $b\ne0$. Conjugating this translation by the first element yields a second independent translation. This proves fullness. Exactly seven group elements fix a point, the identity and the six with $b=0$, $t\ne0$. Thus the fraction passing three-divisibility over $F_\zeta$ is $7/27$.
+
+\newpage
+\section{The four-division condition}
+
+Put $F_0=\Q(\sqrt{-3},\sqrt{-11})\subset K_n$ and let $T_i=(e_i,0)$. For clarity write $A=\sqrt{-3}$ and $B=\sqrt{-11}$ in this section only. Set
+\[
+ (u,v,w)=(-9AB,18A,10B),\quad z=uv+uw+vw,\quad
+ R=(z,uvw-(u+v+w)z).
+\]
+Here $uvw=-53460$ and $F(X)-(uvw-(u+v+w)X)^2=X(X-z)^2$, so $2R=P$. Its four conjugates are distinct since all three nonconstant basis coefficients of $z$ are nonzero. They are exactly the four halves of $P$.
+
+Take the first two split Kummer coordinates $\delta$ and put $d_i=z-e_i$ for $i=1,2$. From the root differences we obtain
+\[
+       \delta(T_1)=(385,-5),\qquad \delta(T_2)=(5,-10).
+\]
+The classes $d_1,d_2$ in $F_0$ are independent even modulo rational classes. Otherwise for the automorphism $\sigma$ with $\sigma R=R+T_2$ a nonempty product of the classes $d_i$ would coincide with its conjugate. Taking the quotient gives one of $5,-10,-2$ square in $F_0$, which is impossible since none lies in the span of $-3,-11$ modulo rational squares.
+
+Let $B_n=K_n(\sqrt{-1},\sqrt5,\sqrt{77},\sqrt2)$ and $L_2=B_n(\sqrt{d_1},\sqrt{d_2})$. The kernel on square classes in passing from $F_0$ to $B_n$ is generated by rational classes, since only square roots of rationals are adjoined. Thus $[L_2:B_n]=4$. The field $L_2$ is Galois over $\Q$, since conjugation changes the two classes by the Kummer coordinates of rational two-torsion, which are squares in $B_n$.
+
+For primes split in $K_n$, write $(a,b,c,d)$ for the nonsquare bits of $(-1,5,77,2)$. The two torsion images give the columns of the matrix
+\begin{equation}
+             M=\begin{pmatrix}b+c&b\\a+b&a+b+d\end{pmatrix}
+                   \quad\text{over }\F_2 .
+\end{equation}
+Its possible values form a subspace $W$, identified with $\operatorname{Gal}(B_n/K_n)$ by this invertible change of coordinates. For each matrix the four lifts to $\operatorname{Gal}(L_2/K_n)$ give all four possible Kummer vectors of $R$ equally. Some half of $P$ is divisible by two exactly when the vector of $R$ lies in the column space of $M$, since the halves differ by two-torsion. The test is invariant under conjugacy, since it is independent of the chosen half. The conditional fraction is therefore
+\begin{equation}
+                    q(W)=\frac{1}{4|W|}\sum_{M\in W}2^{\operatorname{rank}M}.
+\end{equation}
+
+\newpage
+\section{Uniformity and numerical consequences}
+
+For dimensions $0,1,2,3,4$ the maxima of $q(W)$ over all subspaces are respectively
+\[
+              1/4,\quad 5/8,\quad 13/16,\quad 23/32,\quad 43/64 .
+\]
+These $67$ subspaces can be generated from the zero subspace by adjoining each of the $15$ nonzero vectors in turn, retaining all prior spaces. At full dimension the numbers of matrices of ranks $0,1,2$ are $1,9,6$. This case applies to S3457 by testing all $511$ nonempty products of its five ratios and $-1,5,77,2$ for rational squares.
+
+If $\dim W\le2$, two independent products of the four auxiliary classes become squares in $K_n$. Express them in the basis of Theorem~1, after choosing $n\equiv1\bmod4$ by negation. One nontrivial combination omits $X(nP)/825$. Since the six rational classes $-1,5,77,2,-3,-11$ are independent, it gives a relation
+\[
+             D\prod_{j\in I}\frac{X(nP+jS)}{825}\in\sq,
+             \qquad \varnothing\ne I\subseteq\{1,2\},
+\]
+where $D$ is a product of the six classes involving at least one of the first four. There are $3\cdot3\cdot60=540$ choices including $n=1,5,9\bmod12$. At a pole use the class $825$ for the ratio. Accept a zero without restriction. Reduction gives
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}\toprule
+$p$&17&19&103&199&211&409&607&1381\\
+$\ord(P)$&4&12&4&3&12&12&12&6\\
+remaining&270&195&100&50&26&13&7&1\\\bottomrule
+\end{tabular}
+\end{center}
+The remaining choice is $(1,\{1\},-2)$. Thus $\sqrt{-2}\in K_n$ and $a=d$ on $W$. Of the seven planes in this hyperplane, two give $7/16$, four give $9/16$ and one gives $11/16$. Consequently $q(W)\le23/32$ in all cases.
+
+The extensions $L_2,L_3$ are linearly disjoint over $F_\zeta$, having relatively prime degrees there. Conditional on splitting in $K_n$ the two division tests are therefore independent by Chebotarev. Their conjunction is $P\in12E(\F_p)$, so $\operatorname{dens}\mathcal D_n=(1/32)(7/27)q(W)$. This proves \eqref{eq:global}.
+
+Finally, \cite[\S5]{orbit} gives $m\equiv\pm1$ modulo the uniform modulus, or its stronger counterpart for S3457. Thus $k_p$ must be coprime to the corresponding modulus. Among primes $p\ge13$ passing the two fixed ratios, the first to pass the uniform order test is $3853$, with $k_p=313$. At a support prime $p\ge13$ of S3457 one has $5P+jS=O$ or $\pm P$ modulo $p$ for some $j$, so $k_p$ divides $15,12$ or $18$. Each is excluded since the stronger modulus is divisible by $30$ and $k_p>1$. Outside this support up to $47947$, the five ratio tests leave $141$ primes, twelve-divisibility leaves $19$, and the stronger order test leaves only $47947$, with $k_p=4003$. This proves Theorem~5. \done
+
+
+\newpage
+\section{Checks and scope}
+
+For comparison, take the $4485$ sextuples of \cite{sample}. Test the $32$ subset products of the five ratios for being rational squares. If $b$ products are squares, the dimension is $5-\log_2 b$. This gives the following exact counts.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+dimension & 2&3&4&5\\
+density & $1/4$ & $1/8$ & $1/16$ & $1/32$\\
+number of sextuples &1&77&1644&2763\\
+\bottomrule
+\end{tabular}
+\end{center}
+S1221 is the only row of dimension two. A second computation uses a different reference entry and builds a basis incrementally. The sample distribution carries no statistical implication for arbitrary sextuples.
+
+For the other direction, the table below gives individual counts. Two implementations also check the seven character sums and the correction in \eqref{eq:bound} for all $300$ eligible primes from $13$ through $10\,000$ using a comparison of the two orbit traversals.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+$p$&181&859&1609&100057&100153&100237\\
+$r$&51&105&17&8337&2082&25101\\
+$N_p$&15&15&3&1041&278&3123\\
+$\eta$&0&3&1&3&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All $300$ primes satisfy $[2r]P\ne O\bmod p^2$ by division polynomials and a separate local parameter calculation. At $859$, $L_p^*=7737$ out of $90195$ odd classes. We also verified the affine group calculation at $139$ independently of $97$.
+
+\term{Reproduction}Run \file{sh verify.sh} in \file{density3457} with SageMath 10.10 and Lean 4.36.0 available. The primary finite certificates require only Python integers and fractions. The SageMath checks include a second rank calculation and arithmetic in the quotient rings of $\Z[\sqrt{22}]$. The sixteen Lean statements cover selected identities, the five-prime sign filter and a matrix count. The descents, geometry and density arguments require the written proof. AI tools assisted with the mathematics, code, separate checks and writing. No external peer review or priority claim is implied.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{duj} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf\#page=9}{\emph{Open problems on Diophantine $m$-tuples and elliptic curves}}, Problem 3.2.
+\bibitem{orbit} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/blob/05309d80cf203eaff10721c943c55404d22aca4f/tasks/diophantine-septuple/unbounded/extensions.pdf}{\emph{Local and global obstructions to extending rational Diophantine sextuples}}, research note, 2026, \S\S2--5.
+\bibitem{davis} C. Davis, \href{https://github.com/1337isnot1337/solved-conjectures/tree/c66ed1ca156a43e4305d33e5a704882df877987e/research/diophantine-septuple-forcing-primes}{\emph{Forcing primes for a seventh rational Diophantine entry}}, 2026, \S\S3--4.
+\bibitem{cheb} A. V. Sutherland, \href{https://math.mit.edu/classes/18.785/2018fa/LectureNotes28.pdf}{\emph{Number Theory I}}, MIT 18.785, Lecture 28, 2018.
+\bibitem{sil} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed., Springer, 2009, Chs.~III, IV, VII and X.
+\bibitem{fal} B. Poonen, \href{https://math.mit.edu/~poonen/papers/p-adic_approach.pdf}{\emph{$p$-adic approaches to rational and integral points on curves}}, Theorem 1.1.
+\bibitem{weil} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/AV.pdf}{\emph{Abelian Varieties}}, course notes, sections on finite fields and Jacobians.
+\bibitem{sample} M. Aharodni, \href{https://github.com/qqhgdkktu/mathematical-proofs/blob/05309d80cf203eaff10721c943c55404d22aca4f/tasks/diophantine-septuple/last-pair/tables/screen.csv}{\emph{Numerator test data}}, \file{screen.csv}, 2026.
+\end{thebibliography}}
+\end{document}

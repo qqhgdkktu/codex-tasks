@@ -1,0 +1,43 @@
+SageMath 10.10 PARI (2, 17, 4)
+shift 0 p 107 valuation masks [99, 99, 0, 0]
+shift 0 p 137 valuation masks [119, 119, 119, 0]
+shift 0 p 223 valuation masks [0, 30, 30, 30]
+shift 0 p 283 valuation masks [9, 0, 0, 9]
+shift 0 p 967 valuation masks [59, 59, 0, 59]
+shift 0 p 4051 valuation masks [95, 95, 95, 95]
+shift 0 p 1056169 valuation masks [0, 94, 94, 94]
+kernel [0]
+shift 32 p 13 valuation masks [9, 0, 0, 9]
+shift 32 p 283 valuation masks [9, 0, 0, 9]
+shift 32 p 383 valuation masks [93, 0, 93, 93]
+shift 32 p 1777 valuation masks [91, 91, 0, 91]
+shift 32 p 4051 valuation masks [95, 95, 95, 95]
+shift 32 p 106207 valuation masks [5, 0, 5, 0]
+shift 32 p 4919737 valuation masks [0, 62, 62, 62]
+kernel [0, 112]
+6469 0000000004040808
+133271 0000000000218400
+223 00000000c30000c3
+67993 0040000400000000
+1680421 0018180000000000
+1619 6000006000000000
+47 0aa0055000000000
+13859 5285a41a00000000
+At least three fields for chart 0 and four fields for chart 1.
+outside S 0 [83, 13234170386381156402005167672137]
+triples [47, 50, 38, 111, 114, 102] 20
+outside S 1 [617, 72894889972573232047641185365727191]
+triples [34, 37, 43, 42, 99, 100, 106, 107] 56
+cross 47,50,34,37 passed
+local coverage 182 distinct 106
+masks 0 {107: [99, 99, 0, 0], 137: [119, 119, 119, 0], 223: [0, 30, 30, 30], 283: [9, 0, 0, 9], 967: [59, 59, 0, 59], 4051: [95, 95, 95, 95], 1056169: [0, 94, 94, 94]} 7 [0]
+masks 1 {13: [9, 0, 0, 9], 283: [9, 0, 0, 9], 383: [93, 0, 93, 93], 1777: [91, 91, 0, 91], 4051: [95, 95, 95, 95], 106207: [5, 0, 5, 0], 4919737: [0, 62, 62, 62]} 6 [0, 112]
+norm equations, parity corrections confirmed 610
+input places, equations, columns, rank 77 776 632 617
+split controls 100
+0 prime (100207, 63416)
+0 prime (100357, 38458)
+0 rational point Q = ±4P passed, 16 signs × 4 coordinates × 2 annihilator dimension 0
+1 prime (100129, 94700)
+1 prime (100343, 68252)
+1 rational point Q = ±4P passed, 16 signs × 4 coordinates × 2 annihilator dimension 0

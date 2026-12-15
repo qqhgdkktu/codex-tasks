@@ -523,5 +523,30 @@
     "abstract": "For the genus-two Jacobian of the rational Diophantine sextuple S3457, a mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192 and the rational rank remains between one and three. An extension of the sextuple is neither exhibited nor excluded.",
     "keyword": "rational Diophantine septuple, S3457, genus two, Cassels–Tate pairing, 8-Selmer group",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/mixed3457/mixed.pdf"
+  },
+  {
+    "id": "aharodni-2026-denominator-primes",
+    "type": "manuscript",
+    "title": "Denominator primes in a family of rational Diophantine sextuples",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          15
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "For each rational Diophantine sextuple in an elliptic orbit family, the primes admitting a local extension of negative valuation have density 1/32. For S3457 a stronger necessary test has density 301/55296 and all prime divisors of the denominator must be at least 47947.",
+    "keyword": "rational Diophantine septuple, S3457, denominator primes, elliptic curve, Chebotarev density",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/density3457/density.pdf"
   }
 ]
