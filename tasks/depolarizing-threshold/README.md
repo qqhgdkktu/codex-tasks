@@ -2,7 +2,7 @@
 
 **The general threshold remains open. The quadratic test on three uses now has an exact threshold for arbitrary complex inputs.** It is an algebraic number of degree 174, approximately 0.22139222157712458. The proof removes the restriction to states of definite parity. To raise the lower bound by this test one must use at least four copies of the channel.
 
-**Mikita Aharodni** · 14 December 2026 · Research notes for technical review · [По-русски](#по-русски)
+**Mikita Aharodni** · 15 December 2026 · Research notes for technical review · [По-русски](#по-русски)
 
 Here q is the total probability of a nonidentity Pauli error. For the unassisted quantum capacity of the memoryless qubit depolarizing (depolarising) channel, the bounds are **0.22139222157712458061741315580171 < q∗ ≤ 1/4**. At about 22.1392% independent noise a positive rate is possible by the transfer in the preprints of [Dave Goel, §§2–3](https://github.com/david44hello/paper_depolarizing-capacity-quadratic-criterion/blob/a2293a937630467c832501e0b6d46089a644467e/paper_S013_v1.04.tex#L240-L335) and [Yi Yu, Lemma 1](https://zenodo.org/records/25136214). At 25% the capacity is zero by the cloning converse. The gap is the unresolved part of [Open Quantum Problems C11](https://openquantumproblems.com/p/C11).
 
@@ -10,6 +10,7 @@ The proof for three uses is independent of the Gaussian transfer. It is a comput
 
 | Research note | English | Русский | Verification |
 |---|---|---|---|
+| 15 Dec · [Shorter Dicke Blocks for the Qubit Depolarizing Channel](paper/dicke.tex) | [PDF](reports/dicke-blocks-en.pdf) | [PDF](reports/dicke-blocks.pdf) · [Word](reports/dicke-blocks.docx?raw=true) | [Audit](DICKE-AUDIT.md) · [Lean](formal/Dicke.lean) · [ZIP](reports/dicke-blocks-reproducible.zip?raw=true) |
 | 14 Dec · [The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel](paper/unrestricted.tex) | [PDF](reports/three-use-threshold-en.pdf) | [PDF](reports/three-use-threshold.pdf) · [Word](reports/three-use-threshold.docx?raw=true) | [Lean](formal/Cover.lean) · [Audit](COVER-AUDIT.md) |
 | 14 Dec · [The Parity Threshold for Three Uses of the Qubit Depolarizing Channel](paper/parity.tex) | [PDF](reports/three-use-parity-en.pdf) | [PDF](reports/three-use-parity.pdf) · [Word](reports/three-use-parity.docx?raw=true) | [Lean](formal/Transition.lean) · [Audit](PARITY-AUDIT.md) |
 | 12 Dec · [Positivity of the Quantum Capacity of the Qubit Depolarizing Channel](paper/preprint.tex) | [PDF](reports/depolarizing-threshold-en.pdf) | [PDF](reports/depolarizing-threshold.pdf) · [Word](reports/depolarizing-threshold.docx?raw=true) | [Spectral proof](notes/spectrum.md) · [Audit](AUDIT.md) |
@@ -85,6 +86,12 @@ H(s)=0,\quad
 
 ## An explicit finite block at q = 0.2085
 
+The [fourth preprint](reports/dicke-blocks-en.pdf) gives a Dicke input with **positive coherent information for every integer M ≥ 4.2 × 10¹³⁹** at 0 ≤ q ≤ 0.2085. At M = 8.4 × 10¹³⁹ the rate exceeds 2.9 × 10⁻²⁷⁵ qubits per use. These are sufficient lengths. The optimum is unknown.
+
+[Yi Yu's condition C2](https://doi.org/10.5281/zenodo.25221988) uses a modified Dicke comb centered at 800. At the same limiting visibility 0.7213, a one-sided estimate gives a sufficient length of 7 × 10¹⁹⁸. Evaluating that input directly at visibility 0.722 gives 8.4 × 10¹⁹⁷. The shortest bound uses center 550 and different input and output cutoffs. The [audit](DICKE-AUDIT.md) reports both spectral methods and the scope of the twelve Lean checks. The general threshold remains open.
+
+### Earlier finite block
+
 The 12 December preprint gives a complementary result. A direct spectral calculation and an analytic error estimate yield a rate above 5 × 10⁻⁴⁶⁷ qubits per channel use with a sufficient block length of 10²⁴⁰. The rate estimate is evaluated at 0.2085. It extends to smaller q by adding noise at the receiver. The new lower witness uses a different proof.
 
 1. **[A lower spectrum and one scalar trace deficit](notes/spectrum.md).** Construct the receiver and joint states in three residue sectors. Certify lower eigenvalue lists by Gram residuals, Ritz comparison and Weyl bounds. Charge all remaining trace, including the overflow flag, to an entropy error interval. The approximate eigensolver supplies a candidate basis only.
@@ -121,6 +128,8 @@ python -m audit.repeats
 python audit/lean.py
 ~~~
 
+For the fourth preprint, follow the [Dicke verification guide](DICKE-AUDIT.md). Start with `python audit/dicke.py` for the exact length budgets, then run `python audit/edge.py --case compact` and `python audit/dicke_alternative.py` for the two spectral calculations.
+
 For the proof beyond the parity class, run **python audit/run_cover.py**. The option **--primary** uses only the Python standard library and a C++ compiler. The complete run adds the alternative basis and a numerical check against Kraus operators. [Cover.lean](formal/Cover.lean) checks selected scalar and geometric arguments. The programs that construct and check all matrices run outside Lean.
 
 For the lower sign alone run **python audit/transition.py** with the standard library. The nine calculations in **python audit/certificate.py** verify the [underlying parity and repetition results](PARITY-AUDIT.md), including two reconstructions of the determinant polynomials.
@@ -153,6 +162,7 @@ This command verifies the archive digest, its manifest and the transcribed field
 
 | File | Checked in Lean | Outside Lean |
 |---|---|---|
+| [Dicke.lean](formal/Dicke.lean) | Scalar one-sided comparison, visibilities, remainder arithmetic and seven length or rate budgets | Spin decomposition, expansion, evaluation of moments and spectra, entropy and coding arguments |
 | [Cover.lean](formal/Cover.lean) | Chamber inequalities, arc interpolation, bisection, polar cap identity, truncation and the conditional quadratic error bound | State reduction, actual matrix entries and residual checks, fidelity proof |
 | [Transition.lean](formal/Transition.lean) | Visibility, orthogonal input rays, channel entry sums, strict transition and two rational margin bounds at the new endpoint | Channel interpretation, Gaussian extraction, parity optimum, capacity |
 | [Cloner.lean](formal/Cloner.lean) | Two marginals, real Gram extension iff $`4q\ge1`$ for $`q\le1`$, Bell monogamy, single-site identities | Choi correspondence, coding and asymptotic arguments |
@@ -160,7 +170,7 @@ This command verifies the archive digest, its manifest and the transcribed field
 | [Entropy.lean](formal/Entropy.lean) | Aggregation of pointwise entropy errors over matched lower spectra, scalar sign at 0.2085 under explicit hypotheses | Eigenvalue matching, logarithms, numerical deficits |
 | [Rate.lean](formal/Rate.lean) | Arithmetic and ordered-ring implication of supplied spectral, continuity, processing and coding inequalities | Proof of the operator and entropy hypotheses |
 
-The [audit driver](audit/lean.py) checks the coverage of all 60 named theorems, compares kernel elaboration output to the committed transcripts and permits only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. None of the Lean statements asserts the exact capacity threshold.
+The [audit driver](audit/lean.py) checks the coverage of all 72 named theorems, compares kernel elaboration output to the committed transcripts and permits only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. None of the Lean statements asserts the exact capacity threshold.
 
 ## Literature and attribution
 
@@ -182,6 +192,7 @@ Artificial intelligence assisted the derivation, implementation, checks and writ
 
 При суммарной вероятности ошибки Паули q = 0,22139222157712458061741315580171 проверено строгое нарушение неравенства. Вывод о положительной скорости опирается на аналитические результаты Юя и Гоэла. При q = 1/4 пропускная способность равна нулю. Точная граница для трёх применений и оценка верности передачи одного кубита доказаны отдельно от перехода к асимптотической пропускной способности.
 
+* **Более короткие блоки Дикке.** При q ≤ 0,2085 получена положительная когерентная информация для любого целого M ≥ 4,2 × 10¹³⁹. Минимальная длина неизвестна. [Русский PDF](reports/dicke-blocks.pdf) · [Word](reports/dicke-blocks.docx?raw=true) · [Английский препринт](reports/dicke-blocks-en.pdf) · [Проверки](DICKE-AUDIT.md) · [Архив](reports/dicke-blocks-reproducible.zip?raw=true).
 * **Все трёхкубитные состояния** — [русский PDF](reports/three-use-threshold.pdf), [редактируемый Word](reports/three-use-threshold.docx?raw=true), [английский препринт](reports/three-use-threshold-en.pdf), [проверки](COVER-AUDIT.md), [Lean](formal/Cover.lean).
 * **Расчёт для заданной чётности** — [русский PDF](reports/three-use-parity.pdf), [Word](reports/three-use-parity.docx?raw=true), [английский препринт](reports/three-use-parity-en.pdf), [проверки](PARITY-AUDIT.md).
 * **Явная оценка скорости при q = 0,2085** — [русский PDF](reports/depolarizing-threshold.pdf), [Word](reports/depolarizing-threshold.docx?raw=true), [английский препринт](reports/depolarizing-threshold-en.pdf), [версия от 12 декабря](https://github.com/qqhgdkktu/depolarizing-threshold/tree/f43a872b1b9c20f501797c670a5201db5098c95c).

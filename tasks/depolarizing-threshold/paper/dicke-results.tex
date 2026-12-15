@@ -1,0 +1,37 @@
+\begin{center}
+{\LARGE\bfseries Shorter Dicke blocks for the qubit\\[4pt] depolarizing channel\par}
+\vspace{7pt}
+{\large\authorname\par}
+\vspace{2pt}
+{\small Research note 4 \quad$\cdot$\quad 15 December 2026 \quad$\cdot$\quad Preprint for review\par}
+\end{center}
+\begin{abstract}
+How long a block suffices to witness positive coherent information at total Pauli error $0.2085$? We give an explicit input for every integer $M\ge4.2\cdot10^{139}$. We average amplitudes in an exact spin decomposition and use a one-sided test to retain cancellation in the first correction. At fixed input and limiting channel this reduces a sufficient length of Yu by a factor of $4.73$. The much larger gain comes from moving the center of Yu's modified Dicke comb from 800 to 550 and evaluating the limiting channel at the target noise. We give interval computations of the small entropy differences and exact rational checks of the finite-length estimates. The capacity threshold remains open.
+\end{abstract}
+
+\section{Result and comparison}
+We use the memoryless qubit channel $\D_q(X)=tX+(1-t)\tr(X)I/2$, $t=1-4q/3$. Each nonidentity Pauli occurs with probability $q/3$. The capacity $Q$ is unassisted. For $i=0,1$ let
+\[
+ g_i(n)=\frac{\mathbf1_{\{0\le n<N,\ n\equiv i\pmod3\}}}{\sqrt{Z_i}}
+ \exp\left(-\frac{(n-\mu)^2}{4(24/25)^2\mu}+\frac15\left(\frac25\right)^n\right),
+ \quad \ket{\psi_i}=\sum_{n<N}g_i(n)\ket{M;n}.
+\]
+Each $Z_i$ normalizes its own vector. Take $\rho_M=\frac12\sum_{i=0}^1\ket{\psi_i}\langle\psi_i|$. The states $\ket{M;n}$ are normalized symmetric Dicke states. The two supports are disjoint.
+
+\begin{theorem}\label{main}
+For every row below, every $0\le q\le q_0$ and every integer $M\ge M_0$, the displayed input satisfies $\IC(\rho_M,\D_q^{\otimes M})>0$. At the single length $M_1$ the same construction gives $Q(\D_q)>\mathcal R$ qubits per use.
+\end{theorem}
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Input & $q_0$ & $\mu$ & $(N,D)$ & $M_0$ & $M_1$ & $\mathcal R$\\
+\midrule
+Shifted & $0.2085$ & 550 & $(1350,1155)$ & $4.2\cdot10^{139}$ & $8.4\cdot10^{139}$ & $2.9\cdot10^{-275}$\\
+C2, direct & $0.2085$ & 800 & $(1900,1629)$ & $8.4\cdot10^{197}$ & $1.7\cdot10^{198}$ & $1.45\cdot10^{-391}$\\
+C2, edge & $0.209025$ & 800 & $(1900,1629)$ & $7\cdot10^{198}$ & $1.4\cdot10^{199}$ & $2\cdot10^{-393}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $D$ counts retained output levels. Yu's hypothesis (C2) \cite[Secs.~4--5, 10]{yu} uses $t=0.7213$ and gives $10^{199.52}$ for the target $q=0.2085$. Our edge row uses the same lower endpoint and covers that target by degradation. Evaluating the same input directly at $t=0.722$ raises the total reduction factor to $39.4$. The shifted row changes the input and both cutoffs. The overall reduction relative to $10^{199.52}$ is about $59.90$ decimal orders. None of these comparisons determines a minimum block length.
+
+The Gaussian limit is due to Ahmed et al.\ \cite{choir}. We follow the comb construction of Henry \cite{henry} and Yu \cite{spin,yu}. The earlier block $10^{240}$ in \cite{first} used a different input. Here we quantify the approach to the limit at fixed noise. These bounds do not address the separate quadratic criterion for three or four uses.

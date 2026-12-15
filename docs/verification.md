@@ -25,7 +25,9 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 From `tasks/depolarizing-threshold/`, run `python3 audit/run_cover.py --primary` with Python 3.12 and a C++17 compiler supporting signed 128-bit integers. The [audit](../tasks/depolarizing-threshold/COVER-AUDIT.md) documents the full run, including the second implementation and rounding bounds. See the [reproduction guide](../tasks/depolarizing-threshold/README.md#reproduction) for dependencies and commands for the earlier notes.
 
-The [Lean coverage table](../tasks/depolarizing-threshold/README.md#lean-statements-and-scope) lists the formalized statements and the arguments that remain outside Lean. The finite computations concern the three-use test. The general capacity threshold remains open. The audit documents AI-assisted review.
+The [Lean coverage table](../tasks/depolarizing-threshold/README.md#lean-statements-and-scope) lists the formalized statements and the arguments that remain outside Lean. The cover calculation concerns the three-use test. The general capacity threshold remains open. The audit documents AI-assisted review.
+
+For [Shorter Dicke Blocks](../tasks/depolarizing-threshold/DICKE-AUDIT.md), run `python audit/dicke.py`, `python audit/edge.py --case compact`, `python audit/dicke_alternative.py` and `python audit/dicke_lean.py` from the same directory. The two spectral methods rebuild the entropy interval from amplitudes using FLINT. Lean checks twelve scalar declarations including seven length and rate budgets. The channel identity, asymptotic expansion, spectra, continuity and coding arguments remain outside Lean. The [standalone archive](../tasks/depolarizing-threshold/reports/dicke-blocks-reproducible.zip?raw=true) includes sources, transcripts and checksums.
 
 ## Triangular pairs with split prime factors
 

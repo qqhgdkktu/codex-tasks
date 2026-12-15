@@ -25,6 +25,31 @@
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/docs/tree-covers-en.pdf"
   },
   {
+    "id": "aharodni-2026-dicke-blocks",
+    "type": "manuscript",
+    "title": "Shorter Dicke Blocks for the Qubit Depolarizing Channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          15
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For total nonidentity Pauli probability q ≤ 0.2085, an explicit Dicke input has positive coherent information for every integer block length M ≥ 4.2 × 10¹³⁹. The calculation uses an amplitude expansion, a one-sided trace distance bound and interval spectra for a shifted comb. The minimum block length and the full capacity threshold remain open.",
+    "keyword": "qubit depolarizing channel, Dicke states, C11, finite block length, coherent information, interval arithmetic",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/depolarizing-threshold/reports/dicke-blocks-en.pdf"
+  },
+  {
     "id": "aharodni-2026-three-use-threshold",
     "type": "manuscript",
     "title": "The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel",
