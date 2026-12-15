@@ -4,6 +4,8 @@
 
 **Research note, 14 December 2026.** A proposed density-one theorem for a family outside Conjecture 1.3. The unrestricted extension problem for split parameters remains open here.
 
+**Follow-up, 15 December 2026.** A [separate argument using the smaller entry](height/) bounds the number of parameters that could admit a quadruple. The proposed computer-assisted proof handles all 88 split primes through 2000 where divisibility fails, as part of the full odd range through 2000. It leaves the unrestricted problem open.
+
 ## Question and result
 
 Let $`p\gt1`$ be odd and $`n=(p^2-1)/8`$. For a triangular $`D(n)`$-quadruple $`\{n,2n,c,d\}`$, the four entries must be distinct positive integers and each product of two different entries plus $`n`$ must be triangular.
@@ -31,4 +33,4 @@ python3 -I -B check_periods.py
 
 Mikita Aharodni initiated this investigation and is sharing the argument for review. OpenAI Codex developed the argument, searched the literature and wrote and ran both checks in the same session. [Filipin, Fujita and Jurasić](https://arxiv.org/pdf/2611.25270v1#page=2) posed the odd-index prime case. [Cinna Davis’s project](https://github.com/1337isnot1337/solved-conjectures/blob/2dbd8356e3eab94f37dd48f97c65e424c2f6cf8d/results/filipin-fujita-jurasic-triangular-dn-quadruples/PROOF.md) treats that case, and the [composite supplement](https://github.com/1337isnot1337/solved-conjectures/blob/2dbd8356e3eab94f37dd48f97c65e424c2f6cf8d/results/filipin-fujita-jurasic-triangular-dn-quadruples/INERT.md) supplies the final obstruction.
 
-The two programs check finite statements. The density proof and the [comparison with prior work](SPLIT.md#scope-and-prior-work) are written arguments. No independent review, formal verification, peer review or guarantee of priority is claimed.
+The two programs check finite statements. The density proof and the [comparison with prior work](SPLIT.md#scope-and-prior-work) are written arguments. The [written AI review of this argument](https://github.com/1337isnot1337/solved-conjectures/pull/2405#issuecomment-7724909148) predates the height follow-up. Neither note claims peer review, formal verification or priority.

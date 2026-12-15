@@ -37,7 +37,8 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 
 - **Question.** For an odd parameter p and n = (p² − 1)/8, can the pair {n, 2n} extend to a triangular D(n)-quadruple when p has prime factors congruent to 1 or 7 modulo 8?
 - **Partial result.** A character test gives non-extendibility for almost all primes in each split class and for fixed powers of integers with a fixed number of split factors. An exact period test decides the underlying divisibility for individual parameters.
-- **Verification.** ⬜ Written self-audit and two finite computations. No independent review or Lean formalization.
+- **Height bound.** The proposed count of parameters up to H admitting a quadruple is O(H^(2/3+ε)) over all odd parameters and O(H^(1/2+ε)) over primes, for each fixed ε > 0. The [separate range argument](tasks/triangular-split/height/HEIGHT.md) excludes every odd parameter from 3 through 1999, including all 88 split primes where divisibility fails.
+- **Verification.** ⬜ [Self-audit and exact checks](tasks/triangular-split/height/AUDIT.md). The range result is computer-assisted. The earlier divisibility proof has a [written AI review](https://github.com/1337isnot1337/solved-conjectures/pull/2405#issuecomment-7724909148). The height argument awaits independent review. Neither has a Lean formalization.
 - **Materials.** [Problem and reproduction](tasks/triangular-split/) · [Proof and prior work](tasks/triangular-split/SPLIT.md) · [Source conjecture](https://arxiv.org/abs/2611.25270v1)
 
 ### Rational Diophantine septuples

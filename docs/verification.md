@@ -31,7 +31,9 @@ The [Lean coverage table](../tasks/depolarizing-threshold/README.md#lean-stateme
 
 From the repository root, run `python3 -I -B tasks/triangular-split/check_split.py` and `python3 -I -B tasks/triangular-split/check_periods.py`. Both use the Python standard library. The first checks six certificates and two exceptional triples. The second reproduces the period counts by enumerating reduced Pell representatives. Exactly 58 of the 146 split primes up to 2000 force divisibility. See the [reproduction guide](../tasks/triangular-split/#reproduction) for the separate direct tests.
 
-The [density argument](../tasks/triangular-split/SPLIT.md) has no independent review or Lean formalization. The conclusion about quadruples also uses the cited two-entry obstruction.
+The [density argument](../tasks/triangular-split/SPLIT.md) has a [written AI review](https://github.com/1337isnot1337/solved-conjectures/pull/2405#issuecomment-7724909148). Its conclusion about quadruples also uses the cited two-entry obstruction.
+
+The [height argument](../tasks/triangular-split/height/HEIGHT.md) studies a different question. Follow the [reproduction commands](../tasks/triangular-split/height/README.md#reproduction) to generate and verify the integer receipt for all 999 odd parameters from 3 to 1999. The [audit](../tasks/triangular-split/height/AUDIT.md) separates the 915 middle cases from the 48 small cases and records both the direct scan and the failure tests. The range proof depends on the analytic bounds as well as the programs. This new argument has no independent review. Neither note has been formalized in Lean.
 
 ## Rational Diophantine septuples
 
