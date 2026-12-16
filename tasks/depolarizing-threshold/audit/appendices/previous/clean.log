@@ -1,0 +1,249 @@
+w5 clang++ -O3 -std=c++17 -dynamiclib gram.cpp -o gram.so
+w5 python3 -B -u corner.py
+PASS degree 52 divisor 320*x^10 + 776*x^8 + 752*x^6 + 195*x^4 + (-234)*x^2 + (-81)
+sign at 22138994956120559608987559/100000000000000000000000000 1
+sign at 553474873903013990224689/2500000000000000000000000 -1
+deleted pivot (209): max row sum |I-X M X^T| < 0.01; observed [1.26754e-11 +/- 4.50e-17]
+corner 0 0 (213): max row sum |I-X M X^T| < 0.01; observed [1.31271e-11 +/- 4.80e-17]
+corner 0 1 (213): max row sum |I-X M X^T| < 0.01; observed [4.16195e-11 +/- 1.53e-17]
+corner 0 2 (213): max row sum |I-X M X^T| < 0.01; observed [4.32938e-11 +/- 2.20e-18]
+corner 0 3 (213): max row sum |I-X M X^T| < 0.01; observed [7.43520e-11 +/- 3.87e-17]
+corner 0 4 (213): max row sum |I-X M X^T| < 0.01; observed [1.36114e-10 +/- 2.94e-16]
+corner 1 1 (213): max row sum |I-X M X^T| < 0.01; observed [1.36062e-10 +/- 2.15e-16]
+corner 1 2 (213): max row sum |I-X M X^T| < 0.01; observed [1.44164e-10 +/- 8.19e-17]
+corner 1 3 (213): max row sum |I-X M X^T| < 0.01; observed [2.63048e-10 +/- 2.61e-16]
+corner 1 4 (213): max row sum |I-X M X^T| < 0.01; observed [4.31777e-10 +/- 4.77e-16]
+corner 2 2 (213): max row sum |I-X M X^T| < 0.01; observed [1.20267e-10 +/- 1.14e-16]
+corner 2 3 (213): max row sum |I-X M X^T| < 0.01; observed [2.62101e-10 +/- 1.86e-16]
+corner 2 4 (213): max row sum |I-X M X^T| < 0.01; observed [4.55044e-10 +/- 9.93e-17]
+corner 3 3 (213): max row sum |I-X M X^T| < 0.01; observed [2.37598e-10 +/- 5.34e-17]
+corner 3 4 (213): max row sum |I-X M X^T| < 0.01; observed [4.74919e-10 +/- 3.27e-16]
+corner 4 4 (213): max row sum |I-X M X^T| < 0.01; observed [4.71253e-10 +/- 3.71e-16]
+PASS 15 lifted polarizations, bits 144
+w5 python3 -B -u cover.py
+q 553474873903/2500000000000 sector -5 roots 1 matrix order 1
+PASS -5 leaves 1 depth 0 integer pd 15 failed choleskys 0 failed gram 0 seconds 0.301
+q 553474873903/2500000000000 sector -4 roots 1 matrix order 10
+PASS -4 leaves 50 depth 7 integer pd 131 failed choleskys 18 failed gram 0 seconds 0.008
+q 553474873903/2500000000000 sector -3 roots 1 matrix order 45
+PASS -3 leaves 50 depth 7 integer pd 131 failed choleskys 18 failed gram 0 seconds 0.032
+q 553474873903/2500000000000 sector -2 roots 1 matrix order 120
+PASS -2 leaves 50 depth 7 integer pd 131 failed choleskys 18 failed gram 0 seconds 0.23
+q 553474873903/2500000000000 sector -1 roots 1 matrix order 210
+PASS -1 leaves 1245 depth 14 integer pd 1710 failed choleskys 200 failed gram 0 seconds 5.933
+q 553474873903/2500000000000 sector 0 roots 1 matrix order 251
+PASS 0 leaves 562 depth 13 integer pd 841 failed choleskys 102 failed gram 0 seconds 6.027
+q 553474873903/2500000000000 sector 1 roots 4 matrix order 210
+2000 2773 320 22 10.87
+PASS 1 leaves 2566 depth 22 integer pd 3201 failed choleskys 351 failed gram 0 seconds 12.736
+q 553474873903/2500000000000 sector 2 roots 1 matrix order 120
+PASS 2 leaves 44 depth 7 integer pd 113 failed choleskys 15 failed gram 0 seconds 0.392
+q 553474873903/2500000000000 sector 3 roots 1 matrix order 45
+PASS 3 leaves 47 depth 7 integer pd 120 failed choleskys 16 failed gram 0 seconds 0.063
+q 553474873903/2500000000000 sector 4 roots 1 matrix order 10
+PASS 4 leaves 28 depth 5 integer pd 89 failed choleskys 12 failed gram 0 seconds 0.013
+q 553474873903/2500000000000 sector 5 roots 1 matrix order 1
+PASS 5 leaves 1 depth 0 integer pd 15 failed choleskys 0 failed gram 0 seconds 0.002
+w5 python3 -B -u cross.py
+Pauli cross-check 0 relative error 5.617544197203883e-15
+Pauli cross-check 1 relative error 3.737555692416835e-15
+Pauli cross-check 2 relative error 3.58387520219396e-15
+Pauli cross-check 3 relative error 4.063873455932058e-16
+Smallest eigenvalue of sector one 0.22138 -8.129150330464734e-06
+Smallest eigenvalue of sector one 0.2214 8.208122972065714e-06
+previous python3 -B -u verify.py
+PASS 15 (0, 1, 2, 12, 20) [0, 1, 2] dimension 12276 blocks 984 984 max 115 entries 431900
+PASS 16 (0, 1, 2, 12, 21) [1, 2] dimension 9207 blocks 947 947 max 97 entries 240945
+PASS 17 (0, 1, 2, 12, 23) [1, 2] dimension 9207 blocks 983 983 max 95 entries 225481
+PASS 18 (0, 1, 2, 12, 28) [1, 2] dimension 9207 blocks 903 903 max 91 entries 245057
+PASS 19 (0, 1, 2, 12, 29) [0, 1, 2] dimension 12276 blocks 994 994 max 109 entries 410544
+PASS 20 (0, 1, 2, 12, 31) [1, 2] dimension 9207 blocks 989 989 max 91 entries 220257
+PASS 21 (0, 1, 2, 13, 21) [1, 2] dimension 9207 blocks 931 931 max 99 entries 244185
+PASS 22 (0, 1, 2, 13, 22) [1, 2] dimension 9207 blocks 951 951 max 99 entries 237497
+PASS 23 (0, 1, 2, 13, 23) [1, 2] dimension 9207 blocks 971 971 max 97 entries 229489
+PASS 24 (0, 1, 2, 13, 28) [1, 2] dimension 9207 blocks 943 943 max 93 entries 234953
+PASS 25 (0, 1, 2, 13, 29) [0, 1, 2] dimension 12276 blocks 954 954 max 117 entries 424256
+PASS 26 (0, 1, 2, 13, 30) [1, 2] dimension 9207 blocks 953 953 max 94 entries 231533
+PASS 27 (0, 1, 2, 13, 31) [1, 2] dimension 9207 blocks 959 959 max 93 entries 227305
+PASS 28 (0, 1, 2, 15, 23) [1, 2] dimension 9207 blocks 963 963 max 95 entries 225481
+PASS 29 (0, 1, 2, 15, 28) [1, 2] dimension 9207 blocks 997 997 max 91 entries 216449
+PASS 30 (0, 1, 2, 15, 29) [1, 2] dimension 9207 blocks 967 967 max 92 entries 224197
+PASS 31 (0, 1, 2, 15, 31) [1, 2] dimension 9207 blocks 927 927 max 91 entries 225953
+PASS 32 (0, 1, 2, 28, 29) [0, 1, 2] dimension 12276 blocks 955 955 max 129 entries 411950
+PASS 33 (0, 1, 2, 28, 31) [1, 2] dimension 9207 blocks 982 982 max 87 entries 213321
+PASS 34 (0, 1, 2, 29, 30) [1, 2] dimension 9207 blocks 928 928 max 89 entries 228835
+PASS 35 (0, 1, 2, 29, 31) [1, 2] dimension 9207 blocks 925 925 max 88 entries 225613
+PASS 36 (0, 1, 6, 7, 24) [0, 1] dimension 9207 blocks 810 810 max 113 entries 266099
+PASS 37 (0, 1, 6, 7, 26) [0, 1] dimension 9207 blocks 826 826 max 116 entries 265475
+PASS 38 (0, 1, 6, 10, 18) [0, 6] dimension 9207 blocks 939 939 max 99 entries 247545
+PASS 39 (0, 1, 6, 10, 19) [] dimension 5115 blocks 661 661 max 67 entries 99349
+PASS 40 (0, 1, 6, 10, 20) [0, 6] dimension 9207 blocks 963 963 max 99 entries 236089
+PASS 41 (0, 1, 6, 10, 21) [] dimension 5115 blocks 669 669 max 67 entries 96801
+PASS 42 (0, 1, 6, 10, 22) [] dimension 5115 blocks 639 639 max 67 entries 101245
+PASS 43 (0, 1, 6, 10, 23) [] dimension 5115 blocks 669 669 max 65 entries 96293
+PASS 44 (0, 1, 6, 10, 28) [] dimension 5115 blocks 681 681 max 67 entries 95533
+PASS 45 (0, 1, 6, 10, 29) [] dimension 5115 blocks 697 697 max 65 entries 92477
+PASS 46 (0, 1, 6, 10, 30) [6, 10] dimension 9207 blocks 963 963 max 87 entries 227649
+PASS 47 (0, 1, 6, 10, 31) [] dimension 5115 blocks 689 689 max 64 entries 92985
+PASS 48 (0, 1, 6, 11, 21) [] dimension 5115 blocks 681 681 max 67 entries 95533
+PASS 49 (0, 1, 6, 11, 22) [] dimension 5115 blocks 651 651 max 63 entries 97429
+PASS 50 (0, 1, 6, 11, 23) [] dimension 5115 blocks 673 673 max 63 entries 95533
+PASS 51 (0, 1, 6, 11, 28) [] dimension 5115 blocks 701 701 max 63 entries 91717
+PASS 52 (0, 1, 6, 11, 30) [] dimension 5115 blocks 681 681 max 61 entries 92985
+PASS 53 (0, 1, 6, 14, 23) [] dimension 5115 blocks 651 651 max 67 entries 97429
+PASS 54 (0, 1, 6, 14, 25) [] dimension 5115 blocks 659 659 max 63 entries 94881
+PASS 55 (0, 1, 6, 14, 27) [] dimension 5115 blocks 671 671 max 61 entries 93613
+PASS 56 (0, 1, 6, 15, 23) [] dimension 5115 blocks 661 661 max 60 entries 96293
+PASS 57 (0, 1, 6, 15, 24) [] dimension 5115 blocks 689 689 max 65 entries 92477
+PASS 58 (0, 1, 6, 15, 25) [] dimension 5115 blocks 681 681 max 63 entries 92985
+PASS 59 (0, 1, 6, 15, 26) [] dimension 5115 blocks 693 693 max 61 entries 91717
+PASS 60 (0, 1, 6, 15, 27) [] dimension 5115 blocks 681 681 max 59 entries 92477
+PASS 61 (0, 1, 6, 15, 30) [] dimension 5115 blocks 669 669 max 59 entries 93745
+PASS 62 (0, 1, 6, 15, 31) [] dimension 5115 blocks 651 651 max 61 entries 94881
+PASS 63 (0, 1, 6, 24, 30) [] dimension 5115 blocks 669 669 max 65 entries 93745
+PASS 64 (0, 1, 6, 24, 31) [] dimension 5115 blocks 709 709 max 64 entries 89169
+PASS 65 (0, 1, 6, 25, 30) [] dimension 5115 blocks 689 689 max 61 entries 90437
+PASS 66 (0, 1, 6, 26, 27) [] dimension 5115 blocks 663 663 max 61 entries 93613
+PASS 67 (0, 1, 6, 26, 28) [26, 28] dimension 9207 blocks 1002 1002 max 92 entries 218713
+PASS 68 (0, 1, 6, 26, 29) [] dimension 5115 blocks 721 721 max 61 entries 87901
+PASS 69 (0, 1, 6, 26, 31) [] dimension 5115 blocks 701 701 max 60 entries 89169
+PASS 70 (0, 1, 6, 27, 29) [] dimension 5115 blocks 709 709 max 59 entries 88661
+PASS 71 (0, 1, 6, 27, 30) [] dimension 5115 blocks 689 689 max 59 entries 89929
+PASS 72 (0, 1, 6, 27, 31) [] dimension 5115 blocks 671 671 max 58 entries 91065
+PASS 73 (0, 1, 6, 30, 31) [] dimension 5115 blocks 659 659 max 58 entries 92333
+PASS 74 (0, 1, 14, 22, 26) [] dimension 5115 blocks 681 681 max 59 entries 92477
+PASS 75 (0, 1, 14, 22, 27) [] dimension 5115 blocks 713 713 max 57 entries 87901
+PASS 76 (0, 1, 14, 22, 31) [] dimension 5115 blocks 689 689 max 56 entries 89929
+PASS 80 (0, 3, 5, 9, 18) [0, 3] dimension 9207 blocks 975 975 max 95 entries 230473
+PASS 81 (0, 3, 5, 9, 22) [3, 5] dimension 9207 blocks 1005 1005 max 87 entries 221953
+PASS 82 (0, 3, 5, 9, 30) [3, 5] dimension 9207 blocks 1039 1039 max 83 entries 213929
+PASS 83 (0, 3, 5, 10, 20) [0, 3, 5] dimension 12276 blocks 1172 1172 max 108 entries 360868
+PASS 84 (0, 3, 5, 10, 22) [0, 3] dimension 9207 blocks 1013 1013 max 87 entries 218145
+PASS 85 (0, 3, 5, 10, 28) [0, 3] dimension 9207 blocks 1023 1023 max 84 entries 216861
+PASS 86 (0, 3, 5, 10, 29) [0, 3] dimension 9207 blocks 1019 1019 max 83 entries 213929
+PASS 87 (0, 3, 5, 14, 22) [] dimension 5115 blocks 695 695 max 56 entries 93637
+PASS 88 (0, 3, 5, 14, 24) [] dimension 5115 blocks 711 711 max 59 entries 90581
+PASS 89 (0, 3, 5, 14, 25) [] dimension 5115 blocks 723 723 max 58 entries 89821
+PASS 90 (0, 3, 5, 14, 26) [] dimension 5115 blocks 703 703 max 55 entries 91089
+PASS 91 (0, 3, 5, 24, 27) [] dimension 5115 blocks 687 687 max 57 entries 92101
+PASS 92 (0, 3, 5, 24, 30) [] dimension 5115 blocks 715 715 max 57 entries 88285
+PASS 93 (0, 3, 5, 24, 31) [] dimension 5115 blocks 719 719 max 56 entries 88033
+PASS 94 (0, 3, 5, 25, 26) [0, 3] dimension 9207 blocks 1022 1022 max 80 entries 211721
+PASS 95 (0, 3, 5, 25, 30) [] dimension 5115 blocks 739 739 max 57 entries 86765
+PASS 96 (0, 3, 5, 26, 28) [] dimension 5115 blocks 711 711 max 55 entries 88541
+PASS 97 (0, 3, 12, 15, 21) [] dimension 5115 blocks 703 703 max 53 entries 90581
+PASS 98 (0, 3, 12, 21, 22) [21, 22] dimension 9207 blocks 1038 1038 max 84 entries 211225
+PASS 99 (0, 3, 12, 21, 26) [] dimension 5115 blocks 743 743 max 55 entries 86005
+PASS 100 (0, 3, 12, 21, 27) [] dimension 5115 blocks 731 731 max 53 entries 86765
+PASS 101 (0, 3, 12, 21, 31) [] dimension 5115 blocks 723 723 max 52 entries 87273
+PASS 102 (0, 3, 12, 23, 29) [] dimension 5115 blocks 707 707 max 51 entries 88285
+PASS 103 (0, 3, 13, 21, 26) [] dimension 5115 blocks 743 743 max 51 entries 86005
+All negative diagonal mutations rejected. 86
+previous python3 -B -u count.py
+0 remaining (0, 1, 2, 3, 28) 320
+1 remaining (0, 1, 2, 4, 24) 320
+2 remaining (0, 1, 2, 4, 25) 960
+3 remaining (0, 1, 2, 4, 27) 960
+4 remaining (0, 1, 2, 4, 31) 320
+5 remaining (0, 1, 2, 5, 24) 1920
+6 remaining (0, 1, 2, 5, 26) 1920
+7 remaining (0, 1, 2, 5, 27) 1920
+8 remaining (0, 1, 2, 5, 30) 1920
+9 remaining (0, 1, 2, 7, 24) 960
+10 remaining (0, 1, 2, 7, 25) 1920
+11 remaining (0, 1, 2, 7, 27) 960
+12 remaining (0, 1, 2, 7, 28) 960
+13 remaining (0, 1, 2, 7, 29) 1920
+14 remaining (0, 1, 2, 7, 31) 960
+15 lifted (0, 1, 2, 12, 20) 960
+16 lifted (0, 1, 2, 12, 21) 3840
+17 lifted (0, 1, 2, 12, 23) 1920
+18 lifted (0, 1, 2, 12, 28) 960
+19 lifted (0, 1, 2, 12, 29) 1920
+20 lifted (0, 1, 2, 12, 31) 960
+21 lifted (0, 1, 2, 13, 21) 1920
+22 lifted (0, 1, 2, 13, 22) 1920
+23 lifted (0, 1, 2, 13, 23) 3840
+24 lifted (0, 1, 2, 13, 28) 1920
+25 lifted (0, 1, 2, 13, 29) 1920
+26 lifted (0, 1, 2, 13, 30) 1920
+27 lifted (0, 1, 2, 13, 31) 1920
+28 lifted (0, 1, 2, 15, 23) 960
+29 lifted (0, 1, 2, 15, 28) 960
+30 lifted (0, 1, 2, 15, 29) 1920
+31 lifted (0, 1, 2, 15, 31) 960
+32 lifted (0, 1, 2, 28, 29) 640
+33 lifted (0, 1, 2, 28, 31) 320
+34 lifted (0, 1, 2, 29, 30) 320
+35 lifted (0, 1, 2, 29, 31) 640
+36 lifted (0, 1, 6, 7, 24) 960
+37 lifted (0, 1, 6, 7, 26) 960
+38 lifted (0, 1, 6, 10, 18) 640
+39 direct (0, 1, 6, 10, 19) 1920
+40 lifted (0, 1, 6, 10, 20) 1920
+41 direct (0, 1, 6, 10, 21) 3840
+42 direct (0, 1, 6, 10, 22) 1920
+43 direct (0, 1, 6, 10, 23) 3840
+44 direct (0, 1, 6, 10, 28) 1920
+45 direct (0, 1, 6, 10, 29) 1920
+46 lifted (0, 1, 6, 10, 30) 1920
+47 direct (0, 1, 6, 10, 31) 1920
+48 direct (0, 1, 6, 11, 21) 1920
+49 direct (0, 1, 6, 11, 22) 3840
+50 direct (0, 1, 6, 11, 23) 3840
+51 direct (0, 1, 6, 11, 28) 3840
+52 direct (0, 1, 6, 11, 30) 3840
+53 direct (0, 1, 6, 14, 23) 1920
+54 direct (0, 1, 6, 14, 25) 1920
+55 direct (0, 1, 6, 14, 27) 1920
+56 direct (0, 1, 6, 15, 23) 960
+57 direct (0, 1, 6, 15, 24) 1920
+58 direct (0, 1, 6, 15, 25) 1920
+59 direct (0, 1, 6, 15, 26) 3840
+60 direct (0, 1, 6, 15, 27) 3840
+61 direct (0, 1, 6, 15, 30) 1920
+62 direct (0, 1, 6, 15, 31) 1920
+63 direct (0, 1, 6, 24, 30) 480
+64 direct (0, 1, 6, 24, 31) 480
+65 direct (0, 1, 6, 25, 30) 960
+66 direct (0, 1, 6, 26, 27) 1920
+67 lifted (0, 1, 6, 26, 28) 960
+68 direct (0, 1, 6, 26, 29) 1920
+69 direct (0, 1, 6, 26, 31) 1920
+70 direct (0, 1, 6, 27, 29) 960
+71 direct (0, 1, 6, 27, 30) 1920
+72 direct (0, 1, 6, 27, 31) 1920
+73 direct (0, 1, 6, 30, 31) 480
+74 direct (0, 1, 14, 22, 26) 640
+75 direct (0, 1, 14, 22, 27) 1920
+76 direct (0, 1, 14, 22, 31) 960
+77 remaining (0, 3, 5, 6, 24) 320
+78 remaining (0, 3, 5, 6, 25) 320
+79 W5 (0, 3, 5, 9, 17) 32
+80 lifted (0, 3, 5, 9, 18) 960
+81 lifted (0, 3, 5, 9, 22) 640
+82 lifted (0, 3, 5, 9, 30) 160
+83 lifted (0, 3, 5, 10, 20) 1920
+84 lifted (0, 3, 5, 10, 22) 1920
+85 lifted (0, 3, 5, 10, 28) 1920
+86 lifted (0, 3, 5, 10, 29) 1920
+87 direct (0, 3, 5, 14, 22) 320
+88 direct (0, 3, 5, 14, 24) 1920
+89 direct (0, 3, 5, 14, 25) 640
+90 direct (0, 3, 5, 14, 26) 1920
+91 direct (0, 3, 5, 24, 27) 960
+92 direct (0, 3, 5, 24, 30) 960
+93 direct (0, 3, 5, 24, 31) 960
+94 lifted (0, 3, 5, 25, 26) 960
+95 direct (0, 3, 5, 25, 30) 320
+96 direct (0, 3, 5, 26, 28) 960
+97 direct (0, 3, 12, 15, 21) 480
+98 lifted (0, 3, 12, 21, 22) 1920
+99 direct (0, 3, 12, 21, 26) 960
+100 direct (0, 3, 12, 21, 27) 1920
+101 direct (0, 3, 12, 21, 31) 1920
+102 direct (0, 3, 12, 23, 29) 384
+103 direct (0, 3, 13, 21, 26) 960
+86 integer proposals + W5 {'remaining': 18880, 'lifted': 52320, 'direct': 88704, 'W5': 32, 'fixed bit': 41440}
+Covered via these families and fixed bit 182496
+All checks completed

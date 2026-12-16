@@ -1,0 +1,5 @@
+progress 10000 pairs 11604 bad 1188 depth 29 fraction 0.1274 time 4.06
+progress 20000 pairs 20874 bad 1998 depth 31 fraction 0.2853 time 7.42
+progress 30000 pairs 32193 bad 3144 depth 33 fraction 0.5497 time 11.55
+progress 40000 pairs 42334 bad 4064 depth 33 fraction 0.7373 time 15.22
+PASS 49796 pairs 50767 bad 4751 depth 34 time 18.51

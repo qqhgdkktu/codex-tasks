@@ -1,0 +1,28 @@
+short complex sums                 4.884981e-15 < 8e-15
+vertex real component              6.217249e-15 < 7e-15
+vertex complex component           9.905e-15 < 1e-14
+half sums                          1.022204e-14 < 1.1e-14
+corner inclusion safety            3.611022e-14 < 2e-09
+one qubit factors                  2.421128e-16 < 4e-16
+product of five                    2.555112e-15 < 3e-15
+rho summand                        2.433227e-14 < 3e-14
+rho entry                          1.527756e-13 < 2e-13
+rho Frobenius                      6.4e-12 < 7e-12
+U*U-I operator                     1.176225e-12 < 2e-12
+rho U-U Lambda operator            7.954197e-12 < 1.5e-11
+U*rho U-Lambda operator            1.720015e-11 < 1.8e-11
+congruence S operator              4.04e-11 < 1e-10
+transition coefficient             1.433307e-14 < 2e-14
+transition column                  2.6e-13 < 3e-13
+reciprocal square root, scaling    9.05942e-16 < 2e-15
+unweighted transition error        1.600064e-12 < 5e-12
+error after subtracting W1 Z       3.019248e-11 < 5e-10
+loss under inverse                 8.333333e-10 < 8.34e-10
+p p* entry                         2.288818e-14 < 3e-14
+G entry incl. pp*                  3.033636e-13 < 1e-12
+Cholesky update entry              1.385612e-13 < 1e-12
+Cholesky row normalization         6.661338e-14 < 1e-12
+entry reconstruction               1.8e-11 < 2e-11
+maximum absolute row sum           3.2e-10 < 4e-10
+total loss versus guard            1.234e-09 < 1e-08
+PASS rational margins, including corner

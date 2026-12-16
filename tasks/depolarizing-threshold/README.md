@@ -17,6 +17,8 @@ The proof for three uses is independent of the Gaussian transfer. It is a comput
 | 14 Dec · [The Parity Threshold for Three Uses of the Qubit Depolarizing Channel](paper/parity.tex) | [PDF](reports/three-use-parity-en.pdf) | [PDF](reports/three-use-parity.pdf) · [Word](reports/three-use-parity.docx?raw=true) | [Lean](formal/Transition.lean) · [Audit](PARITY-AUDIT.md) |
 | 12 Dec · [Positivity of the Quantum Capacity of the Qubit Depolarizing Channel](paper/preprint.tex) | [PDF](reports/depolarizing-threshold-en.pdf) | [PDF](reports/depolarizing-threshold.pdf) · [Word](reports/depolarizing-threshold.docx?raw=true) | [Spectral proof](notes/spectrum.md) · [Audit](AUDIT.md) |
 
+[Technical appendices in Russian](reports/appendices-ru.pdf) · [LaTeX](paper/appendices-ru.tex) · [Appendix checks](audit/appendices/README.md)
+
 [Reproduce the results](#reproduction) · [Source and document builds](paper/README.md) · [Lean statements](#lean-statements-and-scope) · [Citations](CITATION.bib)
 
 ## Problem and normalization
@@ -46,6 +48,8 @@ In plain terms, how much independent noise can quantum error correction tolerate
 The [four-use argument](reports/four-use-en.pdf) handles an exact zero by identifying 21 directions in the kernel of a correction map. An interval estimate controls the correction on the complement. This rules out a four-use improvement to the quadratic test.
 
 The [five-use argument](reports/five-use-en.pdf) uses stationarity in both the vector and the operator. It gives the upper bound 0.221702, the reduction to a five-dimensional Hermitian matrix, and an exclusion radius of 1/2300 about the known padded critical triples. The cyclic-family proof covers arbitrary complex amplitudes in the specified sectors. On six sites the search and interval checks cover individual inputs and defined families. They leave the full space open.
+
+The [technical appendices](reports/appendices-ru.pdf) include the independent-triple removal argument, the case of at most five nonzero coordinates in a local product basis on five sites, and additional families on six sites. The [appendix checks](audit/appendices/README.md) have separate platform requirements.
 
 Both papers are computer-assisted preprints by Mikita Aharodni, developed with extensive OpenAI Codex assistance. Neither has been externally peer reviewed or formalized in Lean. See the [verification guide](BLOCK-AUDIT.md) and [input files](audit/blocks/).
 
@@ -203,6 +207,8 @@ Artificial intelligence assisted the derivation, implementation, checks and writ
 **Общий порог квантовой пропускной способности остаётся открытым.** Для квадратичного критерия на трёх независимых применениях канала найден точный порог без ограничений на чётность или вещественность входов. Он равен ранее найденному порогу для входов фиксированной чётности. Это алгебраическое число степени 174. В [работе о четырёх применениях](reports/four-use-en.pdf) доказано q₄ = q₃. Для улучшения результата в рамках критерия потребуется как минимум пять применений.
 
 В [работе о пяти и шести применениях](reports/five-use-en.pdf) получена оценка **q₃ ≤ q₅ < 0,221702**. В точке q₃ исключены нарушения на расстоянии до 1/2300 от критической тройки с произвольной парой, с учётом локальных унитарных преобразований и перестановок. Проверены целые семейства с циклической симметрией и отдельные входы на пяти и шести кубитах. Равенство q₅ = q₃ и общий шестикубитный случай остаются открытыми. [Как перепроверить](BLOCK-AUDIT.md). Новые доказательства подготовлены с существенной помощью OpenAI Codex. Внешней рецензии и формализации этих работ в Lean пока нет.
+
+В [приложениях на русском языке](reports/appendices-ru.pdf) разобраны удаление независимой тройки и все 201 376 наборов из пяти базисных слов на пяти кубитах. Ограничение относится к числу ненулевых координат в одном произведении локальных ортонормированных базисов. В приложениях D и E рассмотрены дополнительные семейства на шести кубитах. [Код и условия проверки](audit/appendices/README.md).
 
 При суммарной вероятности ошибки Паули q = 0,22139222157712458061741315580171 проверено строгое нарушение неравенства. Вывод о положительной скорости опирается на аналитические результаты Юя и Гоэла. При q = 1/4 пропускная способность равна нулю. Точная граница для трёх применений и оценка верности передачи одного кубита доказаны отдельно от перехода к асимптотической пропускной способности.
 

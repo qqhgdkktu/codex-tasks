@@ -1,0 +1,20 @@
+progress 10000 pairs 13523 bad 1393 depth 21 fraction 0.0570 time 5.21
+progress 20000 pairs 24380 bad 2437 depth 22 fraction 0.1264 time 9.83
+progress 30000 pairs 35387 bad 3479 depth 23 fraction 0.1615 time 14.13
+progress 40000 pairs 45865 bad 4424 depth 23 fraction 0.2243 time 18.10
+progress 50000 pairs 58889 bad 5758 depth 23 fraction 0.2821 time 23.33
+progress 60000 pairs 70487 bad 6845 depth 23 fraction 0.3401 time 28.26
+progress 70000 pairs 82215 bad 7973 depth 23 fraction 0.3922 time 33.01
+progress 80000 pairs 93242 bad 8952 depth 24 fraction 0.4349 time 37.42
+progress 90000 pairs 100555 bad 9462 depth 24 fraction 0.5000 time 40.43
+progress 100000 pairs 114158 bad 10864 depth 24 fraction 0.5536 time 46.24
+progress 110000 pairs 125145 bad 11904 depth 24 fraction 0.5988 time 50.62
+progress 120000 pairs 136587 bad 13020 depth 24 fraction 0.6440 time 55.33
+progress 130000 pairs 148072 bad 14097 depth 24 fraction 0.6929 time 60.32
+progress 140000 pairs 157522 bad 14878 depth 24 fraction 0.7490 time 64.73
+progress 150000 pairs 169561 bad 16008 depth 24 fraction 0.7949 time 69.28
+progress 160000 pairs 179267 bad 16829 depth 24 fraction 0.8457 time 72.87
+progress 170000 pairs 187594 bad 17461 depth 24 fraction 0.8913 time 75.86
+progress 180000 pairs 195354 bad 18035 depth 24 fraction 0.9402 time 78.59
+progress 190000 pairs 200813 bad 18350 depth 24 fraction 0.9983 time 80.58
+PASS 190329 pairs 200916 bad 18352 depth 24 time 80.61

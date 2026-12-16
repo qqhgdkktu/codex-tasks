@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-16
+
+- Added C11 preprints on the [four-use endpoint](tasks/depolarizing-threshold/reports/four-use-en.pdf) and the [five-use bound and six-use tests](tasks/depolarizing-threshold/reports/five-use-en.pdf), together with [replay instructions](tasks/depolarizing-threshold/BLOCK-AUDIT.md). The quadratic thresholds satisfy q₄ = q₃ ≤ q₅ < 0.221702. The general capacity threshold remains open. The [technical appendices](tasks/depolarizing-threshold/reports/appendices-ru.pdf) and [code](tasks/depolarizing-threshold/audit/appendices/README.md) cover independent triples, sparse five-site inputs and further six-site families. Both papers are computer-assisted preprints for review.
+
 ## 2026-12-15
 
 - Added [Shorter Dicke Blocks for the Qubit Depolarizing Channel](tasks/depolarizing-threshold/reports/dicke-blocks-en.pdf) as an unrefereed C11 preprint. At q ≤ 0.2085 a shifted Dicke input suffices for every integer M ≥ 4.2 × 10¹³⁹. The [verification record](tasks/depolarizing-threshold/DICKE-AUDIT.md) separates the fixed-input comparison, new input, two spectral checks and partial Lean formalization. The general threshold remains open.

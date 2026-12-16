@@ -1,0 +1,34 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+built 4096 260 sec 0.878
+weighted sec 1.364
+Gram sec 5.101
+lifted base smallest eigenvalue estimate 0.008782770182805169
+lifted base certified margin after congruence [1.000000 +/- 3e-12] for bound [0.005000000 +/- 3e-14] sec 5.119
+normal mode matrix smallest eigenvalue estimate 0.010021625847344897
+normal mode matrix certified margin after congruence [1.000000 +/- 3e-12] for bound [0.005000000 +/- 3e-14] sec 5.861
+BOTH MATRIX CHECKS PASS
+18 normal directions, error 5.8745667799725476e-09 mutation 0.0001991311864446406
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+(0, 0, 0) 320 17 controls [(0, 0.125), (0.125, 0.25), (0.25, 0.375), (0.375, 0.5), (0.5, 0.625), (0.625, 0.75), (0.75, 0.875), (0.875, 1)] sec 32.93
+(0, 0, 1) 320 17 controls [(0, 0.125), (0.125, 0.25), (0.25, 0.375), (0.375, 0.5), (0.5, 0.625), (0.625, 0.75), (0.75, 0.875), (0.875, 1)] sec 66.27
+(1, 0, 0) 192 11 controls [(0, 0.125), (0.125, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1)] sec 74.71
+(1, 0, 1) 192 9 controls [(0, 0.25), (0.25, 0.5), (0.5, 0.75), (0.75, 1)] sec 80.41
+CONTINUUM PASS
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+t 1 19
+entropy [0.0109251047365868305 +/- 4.33e-20]
+lo 0.22136325411 direct D [-6.29648158260376e-12 +/- 4.97e-28]
+hi 0.22136325412 bound on all W
+strict diagonal dominance [0.99999941694862577533440012247239231 +/- 3.68e-36]
+t 11 64
+entropy [0.105058873100098972 +/- 4.10e-19]
+lo 0.22107690152 direct D [-7.57591836184608e-12 +/- 3.29e-27]
+hi 0.22107690153 bound on all W
+strict diagonal dominance [0.99999951293221209184636094405433637 +/- 5.90e-36]
+t 1 4
+entropy [0.197056112876921538 +/- 3.38e-19]
+lo 0.22071872316 direct D [-2.32799349391469e-12 +/- 7.62e-28]
+hi 0.22071872317 bound on all W
+strict diagonal dominance [0.99999999112181149195289673705556191 +/- 6.46e-36]
+THRESHOLD CHECKS PASS
+REPLAY PASS

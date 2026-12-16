@@ -13,6 +13,8 @@ Mikita Aharodni · 16 December 2026 · Computer-assisted preprints for technical
 
 Here q is the total probability of a nonidentity Pauli error. Each of X, Y and Z occurs with probability q/3. The test seeks a **strictly negative** expectation of the defect defined in §1 of each paper. The four-use result and the five-use upper bound refer to this test. The general [capacity problem C11](https://openquantumproblems.com/p/C11), equality q₅ = q₃, and the existence of an improvement on six uses remain open in these papers.
 
+The [Russian technical appendices](reports/appendices-ru.pdf) have a [separate verification guide](audit/appendices/README.md). Their platform-specific covers are outside the commands below.
+
 ## Run the checks
 
 Work in `tasks/depolarizing-threshold` at a single Git revision. Use Python 3.12 without `-O`, `-OO` or `PYTHONOPTIMIZE`. Assertions are essential. Provide `c++` on PATH with C++17 and signed 128-bit integer support. The reference environment was macOS on Apple silicon, Python 3.12.12, Apple Clang 21.0.0, NumPy 2.3.5, SciPy 1.16.3 and python-flint 0.9.0. The Python dependencies are [pinned](audit/blocks/requirements.txt). After installation the checks run locally on CPU without network access. The compiled helpers use temporary directories.
@@ -23,6 +25,7 @@ python3.12 -m venv .venv
 python -m pip install -r audit/blocks/requirements.txt
 shasum -a 256 -c SHA256SUMS
 python -B audit/blocks/check.py records
+python -B audit/blocks/budgets.py
 python -B audit/blocks/check.py four upper
 ```
 
@@ -38,6 +41,8 @@ C11_JOBS=3 python -B audit/blocks/check.py samples5 samples6 samplesOld
 Alternatively run `C11_JOBS=3 python -B audit/blocks/check.py` for all steps. The default is one worker. Use 1 to 32 workers for the cyclic and saved-vector batches. Reduce the count if memory is limited. The sample checks can take tens of minutes. Each subprocess buffers output until it finishes. Look for `PASS` followed by each requested step, then `Requested checks passed.` and exit status zero. A missing dependency, assertion error or interrupted check gives no certificate.
 
 ## Reconstruct the two main certificates
+
+The [short scalar check](audit/blocks/budgets.py) needs only the Python standard library. It checks the arithmetic of the four-site error budget and the positive lower bound 0.999904596731 on the five-site stationarity multiplier. Its conclusions are conditional on the matrix estimates and the arguments in the papers.
 
 **Four uses.** The [endpoint directory](audit/blocks/endpoint/README.txt) specifies the coordinate conventions and inputs. The checker encloses a stationary three-site zero, constructs the symmetry blocks and their forced kernels, verifies the residual and the margins, then bounds the nonzero singular values of the correction map by integer products. The endpoints of the bracket are q_A = 0.22139222157712458061741315580171 and q_A + 10⁻³². A strict violation just below the zero supplies the lower side. Read §§5–7 for the exact range argument and error budget.
 
@@ -74,6 +79,14 @@ cp -R audit/blocks "$scratch/blocks"
 ```
 
 The searches use the supplied seeds and starting arrays. To test the outputs of a new run, execute `python -B every.py` in each relevant scratch subdirectory. A different run can have different hashes and row numbers. The [reference logs](audit/blocks/records/) document the deposited inputs. They cannot substitute for a fresh calculation.
+
+## Verification record, 16 December 2026
+
+The author-side, AI-assisted replay ran the groups separately. All ten groups in the main driver passed, including freshly calculated interval tests on all 1,330 stored input records. The additional swap rank test, negative control, rational budgets and optional five-site proposal reconstruction passed. The two coefficient calculations produced the digest above. The appendix replay used the parallel version for the last 18,880 supports. All 18 signed covers reproduced the recorded counts, totalling 19,773,030 leaves. The other appendix groups passed, including the 64-region batch.
+
+In a clean Python 3.12 environment installed from the pinned requirements, the file and parameter checks, the appendix scalar checks and 48 regression tests passed. A disposable copy rejected a changed upper-bound parameter, a nonexistent step and both Python optimization modes. The full mathematical replay above used the same package versions. The clean-install test alone covers only a subset.
+
+For the earlier work, the repeat included both implementations of the 46,051-cell three-site cover, nine parity and repetition calculations, the integer witness, the rational budgets and the audit of 72 existing Lean declarations. The logs of the first paper’s spectra and repeats were checked against their enclosures. Those historical spectra were not all recomputed in this round.
 
 ## Dependencies and review status
 

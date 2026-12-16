@@ -1,0 +1,81 @@
+1 (0, 1, 2, 4, 24) 320
+2 (0, 1, 2, 4, 25) 960
+3 (0, 1, 2, 4, 27) 960
+4 (0, 1, 2, 4, 31) 320
+5 (0, 1, 2, 5, 24) 1920
+6 (0, 1, 2, 5, 26) 1920
+7 (0, 1, 2, 5, 27) 1920
+8 (0, 1, 2, 5, 30) 1920
+9 (0, 1, 2, 7, 24) 960
+10 (0, 1, 2, 7, 25) 1920
+11 (0, 1, 2, 7, 27) 960
+12 (0, 1, 2, 7, 28) 960
+13 (0, 1, 2, 7, 29) 1920
+14 (0, 1, 2, 7, 31) 960
+0 (0, 1, 2, 3, 28) 320
+77 (0, 3, 5, 6, 24) 320
+78 (0, 3, 5, 6, 31) 320
+orbits only, before matrix checks 18880 including prior 201376
+PASS high bits 2 sizes [384, 256] transitions 19440
+PASS high bits 3 sizes [160, 96, 96] transitions 1215
+PASS corner masks and sizes
+PASS phase ranks and permutations
+short complex sums                 4.884981e-15 < 8e-15
+vertex real component              6.217249e-15 < 7e-15
+vertex complex component           9.905e-15 < 1e-14
+half sums                          1.022204e-14 < 1.1e-14
+corner inclusion safety            3.611022e-14 < 2e-09
+one qubit factors                  2.421128e-16 < 4e-16
+product of five                    2.555112e-15 < 3e-15
+rho summand                        2.433227e-14 < 3e-14
+rho entry                          1.527756e-13 < 2e-13
+rho Frobenius                      6.4e-12 < 7e-12
+U*U-I operator                     1.176225e-12 < 2e-12
+rho U-U Lambda operator            7.954197e-12 < 1.5e-11
+U*rho U-Lambda operator            1.720015e-11 < 1.8e-11
+congruence S operator              4.04e-11 < 1e-10
+transition coefficient             1.433307e-14 < 2e-14
+transition column                  2.6e-13 < 3e-13
+reciprocal square root, scaling    9.05942e-16 < 2e-15
+unweighted transition error        1.600064e-12 < 5e-12
+error after subtracting W1 Z       3.019248e-11 < 5e-10
+loss under inverse                 8.333333e-10 < 8.34e-10
+p p* entry                         2.288818e-14 < 3e-14
+G entry incl. pp*                  3.033636e-13 < 1e-12
+Cholesky update entry              1.385612e-13 < 1e-12
+Cholesky row normalization         6.661338e-14 < 1e-12
+entry reconstruction               1.8e-11 < 2e-11
+maximum absolute row sum           3.2e-10 < 4e-10
+total loss versus guard            1.234e-09 < 1e-08
+PASS rational margins, including corner
+strict lower bound 8.358876737237153e-13
+1 (0, 1, 2, 28, 31) 1 4/25 2/25 1/25 8/25 2/5
+3 (0, 1, 6, 27, 29) 1 2/25 2/25 3/25 8/25 0
+4 (0, 3, 12, 21, 31) 1 0 3/25 1/5 2/25 2/5
+2 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15) 1 4/5 3/5 2/5 1/5 0
+PASS dephasing coefficients 1 1/5 1/5 1/5 1/5 1/5
+Pauli check 16 real all sectors max abs 2.3592239273284576e-15
+Pauli check 16 phase all sectors max abs 4.6629367034256575e-15
+independent Pauli difference 3.4106311524013594e-13
+PASS 24 0 0 191 72
+independent Pauli difference 1.3500385020232778e-13
+PASS 24 0 1 192 72
+independent Pauli difference 1.8829481507543002e-13
+PASS 24 1 0 128 272
+independent Pauli difference 3.908009687561333e-14
+PASS 24 1 1 128 272
+independent Pauli difference 1.7053950819000348e-13
+PASS 31 0 0 191 72
+independent Pauli difference 2.4870364286862136e-13
+PASS 31 0 1 192 72
+independent Pauli difference 1.1013770534918321e-13
+PASS 31 1 0 128 272
+independent Pauli difference 2.9132260628228615e-13
+PASS 31 1 1 128 272
+class 4
+progress 10000 pairs 11604 bad 1188 depth 29 fraction 0.1274 time 2.57
+progress 20000 pairs 20874 bad 1998 depth 31 fraction 0.2853 time 4.65
+progress 30000 pairs 32193 bad 3144 depth 33 fraction 0.5497 time 7.13
+progress 40000 pairs 42334 bad 4064 depth 33 fraction 0.7373 time 8.95
+PASS 49796 pairs 50767 bad 4751 depth 34 time 10.70
+PASS requested classes [4]

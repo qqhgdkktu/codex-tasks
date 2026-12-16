@@ -2,6 +2,8 @@
 
 The 16 December [four-use](four-use.tex) and [five-use](five-use.tex) manuscripts are standalone LaTeX sources. Run `tectonic --outdir build paper/four-use.tex` and `tectonic --outdir build paper/five-use.tex` after creating `build` in the C11 task directory. The corresponding files in `reports` use the suffix `-en.pdf`. The [verification guide](../BLOCK-AUDIT.md) is separate from typesetting.
 
+The [Russian technical appendices](appendices-ru.tex) use XeTeX, Babel with Russian hyphenation, and either Times New Roman or Liberation Serif. From the task directory, run `tectonic --outdir build paper/appendices-ru.tex`. The reference run used Tectonic 0.17.0 with Times New Roman. Font differences can change line and page breaks. The PDF in [reports](../reports/appendices-ru.pdf) has 34 pages. For each of the three manuscripts, compare the rendered equations and text. Build timestamps can change PDF hashes.
+
 ## Earlier papers
 
 The editable Russian text is in [text_ru.py](text_ru.py). [report.py](report.py) creates the Word file, native footnotes, native Office Math expressions, data table and threshold figure. Run from `tasks/depolarizing-threshold/` in an environment with Python 3.12, python-docx 1.2.0, ReportLab 4.4.9, Poppler and LibreOffice.

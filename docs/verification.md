@@ -23,6 +23,8 @@ The [written argument](../tasks/gyarfas-lehel/CATERPILLARS.md) proposes a suffic
 
 ## Qubit depolarizing channel (C11)
 
+For the [four- and five-use preprints](../tasks/depolarizing-threshold/BLOCK-AUDIT.md), install `audit/blocks/requirements.txt` from the C11 task directory. Run `python -B audit/blocks/check.py four upper` for the two central certificates. With no arguments the checker also tests neighbourhoods, cyclic families and stored inputs, including the six-use searches. The analytic proofs remain essential. The [additional families](../tasks/depolarizing-threshold/audit/appendices/README.md) have a separate checker for macOS with Accelerate. Neither new paper is formalized in Lean.
+
 From `tasks/depolarizing-threshold/`, run `python3 audit/run_cover.py --primary` with Python 3.12 and a C++17 compiler supporting signed 128-bit integers. The [audit](../tasks/depolarizing-threshold/COVER-AUDIT.md) documents the full run, including the second implementation and rounding bounds. See the [reproduction guide](../tasks/depolarizing-threshold/README.md#reproduction) for dependencies and commands for the earlier notes.
 
 The [Lean coverage table](../tasks/depolarizing-threshold/README.md#lean-statements-and-scope) lists the formalized statements and the arguments that remain outside Lean. The cover calculation concerns the three-use test. The general capacity threshold remains open. The audit documents AI-assisted review.

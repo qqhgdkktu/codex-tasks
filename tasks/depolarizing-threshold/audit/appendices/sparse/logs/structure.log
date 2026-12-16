@@ -1,0 +1,4 @@
+PASS high bits 2 sizes [384, 256] transitions 19440
+PASS high bits 3 sizes [160, 96, 96] transitions 1215
+PASS corner masks and sizes
+PASS phase ranks and permutations

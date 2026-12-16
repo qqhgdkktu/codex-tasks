@@ -1,0 +1,15 @@
+progress 10000 pairs 13173 bad 1518 depth 40 fraction 0.0917 time 3.86
+progress 20000 pairs 31987 bad 3609 depth 40 fraction 0.1373 time 10.14
+progress 30000 pairs 43773 bad 4867 depth 40 fraction 0.1574 time 13.91
+progress 40000 pairs 53138 bad 5692 depth 40 fraction 0.1575 time 16.89
+progress 50000 pairs 62418 bad 6526 depth 40 fraction 0.1575 time 20.08
+progress 60000 pairs 72425 bad 7641 depth 43 fraction 0.1575 time 23.38
+progress 70000 pairs 82871 bad 8777 depth 43 fraction 0.1575 time 26.60
+progress 80000 pairs 92064 bad 9543 depth 43 fraction 0.1575 time 29.43
+progress 90000 pairs 99022 bad 10049 depth 43 fraction 0.1576 time 31.49
+progress 100000 pairs 106505 bad 10587 depth 43 fraction 0.1634 time 33.60
+progress 110000 pairs 115561 bad 11383 depth 43 fraction 0.3133 time 36.03
+progress 120000 pairs 125963 bad 12394 depth 43 fraction 0.5477 time 38.62
+progress 130000 pairs 136283 bad 13328 depth 43 fraction 0.7792 time 41.12
+box 2658
+PASS 137525 pairs 142343 bad 13804 depth 43 time 42.54

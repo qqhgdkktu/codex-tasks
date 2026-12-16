@@ -1,0 +1,9 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+built 4096 260 sec 0.555
+weighted sec 0.858
+Gram sec 3.045
+lifted base smallest eigenvalue estimate 0.008782770182805169
+lifted base certified margin after congruence [1.000000 +/- 3e-12] for bound [0.005000000 +/- 3e-14] sec 3.056
+normal mode matrix smallest eigenvalue estimate 0.010021625847344897
+normal mode matrix certified margin after congruence [1.000000 +/- 3e-12] for bound [0.005000000 +/- 3e-14] sec 3.494
+BOTH MATRIX CHECKS PASS

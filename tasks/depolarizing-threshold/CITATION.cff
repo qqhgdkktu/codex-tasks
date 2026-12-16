@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-title: "Qubit depolarizing channel threshold: exact three-use quadratic criterion and finite quantum codes"
+title: "Qubit depolarizing channel threshold: quadratic tests on three to six uses and finite quantum codes"
 message: "Please cite the research note and identify the Git commit used for numerical verification."
 type: software
 authors:
   - family-names: Aharodni
     given-names: Mikita
-date-released: "2026-12-15"
+date-released: "2026-12-16"
 repository-code: "https://github.com/qqhgdkktu/mathematical-proofs"
-url: "https://github.com/qqhgdkktu/mathematical-proofs/tree/main/tasks/depolarizing-threshold"
+url: "https://github.com/qqhgdkktu/mathematical-proofs/tree/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold"
 keywords:
   - qubit depolarizing channel
   - quantum capacity
@@ -24,8 +24,8 @@ preferred-citation:
   authors:
     - family-names: Aharodni
       given-names: Mikita
-  title: "The Exact Three-Use Quadratic Threshold for the Qubit Depolarizing Channel"
+  title: "Four Uses Preserve the Three-Use Quadratic Threshold of the Qubit Depolarizing Channel"
   year: 2026
   month: 12
-  notes: "Research note for technical review, 14 December 2026."
-  url: "https://github.com/qqhgdkktu/mathematical-proofs/blob/main/tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf"
+  notes: "Research note for technical review, 16 December 2026."
+  url: "https://github.com/qqhgdkktu/mathematical-proofs/blob/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/reports/four-use-en.pdf"

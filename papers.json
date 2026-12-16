@@ -25,6 +25,56 @@
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/tasks/tree-covers/docs/tree-covers-en.pdf"
   },
   {
+    "id": "aharodni-2026-four-use-depolarizing",
+    "type": "manuscript",
+    "title": "Four Uses Preserve the Three-Use Quadratic Threshold of the Qubit Depolarizing Channel",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "The four-use quadratic threshold equals the three-use threshold q₃ ≈ 0.22139222157712458 for arbitrary complex inputs and operators. The proof checks a singular certificate at the endpoint and corrects its residual on the complementary subspace. The unrestricted capacity threshold remains open.",
+    "keyword": "qubit depolarizing channel, quadratic witness, C11, finite blocks, computer-assisted proof",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/reports/four-use-en.pdf"
+  },
+  {
+    "id": "aharodni-2026-five-use-depolarizing",
+    "type": "manuscript",
+    "title": "A Five-Use Bound for the Qubit Depolarizing Channel and Tests on Six Uses",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Preprint",
+    "language": "en",
+    "abstract": "For the quadratic criterion, q₃ ≤ q₅ < 0.221702. The upper bound uses two stationarity equations and an integer certificate. Further checks cover product neighbourhoods, cyclic families and finite samples on five and six uses. Whether q₅ = q₃ is open.",
+    "keyword": "qubit depolarizing channel, quadratic witness, C11, finite blocks, computer-assisted proof",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/c268abe36d5336cd2186235effcff7c68a957a21/tasks/depolarizing-threshold/reports/five-use-en.pdf"
+  },
+  {
     "id": "aharodni-2026-dicke-blocks",
     "type": "manuscript",
     "title": "Shorter Dicke Blocks for the Qubit Depolarizing Channel",

@@ -1,0 +1,5 @@
+['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'] leaves 2346947 accepted 2508135 rejected 229776 max depth 38 corner 0
+['77', '78'] leaves 290453 accepted 296709 rejected 28553 max depth 43 corner 5713
+['0plus', '0minus'] leaves 17135630 accepted 9017298 rejected 500028 max depth 33 corner 0
+['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '77', '78', '0plus', '0minus'] leaves 19773030 accepted 11822142 rejected 758357 max depth 43 corner 5713
+PASS stored totals and clean replay check

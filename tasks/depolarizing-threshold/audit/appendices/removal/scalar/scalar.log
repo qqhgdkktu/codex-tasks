@@ -1,0 +1,4 @@
+tau 99/100 alpha 4/5 beta 1/2 Bernstein minimum 11297/4915200 PASS
+tau 97/100 alpha 4/5 beta 1 Bernstein minimum 15791/3072000 PASS
+m >= 0 tau <= 99/100 PASS
+m >= 3/8 tau <= 97/100 PASS
