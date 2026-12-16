@@ -1,0 +1,4 @@
+223: only mask 38 can have odd residue degree. Target parities [0, 1, 1, 1]
+409 masks 2004200404200420 face sums [6, 6, 6, 6]
+487 masks 0811081111081108 face sums [8, 8, 8, 8]
+The face sums recover all four norm parities at 223.

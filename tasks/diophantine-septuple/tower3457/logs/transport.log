@@ -1,0 +1,158 @@
+Checking quotient.py
+ok 47 0 0 4144
+ok 47 1 0 3998
+ok 47 2 0 3982
+ok 47 3 0 4315
+ok 50 0 0 5464
+ok 50 1 0 5430
+ok 50 2 0 5387
+ok 50 3 0 5542
+ok 38 0 0 4241
+ok 38 1 0 4085
+ok 38 2 0 4283
+ok 38 3 0 4360
+ok 34 0 0 3281
+ok 34 1 0 3918
+ok 34 2 0 4037
+ok 34 3 0 4101
+ok 37 0 0 4344
+ok 37 1 0 4078
+ok 37 2 0 4222
+ok 37 3 0 4298
+ok 43 0 0 4187
+ok 43 1 0 4228
+ok 43 2 0 4238
+ok 43 3 0 4499
+ok 42 0 0 4448
+ok 42 1 0 4337
+ok 42 2 0 4287
+ok 42 3 0 4646
+rho.json SHA-256 61d3c1949d8731652ff5ef1e1526b2de2ef1dba8920e5c1639d3720246ca09b3
+Checking basebridge.py
+begin 0
+target 0 27160
+ok 0 14210
+begin 1
+target 1 19853
+ok 1 10532
+begin 2
+target 2 21006
+ok 2 11098
+begin 3
+target 3 22275
+ok 3 11746
+rho-base.json SHA-256 7bdd6506d0674c056153492d4ab39768990bed0c0a7e7eb7b72fb8b7e0fa18d3
+Checking finite_bridge.py
+p=100103 l=0 m=47 i=0, 256 joint sign tests
+p=100103 l=0 m=47 i=1, 256 joint sign tests
+p=100103 l=0 m=47 i=2, 256 joint sign tests
+p=100103 l=0 m=47 i=3, 256 joint sign tests
+p=100103 l=0 m=50 i=0, 256 joint sign tests
+p=100103 l=0 m=50 i=1, 256 joint sign tests
+p=100103 l=0 m=50 i=2, 256 joint sign tests
+p=100103 l=0 m=50 i=3, 256 joint sign tests
+p=100103 l=0 m=38 i=0, 256 joint sign tests
+p=100103 l=0 m=38 i=1, 256 joint sign tests
+p=100103 l=0 m=38 i=2, 256 joint sign tests
+p=100103 l=0 m=38 i=3, 256 joint sign tests
+p=100103 l=1 m=34 i=0, 256 joint sign tests
+p=100103 l=1 m=34 i=1, 256 joint sign tests
+p=100103 l=1 m=34 i=2, 256 joint sign tests
+p=100103 l=1 m=34 i=3, 256 joint sign tests
+p=100103 l=1 m=37 i=0, 256 joint sign tests
+p=100103 l=1 m=37 i=1, 256 joint sign tests
+p=100103 l=1 m=37 i=2, 256 joint sign tests
+p=100103 l=1 m=37 i=3, 256 joint sign tests
+p=100103 l=1 m=43 i=0, 256 joint sign tests
+p=100103 l=1 m=43 i=1, 256 joint sign tests
+p=100103 l=1 m=43 i=2, 256 joint sign tests
+p=100103 l=1 m=43 i=3, 256 joint sign tests
+p=100103 l=1 m=42 i=0, 256 joint sign tests
+p=100103 l=1 m=42 i=1, 256 joint sign tests
+p=100103 l=1 m=42 i=2, 256 joint sign tests
+p=100103 l=1 m=42 i=3, 256 joint sign tests
+p=100103 l=0 m=32 i=0, 256 joint sign tests
+p=100103 l=0 m=32 i=1, 256 joint sign tests
+p=100103 l=0 m=32 i=2, 256 joint sign tests
+p=100103 l=0 m=32 i=3, 256 joint sign tests
+All 8192 joint signs agree.
+Checking local_lift.py
+ok 0 1 16 precision real
+ok 2 2 8 precision 1140
+ok 3 2 16 precision 205
+ok 5 1 16 precision 222
+ok 7 4 16 precision 235
+ok 11 3 12 precision 243
+ok 13 3 12 precision 256
+ok 17 1 12 precision 147
+ok 19 1 12 precision 151
+ok 23 2 12 precision 146
+ok 43 2 16 precision 145
+ok 47 2 12 precision 149
+ok 53 1 16 precision 141
+ok 61 2 16 precision 151
+ok 67 2 16 precision 142
+ok 71 2 16 precision 146
+ok 79 2 12 precision 152
+ok 89 3 16 precision 151
+ok 97 1 12 precision 144
+ok 101 2 12 precision 142
+ok 107 4 12 precision 151
+ok 113 2 16 precision 146
+ok 131 3 12 precision 141
+ok 137 2 12 precision 146
+ok 223 3 12 precision 135
+ok 241 4 16 precision 151
+ok 283 3 16 precision 152
+ok 311 3 16 precision 145
+ok 367 0 16 precision 138
+ok 383 3 12 precision 144
+ok 419 1 16 precision 152
+ok 461 2 16 precision 151
+ok 463 2 12 precision 152
+ok 769 2 12 precision 151
+ok 821 2 16 precision 151
+ok 967 2 16 precision 144
+ok 1571 0 16 precision 149
+ok 1619 2 12 precision 148
+ok 1777 0 12 precision 148
+ok 2417 3 16 precision 144
+ok 4051 3 12 precision 144
+ok 5107 3 12 precision 149
+ok 6469 3 12 precision 152
+ok 8677 2 12 precision 145
+ok 8803 1 16 precision 146
+ok 9343 3 16 precision 148
+ok 10069 3 16 precision 151
+ok 10667 3 12 precision 152
+ok 11743 2 12 precision 152
+ok 12343 1 16 precision 147
+ok 13171 3 16 precision 151
+ok 13859 2 12 precision 151
+ok 15299 3 12 precision 151
+ok 26339 0 12 precision 150
+ok 58603 2 16 precision 144
+ok 62581 2 12 precision 150
+ok 67993 2 12 precision 153
+ok 71807 0 12 precision 148
+ok 83257 0 12 precision 148
+ok 106207 2 16 precision 151
+ok 121493 2 16 precision 147
+ok 132611 4 16 precision 146
+ok 133271 3 12 precision 152
+ok 182747 3 16 precision 151
+ok 389761 3 16 precision 143
+ok 598903 4 12 precision 152
+ok 1056169 1 16 precision 137
+ok 1680421 1 12 precision 137
+ok 1807301 1 16 precision 151
+ok 4919737 1 12 precision 144
+ok 13516423 2 16 precision 146
+ok 2332973483 3 16 precision 133
+ok 2411342179 3 16 precision 152
+ok 317 2 16 precision 153
+ok 353 2 16 precision 152
+ok 433 2 16 precision 154
+ok 887 2 16 precision 147
+Direct square checks: 1084 at 77 places.
+Verified 32 exact constants, 8192 joint signs and 1084 local squares. No Cassels-Tate value computed.

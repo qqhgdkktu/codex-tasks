@@ -1,0 +1,17 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Global3457.reducedTable' does not depend on any axioms
+reducedTable : places.length = 437 ∧ places.sum = 222 ∧ places.sum % 2 = 0
+@Stage.fullVanishing : ∀ {A : Type} {s : Stage A},
+  s.Inputs → ∀ (y : A), s.four y = s.e₂ → s.b y (s.plus s.e₁ s.e₂) = false → ∀ (x e : A), s.low e → s.b x e = false
+@Stage.nextLift : ∀ {A : Type} {s : Stage A},
+  s.Inputs →
+    ∀ (y : A),
+      s.four y = s.e₂ →
+        s.b y (s.plus s.e₁ s.e₂) = false →
+          ∀ {B : Type} (down : B → A),
+            (∀ (x : A), (∀ (e : A), s.low e → s.b x e = false) → ∃ w, down w = x) → ∀ (x : A), ∃ w, down w = x
+'Global3457.Stage.equalFour' does not depend on any axioms
+'Global3457.Stage.symmetric' depends on axioms: [propext]
+'Global3457.Stage.fullVanishing' depends on axioms: [propext]
+'Global3457.Stage.nextLift' depends on axioms: [propext]
+'Global3457.elementaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]

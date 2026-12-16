@@ -14,6 +14,12 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Research in progress
 
+**[A global Cassels–Tate pairing for S3457](global3457/).** The next pairing after the eight-descent vanishes. Of 437 retained places, 222 have negative local product. Together with the preceding descents this gives a 16-Selmer group of order 65,536. The rank remains between one and three. The extension problem for S3457 is open.
+
+[Preprint](global3457/pairing.pdf) · [LaTeX](global3457/pairing.tex) · [Local products](global3457/data/places.csv) · [Reproduction](global3457/#reproduction) · [Lean scope](global3457/Descent.lean)
+
+**[Explicit norm lifts in seven degree-32 fields](tower3457/).** All 28 prescribed classes lift. The [norm calculation](tower3457/norms.pdf) and [signed transitions](tower3457/transport/) provide the local models for the global sum above. The product over the first 44 primes alone depends on the choice of scale.
+
 **[Rational Diophantine septuples through a fixed triple](fixed-triple/).** If rational points on a particular surface of general type are not Zariski dense, only finitely many septuples contain the prescribed triple. Independently of this condition, a seventh entry $N/d$ for S3457 would satisfy
 
 $$
@@ -22,13 +28,13 @@ $$
 
 [Preprint](fixed-triple/triple.pdf) · [LaTeX](fixed-triple/triple.tex) · [Role of the recent OpenAI manuscripts](fixed-triple/SOURCES.md) · [Lean 4](fixed-triple/Fibres.lean) · [Run record](fixed-triple/logs/verification.txt)
 
-**[A shifted eight-cover and intermediate norm equations for S3457](sixteen3457/).** Seven compatible models and 28 quartic representatives make the next norm equations explicit. For the 168 resulting quadrics, [all 672 coordinate sections](sixteen3457/NOTES.md#5-all-four-coordinates-are-required-for-the-retained-equations) are locally obstructed. The next Cassels–Tate value, the order of the 16-Selmer group and the exact rank remain unknown. [Proof and limitations](sixteen3457/NOTES.md) · [Seven models](sixteen3457/data/models.zip?raw=1) · [Verification](sixteen3457/logs/check.txt)
+**[A shifted eight-cover and intermediate norm equations for S3457](sixteen3457/).** Seven compatible models and 28 quartic representatives make the next norm equations explicit. For the 168 resulting quadrics, [all 672 coordinate sections](sixteen3457/NOTES.md#5-all-four-coordinates-are-required-for-the-retained-equations) are locally obstructed. The [degree-32 lifts](tower3457/) address this obstruction. [Proof and limitations](sixteen3457/NOTES.md) · [Seven models](sixteen3457/data/models.zip?raw=1) · [Verification](sixteen3457/logs/check.txt)
 
 **[Denominator primes in a family of rational Diophantine sextuples](density3457/).** The local test admits a set of primes of density 1/32 for each sextuple in the family. For S3457 a stronger necessary test has density 301/55296. Every prime divisor of a rational seventh entry’s reduced denominator must be at least 47,947.
 
 [Preprint](density3457/density.pdf) · [LaTeX](density3457/density.tex) · [Checks and Lean scope](density3457/#reproduction) · [Archive for the denominator and multinorm notes](density3457/S3457-2026-12-15.zip?raw=1)
 
-**[Explicit lifts and a multinorm reduction for S3457](higher3457/).** Among 64 specified number fields, seven are necessary and sufficient for the four norm conditions on the shifted covering. The next Cassels–Tate pairing remains unevaluated. [Argument](higher3457/NOTES.md) · [Independent checks](higher3457/logs/audit.txt)
+**[Explicit lifts and a multinorm reduction for S3457](higher3457/).** Among 64 specified number fields, seven are necessary and sufficient for the four norm conditions on the shifted covering. The [global calculation](global3457/) uses all seven fields. [Argument](higher3457/NOTES.md) · [Independent checks](higher3457/logs/audit.txt)
 
 **[An eight-descent on the genus-two Jacobian of S3457](mixed3457/).** The mixed Cassels–Tate pairing vanishes. The eight-Selmer group has order 8192. The rank remains between one and three. The [separate bound on forcing primes](mixed3457/FORCING.md) completes the local list for the orbit family, including the prime 7.
 
@@ -149,9 +155,9 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 
 * **Структура семёрки.** [Пятёрка с парой произведения −1](general/RESULT-RU.md), [четырёхциклы](irregular/RESULT-RU.md), [регулярные пятёрки](theta/RESULT-RU.md), [исключение семиугольника](heptagon/RESULT-RU.md) и [общая тройка](core/RESULT-RU.md).
 * **Семёрки с заданной тройкой.** [Условная конечность и оценки размера для S3457](fixed-triple/Triple-RU.pdf) · [Word](fixed-triple/Triple-RU.docx?raw=1) · [Английский препринт](fixed-triple/triple.pdf).
-* **Спуск уровня 16.** [Сдвинутое накрытие и промежуточные нормы](sixteen3457/#по-русски). Спаривание пока не вычислено.
+* **Спуск уровня 16.** [Спаривание равно нулю](global3457/#по-русски). Группа Сельмера имеет 65 536 элементов. Ранг остаётся от 1 до 3. [Препринт](global3457/pairing.pdf) · [Нормы в полях степени 32](tower3457/#по-русски) · [Сдвинутое накрытие](sixteen3457/#по-русски).
 * **Знаменатели седьмого числа.** [Русское изложение](density3457/Density-RU.pdf) · [Word](density3457/Density-RU.docx?raw=1) · [Препринт](density3457/density.pdf).
-* **Следующее спаривание.** [Условие на нормы из семи полей](higher3457/RESULT-RU.md).
+* **Сведение к семи полям.** [Условие на нормы из семи полей](higher3457/RESULT-RU.md).
 * **Спуск уровня 8.** [Смешанное спаривание и роль локального теста](mixed3457/RESULT-RU.md) · [Русское изложение в Word](mixed3457/Mixed-RU.docx?raw=1) · [Препринт](mixed3457/mixed.pdf).
 * **Новая оценка для S3457.** [Сито и 48 направлений](torsion3457/RESULT-RU.md) · [Текст на русском в Word](torsion3457/S3457-RU.docx?raw=1) · [Препринт на английском](torsion3457/orbits.pdf).
 * **Поиск седьмого числа.** [Семь простых делителей](last-pair/RESULT-RU.md), [66 исключённых шестёрок](unbounded/RESULT-RU.md) и [условие делимости в якобиане S3457](rank3457/RESULT-RU.md).

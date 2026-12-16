@@ -1,0 +1,24 @@
+other 47 0 83 93
+other 50 3 83 163
+at 223 83 [(0, True), (0, False), (0, True), (0, True)] [-8, -2, -2, 0]
+other 47 0 140 151
+other 50 3 140 161
+at 223 140 [(0, True), (0, True), (0, True), (0, True)] [2, 1, -5, -3]
+N valuations [-6, -1, -7, -3] Kummer [0, 1, 1, 1] Weil [1, 0, 0, 0]
+p 409 bits 2004200404200420 range [-1, 0] faces [6]
+p 487 bits 0811081111081108 range [-1, 0] faces [8]
+all sign choices agree 80
+other 47 0 83 93
+other 50 3 83 163
+at 223 83 [(0, True), (0, False), (0, True), (0, True)] [-8, -2, -2, 0]
+other 47 0 140 151
+other 50 3 140 161
+at 223 140 [(0, True), (0, True), (0, True), (0, True)] [2, 1, -5, -3]
+N valuations [-6, -1, -7, -3] Kummer [0, 1, 1, 1] Weil [1, 0, 0, 0]
+p 409 bits 2004200404200420 range [-1, 0] faces [6]
+p 487 bits 0811081111081108 range [-1, 0] faces [8]
+all sign choices agree 140
+p 409 bits 0000000000000000 range [0] faces [0]
+Opposite base embedding has zero face sums 409
+p 487 bits 0000000000000000 range [0] faces [0]
+Opposite base embedding has zero face sums 487

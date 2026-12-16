@@ -1,0 +1,2 @@
+Explicit field tests by class {0: 90, 1: 102, 2: 102, 3: 66}
+Ramified quadratic weight tests {'branches': 78, 'entries': 2496, 'nonsquare_unit': 1206, 'odd_valuation': 1326}

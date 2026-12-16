@@ -1,0 +1,146 @@
+@Stage.fullVanishing : ∀ {A : Type} {s : Stage A},
+  s.Inputs → ∀ (y : A), s.four y = s.e₂ → s.b y (s.plus s.e₁ s.e₂) = false → ∀ (x e : A), s.low e → s.b x e = false
+@Stage.nextLift : ∀ {A : Type} {s : Stage A},
+  s.Inputs →
+    ∀ (y : A),
+      s.four y = s.e₂ →
+        s.b y (s.plus s.e₁ s.e₂) = false →
+          ∀ {B : Type} (down : B → A),
+            (∀ (x : A), (∀ (e : A), s.low e → s.b x e = false) → ∃ w, down w = x) → ∀ (x : A), ∃ w, down w = x
+'Global3457.Stage.equalFour' does not depend on any axioms
+'Global3457.Stage.symmetric' depends on axioms: [propext]
+'Global3457.Stage.fullVanishing' depends on axioms: [propext]
+'Global3457.Stage.nextLift' depends on axioms: [propext]
+'Global3457.elementaryDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Global3457.Stage.Inputs {A : Type} (s : Global3457.Stage A) : Prop
+number of parameters: 2
+fields:
+  Global3457.Stage.Inputs.shift : ∀ (x y : A), ∃ d, s.plus x d = y
+  Global3457.Stage.Inputs.cancel : ∀ (x d : A), s.plus x d = x → d = s.z
+  Global3457.Stage.Inputs.lin : ∀ (x d : A), s.four (s.plus x d) = s.plus (s.four x) (s.four d)
+  Global3457.Stage.Inputs.killed : ∀ (x : A), s.low (s.four x)
+  Global3457.Stage.Inputs.lift : ∀ (e : A), s.low e → ∃ x, s.four x = e
+  Global3457.Stage.Inputs.base₁ : s.low s.e₁
+  Global3457.Stage.Inputs.base₂ : s.low s.e₂
+  Global3457.Stage.Inputs.span : ∀ (e : A), s.low e → e = s.z ∨ e = s.e₁ ∨ e = s.e₂ ∨ e = s.plus s.e₁ s.e₂
+  Global3457.Stage.Inputs.left : ∀ (x y e : A), s.low e → s.b (s.plus x y) e = (s.b x e ^^ s.b y e)
+  Global3457.Stage.Inputs.right : ∀ (x e f : A), s.low e → s.low f → s.b x (s.plus e f) = (s.b x e ^^ s.b x f)
+  Global3457.Stage.Inputs.zero : ∀ (x : A), s.b x s.z = false
+  Global3457.Stage.Inputs.diag : ∀ (x : A), s.b x (s.four x) = false
+  Global3457.Stage.Inputs.prior : ∀ (x : A), s.four x = s.z → ∀ (e : A), s.low e → s.b x e = false
+constructor:
+  Global3457.Stage.Inputs.mk {A : Type} {s : Global3457.Stage A} (shift : ∀ (x y : A), ∃ d, s.plus x d = y)
+    (cancel : ∀ (x d : A), s.plus x d = x → d = s.z)
+    (lin : ∀ (x d : A), s.four (s.plus x d) = s.plus (s.four x) (s.four d)) (killed : ∀ (x : A), s.low (s.four x))
+    (lift : ∀ (e : A), s.low e → ∃ x, s.four x = e) (base₁ : s.low s.e₁) (base₂ : s.low s.e₂)
+    (span : ∀ (e : A), s.low e → e = s.z ∨ e = s.e₁ ∨ e = s.e₂ ∨ e = s.plus s.e₁ s.e₂)
+    (left : ∀ (x y e : A), s.low e → s.b (s.plus x y) e = (s.b x e ^^ s.b y e))
+    (right : ∀ (x e f : A), s.low e → s.low f → s.b x (s.plus e f) = (s.b x e ^^ s.b x f))
+    (zero : ∀ (x : A), s.b x s.z = false) (diag : ∀ (x : A), s.b x (s.four x) = false)
+    (prior : ∀ (x : A), s.four x = s.z → ∀ (e : A), s.low e → s.b x e = false) : s.Inputs
+theorem Global3457.Stage.fullVanishing : ∀ {A : Type} {s : Global3457.Stage A},
+  s.Inputs → ∀ (y : A), s.four y = s.e₂ → s.b y (s.plus s.e₁ s.e₂) = false → ∀ (x e : A), s.low e → s.b x e = false :=
+fun {A} {s} h y hy measured =>
+  Exists.casesOn (motive := fun x => ∀ (x e : A), s.low e → s.b x e = false) (h.lift s.e₁ h.base₁) fun a ha =>
+    have ya := hy ▸ h.diag y;
+    have ay := Global3457.Stage.symmetric h a y;
+    have aa := ha ▸ h.diag a;
+    fun x e he =>
+    have u :=
+      Or.casesOn (h.span e he)
+        (fun k =>
+          Eq.mpr (id (congrArg (fun _a => s.b a _a = false) k))
+            (Eq.mpr (id (congrArg (fun _a => _a = false) (h.zero a))) (Eq.refl false)))
+        fun h_1 =>
+        Or.casesOn h_1
+          (fun k =>
+            Eq.mpr (id (congrArg (fun _a => s.b a _a = false) k))
+              (Eq.mpr (id (congrArg (fun _a => _a = false) aa)) (Eq.refl false)))
+          fun h_2 =>
+          Or.casesOn h_2
+            (fun k =>
+              Eq.mpr (id (congrArg (fun _a => s.b a _a = false) k))
+                (Eq.mpr
+                  (id
+                    (congrArg (fun _a => _a = false)
+                      (Eq.mp
+                        (congrArg (fun _a => s.b a s.e₂ = _a)
+                          (Eq.mp (congrArg (fun _a => _a = false) (Bool.xor_false (s.b y s.e₁)))
+                            (Eq.mp (congrArg (fun _a => (s.b y s.e₁ ^^ _a) = false) ya)
+                              (Eq.mp (congrArg (fun _a => _a = false) (h.right y s.e₁ s.e₂ h.base₁ h.base₂))
+                                measured))))
+                        (Eq.mp (congrArg (fun _a => s.b a s.e₂ = s.b y _a) ha)
+                          (Eq.mp (congrArg (fun _a => s.b a _a = s.b y (s.four a)) hy) ay)))))
+                  (Eq.refl false)))
+            fun k =>
+            Eq.mpr (id (congrArg (fun _a => s.b a _a = false) k))
+              (Eq.mpr (id (congrArg (fun _a => _a = false) (h.right a s.e₁ s.e₂ h.base₁ h.base₂)))
+                (Eq.mpr (id (congrArg (fun _a => (_a ^^ s.b a s.e₂) = false) aa))
+                  (Eq.mpr
+                    (id
+                      (congrArg (fun _a => (false ^^ _a) = false)
+                        (Eq.mp
+                          (congrArg (fun _a => s.b a s.e₂ = _a)
+                            (Eq.mp (congrArg (fun _a => _a = false) (Bool.xor_false (s.b y s.e₁)))
+                              (Eq.mp (congrArg (fun _a => (s.b y s.e₁ ^^ _a) = false) ya)
+                                (Eq.mp (congrArg (fun _a => _a = false) (h.right y s.e₁ s.e₂ h.base₁ h.base₂))
+                                  measured))))
+                          (Eq.mp (congrArg (fun _a => s.b a s.e₂ = s.b y _a) ha)
+                            (Eq.mp (congrArg (fun _a => s.b a _a = s.b y (s.four a)) hy) ay)))))
+                    (Eq.mpr (id (congrArg (fun _a => _a = false) (Bool.false_xor false))) (Eq.refl false)))));
+    have v :=
+      Or.casesOn (h.span e he)
+        (fun k =>
+          Eq.mpr (id (congrArg (fun _a => s.b y _a = false) k))
+            (Eq.mpr (id (congrArg (fun _a => _a = false) (h.zero y))) (Eq.refl false)))
+        fun h_1 =>
+        Or.casesOn h_1
+          (fun k =>
+            Eq.mpr (id (congrArg (fun _a => s.b y _a = false) k))
+              (Eq.mpr
+                (id
+                  (congrArg (fun _a => _a = false)
+                    (Eq.mp (congrArg (fun _a => _a = false) (Bool.xor_false (s.b y s.e₁)))
+                      (Eq.mp (congrArg (fun _a => (s.b y s.e₁ ^^ _a) = false) ya)
+                        (Eq.mp (congrArg (fun _a => _a = false) (h.right y s.e₁ s.e₂ h.base₁ h.base₂)) measured)))))
+                (Eq.refl false)))
+          fun h_2 =>
+          Or.casesOn h_2
+            (fun k =>
+              Eq.mpr (id (congrArg (fun _a => s.b y _a = false) k))
+                (Eq.mpr (id (congrArg (fun _a => _a = false) ya)) (Eq.refl false)))
+            fun k =>
+            Eq.mpr (id (congrArg (fun _a => s.b y _a = false) k))
+              (Eq.mpr (id (congrArg (fun _a => _a = false) (h.right y s.e₁ s.e₂ h.base₁ h.base₂)))
+                (Eq.mpr
+                  (id
+                    (congrArg (fun _a => (_a ^^ s.b y s.e₂) = false)
+                      (Eq.mp (congrArg (fun _a => _a = false) (Bool.xor_false (s.b y s.e₁)))
+                        (Eq.mp (congrArg (fun _a => (s.b y s.e₁ ^^ _a) = false) ya)
+                          (Eq.mp (congrArg (fun _a => _a = false) (h.right y s.e₁ s.e₂ h.base₁ h.base₂)) measured)))))
+                  (Eq.mpr (id (congrArg (fun _a => (false ^^ _a) = false) ya))
+                    (Eq.mpr (id (congrArg (fun _a => _a = false) (Bool.false_xor false))) (Eq.refl false)))));
+    Or.casesOn (h.span (s.four x) (h.killed x)) (fun k => h.prior x k e he) fun h_1 =>
+      Or.casesOn h_1 (fun k => Eq.trans (Global3457.Stage.equalFour h x a e he (Eq.trans k (Eq.symm ha))) u) fun h_2 =>
+        Or.casesOn h_2 (fun k => Eq.trans (Global3457.Stage.equalFour h x y e he (Eq.trans k (Eq.symm hy))) v) fun k =>
+          have t := h.lin a y;
+          Eq.mpr
+            (id
+              (congrArg (fun _a => _a = false)
+                (Global3457.Stage.equalFour h x (s.plus a y) e he
+                  (Eq.trans k
+                    (Eq.symm
+                      (Eq.mp (congrArg (fun _a => s.four (s.plus a y) = s.plus s.e₁ _a) hy)
+                        (Eq.mp (congrArg (fun _a => s.four (s.plus a y) = s.plus _a (s.four y)) ha) t)))))))
+            (Eq.mpr (id (congrArg (fun _a => _a = false) (h.left a y e he)))
+              (Eq.mpr (id (congrArg (fun _a => (_a ^^ s.b y e) = false) u))
+                (Eq.mpr (id (congrArg (fun _a => (false ^^ _a) = false) v))
+                  (Eq.mpr (id (congrArg (fun _a => _a = false) (Bool.false_xor false))) (Eq.refl false)))))
+theorem Global3457.Stage.nextLift : ∀ {A : Type} {s : Global3457.Stage A},
+  s.Inputs →
+    ∀ (y : A),
+      s.four y = s.e₂ →
+        s.b y (s.plus s.e₁ s.e₂) = false →
+          ∀ {B : Type} (down : B → A),
+            (∀ (x : A), (∀ (e : A), s.low e → s.b x e = false) → ∃ w, down w = x) → ∀ (x : A), ∃ w, down w = x :=
+fun {A} {s} h y hy measured {B} down annihilator x => annihilator x (Global3457.Stage.fullVanishing h y hy measured x)

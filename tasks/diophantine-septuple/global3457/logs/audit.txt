@@ -1,0 +1,25 @@
+Checking support.py
+1615 norm terms, 28 square-class identities, 4 rational products.
+730 listed primes and 58 further primes. All 2251 nondyadic weight rows agree up to ordering of the two branches.
+Additional 110 rows have odd total parity. Dropping them would reverse the sign.
+Checking bridge_exact.py
+exact: U and its conjugate are coprime; their common interpolating quadratic passes through branch 0
+D + D^bar = T_0 (zero-based)
+Checking deck.py
+Dyadic translation masks [0, 0, 0, 0, 12, 12, 0] both quadratic subtotals invariant.
+Checking table.py
+Reduced data: 2258 base rows, 437 rational places.
+Negative factors by coordinate [615, 564, 592, 575] total 2346
+Negative place products 222 global sign +1.
+Five single-bit corruptions rejected.
+Checking linear.py
+rows 2906 rank 2360 residuals 0 nondeck 0
+possible deck at two [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] first residuals []
+Nonempty masks with all four targets determined [112]
+target reductions [(7, 0), (9, 0), (1, 0), (11, 0)]
+Global sign from independent rational equations 1
+Checking diagnosis.py
+K errors []
+Q errors []
+bits {0: 1, 1: 0, 2: 0, 3: 1}
+Verified stage: audit

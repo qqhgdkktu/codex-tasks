@@ -1,0 +1,8 @@
+mask 47: 4 quartic inputs, 12 octic lifts
+mask 50: 4 quartic inputs, 12 octic lifts
+mask 38: 4 quartic inputs, 12 octic lifts
+mask 34: 4 quartic inputs, 12 octic lifts
+mask 37: 4 quartic inputs, 12 octic lifts
+mask 43: 4 quartic inputs, 12 octic lifts
+mask 42: 4 quartic inputs, 12 octic lifts
+4 rational targets, 112 conic identities, 28 quartic inputs, 84 exact octic norms

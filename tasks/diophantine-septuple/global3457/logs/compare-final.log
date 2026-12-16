@@ -1,0 +1,11 @@
+g-values.json 955 records agree, including embedding masks.
+g-added.json 59 records agree, including embedding masks.
+g-both.json 51 records agree, including embedding masks.
+Dyadic square tests 47 [2012, 1992, 1992, 2004]
+Dyadic square tests 50 [2026, 2016, 2018, 2018]
+Dyadic square tests 38 [2056, 2052, 2058, 2052]
+Dyadic square tests 34 [1762, 1792, 1766, 1774]
+Dyadic square tests 37 [1816, 1836, 1828, 1834]
+Dyadic square tests 43 [1844, 1876, 1876, 1874]
+Dyadic square tests 42 [1926, 1908, 1902, 1906]
+All 28 dyadic products are squares.

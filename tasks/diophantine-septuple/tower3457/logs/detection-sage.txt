@@ -1,0 +1,7 @@
+47 10 certified local pivots 314 independent placements, repetition rejected
+50 10 certified local pivots 314 independent placements, repetition rejected
+38 10 certified local pivots 314 independent placements, repetition rejected
+34 10 certified local pivots 323 independent placements, repetition rejected
+37 10 certified local pivots 323 independent placements, repetition rejected
+43 10 certified local pivots 323 independent placements, repetition rejected
+42 10 certified local pivots 323 independent placements, repetition rejected

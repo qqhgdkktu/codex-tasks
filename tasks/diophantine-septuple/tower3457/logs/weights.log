@@ -1,0 +1,8 @@
+47 {'complex': 16, 'square': 1097, 'other': 2487, 'all4': 22, 'places': 880, 'dyadic': 8}
+50 {'complex': 16, 'square': 1090, 'other': 2702, 'all4': 9, 'places': 932, 'dyadic': 4}
+38 {'complex': 16, 'square': 1125, 'other': 2683, 'all4': 16, 'places': 936, 'dyadic': 4}
+34 {'square': 1201, 'other': 2775, 'all4': 21, 'places': 994, 'dyadic': 2}
+37 {'square': 1095, 'other': 2601, 'all4': 15, 'places': 924, 'dyadic': 4}
+43 {'complex': 16, 'square': 1101, 'other': 2675, 'all4': 12, 'places': 928, 'dyadic': 4}
+42 {'complex': 16, 'square': 1119, 'other': 2769, 'all4': 17, 'places': 956, 'dyadic': 4}
+Both precision runs agree. {'complex': 80, 'square': 7828, 'other': 18692, 'all4': 112, 'places': 6550, 'dyadic': 30}

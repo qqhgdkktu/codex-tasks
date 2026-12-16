@@ -1,0 +1,6 @@
+missing lift rejected sixteen keys
+modified X rejected ('47-0-2', 'den')
+modified W rejected ('47-0-3', 'den')
+modified z rejected ('47-0-2', 'den')
+modified lift rejected ('expanded', 7)
+modified square rejected ('expanded', 1)

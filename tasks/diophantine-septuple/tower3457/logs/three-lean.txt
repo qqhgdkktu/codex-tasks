@@ -1,0 +1,4 @@
+'Tower3457.faceFormula' depends on axioms: [propext, Quot.sound]
+'Tower3457.threePrimesObstruction' depends on axioms: [propext, Quot.sound]
+threePrimesObstruction : ∀ (x : Observation),
+  Generated x → ∀ (other : Int), other % 2 = 0 → (x.norm + other) % 2 = 1 → x.faceA % 2 = 1 ∨ x.faceB % 2 = 1

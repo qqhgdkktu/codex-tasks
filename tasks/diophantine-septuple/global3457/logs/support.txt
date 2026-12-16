@@ -1,0 +1,3 @@
+1615 norm terms, 28 square-class identities, 4 rational products.
+730 listed primes and 58 further primes. All 2251 nondyadic weight rows agree up to ordering of the two branches.
+Additional 110 rows have odd total parity. Dropping them would reverse the sign.

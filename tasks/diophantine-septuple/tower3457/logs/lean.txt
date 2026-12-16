@@ -1,0 +1,12 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Tower3457.equalNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower3457.normProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower3457.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower3457.fourFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower3457.eightFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eightFactors : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (v v' w w' a a' b b' t t' z u : R),
+  v * v' = z * t →
+    w * w' = z * t →
+      a * a' = z * t' →
+        b * b' = z * t' →
+          t * t' = u → block v v' w w' * block a a' b b' = u * (z * ((v + v' + w + w') * (a + a' + b + b'))) ^ 2

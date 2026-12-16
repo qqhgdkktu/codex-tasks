@@ -1,0 +1,42 @@
+Checking calc.py
+checked split characters 47 314 5.6
+checked split characters 50 314 11.1
+checked split characters 38 314 16.5
+checked split characters 34 323 22.2
+checked split characters 37 323 28.2
+checked split characters 43 323 34.0
+checked split characters 42 323 39.7
+2234 samples, 35744 embeddings, 142976 signs
+Checking check_classes.py
+base 0 norm rank 43 dimension bound 318
+verified 47 0 32 factors 314 rows
+verified 47 1 32 factors 314 rows
+verified 47 2 32 factors 314 rows
+verified 47 3 31 factors 314 rows
+verified 50 0 32 factors 314 rows
+verified 50 1 32 factors 314 rows
+verified 50 2 32 factors 314 rows
+verified 50 3 32 factors 314 rows
+verified 38 0 32 factors 314 rows
+verified 38 1 32 factors 314 rows
+verified 38 2 32 factors 314 rows
+verified 38 3 32 factors 314 rows
+base 1 norm rank 34 dimension bound 327
+verified 34 0 32 factors 323 rows
+verified 34 1 32 factors 323 rows
+verified 34 2 31 factors 323 rows
+verified 34 3 32 factors 323 rows
+verified 37 0 32 factors 323 rows
+verified 37 1 32 factors 323 rows
+verified 37 2 32 factors 323 rows
+verified 37 3 32 factors 323 rows
+verified 43 0 32 factors 323 rows
+verified 43 1 32 factors 323 rows
+verified 43 2 32 factors 323 rows
+verified 43 3 32 factors 323 rows
+verified 42 0 31 factors 323 rows
+verified 42 1 32 factors 323 rows
+verified 42 2 32 factors 323 rows
+verified 42 3 32 factors 323 rows
+total {'quadratic': 614, 'linear': 279, 'rows': 8936, 'comparisons': 134040, 'lifts': 124}
+Verified stage: characters

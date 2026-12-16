@@ -1,0 +1,441 @@
+Checking plan.py
+mask 47
+dyadic 47 [0] [[0, 0, 0, 0], [0, 0, 0, 0], [0, 1, 1, 0], [0, 1, 1, 0], [1, 0, 1, 0], [1, 0, 1, 0], [1, 1, 0, 0], [1, 1, 0, 0], [1, 0, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 0, 1], [0, 0, 0, 1], [0, 0, 0, 1], [0, 1, 1, 1], [0, 1, 1, 1]]
+mask 50
+dyadic 50 [2, 3] [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [1, 1, 1, 0], [1, 1, 1, 0], [1, 1, 1, 0], [1, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0], [0, 1, 1, 0], [1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]]
+mask 38
+dyadic 38 [1, 3] [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 1, 1], [1, 0, 1, 1], [1, 0, 1, 1], [1, 0, 1, 1], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1]]
+mask 34
+dyadic 34 [0, 1, 2] [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1]]
+mask 37
+dyadic 37 [0, 1] [[0, 0, 0, 0], [1, 1, 1, 0], [0, 0, 0, 0], [1, 1, 1, 0], [0, 1, 0, 1], [1, 0, 1, 1], [0, 1, 0, 1], [1, 0, 1, 1], [0, 0, 0, 0], [1, 1, 1, 0], [0, 0, 0, 0], [1, 1, 1, 0], [0, 1, 0, 1], [1, 0, 1, 1], [0, 1, 0, 1], [1, 0, 1, 1]]
+mask 43
+dyadic 43 [1, 3] [[0, 0, 0, 0], [0, 1, 1, 0], [0, 0, 0, 0], [0, 1, 1, 0], [1, 1, 0, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 0, 1, 1], [0, 0, 0, 0], [0, 1, 1, 0], [0, 0, 0, 0], [0, 1, 1, 0], [1, 1, 0, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 0, 1, 1]]
+mask 42
+dyadic 42 [1, 3] [[0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, 0], [1, 0, 1, 1], [0, 0, 1, 1], [1, 0, 1, 1], [0, 0, 1, 1], [1, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 1], [1, 0, 1, 1], [0, 0, 1, 1], [1, 0, 1, 1]]
+Counter({'unr': 1372, 'outside': 537, 'split': 286, 'ram': 52, 'real': 4})
+Checking common.py
+adj 47 341 28.4
+adj 50 680 51.3
+adj 38 992 86.8
+adj 34 1326 117.8
+adj 37 1652 151.0
+adj 43 1959 184.4
+adj 42 2251 231.3
+Checking good.py
+good 47 163 33.4
+good 50 324 57.2
+good 38 492 82.7
+good 34 661 104.4
+good 37 845 125.9
+good 43 1019 146.6
+good 42 1193 171.9
+Checking local/run.py
+ok 47 0 0 4144
+ok 47 1 0 3998
+ok 47 2 0 3982
+ok 47 3 0 4315
+ok 50 0 0 5464
+ok 50 1 0 5430
+ok 50 2 0 5387
+ok 50 3 0 5542
+ok 38 0 0 4241
+ok 38 1 0 4085
+ok 38 2 0 4283
+ok 38 3 0 4360
+ok 34 0 0 3281
+ok 34 1 0 3918
+ok 34 2 0 4037
+ok 34 3 0 4101
+ok 37 0 0 4344
+ok 37 1 0 4078
+ok 37 2 0 4222
+ok 37 3 0 4298
+ok 43 0 0 4187
+ok 43 1 0 4228
+ok 43 2 0 4238
+ok 43 3 0 4499
+ok 42 0 0 4448
+ok 42 1 0 4337
+ok 42 2 0 4287
+ok 42 3 0 4646
+begin 0
+target 0 27160
+ok 0 14210
+begin 1
+target 1 19853
+ok 1 10532
+begin 2
+target 2 21006
+ok 2 11098
+begin 3
+target 3 22275
+ok 3 11746
+place 1201 rows 3 cumulative 3 time 8.44
+place 2273 rows 3 cumulative 6 time 1.19
+place 2647 rows 3 cumulative 9 time 1.22
+place 3701 rows 3 cumulative 12 time 1.22
+place 3803 rows 3 cumulative 15 time 1.24
+place 3889 rows 3 cumulative 18 time 1.3
+place 4201 rows 2 cumulative 20 time 0.96
+place 4271 rows 2 cumulative 22 time 1.05
+place 4507 rows 2 cumulative 24 time 1.08
+place 6151 rows 2 cumulative 26 time 1.04
+place 9311 rows 2 cumulative 28 time 1.0
+place 9803 rows 2 cumulative 30 time 0.95
+place 10303 rows 2 cumulative 32 time 0.99
+place 10601 rows 2 cumulative 34 time 0.95
+place 12941 rows 2 cumulative 36 time 1.0
+place 14557 rows 1 cumulative 37 time 0.67
+place 1319 rows 2 cumulative 39 time 0.81
+place 1063 rows 2 cumulative 41 time 8.73
+place 1277 rows 2 cumulative 43 time 1.01
+place 2237 rows 2 cumulative 45 time 1.05
+place 2351 rows 2 cumulative 47 time 1.08
+place 2357 rows 2 cumulative 49 time 1.03
+place 2411 rows 2 cumulative 51 time 1.02
+place 2459 rows 1 cumulative 52 time 0.66
+place 3989 rows 1 cumulative 53 time 0.7
+place 4547 rows 1 cumulative 54 time 0.7
+place 5167 rows 1 cumulative 55 time 0.69
+place 6221 rows 1 cumulative 56 time 0.68
+place 6703 rows 1 cumulative 57 time 0.7
+place 7039 rows 1 cumulative 58 time 0.66
+place 2819 rows 1 cumulative 59 time 0.66
+place 2 rows 7 cumulative 7 time 88.59
+place 5 rows 5 cumulative 12 time 2.98
+place 7 rows 7 cumulative 19 time 4.19
+place 17 rows 8 cumulative 27 time 3.86
+place 19 rows 6 cumulative 33 time 2.58
+place 23 rows 6 cumulative 39 time 3.16
+place 47 rows 4 cumulative 43 time 3.15
+place 61 rows 10 cumulative 53 time 3.6
+place 89 rows 7 cumulative 60 time 3.84
+place 97 rows 7 cumulative 67 time 4.14
+place 101 rows 3 cumulative 70 time 2.92
+place 107 rows 7 cumulative 77 time 3.54
+place 131 rows 5 cumulative 82 time 2.61
+place 137 rows 9 cumulative 91 time 4.76
+place 241 rows 7 cumulative 98 time 3.37
+place 311 rows 7 cumulative 105 time 4.11
+place 317 rows 14 cumulative 119 time 5.37
+place 353 rows 13 cumulative 132 time 5.56
+place 367 rows 6 cumulative 138 time 3.65
+place 383 rows 6 cumulative 144 time 4.52
+place 419 rows 6 cumulative 150 time 2.88
+place 433 rows 14 cumulative 164 time 4.85
+place 461 rows 10 cumulative 174 time 4.96
+place 463 rows 6 cumulative 180 time 4.72
+place 769 rows 8 cumulative 188 time 6.19
+place 821 rows 7 cumulative 195 time 3.76
+place 887 rows 13 cumulative 208 time 5.28
+place 967 rows 9 cumulative 217 time 4.82
+place 1571 rows 9 cumulative 226 time 5.56
+place 1619 rows 4 cumulative 230 time 3.89
+place 1777 rows 4 cumulative 234 time 3.06
+place 2417 rows 8 cumulative 242 time 3.28
+place 4051 rows 5 cumulative 247 time 4.82
+place 6469 rows 5 cumulative 252 time 4.28
+place 9343 rows 6 cumulative 258 time 3.13
+place 10069 rows 7 cumulative 265 time 3.11
+place 10667 rows 6 cumulative 271 time 5.11
+place 11743 rows 4 cumulative 275 time 3.71
+place 13171 rows 8 cumulative 283 time 4.25
+place 13859 rows 8 cumulative 291 time 5.98
+place 15299 rows 5 cumulative 296 time 3.79
+place 58603 rows 9 cumulative 305 time 5.69
+place 62581 rows 5 cumulative 310 time 4.75
+place 83257 rows 9 cumulative 319 time 10.68
+place 121493 rows 10 cumulative 329 time 8.91
+place 133271 rows 5 cumulative 334 time 8.17
+place 182747 rows 6 cumulative 340 time 4.98
+place 389761 rows 8 cumulative 348 time 6.1
+place 598903 rows 8 cumulative 356 time 9.21
+place 1056169 rows 7 cumulative 363 time 5.95
+place 4919737 rows 3 cumulative 366 time 7.44
+place 13516423 rows 8 cumulative 374 time 9.51
+place 2411342179 rows 7 cumulative 381 time 10.06
+place 3671 rows 3 cumulative 384 time 2.41
+place 4831 rows 2 cumulative 386 time 1.25
+place 5003 rows 2 cumulative 388 time 1.93
+place 5387 rows 2 cumulative 390 time 1.64
+place 5417 rows 2 cumulative 392 time 1.22
+place 5791 rows 2 cumulative 394 time 1.31
+place 6113 rows 2 cumulative 396 time 1.08
+place 6361 rows 2 cumulative 398 time 1.84
+place 7951 rows 2 cumulative 400 time 2.15
+place 10103 rows 2 cumulative 402 time 0.31
+place 11941 rows 2 cumulative 404 time 0.31
+place 11969 rows 2 cumulative 406 time 0.33
+place 16729 rows 2 cumulative 408 time 0.37
+place 17047 rows 2 cumulative 410 time 0.37
+place 21247 rows 2 cumulative 412 time 0.39
+place 46133 rows 2 cumulative 414 time 0.44
+place 46273 rows 2 cumulative 416 time 0.41
+place 47161 rows 3 cumulative 419 time 0.68
+place 47221 rows 2 cumulative 421 time 0.43
+place 47939 rows 2 cumulative 423 time 0.46
+place 48409 rows 2 cumulative 425 time 0.55
+place 49123 rows 2 cumulative 427 time 0.51
+place 49697 rows 2 cumulative 429 time 0.59
+place 51307 rows 2 cumulative 431 time 0.56
+place 51517 rows 2 cumulative 433 time 0.46
+place 51577 rows 3 cumulative 436 time 0.6
+place 52121 rows 2 cumulative 438 time 0.47
+place 52457 rows 2 cumulative 440 time 0.47
+place 52511 rows 2 cumulative 442 time 0.51
+place 53231 rows 2 cumulative 444 time 0.55
+place 53377 rows 3 cumulative 447 time 0.7
+place 53731 rows 2 cumulative 449 time 0.51
+place 53887 rows 3 cumulative 452 time 0.65
+place 54347 rows 2 cumulative 454 time 0.51
+place 55441 rows 2 cumulative 456 time 0.43
+place 55529 rows 2 cumulative 458 time 0.47
+place 56263 rows 3 cumulative 461 time 0.61
+place 56597 rows 3 cumulative 464 time 0.7
+place 56813 rows 2 cumulative 466 time 0.62
+place 56993 rows 2 cumulative 468 time 0.59
+place 57037 rows 2 cumulative 470 time 0.81
+place 57271 rows 2 cumulative 472 time 0.73
+place 57329 rows 2 cumulative 474 time 0.87
+place 57331 rows 2 cumulative 476 time 0.63
+place 57389 rows 2 cumulative 478 time 0.79
+place 58199 rows 2 cumulative 480 time 0.67
+place 60037 rows 2 cumulative 482 time 0.62
+place 61609 rows 2 cumulative 484 time 0.65
+place 61933 rows 2 cumulative 486 time 0.57
+place 62047 rows 3 cumulative 489 time 0.58
+place 62137 rows 2 cumulative 491 time 0.38
+place 63313 rows 2 cumulative 493 time 0.4
+place 63353 rows 2 cumulative 495 time 0.37
+place 65167 rows 2 cumulative 497 time 0.42
+place 65173 rows 3 cumulative 500 time 0.66
+place 65353 rows 2 cumulative 502 time 0.45
+place 65447 rows 2 cumulative 504 time 0.48
+place 66173 rows 2 cumulative 506 time 0.35
+place 66271 rows 2 cumulative 508 time 0.4
+place 66569 rows 2 cumulative 510 time 0.35
+place 67003 rows 4 cumulative 514 time 0.56
+place 67369 rows 2 cumulative 516 time 0.42
+place 67499 rows 2 cumulative 518 time 0.42
+place 67547 rows 2 cumulative 520 time 0.37
+place 67679 rows 2 cumulative 522 time 0.39
+place 68227 rows 2 cumulative 524 time 0.55
+place 68371 rows 3 cumulative 527 time 0.77
+place 69067 rows 2 cumulative 529 time 0.56
+place 69389 rows 2 cumulative 531 time 0.48
+place 70207 rows 3 cumulative 534 time 0.57
+place 70249 rows 2 cumulative 536 time 0.42
+place 70379 rows 2 cumulative 538 time 0.34
+place 70997 rows 2 cumulative 540 time 0.28
+place 71257 rows 2 cumulative 542 time 0.31
+place 71293 rows 2 cumulative 544 time 0.3
+place 11 rows 7 cumulative 551 time 1.77
+place 53 rows 4 cumulative 555 time 1.34
+place 71 rows 6 cumulative 561 time 1.4
+place 79 rows 5 cumulative 566 time 1.65
+place 223 rows 6 cumulative 572 time 1.98
+place 8677 rows 8 cumulative 580 time 4.57
+place 8803 rows 6 cumulative 586 time 3.15
+place 12343 rows 7 cumulative 593 time 4.6
+place 67993 rows 6 cumulative 599 time 5.1
+place 71807 rows 6 cumulative 605 time 5.44
+place 1680421 rows 6 cumulative 611 time 6.88
+place 1807301 rows 7 cumulative 618 time 4.04
+place 2332973483 rows 8 cumulative 626 time 7.67
+place 46051 rows 2 cumulative 628 time 0.29
+place 48187 rows 2 cumulative 630 time 0.32
+place 51257 rows 2 cumulative 632 time 0.33
+place 52709 rows 2 cumulative 634 time 0.32
+place 54767 rows 2 cumulative 636 time 0.3
+place 54941 rows 2 cumulative 638 time 0.33
+place 55021 rows 2 cumulative 640 time 0.3
+place 55061 rows 2 cumulative 642 time 0.29
+place 55291 rows 2 cumulative 644 time 0.29
+place 56591 rows 2 cumulative 646 time 0.29
+place 57221 rows 3 cumulative 649 time 0.41
+place 57719 rows 2 cumulative 651 time 0.3
+place 58309 rows 2 cumulative 653 time 0.29
+place 58393 rows 2 cumulative 655 time 0.3
+place 59863 rows 2 cumulative 657 time 0.29
+place 60457 rows 3 cumulative 660 time 0.41
+place 60661 rows 3 cumulative 663 time 0.4
+place 61043 rows 2 cumulative 665 time 0.31
+place 62053 rows 3 cumulative 668 time 0.4
+place 62633 rows 3 cumulative 671 time 0.42
+place 62827 rows 2 cumulative 673 time 0.34
+place 63587 rows 3 cumulative 676 time 0.42
+place 64271 rows 2 cumulative 678 time 0.34
+place 64403 rows 2 cumulative 680 time 0.29
+place 64627 rows 2 cumulative 682 time 0.31
+place 65101 rows 2 cumulative 684 time 0.3
+place 66107 rows 2 cumulative 686 time 0.3
+place 67391 rows 2 cumulative 688 time 0.42
+place 67763 rows 2 cumulative 690 time 0.34
+place 68099 rows 2 cumulative 692 time 0.33
+place 68699 rows 2 cumulative 694 time 0.3
+place 69259 rows 2 cumulative 696 time 0.31
+place 69481 rows 2 cumulative 698 time 0.31
+place 70001 rows 2 cumulative 700 time 0.3
+place 70529 rows 3 cumulative 703 time 0.4
+place 70687 rows 3 cumulative 706 time 0.45
+place 71419 rows 2 cumulative 708 time 0.36
+place 71593 rows 2 cumulative 710 time 0.39
+place 13 rows 4 cumulative 714 time 1.4
+place 106207 rows 6 cumulative 720 time 3.68
+place 1163 rows 2 cumulative 722 time 0.71
+place 3643 rows 2 cumulative 724 time 0.86
+place 49169 rows 2 cumulative 726 time 0.3
+place 54577 rows 2 cumulative 728 time 0.29
+place 55927 rows 2 cumulative 730 time 0.3
+place 56197 rows 4 cumulative 734 time 0.52
+place 57413 rows 2 cumulative 736 time 0.33
+place 57493 rows 2 cumulative 738 time 0.33
+place 57901 rows 2 cumulative 740 time 0.3
+place 58363 rows 2 cumulative 742 time 0.3
+place 58441 rows 2 cumulative 744 time 0.33
+place 58741 rows 2 cumulative 746 time 0.3
+place 59207 rows 4 cumulative 750 time 0.52
+place 59771 rows 3 cumulative 753 time 0.42
+place 61417 rows 3 cumulative 756 time 0.41
+place 63029 rows 2 cumulative 758 time 0.4
+place 63073 rows 2 cumulative 760 time 0.33
+place 63311 rows 2 cumulative 762 time 0.31
+place 63409 rows 2 cumulative 764 time 0.29
+place 69151 rows 2 cumulative 766 time 0.29
+place 70229 rows 2 cumulative 768 time 0.29
+place 71359 rows 2 cumulative 770 time 0.29
+place 71663 rows 2 cumulative 772 time 0.3
+place 0 rows 4 cumulative 776 time 3.48
+place 3 rows 3 cumulative 779 time 0.66
+place 43 rows 2 cumulative 781 time 0.79
+place 67 rows 3 cumulative 784 time 1.18
+place 113 rows 3 cumulative 787 time 1.13
+place 283 rows 4 cumulative 791 time 1.51
+place 5107 rows 4 cumulative 795 time 2.5
+place 26339 rows 4 cumulative 799 time 3.15
+place 132611 rows 4 cumulative 803 time 3.23
+place 3947 rows 1 cumulative 804 time 1.21
+place 48029 rows 2 cumulative 806 time 0.34
+place 50047 rows 2 cumulative 808 time 0.32
+place 53569 rows 2 cumulative 810 time 0.35
+place 53813 rows 2 cumulative 812 time 0.35
+place 53987 rows 2 cumulative 814 time 0.3
+place 54167 rows 2 cumulative 816 time 0.34
+place 55817 rows 2 cumulative 818 time 0.3
+place 56209 rows 2 cumulative 820 time 0.33
+place 56737 rows 2 cumulative 822 time 0.4
+place 57139 rows 2 cumulative 824 time 0.35
+place 57679 rows 2 cumulative 826 time 0.29
+place 58193 rows 2 cumulative 828 time 0.35
+place 58231 rows 3 cumulative 831 time 0.41
+place 58439 rows 2 cumulative 833 time 0.31
+place 59581 rows 2 cumulative 835 time 0.33
+place 60029 rows 2 cumulative 837 time 0.3
+place 60443 rows 2 cumulative 839 time 0.34
+place 60779 rows 3 cumulative 842 time 0.43
+place 61031 rows 2 cumulative 844 time 0.3
+place 61673 rows 2 cumulative 846 time 0.3
+place 62383 rows 2 cumulative 848 time 0.29
+place 64231 rows 2 cumulative 850 time 0.3
+place 64279 rows 3 cumulative 853 time 0.44
+place 64811 rows 2 cumulative 855 time 0.34
+place 66071 rows 2 cumulative 857 time 0.29
+place 66383 rows 2 cumulative 859 time 0.35
+place 66889 rows 3 cumulative 862 time 0.46
+place 67153 rows 2 cumulative 864 time 0.35
+place 67189 rows 2 cumulative 866 time 0.35
+place 67271 rows 2 cumulative 868 time 0.29
+place 67967 rows 2 cumulative 870 time 0.29
+place 70877 rows 2 cumulative 872 time 0.3
+place 71551 rows 2 cumulative 874 time 0.33
+place 71647 rows 2 cumulative 876 time 0.34
+place 50461 rows 2 cumulative 878 time 0.35
+place 51421 rows 2 cumulative 880 time 0.31
+place 52051 rows 2 cumulative 882 time 0.35
+place 52747 rows 2 cumulative 884 time 0.35
+place 53267 rows 3 cumulative 887 time 0.42
+place 55337 rows 2 cumulative 889 time 0.35
+place 56891 rows 2 cumulative 891 time 0.34
+place 57653 rows 2 cumulative 893 time 0.3
+place 58313 rows 2 cumulative 895 time 0.31
+place 59053 rows 2 cumulative 897 time 0.34
+place 59243 rows 2 cumulative 899 time 0.36
+place 59707 rows 2 cumulative 901 time 0.3
+place 59879 rows 2 cumulative 903 time 0.35
+place 60223 rows 2 cumulative 905 time 0.3
+place 60397 rows 2 cumulative 907 time 0.3
+place 61291 rows 2 cumulative 909 time 0.35
+place 62141 rows 2 cumulative 911 time 0.31
+place 62207 rows 2 cumulative 913 time 0.34
+place 63463 rows 2 cumulative 915 time 0.29
+place 65557 rows 2 cumulative 917 time 0.37
+place 66161 rows 2 cumulative 919 time 0.35
+place 68113 rows 2 cumulative 921 time 0.3
+place 68447 rows 2 cumulative 923 time 0.3
+place 69163 rows 2 cumulative 925 time 0.31
+place 69623 rows 2 cumulative 927 time 0.32
+place 70949 rows 2 cumulative 929 time 0.36
+place 71171 rows 2 cumulative 931 time 0.32
+place 52571 rows 2 cumulative 933 time 0.3
+place 55579 rows 2 cumulative 935 time 0.3
+place 61129 rows 2 cumulative 937 time 0.33
+place 61979 rows 2 cumulative 939 time 0.3
+place 62591 rows 2 cumulative 941 time 0.34
+place 63059 rows 2 cumulative 943 time 0.3
+place 63419 rows 2 cumulative 945 time 0.29
+place 63743 rows 2 cumulative 947 time 0.32
+place 67979 rows 2 cumulative 949 time 0.34
+place 70981 rows 2 cumulative 951 time 0.32
+place 60793 rows 2 cumulative 953 time 0.35
+place 64879 rows 2 cumulative 955 time 0.34
+OK 1039 0 [47, 50, 38]
+OK 2621 0 [47, 50, 38]
+OK 3187 0 [47, 50, 38]
+OK 4861 0 [47, 50]
+OK 4871 0 [47, 50]
+OK 5393 0 [47, 50]
+OK 8951 0 [47, 50]
+OK 9887 0 [47, 50]
+OK 9967 0 [47, 50]
+OK 10193 0 [47, 50]
+OK 12113 0 [47, 50]
+OK 12829 0 [47, 50]
+OK 13633 0 [47, 50]
+OK 13697 0 [47, 50]
+OK 14051 0 [47]
+OK 2203 0 [50, 38]
+OK 11953 0 [50]
+OK 1069 1 [34, 37]
+OK 1543 1 [34, 37]
+OK 1559 1 [34, 37]
+OK 1907 1 [34, 37]
+OK 1951 1 [34, 37]
+OK 3343 1 [34]
+OK 4001 1 [34]
+OK 4861 1 [34]
+OK 5419 1 [34]
+OK 6449 1 [34]
+OK 7573 1 [34]
+Normalized table SHA-256 af80e98f5c0ce33a7cbf28375d530d410fde26866dc9037365b77fdc4aa7fbe0
+Additional table SHA-256 03b25baeac3bc14f12c8a35766eb53e0efb63ee77f0862fbf92c2a0e041f35c1
+955 rows at 287 rational places, 59 additional rows at 31 places and 51 at 27 inert primes. The dyadic entries are supplied separately.
+Checking combine.py
+counts Counter({'vertical': 1193, 'auxiliary': 537, 'support': 517, 'dyadic': 7, 'real': 4}) misses 0 []
+sign 1 negative 222 [0, 5, 7, 17, 19, 43, 67, 71, 131, 223, 241, 311, 317, 353, 383, 419, 433, 461, 463, 821, 887, 1571, 1619, 1777, 2417, 5107, 6469, 9343]
+Checking table.py
+Reduced data: 2258 base rows, 437 rational places.
+Negative factors by coordinate [615, 564, 592, 575] total 2346
+Negative place products 222 global sign +1.
+Five single-bit corruptions rejected.
+Checking linear.py
+rows 2906 rank 2360 residuals 0 nondeck 0
+possible deck at two [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] first residuals []
+Nonempty masks with all four targets determined [112]
+target reductions [(7, 0), (9, 0), (1, 0), (11, 0)]
+Global sign from independent rational equations 1
+Checking diagnosis.py
+K errors []
+Q errors []
+bits {0: 1, 1: 0, 2: 0, 3: 1}
+Verified stage: second

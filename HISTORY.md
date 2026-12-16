@@ -1,5 +1,9 @@
 # Catalogue history
 
+## 2026-12-16
+
+- Added [norm lifts in seven degree-32 fields](tasks/diophantine-septuple/tower3457/) and the [global Cassels–Tate calculation](tasks/diophantine-septuple/global3457/) on the research branch. The pairing vanishes and the 16-Selmer group has order 65,536. The S3457 extension question remains open. The [ramified-place correction](tasks/diophantine-septuple/global3457/CORRECTION.md) records the change to the preliminary tables.
+
 ## 2026-12-15
 
 - Added the [fixed-triple theorem](tasks/diophantine-septuple/fixed-triple/) and [shifted lift for S3457](tasks/diophantine-septuple/sixteen3457/). Finiteness is conditional on non-density for one surface per triple. The stronger size bounds use the earlier orbit sieve independently. The next Cassels–Tate pairing remains unevaluated.

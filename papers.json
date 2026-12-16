@@ -573,5 +573,55 @@
     "abstract": "For a fixed rational Diophantine triple, infinitely many irregular quintuples containing it would give a Zariski dense set of rational points on a surface of general type. Non-density implies finiteness of septuples through the triple. Independently, an auxiliary function strengthens the numerator and denominator bounds for S3457.",
     "keyword": "rational Diophantine septuple, S3457, irregular quintuple, Bombieri–Lang, elliptic curve, height bound",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/fixed-triple/triple.pdf"
+  },
+  {
+    "id": "aharodni-2026-norm-lifts",
+    "type": "manuscript",
+    "title": "Explicit norm lifts in seven degree-32 fields for the Diophantine sextuple S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "For seven marked models of a covering attached to S3457, all 28 specified quartic square classes are norms modulo squares from the corresponding fields of degree 32. The certificates also give a partial product over 44 primes. This partial product depends on the choice of scale.",
+    "keyword": "rational Diophantine septuple, S3457, norm equations, multiquadratic fields, square classes",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/tower3457/norms.pdf"
+  },
+  {
+    "id": "aharodni-2026-global-pairing",
+    "type": "manuscript",
+    "title": "A global Cassels–Tate pairing and the 16-Selmer group of the Jacobian attached to S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "The global product for an eight-torsion lift paired with a residual two-torsion class is positive. Among 437 retained places, 222 give a negative product. Together with the preceding descents this gives a 16-Selmer group of order 65,536. The rational rank and the existence of a seventh entry are unresolved.",
+    "keyword": "rational Diophantine septuple, S3457, Cassels–Tate pairing, Selmer group, genus two Jacobian",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/global3457/pairing.pdf"
   }
 ]

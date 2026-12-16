@@ -1,0 +1,8 @@
+5 mask 42 allowed pairs 22 row 108
+53 mask 5 allowed pairs 24 row 10
+67 mask 32 allowed pairs 20 row 63
+71 mask 40 allowed pairs 24 row 27
+101 mask 8 allowed pairs 22 row 87
+107 mask 2 allowed pairs 24 row 99
+113 mask 2 allowed pairs 24 row 9
+Selmer kernel [0]

@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Explicit norm lifts in seven degree-32 fields for S3457},
+ pdfauthor={Mikita Aharodni},pdfsubject={A partial sixteen-descent for a genus-two Jacobian},
+ pdfkeywords={rational Diophantine septuple, S3457, Cassels--Tate pairing, multiquadratic norms}}
+\title{Explicit norm lifts in seven degree-32 fields for S3457}
+\author{Mikita Aharodni}
+\date{16 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Norm lifts for S3457}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/24ad11de5917a7e237f37554c3928a46cb1dc12d/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Explicit norm lifts in seven degree-32 fields\\[1.5pt]
+for the Diophantine sextuple S3457\par}
+\vspace{6pt}
+{\large A step towards a Cassels--Tate pairing on a genus-two Jacobian\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 16 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{10pt}
+\term{Abstract}For seven multiquadratic extensions of quadratic fields, we construct explicit preimages of 28 prescribed square classes under relative norms. The final step adds elements of two degree-16 subfields with a common relative norm. The certificates give all coefficients and square factors. We also give a short induction proving the local criterion for norms modulo squares in a multiquadratic extension. We evaluate 28 projectors at 44 auxiliary primes. A relation at 223, 409 and 487 obstructs a class of changes of the weights. The partial product alone decides neither the global sign nor extendibility.
+
+\section{The prescribed classes}
+A rational Diophantine set has distinct nonzero entries $s$ with $1+ss'$ a rational square for every two different entries. Zero is allowed as a square. We consider the sextuple recorded as S3457 in \cite{data}, namely
+\[
+ \left\{-\frac{181808800736923360}{103234096766200689},
+ -\frac{55}{36},-\frac{27}{20},\frac{1472041960599823717}{3004892616524890580},
+ \frac59,\frac{16496323485300585792}{29072855521122340205}\right\}.
+\]
+Its extension problem leads to the Jacobian $J$ of $y^2=\prod_s(1+sx)$. In the notation of \cite{shift}, let $K=\Q(\sqrt{k})$ be the quadratic field of a marked model $m$. Let $a,b,c,d$ denote the four ordered radicands on that model. Write
+\[
+ F=K(\sqrt a),\qquad L=F(\sqrt b),\qquad E=L(\sqrt c,\sqrt d).
+\]
+The degrees over $\Q$ are $4,8,32$, respectively. The four targets $u_{mj}\in F^\times$ per model are the \emph{fixed} quartic representatives of \cite[\S3]{shift}. We use zero-based target indices $j=0,1,2,3$ throughout.
+
+\theorem{1}{Norm certificates}For each $m\in\{47,50,38,34,37,43,42\}$ and every $j$, the supplied coordinates define $H_{mj}\in E^\times$ and $s_{mj}\in F^\times$ with
+\begin{equation}
+ \boxed{\quad \Nm_{E/F}(H_{mj})=u_{mj}s_{mj}^{\,2}.\quad} \label{eq:goal}
+\end{equation}
+For each $j$ the product over $m$ of $\Nm_{E/\Q}(H_{mj})$ represents the $j$th Kummer coordinate of mask 112. The proof and the verification procedure are in \S\S3--4.
+
+\newpage
+\section{Local norms modulo squares}
+The following argument explains the correction used in the computation. It gives an alternative to the duality argument in \cite{shift}. We make no priority claim for the local criterion. Write $(x,y)_v$ for the quadratic Hilbert symbol.
+
+\term{Lemma 2}Let $B$ be a number field and let $b_1,\ldots,b_n$ be independent in $B^\times/B^{\times 2}$. Put $M=B(\sqrt{b_1},\ldots,\sqrt{b_n})$. For $u\in B^\times$,
+\begin{equation}
+ u\in\Nm_{M/B}(M^\times)B^{\times 2}
+ \quad\Longleftrightarrow\quad
+ (u,b_i)_v=1\quad\text{for all }i,v.               \label{eq:criterion}
+\end{equation}
+\textit{Proof.}\enspace Necessity follows by taking norms through each quadratic subfield. For sufficiency, the case $n=1$ is the Hasse--Minkowski theorem applied to $X^2-b_1Y^2=uZ^2$. A nonzero global point has $Z\ne0$. Let $n>1$, put $B'=B(\sqrt{b_1})$, and take $w\in B'^\times$ of norm $u$. We seek $z\in B^\times$ such that $zw$ satisfies the right side of \eqref{eq:criterion} over $B'$ for $b_2,\ldots,b_n$.
+
+If $v$ is nonsplit in $B'$, the local projection formula gives
+\[
+ (zw,b_i)_{v'}=(z^2u,b_i)_v=1 \qquad (i>1)
+\]
+for every $z$. At a split place the two components of $w$ have product $u$. Their symbols against $b_i$ agree, so choosing the class of either component for $z$ kills both symbols.
+
+Take a finite set $S$ containing the archimedean and dyadic places, the primes of the $b_i$, the primes below the divisor of $w$ and a nonsplit place $v_0$. Such a place exists since $b_1$ is nonsquare. Prescribe the classes just described on split places in $S$. At nonsplit places in $S$ the classes are free. Use nondegeneracy at $v_0$ to arrange
+\[
+                       \prod_{v\in S}(z_v,b_1)_v=-1 .
+\]
+By weak approximation choose $z_0\in B^\times$ in these classes. Let $I$ be the part of its fractional ideal outside $S$. Choose a modulus supported on $S$, including all real places and sufficiently high finite powers so that principal ray generators are local squares there. By \cite[Prop.~28.10]{mit} there is a prime $\mathfrak q$ outside $S$ in the ray class of $I$. Thus $\mathfrak q I^{-1}=(\gamma)$ with $\gamma$ a local square on $S$. Put $z=z_0\gamma$.
+
+Outside $S$ its ideal is just $\mathfrak q$. Hilbert reciprocity gives $(z,b_1)_{\mathfrak q}=-1$, so $\mathfrak q$ is nonsplit. All remaining places outside $S$ involve odd local units. This proves the required conditions on $zw$. The remaining $b_i$ stay independent over $B'$, since the kernel on square classes is generated by $b_1$. Apply induction over $B'$ and take norms to $B$ to finish. \done
+
+\newpage
+\section{An explicit construction in two stages}
+In this section fix $m,j$ and omit the subscripts. The following elementary identity is useful twice. If $\xi,\eta$ lie in different quadratic extensions of a field $B$ of characteristic zero and have the same norm, let a bar denote the respective conjugation. Then
+\begin{equation}
+ (\xi+\eta)(\xi+\bar\eta)
+       =\xi\,(\Tr\xi+\Tr\eta).                         \label{eq:trace}
+\end{equation}
+Indeed expand the left side and substitute $\eta\bar\eta=\xi\bar\xi$.
+
+\term{The three octic elements}The inputs of \cite{shift} give $x,y,t,p_r,q_r\in K$, for $r=b,c,d$, with
+\[
+ h=x^2-ay^2=p_r^2-rq_r^2,\qquad u=t(x+y\sqrt a),\qquad
+ v_r=t(p_r+q_r\sqrt r).
+\]
+For each $r$ the first certificate consists of $X,Y,Z,W\in K$ satisfying
+\begin{equation}
+ (X^2-rY^2)(Z^2-arW^2)=2t(x+p_r)\ne0.                 \label{eq:oct}
+\end{equation}
+The norm over $F$ of $(X+Y\sqrt r)(Z+W\sqrt{ar})$ equals the left side. By \eqref{eq:trace},
+\[
+ w_r=\frac{u+v_r}{(X+Y\sqrt r)(Z+W\sqrt{ar})}
+       =A_r+B_r\sqrt r,\qquad \Nm_{F(\sqrt r)/F}(w_r)=u.
+\]
+We take $\sqrt{ar}=\sqrt a\sqrt r$ and likewise for the other products.
+
+\term{Two lifts with one prescribed norm}Use one multiplier $z\in F^\times$ for both $r=c$ and $r=d$. The second certificates provide $X_r,Y_r,Z_r,W_r\in F$ with
+\begin{equation}
+ (X_r^2-rY_r^2)(Z_r^2-brW_r^2)=2z(A_b+A_r)\ne0.       \label{eq:sixteen}
+\end{equation}
+Consequently the two elements
+\[
+ V_r=\frac{z(w_b+w_r)}{(X_r+Y_r\sqrt r)(Z_r+W_r\sqrt{br})}
+      \ \in L(\sqrt r)
+ \quad\text{satisfy}\quad \Nm_{L(\sqrt r)/L}(V_r)=z w_b.
+\]
+Here the numerator contributes $2z^2(A_b+A_r)w_b$ by \eqref{eq:trace}. The common value is essential.
+
+\term{Proof of Theorem 1}Set $T=\Tr_{L(\sqrt c)/L}V_c+\Tr_{L(\sqrt d)/L}V_d$. In every retained case $T\ne0$. Let $H=V_c+V_d$. By \eqref{eq:trace}, $\Nm_{E/L(\sqrt c)}H=T V_c$. Hence
+\begin{equation}
+ \Nm_{E/F}H=\Nm_{L/F}(T^2zw_b)=u\bigl(z\Nm_{L/F}T\bigr)^2. \label{eq:last}
+\end{equation}
+This gives the claimed $s$. Also $\Nm_{F/K}u=t^2h$. Taking norms to $\Q$ and multiplying the seven results now gives the assertion by the four rational square tests in \S4. \done
+
+\newpage
+\section{Finding and verifying the certificates}
+The search used SageMath 10.10 and PARI 2.17.4. The proof of the norm identities requires only the final rational coordinates and integer arithmetic.
+
+\term{Input conventions}Let $\delta_m$ denote the product of those two-Selmer rows selected by the bits of $m$, least significant bit first, in the order $T_1,T_2,T_3,T_4,D_0,\epsilon_1,\epsilon_2$. We use the signed squarefree representative of each coordinate. In the notation of \cite{shift}, multiply the four coordinates of $\alpha_l$ by those of $\delta_m$ to obtain $a,b,c,d$. The quadratic base is $K_l$ with
+\[
+\begin{array}{ccl}
+ l&m& k\\ \hline
+ 0&47,50,38&1098436142069635981366428916787371\\
+ 1&34,37,43,42&89952294226155368346789222741307353694 .
+\end{array}
+\]
+For every nonempty selection of radicands its product has nonsquare rational norm. These $7\cdot15$ tests prove independence over the quadratic bases.
+
+\term{Solving the equations}To obtain \eqref{eq:oct}, split $C=2t(x+p_r)$ as $UV$. Seek $U$ with $(U,r)_v=(C/U,ar)_v=1$ at the retained places. Multiplication by auxiliary square classes turns these conditions into binary linear equations. To avoid factoring the large coefficients one can prescribe an ideal congruence by the identity
+\[
+ (h+xp_r)^2-ar(yq_r)^2=h(x+p_r)^2 .
+\]
+For example, for an equation $X^2-rY^2=U$, use the form $U(P^2-rQ^2)+rR^2$. A zero with $R\ne0$ gives $X=UQ/R$, $Y=UP/(rR)$. In the binary part a pair with $P^2\equiv rQ^2$ modulo an ideal supplies vectors for enlarging the lattice before transfer to $\Q$. At the next stage the same procedure descends a conic over $F$ to norm equations over $K$. Auxiliary prime lists are search parameters. The retained equations need no completeness assertion about these lists.
+
+\term{Direct verification}The checker reconstructs each $u$ from the original conics and the lattice correction of \cite{shift}. It verifies all 84 equations \eqref{eq:oct} and 56 equations \eqref{eq:sixteen}. Scaling each radical by a denominator makes the multiplication tables integral. The program expands $H$ and takes the norm by three successive conjugations. It compares all 16 coefficients over $K$ with the stored expansion, and checks the multiplier $s$ separately. For each $j$ it tests that
+\[
+          \delta_{112,j}\prod_m\Nm_{K_l/\Q}(h_{mj})
+\]
+is a positive integer square. This establishes the four rational square classes. The four coefficients of monomials containing both $\sqrt c$ and $\sqrt d$ vanish by construction.
+
+\newpage
+\section{Coordinate sections and local data}
+The use of two binary norms in \eqref{eq:sixteen} can be tested independently. The following assertion concerns only the representatives fixed in the certificate. For $r=c,d$ and $\varepsilon=\pm1$ put $C=2z(A_b+\varepsilon A_r)$.
+
+\term{Proposition 3}For all 112 choices of $m,j,r,\varepsilon$, the quadric
+\begin{equation}
+                 X^2-rY^2=C(Z^2-brW^2)                         \label{eq:quad}
+\end{equation}
+over $F$ has no projective $F$-point with a zero coordinate.
+
+\textit{Proof.}\enspace The verification file \file{logs/sections.txt} specifies an odd prime $p\le419$ and an embedding $F\hookrightarrow\Q_p$ for each of the 448 ternary sections. Delete the coefficient of the omitted variable from $(1,-r,-C,brC)$. The valuations of two remaining coefficients have the same parity. The third has the other parity. On removing powers of $p$ from the repeated pair, the two leading units $u_1,u_2$ satisfy
+\[
+                        \left(\frac{-u_1u_2}{p}\right)=-1.
+\]
+A minimum valuation of the nonzero summands of a vanishing sum must occur at least twice. Only the repeated pair can tie, and reduction at the minimum would make $-u_1u_2$ a square. This contradiction proves the assertion.
+
+For the embedding test let $D$ clear the two coefficients of $a$. A simple root of $k$ is lifted modulo $p^{104}$. For $v=v_p(D^2a)$ the test requires even $v<52$, then lifts a root of $p^{-v}D^2a$ modulo $p^{52}$. The resulting root of $a$ is obtained by multiplying by $p^{v/2}/D$. Each numerator used in a unit test has a nonzero digit at the retained precision. For instance $m=42$, $j=1$, $r=d$, $\varepsilon=1$ and $W=0$ use $p=419$ with the two initial roots $160,320$. \done
+
+Inverting the second factor in \eqref{eq:sixteen} gives a point of \eqref{eq:quad} for the plus sign. Inversion preserves the vanishing of individual coordinates. Thus the obstruction to using three coordinates is compatible with every certificate in Theorem 1.
+
+\term{Changing the first radical}Permuting $b,c,d$ gives two further choices of pivot, each with its own multiplier $z$. The full list in \file{logs/sections-all.txt} contains 1,344 obstructions, including the preceding 448. Of these, 1,337 use the same split test. The remaining seven use a nonsplit place of $F/K$. With $b$ denoting the new pivot, the projection formula gives the symbol $(\Nm_{F/K}C,br)$ for $X=0$ or $Y=0$, and $(\Nm_{F/K}C,r)$ for $Z=0$ or $W=0$. Indeed the binary norm equation on each section introduces at most a factor in $K^\times$, whose norm from $F$ is a square. Each recorded symbol is $-1$.
+
+\term{Local preparation}The two base models of the shifted cover were tested at the real place and the 76 finite primes of \cite{mixed}. A local translation on the four-cover made all four defining radicands of the eight-cover square in each base completion. There were 1,084 such square tests. A separate transition calculation gives 28 square roots for the seven changes of marking and four for the change of quadratic base. The exact identities and the 8,192 sign specializations in one finite field are described in the accompanying transport note. These tests concern the eight-cover itself.
+
+\newpage
+\section{The pairing and its projectors}
+Write $A=\Sha(J)[2^\infty]$. We use the previous descent statements $A[4]=2A[8]$, $\langle A[4],A[2]\rangle=0$, $2[V]=e_2$, and the shifted class $[V']=[V]+e_1$ from \cite{mixed,shift}. Let $2b'=[V']$ and $4b_2=e_2$. Then
+\begin{equation}
+ \langle b_2,e_1\rangle_{\rm CT}
+     =\langle b',e_1+e_2\rangle_{\rm CT}.                      \label{eq:ct}
+\end{equation}
+Indeed $4b'=e_2$, so $b_2-b'\in A[4]$, and $\langle b',4b'\rangle=0$ by alternation. Mask 112 represents the argument $e_1+e_2$.
+
+The entries of Theorem 1 are in Kummer evaluation coordinates. The Weil matrix has ones off the diagonal and zeros on it. Since it is its own inverse, the weights in the torsion basis are
+\[
+                 \beta_{mi}=\prod_{j\ne i}H_{mj}.
+\]
+On the 77 rational places of the preceding computation the seven fields have 6,550 real or finite places and 80 complex places in total. Of the $4\cdot6{,}630$ weights there, 7,828 are squares, including all 320 complex entries. They contribute $+1$ for any nonzero first argument. This is a local square-class calculation, repeated at two precisions.
+
+\term{The second projector}Let $w_0,\ldots,w_4$ be the quintic roots of \cite{data}, and $\gamma_0,\ldots,\gamma_3\in E^\times$ the marked model constants from \cite[\S2]{shift}. Put $\gamma_4=\prod_{j<4}\gamma_j$. Fix a label $i<4$. In the rank-16 étale algebra over $E$ on $R_j^2=w_i-w_j$ for $j\ne i$, use $R_N=\prod_{j\in N}R_j$. Each factor in the certificate specifies a nonempty mask $N_f$, two coefficients $X_f,Y_f\in E$ and
+\[
+ L_f=X_f+Y_f R_{N_f},\qquad
+ \lambda_f=X_f^2-Y_f^2R_{N_f}^2,\qquad
+ \Lambda_j=\prod_{f:\,j\in N_f}\lambda_f .
+\]
+\term{Proposition 4}For each of the 28 pairs $(m,i)$, the four coefficients $s_j$ in the projector archive satisfy
+\begin{equation}
+                 s_j^2=\gamma_i\gamma_j\Lambda_j\ne0\qquad(j\ne i).\label{eq:scale}
+\end{equation}
+\textit{Proof.}\enspace The verifier \file{projectors/check.py} multiplies in the monomial basis over $K$, using the common radicals in each pair of monomials as scalar factors. It checks 3,969 nonzero norms and the 112 identities by clearing denominators. \done
+
+Let $\sigma_j$ negate $R_j$ alone. The operators $X_j^*=(s_j/\Lambda_j)\prod_{f:\,j\in N_f}L_f\cdot\sigma_j$ square to $\gamma_i\gamma_j$ and commute, since each common factor occurs with its conjugate. Fixing the eigenvalues $\sqrt{\gamma_i}\sqrt{\gamma_j}$ selects a line. Indeed multiplication by the four $R_j$ permutes the 16 simultaneous eigenspaces transitively. Sections 2--3 of \cite{mixed} applied to this model give the function $G_{mi}$ with half-divisor label $T_i$. We first omit the constant denominator multiplier in that construction, writing $G_{mi}^{(0)}$ for this choice.
+
+\newpage
+\section{Vertical valuations at good primes}
+For a place $w$ of $E$ above an odd prime where all quintic differences are units, assume each $\gamma_j$ has even valuation. Use the same normalized valuation $v$ on unramified extensions. Let $n_f=|N_f|$ and $\varepsilon_f=n_f\bmod 2$.
+
+\term{Lemma 5}At a local point $P$ off the exceptional divisors,
+\begin{equation}
+ v(G_{mi}^{(0)}(P))\equiv
+ \tfrac12\sum_f\varepsilon_f v(\lambda_f)-\sum_f v(L_f)
+ \pmod 2.\label{eq:vertical}
+\end{equation}
+\textit{Proof.}\enspace Adjoining the $R_j$ and $\sqrt{\gamma_j}$ is unramified. By the tangent identity in the transport note, the geometric factor of the projector is $h^2 t_i^4 U_Q(w_i)$ for a half $Q$ of the underlying divisor with the specified signs. The Kummer coordinate $U_Q(w_i)$ has even valuation. Indeed the Jacobian has good reduction and its point $Q$ extends over the valuation ring by properness. The inverse image under the finite étale map $[2]$ splits after a further unramified extension, making all its Kummer coordinates squares.
+
+In the recurrence of \cite[\S6]{mixed} pass from the empty sign set to the full one. For each $f$ the $n_f$ occurrences of $L_f$ alternate with its conjugate, contributing $\lfloor n_f/2\rfloor v(\lambda_f)+\varepsilon_f v(L_f)$ in the denominator. The trace form supplies $-v(L_f)$ for even $n_f$. Equation \eqref{eq:scale} gives $v(\sqrt{\gamma_i\gamma_j})-v(s_j/\Lambda_j)=v(\Lambda_j)/2$. Summing gives \eqref{eq:vertical}. \done
+
+\term{Proposition 6}There are explicit constants $c_{mi}\in E^\times$ such that $G_{mi}^{(1)}=c_{mi}G_{mi}^{(0)}$ has even valuation at every such local point outside the 180 primes $S$ given by entries 1 through 180 of the zero-based list \file{P} in \file{midnorm.json}.
+
+\textit{Proof.}\enspace Each $L_f$ has the form $X+Y\sqrt B$ with $X,Y\in K(\sqrt{\rho})$, where $B$ is a product of quintic differences and radicands, and $\rho$ is a product of radicands. The factors of $c_{mi}$ are supplied elements $c_f$ in the same intermediate fields. Off $S$ the tests show that $v(B)$ and $v(\lambda_f)$ are even. Equation \eqref{eq:scale} then forces the five $v(\gamma_j)$ to have the same parity, necessarily even by the product relation. Since 2 is a unit, the minimum valuation of $L_f$ and its conjugate is
+$h_f=\min(v(X),v(Y)+v(B)/2)$. Their sum of valuations is even, so $v(L_f)\equiv h_f$.
+
+The ideal test in the note on vertical corrections verifies at each pair of conjugate embeddings that
+$u=v(c_f)+\varepsilon_f v(\lambda_f)/2+h_f$ and its conjugate $u'$ have even sum and that $\min(2u,2u')$ is divisible by four. Thus both are even. A factor over $K$ uses the corresponding single ideal test. Substitution in \eqref{eq:vertical} proves the assertion. \done
+
+\newpage
+\section{Local products and the remaining obstruction}
+For $t=0,1$ and a rational place $p$ set
+\begin{equation}
+ B_p^{(t)}=\prod_{m,i}\prod_{w\mid p}
+           (G_{mi}^{(t)}(P_p),\beta_{mi})_w.\label{eq:product}
+\end{equation}
+The choices of $P_p$ must refer to the same point on the eight-cover in all charts. The corestriction calculation of \cite[\S6]{mixed} and Theorem 1 identify the full product with the sign of \eqref{eq:ct}, subject to the preceding descent arguments. A global change of scale adds constant algebras, whose total contribution is trivial by reciprocity. It can change a product over a proper subset of places.
+
+\term{Finite computation}Consider the 121 odd primes below 3,600 outside the previous 76 for which the quintic roots remain distinct and both quadratic bases split. All four radicands are units at the tested embeddings. At 77 of these primes some $\beta_{mi}$ has odd valuation, detected equivalently by an odd valuation of some $H_{mj}$. At the other 44 primes all $\gamma_j$ and all $\beta_{mi}$ have even valuations. At these places \eqref{eq:vertical} suffices since
+\[
+        (G,\pi^{2b}u)_w=\chi_w(\bar u)^{v(G)}
+           \qquad (u\text{ a unit}),
+\]
+where $\chi_w$ is the quadratic character of the residue field. In particular no choices of signs for a common local lift are needed in this calculation.
+
+For $t=0$ there are 2,733 negative symbols among 20,704 local terms and 23 negative rational-place products. For $t=1$ the negative products occur at $p\in\{1097,2083,3083\}$. There are 905 negative individual symbols after this change. In particular
+\[
+ \boxed{\quad\prod_{p\text{ in the list of 44}} B_p^{(0)}
+       =\prod_{p\text{ in the list of 44}} B_p^{(1)}=-1.\quad}
+\]
+The two products happen to agree on this list. For example $B_{1097}^{(0)}=+1$ and $B_{1097}^{(1)}=-1$. The table in \file{data/local-products.csv} records both calculations. A direct recurrence for $m=47$, $i=0$ gives three negative symbols over 1097 among 16 terms for $t=0$. The corresponding single projector over 563 gives seven among 24, outside the 44-prime table.
+
+\term{Limitation}For $t=1$, outside $S$ only places with some odd weight valuation still require attention. At those places the unit of the first argument can matter. No exhaustive treatment of this support or of all places in $S$ is given.
+
+\term{Reproduction}The integer implementation uses $\Z/p^n\Z$ with the square root of the least positive nonsquare adjoined. At a fixed embedding of the quadratic base, 16 sign choices for the radicals give 16 places if all four are squares, and eight otherwise. In the latter case the Frobenius involution changes the signs of exactly the nonsquare radicands. We retain the masks fixing the first of these signs. After removing the valuation, the quadratic character is computed in the actual residue field. For degree two it is the Legendre symbol of the unit norm.
+
+The reductions modulo $p^{12}$ and $p^{20}$ give the same valuations and characters. The verifier rejects a residue whose valuation is unresolved. The computation over SageMath's local fields checks the unscaled counts independently of the labelling. The two sets of signs must be kept separate. Replacing a scale at only some places would invalidate reciprocity.
+
+\newpage
+\section{An obstruction at three primes}
+A natural way to simplify the remaining sum is to change the weights while keeping their norm classes. We give a restriction on such changes. In this section $E$ denotes the field with $m=38$. Put $U=\langle\sigma_a,\sigma_b\rangle$, where each generator negates the indicated radical only. Define $B\subset E^\times$ to be generated by
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item the $K$-conjugates of the four $H_{38,j}$,
+\item the three groups $(E^\tau)^\times$ for $1\ne\tau\in U$, and all squares in $E^\times$.
+\end{itemize}
+Take valuations $v_p$ above 409 and 487 with $\sqrt k$ reducing to 291 and 73 respectively. Fix the remaining roots as in the table below and put $D_p(x)=\sum_{\sigma\in U}v_p(\sigma x)$.
+
+\theorem{7}{Three-prime obstruction}For all $x\in B$,
+\begin{equation}
+ \boxed{\quad v_{223}(\Nm_{E/\Q}x)\equiv D_{409}(x)+D_{487}(x)\pmod 2.\quad}\label{eq:three}
+\end{equation}
+Consequently, a representation of all four targets by the seven fields with even valuations at every place above primes outside $S$ cannot use only elements of $B$ for the field $E$.
+
+\textit{Proof.}\enspace At 223 the second quadratic base is inert. In the first base the two residues of $\sqrt k$ are 83 and 140. The first radical for mask 47 has radicand with residues 93 and 151. The fourth for mask 50 has residues 163 and 161. All four are nonsquare units. Thus every other field has only places of even residue degree over 223. The parity vector of $\delta_{112}$ there is $(0,1,1,1)$, hence by Theorem 1 this is the vector of the four absolute norms from $E$.
+
+The table gives the initial residues of the four square roots. Here $z^2=3$ in the quadratic residue extension at 487. A hexadecimal digit in position $s=0,\ldots,15$ encodes the four valuation parities at sign mask $s$, with target 0 in the low bit.
+\begin{center}\small
+\begin{tabular}{rrll}
+\toprule
+$p$&$\sqrt k$&Radical roots&Valuation parities\\
+\midrule
+409&291&$177,94,142,114$&\texttt{2004200404200420}\\
+487&73&$58,181z,214,3z$&\texttt{0811081111081108}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \file{three\_primes.py} clears denominators, lifts these roots and finds only valuations $0,-1$. Each consecutive block of four digits is a coset of $U$. Its bitwise sum is 6 in the first row and 8 in the second. Their sum over $\F_2$ is 14, the norm vector, independently of the starting coset. This proves \eqref{eq:three} on every conjugate. For an element fixed by $1\ne\tau\in U$ both sums pair off and the norm is a square. Squares are immediate, and the relation is multiplicative. Finally $409,487\notin S$, so even valuations force an even norm valuation at 223, contradicting any one of the last three targets. \done
+
+\term{Check on the embeddings}An independent calculation takes determinants of the $16\times16$ multiplication matrices over both completions of $K$ at 223. The sums of the valuations are $(-6,-1,-7,-3)$. At 409 and 487 reversing the sign of the base root gives a zero parity row in each case. Thus the base embeddings in Theorem 7 are essential. The signs of the four further radicals only permute the cosets or their entries.
+
+\newpage
+\section{A reduction to constants and the scope of the calculation}
+Theorem 7 leaves open other representatives in $E$ and larger sets of primes. There is also a way to handle places with odd weights without changing those weights. We state the missing data explicitly.
+
+\term{Proposition 8}Let $X$ be the everywhere locally soluble eight-cover in \cite{shift}, with the marked models as above. Write $S^+=S\cup\{\infty\}$. There exist functions $g_i\in\Q(X)^\times$ and constants $a_{mi}\in E_m^\times$, with $v_w(a_{mi})$ even for $w$ outside $S$, such that
+\[
+ G_{mi}^{(1)}=a_{mi}\,g_i\,q_{mi}^2,\qquad q_{mi}\in E_m(X)^\times .
+\]
+For compatible points away from the exceptional loci one then has
+\begin{equation}
+ \prod_{p\notin S^+} B_p^{(1)}
+ =\prod_{p\in S^+}\prod_{m,i}\prod_{w\mid p}
+                 (a_{mi},\beta_{mi})_w .                         \label{eq:reduce}
+\end{equation}
+
+\textit{Proof.}\enspace The half-divisor label $T_i$ is rational in the geometric Picard group. Its obstruction to a rational divisor class lies in $\operatorname{Br}\Q$ and vanishes at each completion by evaluation at a local point. Thus it vanishes globally by \cite[Cor.~6.7.8 and Thm.~1.5.36]{poonen}. Choose a divisor representing this class over $\Q$. Its double is principal, giving $g_i$. Off $S$ use the good abelian model, identifying the torsor locally with the Jacobian by a local point. The vertical valuation of $g_i$ on its integral special fiber is zero for almost all primes by spreading out. Multiply by a rational constant to make all these vertical valuations even. The even horizontal divisor and regularity then give even evaluation valuations, as in \cite[\S7]{mixed}.
+
+Over $E_m$ the two half-divisors have the same class. Their difference is principal, giving the displayed ratio. Evaluation and Proposition 6 give the asserted parities of $a_{mi}$. For $g_i$ the projection formula replaces the weights by their product of rational norms. Its class is supported on $S$ by Theorem 1. Two even valuations give trivial symbols at the remaining odd primes. Reciprocity for the constant algebras gives \eqref{eq:reduce}. \done
+
+\term{A finite test}The accompanying detection note gives 2,234 split places of the quadratic bases, counted by model. Characters at all 35,744 places above them distinguish classes of even valuation outside $S$ in the respective fields. This proves uniqueness from those characters. The companion note on the global pairing computes their relative values.
+
+\term{Status}The rank remains between one and three. A nonzero value in \eqref{eq:ct} would force rank one by \cite{mixed}. Lean 4.36.0 verifies five polynomial identities and six results on parity and products. The number fields and descent interpretation are outside this formalization. AI tools assisted with analysis, code, arithmetic checks and exposition. No external peer review has taken place.
+
+\begin{thebibliography}{9}\small
+\bibitem{data} M. Aharodni, \old{unbounded/S3457.csv}{S3457} and \old{rank3457/descent.pdf}{A divisibility condition on the Jacobian of a rational Diophantine sextuple}, research files, December 2026.
+\bibitem{mixed} M. Aharodni, \old{mixed3457/mixed.pdf}{An eight-descent on the genus-two Jacobian of S3457}, \S\S2--8, December 2026.
+\bibitem{shift} M. Aharodni, \old{sixteen3457/NOTES.md}{A shifted eight-cover and intermediate norm equations for S3457}, \S\S1--5, 15 December 2026.
+\bibitem{mit} A. V. Sutherland, \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf\#page=7}{18.785, Lecture 28}, MIT, Fall 2021, Proposition 28.10.
+\bibitem{poonen} B. Poonen, \href{https://math.mit.edu/\string~poonen/papers/Qpoints.pdf}{\emph{Rational Points on Varieties}}, Graduate Studies in Mathematics 186, American Mathematical Society, 2017.
+\end{thebibliography}
+\end{document}

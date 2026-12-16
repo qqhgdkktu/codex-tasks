@@ -1,0 +1,40 @@
+S3457: 127 x 15 nonzero tests, using eight good primes
+S3457, both residual representatives, orders of basis vectors and all three Lean tables agree.
+conditional on a nonzero extension, abs(numerator) > 10^(4*10^1438)
+all oriented candidates differ from P0 by a multiple of 4096
+verified 9 primitive supports with the six prescribed square classes and no rational lift
+finite 89 variables 360 equations 358 rank 353 augmented 353
+finite 89 variables 360 equations 358 rank 353 augmented 353
+finite 20 variables 84 equations 82 rank 77 augmented 78
+Kummer coordinates in masks 64,65 and both quadratic lifts checked
+characters 0 extra prime 887
+characters 1 extra prime 433
+characters 2 extra prime 317
+characters 3 extra prime 353
+coords 0 extra prime 181
+coords 1 extra prime 827
+coords 2 extra prime 199
+coords 3 extra prime 523
+Eight exact products of quadratic norm classes checked
+Kummer coordinates in masks 64,64 over the indicated fields and both quadratic lifts checked
+characters 0 extra prime 887
+characters 1 extra prime 433
+characters 2 extra prime 317
+characters 3 extra prime 353
+coords 0 extra prime 181
+coords 1 extra prime 827
+coords 2 extra prime 199
+coords 3 extra prime 523
+Eight exact products of quadratic norm classes checked
+twists Counter({6: 11, 7: 8, 5: 7})
+rank3457/certificates/e1.json 7
+rank3457/certificates/e2.json 7
+all 26 Hilbert symbol linear maps rank six, masks confirmed
+All 127 maps have rank four
+26 fields pass
+'Septuple.Masks.all_combinations' depends on axioms: [propext]
+'Septuple.Masks.half_filter' depends on axioms: [propext]
+'Septuple.Masks.division_filter' depends on axioms: [propext]
+'Septuple.Masks.cyclic_factor_test' depends on axioms: [propext]
+'Septuple.Masks.two_parts' does not depend on any axioms
+S3457. The checks passed. The rank over Q is still bounded by 1 and 3.

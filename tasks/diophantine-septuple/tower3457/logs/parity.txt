@@ -1,0 +1,9 @@
+'Tower3457.twoPlaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower3457.factorMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower3457.correctedFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower3457.unorientedWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+correctedFactor : ∀ (l r s t a b u v : Int),
+  (l + r) % 2 = 0 →
+    (s + t) % 2 = 0 →
+      (u + a + min l r + (v + b + min s t)) % 2 = 0 →
+        min (2 * (u + a + min l r)) (2 * (v + b + min s t)) % 4 = 0 → (u + a - l) % 2 = 0 ∧ (v + b - s) % 2 = 0

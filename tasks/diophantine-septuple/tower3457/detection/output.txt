@@ -1,0 +1,10 @@
+base 0 norm rank 43 dimension bound 318
+mask 47 local rank 10 split rank 314 largest p 217907
+mask 50 local rank 10 split rank 314 largest p 223843
+mask 38 local rank 10 split rank 314 largest p 228883
+base 1 norm rank 34 dimension bound 327
+mask 34 local rank 10 split rank 323 largest p 236219
+mask 37 local rank 10 split rank 323 largest p 225163
+mask 43 local rank 10 split rank 323 largest p 222919
+mask 42 local rank 10 split rank 323 largest p 219523
+total 2234 base places and 35744 places of the marked fields
