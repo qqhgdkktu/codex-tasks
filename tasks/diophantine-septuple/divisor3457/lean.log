@@ -1,0 +1,10 @@
+mask127 : ∀ (A B C t : Int),
+  ¬(A % 2 = 0 ∧ B % 2 = 0 ∧ C % 2 = 0) →
+    oddProduct (eval8 A B C (-181808800736923360) 103234096766200689)
+        (eval8 A B C 16496323485300585792 29072855521122340205) →
+      oddProduct (eval8 A B C (-55) 36) (eval8 A B C 1472041960599823717 3004892616524890580) →
+        B * B - 4 * A * C ≠ 138625999 * (t * t)
+'Septuple.QuadraticField.reduceEval' depends on axioms: [propext]
+'Septuple.QuadraticField.square8' depends on axioms: [propext, Quot.sound]
+'Septuple.QuadraticField.forcesEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Septuple.QuadraticField.mask127' depends on axioms: [propext, Classical.choice, Quot.sound]

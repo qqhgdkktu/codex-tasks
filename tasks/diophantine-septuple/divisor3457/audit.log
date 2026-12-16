@@ -1,0 +1,36 @@
+22 exact quadratic lifts, 616 local tests passed
+20 direct comparisons, large signed endpoints and empty rule passed
+verified factor support and good test primes
+Eight signed field-sieve comparisons passed
+120 signed cases, 521 pre-sieve hits, 7 surviving local norms
+smallest survivors [(52, 60838489), (127, 138625999), (52, 2008984849), (52, 3309603529), (107, 4523473849), (96, 5150040289), (116, 9553716649)]
+verified twist 60838489 mask 52 in the twist basis [32]
+twist model and sixteen norm identities verified, dimension test at 139
+degree-six matrices of rank 28, plane parameter 1
+Selmer dimension 8 independent classes, torsion order 16 [(29, 1136), (31, 656)]
+replayed 90 finite places, minimum margin 66
+eps_1 positive-character mask 2 global signs [-1, -1, -1, -1]
+eps_3 positive-character mask 10 global signs [-1, -1, -1, -1]
+verified twist 2008984849 mask 52 in the twist basis [32]
+twist model and sixteen norm identities verified, dimension test at 139
+degree-six matrices of rank 28, plane parameter 1
+Selmer dimension 6 independent classes, torsion order 16 [(29, 1136), (31, 1424)]
+replayed 90 finite places, minimum margin 65
+eps_1 positive-character mask 2 global signs [-1, -1, -1, -1]
+verified twist 3309603529 mask 52 in the twist basis [95]
+twist model and sixteen norm identities verified, dimension test at 139
+degree-six matrices of rank 28, plane parameter 1
+Selmer dimension 7 independent classes, torsion order 16 [(29, 1136), (31, 656)]
+replayed 90 finite places, minimum margin 62
+eps_2 positive-character mask 0 global signs [-1, -1, -1, -1]
+verified twist 4523473849 mask 107 in the twist basis [41]
+twist model and sixteen norm identities verified, dimension test at 139
+degree-six matrices of rank 28, plane parameter 1
+Selmer dimension 6 independent classes, torsion order 16 [(29, 656), (31, 656), (37, 1248)]
+replayed 90 finite places, minimum margin 53
+eps_1 positive-character mask 10 global signs [1, 1, 1, 1]
+eps_2 positive-character mask 10 global signs [1, 1, 1, 1]
+120 signed cases, 521 hits checked with Hilbert symbols and squarefree tests
+mask 127 excluded at 2, three exclusions for mask 52 linked to the twist certificates
+1194 distinct lattice tags, 12 supports checked by quadratic-field arithmetic
+S3457 divisor checks passed (audit).

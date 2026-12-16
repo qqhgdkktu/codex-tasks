@@ -2,6 +2,8 @@
 
 ## 2026-12-16
 
+- Reduced the [next S3457 descent](tasks/diophantine-septuple/lift3457/) to eight local test values for selecting a cover. The [divisor search](tasks/diophantine-septuple/divisor3457/) excluded all absolute squarefree radicands below 4,523,473,849 for classes outside the known subspace modulo two. The next pairing and the rank remain open.
+
 - Added [norm lifts in seven degree-32 fields](tasks/diophantine-septuple/tower3457/) and the [global Cassels–Tate calculation](tasks/diophantine-septuple/global3457/) on the research branch. The pairing vanishes and the 16-Selmer group has order 65,536. The S3457 extension question remains open. The [ramified-place correction](tasks/diophantine-septuple/global3457/CORRECTION.md) records the change to the preliminary tables.
 
 ## 2026-12-15

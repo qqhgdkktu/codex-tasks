@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Relative covers and a norm obstruction for the next descent on S3457},
+ pdfauthor={Mikita Aharodni},pdfsubject={A reduction of the 32-descent problem for a genus-two Jacobian},
+ pdfkeywords={rational Diophantine septuple, S3457, Cassels--Tate pairing, multiquadratic norms}}
+\title{Relative covers and a norm obstruction for the next descent on S3457}
+\author{Mikita Aharodni}
+\date{16 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Relative covers for S3457}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/24ad11de5917a7e237f37554c3928a46cb1dc12d/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Relative covers and a norm obstruction\\[1.5pt]
+for the next descent on S3457\par}
+\vspace{6pt}
+{\large Local tests for a sixteen-cover of a genus-two Jacobian\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 16 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{10pt}
+\term{Abstract}The vanishing of a Cassels--Tate pairing for the rational Diophantine sextuple S3457 gives an everywhere locally soluble sixteen-cover. To calculate the next pairing one needs an explicit model. We determine a finite list of square classes for its restrictions to seven marked fields. Eight rational local tests distinguish the candidates up to Selmer twists. A residue-degree obstruction prevents the direct use of the previous multinorm construction on the resulting fields of degree 512. The 32-Selmer group remains undetermined.
+
+\section{The lifting problem}
+Let $T$ be the following sextuple, in the order used in \cite{orbit}.
+\[
+\setlength{\arraycolsep}{12pt}\begin{array}{ccc}
+ -\dfrac{181808800736923360}{103234096766200689}&
+ -\dfrac{55}{36}&-\dfrac{27}{20}\\[13pt]
+ \dfrac{1472041960599823717}{3004892616524890580}&
+ \dfrac59&\dfrac{16496323485300585792}{29072855521122340205}.
+\end{array}
+\]
+A seventh entry would be a nonzero $x\in\Q\setminus T$ with $1+ax$ a square in $\Q$ for each $a\in T$, allowing zero \cite{duj}. Write $J$ for the Jacobian of $y^2=\prod_{a\in T}(1+ax)$ and $A=\Sha(J)[2^\infty]$. The images $e_1,e_2$ of the last two Selmer generators span $A[2]$. By \cite[\S8]{global}, $A[8]=2A[16]$. The shifted eight-cover $X$ of \cite{shift} has $4[X]=e_2$. We seek a locally soluble relative cover $Y\to X$ inducing multiplication by two over $\overline{\Q}$.
+
+\theorem{1}{Finite reduction}Assume the descent and comparison results of \cite{shift,global,det}. Among the restrictions retained by the equations in \S2, the number of possibilities for $Y$ modulo twists by $\sel_2(J)$ is
+\begin{equation}
+ \boxed{\quad 2^{155-140-7}=256.\quad} \label{eq:size}
+\end{equation}
+Exactly one orbit is locally soluble. Its index is determined by the eight tests of \S3 applied to a rational descent of a reference candidate. Their values for that candidate are unknown.
+
+If $c=[Y]$ for a locally soluble choice, then $8c=e_2$. A nonzero value of $\langle c,e_1\rangle$ would force rank one by alternation \cite{ps,global}, excluding a seventh entry by \cite[\S10]{orbit}. Selecting $Y$ is only one step towards this evaluation.
+
+\newpage
+\section{Equations for the comparison constants}
+Use additive notation for square classes. The four branch differences $T_i$ form a basis of $J[2]$. The Selmer basis consists of these, the Kummer class of $D_0$ of infinite order and two residual generators. A mask records these seven coordinates with the first in the low bit. Let $\delta_{m,i}$ be the Kummer coordinates of mask $m$, paired with $T_i$ by the Weil pairing. The quintic model, $D_0$ and all basis vectors are specified in \cite{global,shift}.
+
+\term{Existence and twists}Choose a half of $[X]$ in $A[16]$ and identify its pushforward under doubling with $X$. This gives one locally soluble relative cover. Over $\overline{\Q}$ its automorphisms over $X$ are the translations by $J[2]$. Descent with this fixed geometric type is a torsor under $H^1(\Q,J[2])$, identified with four square classes via the pairing with $T_i$. In particular the four functions $g_i$ defining its character covers have half-divisor labels $T_i$. Changing the twist adds the four constant classes.
+
+Fix $P_p\in X(\Q_p)$ away from the exceptional divisors, also using $p=\infty$. Moving the point by $Q\in J(\Q_p)$ adds the local Kummer class of $Q$ to the four fibre characters $g(P_p)$. Hence the relative cover has a point over the completion precisely when this tuple lies in the local Kummer image $L_p$. The soluble twists form one $\sel_2(J)$-orbit. At odd primes of good reduction outside the preceding set $S_0$ of 76 primes the image consists of unramified classes. Thus the functions of an everywhere soluble lift have the required normalization in \cite[\S2]{global}.
+
+\term{Restrictions}Use the following marks from \cite{shift} and its coefficients $\alpha_{lj}$.
+\begin{equation}
+\begin{aligned}
+ K_l&=\Q(\sqrt{k_l}),\qquad E_m=K_l(\sqrt{a_{m0}},\ldots,\sqrt{a_{m3}}),\qquad
+ a_{mj}=\alpha_{lj}\delta_{m,j},\\
+ k_0&=1098436142069635981366428916787371,\qquad m=47,50,38,\\
+ k_1&=89952294226155368346789222741307353694,\qquad m=34,37,43,42.
+\end{aligned}
+\end{equation}
+Here and below multiplication inside a representative has its usual meaning. By Lemma 2 of \cite{global}, the normalized projectors $G_{mi}/c_{mi}$ satisfy, over $E_m(X)$,
+\begin{equation}
+ [G_{mi}/c_{mi}]=\operatorname{res} k_{mi}+\operatorname{res}[g_i],\qquad
+ k_{mi}\in M_{K_l}. \label{eq:rest}
+\end{equation}
+The group $M_K$ consists of square classes with even valuations outside the 180 primes of \cite{det}. Use its generating lists of lengths 319 and 328. For each mark the kernel of the presentation after restriction to $E_m$ has dimension five. Indeed the split characters have ranks 314 and 323 and detect every restricted class by \cite{det}. The four radicands already account for four dimensions of the kernel.
+
+Evaluate \eqref{eq:rest} on a common local point in each completion used. Over a place of $K_l$ quotient by the span of the four radicands, the kernel of restriction to the local radical field. At 2 allow one common translation by a member of $J[2]$ on the second chart, as its initial four signs were chosen separately. Outside $S_0$ the rational variable has only a unit bit. A vertical observation records only a valuation parity.
+
+\newpage
+\section{The eight rational tests}
+\textit{Proof of Theorem 1.}\enspace For a single coordinate the seven lists have total length $3\cdot319+4\cdot328=2269$. Eliminate first the rational local classes in \eqref{eq:rest}. Four right sides share the same matrix. The first run uses 2,258 rows of \cite{global} and 191 supplementary rows. The second uses all rows in reverse order.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Records & Scalar equations & Local pivots & Constant pivots & Rank\\
+\midrule
+2,449 & 3,142 & 348 & 2,157 & 2,505\\
+3,789 & 5,822 & 420 & 2,157 & 2,577\\
+\bottomrule
+\end{tabular}
+\end{center}
+This leaves $4(2269-2157)+4=452$ parameters including the translation. At the 77 support places substitute a basis of $L_p$ for the four rational local classes together, retaining only the observed linear forms. Point evaluations of ranks $2,6,4$ at the real, dyadic and odd places suffice by the local index of doubling. Eliminating their coefficients gives 294 equations of rank 293. The solution space has dimension 159. Projection to the constants gives the same affine space of dimension 155 in both runs.
+
+Let $N$ be the sum of the 28 presentation kernels. Let $R$ be the rational twists supported on $S_0$ and the real place, embedded in each list for the corresponding coordinate. The calculation in \file{recover.py} gives
+\begin{equation}
+ \dim N=140,\quad \dim(N+R)=448,\quad
+ N+\sel_2(J)\ \subseteq\ W\ \subseteq\ N+R ,
+\end{equation}
+where $W$ is the direction space of the projection. For these inclusions the program expresses every direction in the combined basis and checks that adjoining $N$ and the seven Selmer vectors leaves the rank unchanged. Since $\dim R=308$, these rational twists inject modulo $N$.
+
+There is at least one true solution by \S2. Every retained point differs from it by a rational twist modulo $N$. Twisting that solution realizes the prescribed restrictions globally. This argument proves existence of rational descents without constructing their transition signs. Quotienting gives \eqref{eq:size}.
+
+In fact the restrictions determine any rational twist. A rational class killed by $E_m$ restricts to a product of the $a_{mj}$ in $K_l$. Taking the norm to $\Q$ gives a square. The four norms are independent modulo squares \cite[\S2]{shift}, so the product is empty. The rational class then lies in $\{1,k_l\}$ for both bases, hence is trivial.
+
+\term{Selecting an orbit}The file \file{data/candidates.json} specifies one reference point and eight rational differences. For a test $(p,a,u)$ take the binary dot product with $a$ on the four packed local classes of the reference descent. It kills $L_p$. Twisting by a mask $z$ changes this bit by $u\cdot z$. The eight triples are
+\[
+\begin{array}{rrrr}
+ (2,1028,246)&(2,864,16)&(13,65,245)&(23,144,76)\\
+ (113,193,85)&(283,193,124)&(383,132,177)&(1777,16,20).
+\end{array}
+\]
+For each of the four coordinates in order, use the basis $(-1,2,5)$ at 2 or (nonsquare unit, uniformizer) at an odd prime. Pack each block and then the blocks themselves with the first bit least significant. The response rows $u$ have rank eight. As a soluble orbit exists, these tests suffice. The local images of the eight twists in $H^1(\Q_p,J[2])/L_p$ have rank two at 2, rank one at eleven other places and zero elsewhere. Thus seven places are necessary for this type of test. Exactly 96 sets of seven places suffice. \done
+
+\newpage
+\section{An obstruction to the direct multinorm construction}
+One might try to replace each $E_m$ in \cite{norms} by its next marked extension. For the constants $\gamma_{mj}$ of \cite[\S2]{shift} and any Selmer mask $0\le t<128$ put
+\begin{equation}
+ F_{m,t}=E_m\left(\sqrt{\gamma_{mj}\delta_{t,j}}:\ 0\le j<4\right).
+\end{equation}
+The seven values of $m$ are as in \S2. The $\gamma$ are the coefficients of the eight-cover over the marked field. They precede the unknown choice of $Y$.
+
+\theorem{2}{Residue degrees}Each $F_{m,t}$ has degree 512 over $\Q$. No nonzero Selmer mask has all four coordinates in the product of the rational norm groups from these fields, even allowing different factors for each coordinate, finite overfields and rational squares.
+
+\textit{Proof.}\enspace At a prime of $K_l$ splitting completely in $E_m$, compare the four nonsquare bits of $\gamma_{mj}$ at two different embeddings. Use only unit evaluations. Differences cancel every base-field class, including classes of nonzero valuation, since both valuations and residue characters of the normalized units agree. For each mark the differences span $\F_2^4$ by \file{degree.py}. Hence no nonempty product of the $\gamma_{mj}$ is a base constant times a square in $E_m$. The four radicals remain independent after any base twists, proving the degree assertion.
+
+For an odd prime write the square class of a local rational number as $b+2v$, where $b$ is its nonsquare unit bit and $v$ its valuation parity. Addition of classes is bitwise exclusive or. If a span contains 1, adjoining the corresponding roots gives even residue degree, since a nonsquare unit becomes square. This property persists in every finite extension.
+
+At each of the first six primes in the table below the following alternative holds. Either $K_l$ is inert or, for each split embedding, the span of the four $a_{mj}$ contains 1. This test in \file{local47.py} works for both bases and every first-stage choice $32\le m<64$. The table lists the distinct nonzero rows of the four valuation maps on the seven-bit Selmer basis. A row is printed as an integer.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Prime &13&383&1777&4051&106207&4919737&47\\
+\midrule
+Rows&9&93&91&95&5&62&1,\ 44\\
+\bottomrule
+\end{tabular}
+\end{center}
+The common kernel for the first six primes is $\{0,112\}$. In particular these six tests alone would not have excluded the target used at the preceding step.
+
+\term{The prime 47}The first base is inert. In the second base there are two embeddings with $\sqrt{k_1}$ reducing to 22 and 25. For the former the first-stage test fails only for $m=53,55,57,59$ and for the latter only for $m=36,38,40,42$. In every exceptional case all four first radicands are local squares. Of the seven actual marks only 42 occurs in these lists with the correct base.
+
+Take a local point of $X$ and write $Y_m$ for its translated Mumford divisor in the indicated chart. The four classes of $U_{Y_m}(w_j)$ are those of $a_{mj}$, with $U$ the monic Mumford polynomial and $w_j$ the quintic roots. In the exceptional cases choose $R_0$ over $\Q_{47}$ with $2R_0=Y_m$. The code interpolates a half from square roots and verifies the tangent doubling identity. The four Kummer classes of this half are as follows for the computed choices.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Residue of $\sqrt{k_1}$ & Masks & Four local codes\\
+\midrule
+22 &53,55&$(1,0,1,1)$\\
+22 &57,59&$(2,1,1,1)$\\
+25 &36,40&$(2,1,1,1)$\\
+25 &38,42&$(1,0,1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+For an actual marked field, the signed equations of \cite{local} give a half $R$ with $Z_j^2\gamma_{mj}=U_R(w_j)$ at that embedding. Any other half differs by rational two-torsion. Its Kummer tuple therefore differs by a Selmer tuple, absorbed by varying $t$. For each row and each of the 128 shifts, the four shifted classes span a space containing 1. Thus every completion of $F_{m,t}$ above 47 has even residue degree as well. This last assertion for the seven fields needs no assumption about second-stage models for other marks.
+
+\term{Direct check at the exceptional mark}At the embedding of $K_1$ with residue 25, evaluate the archived coefficients of $\gamma_{42,j}$ directly at all sixteen choices of first roots. The tuples $(0,1,2,3)$, $(1,0,1,1)$, $(2,1,1,1)$ and $(3,0,2,3)$ each occur four times. Of the $16\cdot128$ shifted spans, 512 have dimension one and 1,536 dimension two. Every span contains 1. This gives a separate check of the only exceptional marked case without the interpolation of a half.
+
+The valuation of a rational norm is the sum of the local valuations weighted by residue degrees. It is even at the seven primes. The final column of the valuation table removes 112 from the kernel. This proves the assertion, also after replacing the four coordinates by the products of the other three, since that change of basis is invertible. \done
+
+\section{Verification and scope}
+The computations use SageMath 10.10. The directory \file{lift3457} includes all supplementary rows and the commands to regenerate them. The 47-adic check uses precisions 154 and 197. The direct computation in \file{direct47.py} uses 80 and 240. Lean 4.36.0 verifies the three finite kernels from their printed rows. The geometry, extraction of square classes and the larger eliminations are outside that verification. AI tools assisted in the analysis, code and exposition. There has been no external peer review.
+
+The obstruction concerns these norm groups. It does not exclude other fields or direct descent of rational functions. In particular a rational local class can be killed by all the marked restrictions. Recovering a compatible rational descent of the reference orbit, even just its values under the eight functionals, remains an open step.
+
+\begin{thebibliography}{9}\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{duj} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf\#page=9}{Open problems on Diophantine $m$-tuples and elliptic curves}, Problem 3.2.
+\bibitem{ps} B. Poonen and M. Stoll, \href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate pairing on polarized abelian varieties}, Ann. of Math. \textbf{150} (1999), 1109--1149.
+\bibitem{orbit} M. Aharodni, \old{torsion3457/orbits.pdf}{Torsion and elliptic orbits for the rational Diophantine sextuple S3457}, \S\S9--10, 14 December 2026.
+\bibitem{shift} M. Aharodni, \old{sixteen3457/NOTES.md}{A shifted eight-cover and intermediate norm equations for S3457}, 15 December 2026.
+\bibitem{norms} M. Aharodni, \emph{Explicit norm lifts in seven degree-32 fields for the Diophantine sextuple S3457}, accompanying note, \file{tower3457/norms.pdf}.
+\bibitem{det} M. Aharodni, \emph{Detecting square classes in the seven marked fields of S3457}, accompanying note, \file{tower3457/detection/README.md}.
+\bibitem{global} M. Aharodni, \emph{A global Cassels--Tate pairing and the 16-Selmer group of the Jacobian attached to S3457}, \file{global3457/pairing.pdf}, 16 December 2026.
+\bibitem{local} M. Aharodni, \emph{Local coordinates and normalized second projectors on S3457}, equation (1), \file{global3457/local/README.md}.
+\end{thebibliography}
+\end{document}

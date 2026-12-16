@@ -1,0 +1,12 @@
+verified factor support and good test primes
+sign 1 through mask 47 cumulative hits 280
+sign 1 through mask 63 cumulative hits 373
+sign 1 through mask 79 cumulative hits 383
+sign 1 through mask 95 cumulative hits 388
+sign 1 through mask 111 cumulative hits 445
+sign 1 through mask 127 cumulative hits 491
+sign -1 through mask 47 cumulative hits 495
+sign -1 through mask 63 cumulative hits 506
+sign -1 through mask 111 cumulative hits 509
+sign -1 through mask 127 cumulative hits 521
+All 120 signed searches and 521 pre-sieve hits reproduced independently in GMP.

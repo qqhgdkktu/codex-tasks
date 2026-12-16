@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Quadratic fields of rational divisor classes on the S3457 Jacobian},
+ pdfauthor={Mikita Aharodni},pdfsubject={A quadratic field sieve using anti-traces and Cassels--Tate pairings},
+ pdfkeywords={rational Diophantine septuple, S3457, Cassels--Tate pairing, quadratic twists}}
+\title{Quadratic fields of rational divisor classes on the S3457 Jacobian}
+\author{Mikita Aharodni}
+\date{16 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Quadratic fields of divisor classes on S3457}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/24ad11de5917a7e237f37554c3928a46cb1dc12d/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Quadratic fields of rational divisor classes\\[1.5pt]
+on the S3457 Jacobian\par}
+\vspace{6pt}
+{\large Anti-traces, quadratic twists and a search for a second generator\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 16 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{10pt}
+\term{Abstract}For the genus-two Jacobian of a fixed rational Diophantine sextuple, we consider divisor classes outside the known subspace modulo two. A search through the signed squarefree radicands of absolute value at most $10^{10}$ leaves three possible quadratic fields of definition for the two points in the reduced pair. The bound is independent of the height of the pair. Three exclusions use Cassels--Tate pairings on quadratic twists. An independent lattice search bounds the height of the support polynomial. The existence of a second independent class remains open.
+
+\section{The curve and the result}
+Write $a_1,\ldots,a_6$ for the entries of S3457 in \cite{orbit}, in the order
+\[
+\setlength{\arraycolsep}{12pt}\begin{array}{ccc}
+ -\dfrac{181808800736923360}{103234096766200689}&
+ -\dfrac{55}{36}&-\dfrac{27}{20}\\[13pt]
+ \dfrac{1472041960599823717}{3004892616524890580}&
+ \dfrac59&\dfrac{16496323485300585792}{29072855521122340205}.
+\end{array}
+\]
+Let $C$ denote the smooth completion of $Y^2=F(X)=\prod_i(X-a_i)$, and $J$ its Jacobian. Put $O=(a_6,0)$ and let $P_0$ be the point at infinity with $Y/X^3=1$ there. Write $D_0=[P_0-O]$ and $V$ for the image of $\langle D_0,J[2]\rangle$ in $J(\Q)/2J(\Q)$.
+
+\theorem{1}{Field and height bounds}Suppose $D\in J(\Q)$ has image outside $V$. The effective representative of $D+2O$ consists of two conjugate points with distinct, finite abscissae. Let $U(X)=AX^2+BX+C_0$ be their primitive integral support polynomial. Write $\Q(\sqrt d)$ for its splitting field with $d$ signed and squarefree. Then
+\begin{equation}
+ \boxed{\quad |d|\ge 4\,523\,473\,849,\qquad
+ H(U)=\max(|A|,|B|,|C_0|)>10^{42}.\quad} \label{eq:result}
+\end{equation}
+For some $T\in J[2]$ the support of $D+T$ has height greater than $10^{61}$. These height bounds refer to the displayed coordinate $X$.
+
+A nonzero seventh entry $x$ distinct from the $a_i$ would require every $1+a_i x$ to be a rational square \cite{duj}. With $X=-1/x$ this gives a point of $C$. By \cite[\S10]{orbit} such an extension would force rank at least two. The bounds above concern divisor classes required in that event.
+
+\newpage
+\section{A sieve independent of the support height}
+\textit{Proof of Theorem 1.}\enspace We use the split descent and the rational-point calculation of \cite{div,ext}. The known infinite-order class and the four rational two-torsion generators have independent images modulo two. The full two-Selmer group has dimension seven. A rational rank greater than one would therefore give some class outside $V$. A particular independent class need not itself have this property. Conversely, if $mD=nD_0$ modulo torsion is a primitive dependence, $m$ must be odd by reduction in the free group modulo two. It follows that $D$ has image in $V$, since the rational torsion equals $J[2]$.
+
+By Riemann--Roch the effective pair is unique except for the canonical class, represented by $2O$. Every rational point has class in $V$ after subtraction of $O$ by \cite{div}. Thus the pair cannot split, contain a branch point or be a double point. A pair with the same abscissa would give a fibre of the hyperelliptic map, also canonical.
+
+Use the bits of a mask $k$ for the four branch differences $[(a_i,0)-O]$ with $1\le i\le4$, followed by $D_0$ and the remaining two Selmer generators. Thus $32\le k<128$. Write $a_i=n_i/b_i$ in lowest terms with $b_i>0$, set $L_i=An_i^2+Bn_ib_i+C_0 b_i^2$ and let $\theta$ be one root of $U$. For the descent coordinates $\delta_i$ of the class, with $\delta_6=1$,
+\begin{equation}
+  \delta_i\equiv\frac{L_i}{L_6}\equiv\frac{U(a_i)}{U(a_6)}
+  =\Nm_{\Q(\sqrt d)/\Q}\left(\frac{\theta-a_i}{\theta-a_6}\right)
+   \pmod{\sq}.                                                        \label{eq:norm}
+\end{equation}
+This follows by factoring $U$. For negative $d$ the coordinates must be positive. Each coordinate must be represented by $s^2-dt^2$. At any odd inert prime the valuation is even, so at each odd prime of odd valuation in a coordinate the radicand must reduce to a square or zero. At an odd prime dividing $d$, the two terms have different valuation parities. The unit part of the norm reduces to a square in even valuation and to $-d/p$ times a square in odd valuation. At 2 take $s,t$ primitive locally. Unless $d\equiv1\bmod8$, reduction modulo eight bounds the valuation by two. Residues modulo 32 suffice to recover its parity and odd unit modulo eight.
+
+\term{Enumeration}The 96 masks give 120 admissible choices of mask and sign. For $0<|d|\le10^{10}$ omit positive squares and multiples of four, then intersect the periodic sets required at odd primes of odd valuation. The 521 remaining entries lose 127 by squarefreeness, 321 at 2 and 66 at ramified odd primes. Table~1 gives the seven survivors. A separate enumeration uses cyclic bit sets from Jacobi symbols. A second check of the norm conditions uses Hilbert symbols at the primes of the coordinates, at primes dividing $d$, at 2 and at infinity.
+
+\newpage
+\section{Rational anti-traces on the twists}
+\begin{center}
+{\small Table 1. Classes passing the norm conditions and their subsequent tests.}\par
+\smallskip
+\begin{tabular}{rrcccl}
+\toprule
+$k$ & $d$ & $\dim\sel_2$ & Twist mask & Right class & Result\\
+\midrule
+52 & 60\,838\,489 & 8 & 32 & $e_1,e_3$ & $-1,-1$\\
+127& 138\,625\,999 & --- & --- & --- & excluded at 2\\
+52 & 2\,008\,984\,849 & 6 & 32 & $e_1$ & $-1$\\
+52 & 3\,309\,603\,529 & 7 & 95 & $e_2$ & $-1$\\
+107& 4\,523\,473\,849 & 6 & 41 & $e_1,e_2$ & $+1,+1$\\
+96 & 5\,150\,040\,289 & --- & --- & --- & unresolved\\
+116& 9\,553\,716\,649 & --- & --- & --- & unresolved\\
+\bottomrule
+\end{tabular}
+\end{center}
+Dimensions and right arguments refer to the indicated twist. Its four torsion bits are followed by its own residual generators $e_j$. Only rows with pairing values require a Selmer computation here.
+
+\term{The discriminant at 2}For mask 127 the first and sixth branch arguments reduce to $(0:1)$ and have determinant of valuation five at 2. The second and fourth reduce to $(1:0)$ with determinant of valuation six. In both pairs the coordinate ratio has dyadic unit class 5. If the common reduction were not a root of $U$, the ratio would be square by congruence modulo eight. Thus $A,C_0$ are even and $B$ odd. Then $B^2-4AC_0\equiv1\bmod8$, impossible for a square times $138625999\equiv7\bmod8$.
+
+\term{The anti-trace}Write the pair as $P=(\theta,Y)$ and $\bar P$. Its coordinates lie in $\Q(\sqrt d)$ by uniqueness of the point in the pair over each abscissa. On $C_d:Z^2=d F(X)$ the pair
+\begin{equation}
+ (\theta,\sqrt d\,Y),\qquad(\bar\theta,-\sqrt d\,\bar Y)
+\end{equation}
+is rational as a divisor. Subtracting twice the sixth branch point gives a class mapping to $[P-\bar P]$ over the quadratic field. Its descent tuple is again \eqref{eq:norm}. Indeed the quintic coordinate difference at a branch point is a constant times $(X-a_i)/(X-a_6)$, and the constant is squared on a pair. This identifies the class on the twist even when its basis differs from the original one.
+
+The rational image pairs trivially with every Selmer class. A negative multiplicative sign therefore rules out the pair. The three instances of mask 52 are excluded, whereas the two positive signs for mask 107 leave the entire row zero by triviality on torsion. The three surviving radicands in the range of Table~1 give the field bound in \eqref{eq:result}.
+
+\term{Pairing checks}The calculation uses \cite{fy,yan} as in \cite[\S\S7--8]{ext}. The arithmetic replay reconstructs the quartic, the 36 odd products and the 16 norm identities for each twist. It checks the common loci by matrices of rank 28 over $\F_{139}$. At 90 finite places on each twist the two odd signs agree, with minimum precision margins $66,65,62,53$ in table order. Torsion adjustments make the characters positive at infinity. The four hyperplanes give the same global signs.
+
+\newpage
+\section{Supports and exact verification}
+The decomposition in \cite{div} yields 1,194 lattices, with sign chosen so that $U(a_6)>0$. Each assigns classes $h_i$ for which $L_i/h_i$ must be positive integer squares. Let $e=v_p(n_ib_j-n_jb_i)$. For different local classes $h_i,h_j$ both valuations must be at least $e$ for odd $p$ and at least $e-2$ at 2. Otherwise the arguments are proportional by a unit to sufficient precision to force a square ratio. Round up to the prescribed parity and impose the linear congruence.
+
+For a simple projective root $(r:s)$ of the reduction, lift the root locally and factor the homogenization as $(sX-rY)M(X,Y)$. The value
+\begin{equation}
+                 \left(\prod_i b_i\right)\prod_i(rb_i-sn_i)
+\end{equation}
+must be square because the pair lifts to $C$. At an argument reducing to the root, $M(n_i,b_i)$ is a unit. Thus $rb_i-sn_i$ has class $-h_i M(n_i,b_i)$. Elsewhere read the unit directly. Multiple roots are retained without this test.
+
+Use Cramer's rule to enclose the coefficient box in lattice coordinates. Among the 1,194 cells, 619 vanish immediately and 108 after refinement. There are 186 line cases, 49 direct boxes, 87 smaller sieves, 115 local exclusions and 30 projected sieves. For the latter, project each modular table onto two coordinates, combine by Chinese remaindering and lift the remaining coordinate through all allowed residues. The 46,888,730 surviving pairs give no triples. For every one of the twelve irreducible supports reaching the last test, $F(\theta)$ is nonsquare in the quadratic field. This proves the height bound.
+
+The same calculation for masks $35,60,72,87,106,118$ excludes heights up to $10^h$ with $h=64,66,61,62,61,62$, respectively. Every mask in each block of sixteen differs from the indicated one by a torsion translation. This proves the final assertion. \done
+
+\term{Reproduction}In \file{divisor3457} run \file{sh verify.sh} with SageMath 10.10 and C++17. The option \file{full} also regenerates the support ledger. The separate field enumeration uses \file{field\_replay.py}. Lean 4.36.0 verifies the discriminant contradiction from the stated parity inputs. Neither the searches nor the pairings are formalized. AI tools assisted in the analysis, code and exposition. There has been no external peer review.
+
+\begin{thebibliography}{9}\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{duj} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf\#page=9}{Open problems on Diophantine $m$-tuples and elliptic curves}, Problem 3.2.
+\bibitem{orbit} M. Aharodni, \old{torsion3457/orbits.pdf}{Torsion and elliptic orbits for the rational Diophantine sextuple S3457}, \S\S9--10, 14 December 2026.
+\bibitem{div} M. Aharodni, \old{rank3457/divisors/DIVISORS.md}{Degree-two divisors on the six-factor curve for S3457}, computational supplement.
+\bibitem{ext} M. Aharodni, \old{unbounded/extensions.pdf}{Local and global obstructions to extending rational Diophantine sextuples}, 13 December 2026.
+\bibitem{fy} T. Fisher and J. Yan, \href{https://arxiv.org/abs/2306.06011}{Computing the Cassels--Tate pairing on the 2-Selmer group of a genus 2 Jacobian}.
+\bibitem{yan} J. Yan, \href{https://arxiv.org/abs/2109.08258}{Computing the Cassels--Tate Pairing for Genus Two Jacobians with Rational Two Torsion Points}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,46 @@
+13 valuation masks [9]
+inert 0
+split (1, 2) []
+split (1, 11) []
+383 valuation masks [93]
+split (0, 187) []
+split (0, 196) []
+inert 1
+1777 valuation masks [91]
+split (0, 138) []
+split (0, 1639) []
+inert 1
+4051 valuation masks [95]
+split (0, 418) []
+split (0, 3633) []
+inert 1
+106207 valuation masks [5]
+split (0, 26835) []
+split (0, 79372) []
+split (1, 14214) []
+split (1, 91993) []
+4919737 valuation masks [62]
+split (0, 940571) []
+split (0, 3979166) []
+inert 1
+47 valuation masks [1, 44]
+inert 0
+split (1, 22) [53, 55, 57, 59]
+split (1, 25) [36, 38, 40, 42]
+combined masks [1, 5, 9, 44, 62, 91, 93, 95] kernel [0]
+precision 154 (1, 22) 53 [1, 0, 1, 1] 128/128
+precision 154 (1, 22) 55 [1, 0, 1, 1] 128/128
+precision 154 (1, 22) 57 [2, 1, 1, 1] 128/128
+precision 154 (1, 22) 59 [2, 1, 1, 1] 128/128
+precision 154 (1, 25) 36 [2, 1, 1, 1] 128/128
+precision 154 (1, 25) 38 [1, 0, 1, 1] 128/128
+precision 154 (1, 25) 40 [2, 1, 1, 1] 128/128
+precision 154 (1, 25) 42 [1, 0, 1, 1] 128/128
+precision 197 (1, 22) 53 [1, 0, 1, 1] 128/128
+precision 197 (1, 22) 55 [1, 0, 1, 1] 128/128
+precision 197 (1, 22) 57 [2, 1, 1, 1] 128/128
+precision 197 (1, 22) 59 [2, 1, 1, 1] 128/128
+precision 197 (1, 25) 36 [2, 1, 1, 1] 128/128
+precision 197 (1, 25) 38 [1, 0, 1, 1] 128/128
+precision 197 (1, 25) 40 [2, 1, 1, 1] 128/128
+precision 197 (1, 25) 42 [1, 0, 1, 1] 128/128

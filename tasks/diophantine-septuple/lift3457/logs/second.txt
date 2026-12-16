@@ -1,0 +1,16 @@
+vertical verified 97 rows
+point 100
+point 200
+point 302
+point 401
+point 500
+point 602
+point 701
+point 802
+point 902
+point 1002
+point 1102
+point 1202
+point 1302
+point 1402
+point verified 1434 rows

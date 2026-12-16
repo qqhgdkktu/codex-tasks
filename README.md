@@ -22,6 +22,8 @@ The [research branch](https://github.com/qqhgdkktu/mathematical-proofs/tree/rese
 - **Gyárfás–Lehel tree packing.** A proposed construction packs a caterpillar with paths of all smaller orders when the spine has at least two vertices and each carries at least one leaf. The general tree packing conjecture remains open. ⬜ No Lean formalization. [Argument and finite checks](tasks/gyarfas-lehel/)
 - **Rational Diophantine 7-tuples.** The [product triples and affine obstructions note](https://github.com/qqhgdkktu/mathematical-proofs/tree/research/tasks/diophantine-septuple/affine/) adds six fixed exclusions to the 66 above. The [S3457 study](https://github.com/qqhgdkktu/mathematical-proofs/tree/research/tasks/diophantine-septuple/torsion3457/) gives necessary conditions for a seventh entry. A [further descent](https://github.com/qqhgdkktu/mathematical-proofs/tree/research/tasks/diophantine-septuple/mixed3457/) finds a vanishing Cassels–Tate pairing and an eight-Selmer group of order 8192. For S3457 the [denominator sieve](tasks/diophantine-septuple/density3457/) leaves only primes at least 47,947. The [fixed-triple paper](tasks/diophantine-septuple/fixed-triple/) strengthens the size bounds for S3457 and proves a conditional finiteness statement. The [global pairing at the next step](tasks/diophantine-septuple/global3457/) also vanishes. The 16-Selmer group has order 65,536. The rank remains between one and three. [Open question](https://github.com/qqhgdkktu/mathematical-proofs/issues/1)
 
+- **S3457, further results.** [The next descent](tasks/diophantine-septuple/lift3457/) leaves 256 orbits of covers and identifies eight tests that would select the soluble one. The [divisor search](tasks/diophantine-septuple/divisor3457/) leaves three possible quadratic fields through absolute squarefree radicand ten billion for classes outside the known subspace modulo two. The extension problem is open.
+
 ## English papers
 
 Each title opens the PDF. The TeX links give the source as plain text. The [catalogue](CONTENTS.md) links to the original questions, Russian editions and verification records.
@@ -78,6 +80,8 @@ The [research bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathemat
 | [Rational Diophantine septuples through a fixed triple](tasks/diophantine-septuple/fixed-triple/triple.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/fixed-triple/triple.tex) |
 | [Explicit norm lifts in seven degree-32 fields for the Diophantine sextuple S3457](tasks/diophantine-septuple/tower3457/norms.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/tower3457/norms.tex) |
 | [A global Cassels–Tate pairing and the 16-Selmer group of the Jacobian attached to S3457](tasks/diophantine-septuple/global3457/pairing.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/global3457/pairing.tex) |
+| [Relative covers and a norm obstruction for the next descent on S3457](tasks/diophantine-septuple/lift3457/lift.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/lift3457/lift.tex) |
+| [Quadratic fields of rational divisor classes on the S3457 Jacobian](tasks/diophantine-septuple/divisor3457/fields.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/divisor3457/fields.tex) |
 
 ## Citation and review
 

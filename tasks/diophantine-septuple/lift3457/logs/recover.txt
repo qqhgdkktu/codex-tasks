@@ -1,0 +1,9 @@
+Scalar equations, rational pivots, constant pivots, total rank: 3142 348 2157 2505
+Kummer equations, rank, free parameters, deck projection: 294 293 159 4
+Projected kernel 155 = 140 invisible + 7 Selmer + 8 further twists.
+Local ranks {2: 2, 13: 1, 23: 1, 113: 1, 283: 1, 383: 1, 1777: 1, 10667: 1, 26339: 1, 106207: 1, 132611: 1, 4919737: 1}
+Separating triples (prime, test, response) [[2, 1028, 246], [2, 864, 16], [13, 65, 245], [23, 144, 76], [113, 193, 85], [283, 193, 124], [383, 132, 177], [1777, 16, 20]]
+Seven-place sets of full rank: 96
+Scalar equations, rational pivots, constant pivots, total rank: 5822 420 2157 2577
+Kummer equations, rank, free parameters, deck projection: 294 293 159 4
+Rejected the lost-unit convention.
