@@ -1,0 +1,3 @@
+det(I-2F), star and 64 Pauli errors -4.5078962120633504e-37 fixed gap 8.63824377253755e-36
+det(I-2F), star and 64 Pauli errors 4.184663383783138e-37 fixed gap -8.736261318668017e-36
+Physical graph checks, complex controls, phase reversal PASS

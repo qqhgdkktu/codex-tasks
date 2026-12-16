@@ -1,0 +1,9 @@
+q 11/50 coefficient test
+n 1 graphs/labelled/internal/external/sharp 1 1 1 0 0 distinct ordinary 1 subdivided 0 max degree 2
+n 2 graphs/labelled/internal/external/sharp 2 2 6 6 0 distinct ordinary 8 subdivided 0 max degree 4
+n 3 graphs/labelled/internal/external/sharp 3 8 21 63 9 distinct ordinary 31 subdivided 6 max degree 8
+n 4 graphs/labelled/internal/external/sharp 6 64 90 630 12 distinct ordinary 174 subdivided 15 max degree 16
+n 5 graphs/labelled/internal/external/sharp 11 1024 341 5115 27 distinct ordinary 883 subdivided 39 max degree 32
+n 6 graphs/labelled/internal/external/sharp 26 32768 1638 50778 51 distinct ordinary 5608 subdivided 87 max degree 64
+TOTAL 49 33867 2097 56592 99
+COVER PASS

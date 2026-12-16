@@ -1,0 +1,16 @@
+forests and non-normalized Gram determinants 3 [5, 5, 5]
+integer 3 1 0.21782534615 violation
+integer 3 1 0.21782534617 positive
+integer 3 -1 0.21999429806 violation
+integer 3 -1 0.21999429808 positive
+forests and non-normalized Gram determinants 4 [5, 5, 0, 6, 1, 1, 6]
+integer 4 1 0.21754323718 violation
+integer 4 1 0.21754323720 positive
+integer 4 -1 0.21764714191 violation
+integer 4 -1 0.21764714193 positive
+forests and non-normalized Gram determinants 5 [9, 9, 3, 9, 3, 4, 4, 9, 4, 3, 4, 3, 4, 4, 9]
+integer 5 1 0.21610953109 violation
+integer 5 1 0.21610953111 positive
+integer 5 -1 0.21690460536 violation
+integer 5 -1 0.21690460538 positive
+DIRECT PASS

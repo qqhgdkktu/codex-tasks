@@ -1,0 +1,19 @@
+5 empty max nontrivial 0.49675765939408 s 8
+5 star max nontrivial 0.48961265680367 s 1
+5 path max nontrivial 0.48537135961858 s 2
+5 cycle max nontrivial 0.47753300929453 s 19
+5 chord max nontrivial 0.48537135961858 s 22
+5 clique max nontrivial 0.48961265680367 s 31
+5 split max nontrivial 0.49708314622728 s 7
+5 branch max nontrivial 0.48962228268743 s 4
+6 empty max nontrivial 0.49675765939408 s 4
+6 star max nontrivial 0.48889288333723 s 1
+6 path max nontrivial 0.48474002662951 s 2
+6 cycle max nontrivial 0.47752755893404 s 28
+6 chord max nontrivial 0.47862449432652 s 15
+6 clique max nontrivial 0.48889288333723 s 63
+6 split max nontrivial 0.49708314622728 s 7
+6 branch max nontrivial 0.48860923246183 s 8
+6 prism max nontrivial 0.47409053361179 s 15
+6 wheel max nontrivial 0.47409053361179 s 41
+PASS graph-q cases 90 all directions 4480 max errors P,F,residual,spectrum [8.32667268e-16 4.66293670e-15 9.43689571e-16 5.32907052e-15]

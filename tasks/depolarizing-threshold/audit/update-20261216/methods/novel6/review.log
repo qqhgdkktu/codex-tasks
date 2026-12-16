@@ -1,0 +1,11 @@
+distinct binary inputs 540 of 540 max gap disagreement 2.6645352591003757e-15
+optimizer successes 250 min gap 3.219646771412954e-15 min gap with h>=.2 0.0011430317361284525
+stage 0 tolerance 0.001 greedy separated profile count 175
+stage 0 tolerance 1e-05 greedy separated profile count 180
+stage 1 tolerance 0.001 greedy separated profile count 69
+stage 1 tolerance 1e-05 greedy separated profile count 96
+stage 2 tolerance 0.001 greedy separated profile count 44
+stage 2 tolerance 1e-05 greedy separated profile count 53
+perturbed mixes 12 q range 0.22064428772694475 0.22075543080719268
+min released gap 6.106226635438361e-16 max released h 1.073918731719914e-12
+NUMERICAL RECORDS PASS

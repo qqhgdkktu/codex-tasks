@@ -1,0 +1,5 @@
+sign 1 q .21605183948 violation negative minors [(1, 7), (2, 6), (4, 4)] solves 64 seconds 0.844
+sign 1 q .21605183949 positive negative minors [] solves 64 seconds 0.986
+sign -1 q .21651174722 violation negative minors [(1, 7), (2, 6), (4, 4)] solves 64 seconds 1.098
+sign -1 q .21651174723 positive negative minors [] solves 64 seconds 1.121
+RATIONAL FOREST PASS

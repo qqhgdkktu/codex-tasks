@@ -1,0 +1,3 @@
+PASS graph 12288 dim 8 q .221283 negative block 1 solves 64 time 1.738
+PASS graph 12288 dim 8 q .22128308380 negative block 1 solves 64 time 3.494
+PASS graph 12288 dim 8 q .22128308381 negative block None solves 64 time 4.041

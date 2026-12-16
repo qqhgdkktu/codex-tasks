@@ -1,0 +1,6 @@
+3 10 points, degree at most 9 PASS
+4 17 points, degree at most 16 PASS
+5 26 points, degree at most 25 PASS
+6 37 points, degree at most 36 PASS
+full-rank five-site unnormalized moments (t=1/2), differences [0, 0, 0, 110149632, 144043868160, 125603386490880]
+moments PASS

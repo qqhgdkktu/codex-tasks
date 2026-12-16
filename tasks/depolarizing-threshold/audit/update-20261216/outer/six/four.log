@@ -1,0 +1,3 @@
+PASS graph 15 dim 4 q .2197 negative block 4 solves 256 time 0.938
+PASS graph 15 dim 4 q .21976825815 negative block 4 solves 256 time 1.979
+PASS graph 15 dim 4 q .21976825816 negative block None solves 256 time 1.77

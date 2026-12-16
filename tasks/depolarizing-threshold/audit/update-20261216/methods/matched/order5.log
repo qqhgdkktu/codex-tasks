@@ -1,0 +1,7 @@
+negative .21675479757 [-3.653265982e-11 +/- 3.43e-21]
+two lowest modes: Schur 11, determinant [2.882861639110e-11 +/- 1.47e-24] [8.310891230251e-22 +/- 1.43e-35]
+positive .21675479760
+negative .21673404579 [-3.882577647e-11 +/- 2.36e-21]
+two lowest modes: Schur 11, determinant [4.831158492209e-11 +/- 1.84e-24] [2.334009237684e-21 +/- 1.37e-34]
+positive .21673404583
+threshold intervals PASS 5

@@ -1,0 +1,14 @@
+
+### . pairs
+PASS 43 x 43 exact interpolation grid, Bell endpoint and radii 1/25000, 1/4300
+
+COMPLETED pairs
+
+### . triples
+Polynomial margin > 0.0082, spectral ratio < 199, joint gap > 1/3023 PASS
+w lower bound 0.025721914161593088 w^2/2 lower bound 0.0003308084340681815
+Choi correction 0.05553840379565543 gap 0.0015422571480846366 >1/650 PASS
+GHZ output > I/16, orthogonal F < 1/2−1/650, two-triple radius 1/6500 PASS
+
+COMPLETED triples
+PASS requested groups

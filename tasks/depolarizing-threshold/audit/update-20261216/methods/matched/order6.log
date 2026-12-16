@@ -1,0 +1,9 @@
+entropy 0.343750000000000000
+lo .21653600431 direct D [-3.66942269393117e-11 +/- 4.20e-26]
+hi .21653600434 bound on all W
+two lowest modes: Schur 11, determinant [2.851529859252e-11 +/- 1.02e-24] [8.131222538206e-22 +/- 3.08e-35]
+entropy 0.343750000000000000
+lo .21653626268 direct D [-3.90738190386684e-11 +/- 4.65e-27]
+hi .21653626271 bound on all W
+two lowest modes: Schur 11, determinant [2.613606781618e-11 +/- 3.18e-24] [6.830940408918e-22 +/- 4.76e-36]
+threshold intervals PASS 6

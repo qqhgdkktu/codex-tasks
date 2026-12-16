@@ -1,0 +1,52 @@
+
+### upper verify certificate.json
+q 22157/100000 read 1.29
+added affine terms 2749258447387/10000000000000 157127568143/10000000000000 -515552435807/10000000000000 -291653945937/5000000000000 -122478360687/2500000000000 -480777127981/10000000000000 sector 4
+subtracted full norm coefficient 0
+transposed (2, 3, 4) denominator bits 338
+transposed (2,) denominator bits 338
+transposed (3, 4) denominator bits 338
+P exact SHA256 a794b6091e3b7da570cdc62b74bddb7280269377e7b1fb9428b2ddee4b7b978c
+computed P 351 bits 23.89
+00000 1547 ok 16 sec 36.99
+00001 1243 ok 32 sec 45.24
+00002 313 ok 48 sec 45.56
+00011 998 ok 64 sec 49.91
+00012 251 ok 72 sec 50.14
+00022 63 ok 80 sec 50.15
+00111 802 ok 96 sec 52.53
+00112 202 ok 112 sec 52.62
+00122 51 ok 120 sec 52.63
+00222 13 ok 128 sec 52.64
+01111 647 ok 144 sec 54.2
+01112 164 ok 152 sec 54.3
+01122 42 ok 160 sec 54.31
+01222 11 ok 164 sec 54.31
+02222 3 ok 168 sec 54.31
+11111 527 ok 184 sec 55.19
+11112 136 ok 200 sec 55.23
+11122 36 ok 208 sec 55.24
+11222 10 ok 216 sec 55.24
+12222 3 ok 220 sec 55.24
+22222 1 ok 224 sec 55.24
+PASS 22157/100000 blocks 84 pieces 224 max 558 sec 55.24
+
+
+### upper alternate certificate.json
+Local Pauli reconstruction PASS
+indefinite tests rejected
+direct subset sums and two Pauli projections PASS
+integer tensor power, two orderings PASS 175590 22.4
+transposed (2, 3, 4) denominator bits 338
+integer tensor power, two orderings PASS 175590 36.0
+transposed (2,) denominator bits 338
+integer tensor power, two orderings PASS 175590 49.9
+transposed (3, 4) denominator bits 338
+integer tensor power, two orderings PASS 175590 53.3
+integer tensor power, two orderings PASS 175590 55.4
+integer tensor power, two orderings PASS 175590 64.3
+P exact SHA256 a794b6091e3b7da570cdc62b74bddb7280269377e7b1fb9428b2ddee4b7b978c
+
+Matching residuals and full positivity PASS 22157/100000
+COMPLETED upper
+PASS requested groups

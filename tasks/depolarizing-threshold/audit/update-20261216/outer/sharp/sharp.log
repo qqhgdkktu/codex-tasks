@@ -1,0 +1,8 @@
+Three polynomial identities on 55 x 33 points PASS
+Negative determinant at lower endpoint and zero roots at upper endpoint PASS
+q lower 22003334355208244007710509646385997/100000000000000000000000000000000000 q upper 11001667177604122003855254823192999/50000000000000000000000000000000000
+Earlier outer block at m=5/36 PASS
+Positive trace, positive ends and unique interior minimizing branch PASS
+m lower 156336770858563432241141/1000000000000000000000000 m upper 78168385429281716120571/500000000000000000000000
+Discriminant identity and single root of degree-32 polynomial in t^2 PASS
+Sharp external block PASS

@@ -1,0 +1,9 @@
+entropy [0.400000000000000000 +/- 1e-23]
+lo .21605183948 direct D [-1.61206386235453e-11 +/- 2.77e-26]
+hi .21605183949 bound on all W
+two lowest modes: Schur 11, determinant [5.388389395413e-12 +/- 2.36e-25] [2.903474027660e-23 +/- 1.83e-36]
+entropy [0.400000000000000000 +/- 1e-23]
+lo .21651174722 direct D [-1.44117407145670e-12 +/- 5.25e-28]
+hi .21651174723 bound on all W
+two lowest modes: Schur 11, determinant [1.996325976790e-11 +/- 2.50e-24] [3.985317405606e-22 +/- 4.44e-35]
+both forest rays PASS

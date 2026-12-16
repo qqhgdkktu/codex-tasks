@@ -1,0 +1,265 @@
+
+### matched moments
+3 10 points, degree at most 9 PASS
+4 17 points, degree at most 16 PASS
+5 26 points, degree at most 25 PASS
+6 37 points, degree at most 36 PASS
+full-rank five-site unnormalized moments (t=1/2), differences [0, 0, 0, 110149632, 144043868160, 125603386490880]
+moments PASS
+
+
+### matched direct
+forests and non-normalized Gram determinants 3 [5, 5, 5]
+integer 3 1 0.21782534615 violation
+integer 3 1 0.21782534617 positive
+integer 3 -1 0.21999429806 violation
+integer 3 -1 0.21999429808 positive
+forests and non-normalized Gram determinants 4 [5, 5, 0, 6, 1, 1, 6]
+integer 4 1 0.21754323718 violation
+integer 4 1 0.21754323720 positive
+integer 4 -1 0.21764714191 violation
+integer 4 -1 0.21764714193 positive
+forests and non-normalized Gram determinants 5 [9, 9, 3, 9, 3, 4, 4, 9, 4, 3, 4, 3, 4, 4, 9]
+integer 5 1 0.21610953109 violation
+integer 5 1 0.21610953111 positive
+integer 5 -1 0.21690460536 violation
+integer 5 -1 0.21690460538 positive
+DIRECT PASS
+
+
+### matched rays
+case 0
+determinants [3, 3, 4, 4, 4, 3, 4, 3, 4, 4]
+1 0.21610953109908507
+negative 0.21610953109 [-1.862019807e-11 +/- 1.50e-21]
+two lowest modes: Schur 11, determinant [2.237190991218e-11 +/- 4.93e-24] [5.475766528088e-14 +/- 3.70e-27]
+positive 0.21610953111
+-1 0.21690460536910203
+negative 0.21690460536 [-1.963286060e-11 +/- 4.59e-21]
+two lowest modes: Schur 11, determinant [2.350678666685e-11 +/- 3.12e-24] [1.263793012998e-13 +/- 4.50e-26]
+positive 0.21690460538
+1j 0.21655975716085546
+negative 0.21655975715 [-2.298071976e-11 +/- 4.58e-21]
+two lowest modes: Schur 11, determinant [1.935865897298e-11 +/- 1.49e-24] [7.016490025445e-14 +/- 4.63e-27]
+positive 0.21655975717
+case 1
+determinants [0, 2, 2, 1, 2, 2, 1, 0, 1, 1]
+1 0.21698529365342412
+negative 0.21698529365 [-7.525845906e-12 +/- 3.81e-23]
+two lowest modes: Schur 11, determinant [1.445261227210e-11 +/- 5.90e-25] [1.793277147162e-14 +/- 2.95e-27]
+positive 0.21698529366
+-1 0.2166314822885484
+negative 0.21663148228 [-1.788515761e-11 +/- 4.05e-22]
+two lowest modes: Schur 11, determinant [2.396548785193e-11 +/- 2.37e-24] [5.743446079809e-22 +/- 8.21e-36]
+positive 0.21663148230
+1j 0.21691487038298113
+negative 0.21691487037 [-2.774374631e-11 +/- 3.35e-21]
+two lowest modes: Schur 11, determinant [1.500130426017e-11 +/- 1.93e-24] [1.256754331076e-14 +/- 1.82e-27]
+positive 0.21691487039
+
+
+### matched order_check 5
+negative .21675479757 [-3.653265982e-11 +/- 3.43e-21]
+two lowest modes: Schur 11, determinant [2.882861639110e-11 +/- 1.47e-24] [8.310891230251e-22 +/- 1.43e-35]
+positive .21675479760
+negative .21673404579 [-3.882577647e-11 +/- 2.36e-21]
+two lowest modes: Schur 11, determinant [4.831158492209e-11 +/- 1.84e-24] [2.334009237684e-21 +/- 1.37e-34]
+positive .21673404583
+threshold intervals PASS 5
+
+
+### matched order_check 6
+entropy 0.343750000000000000
+lo .21653600431 direct D [-3.66942269393117e-11 +/- 4.20e-26]
+hi .21653600434 bound on all W
+two lowest modes: Schur 11, determinant [2.851529859252e-11 +/- 1.02e-24] [8.131222538206e-22 +/- 3.08e-35]
+entropy 0.343750000000000000
+lo .21653626268 direct D [-3.90738190386684e-11 +/- 4.65e-27]
+hi .21653626271 bound on all W
+two lowest modes: Schur 11, determinant [2.613606781618e-11 +/- 3.18e-24] [6.830940408918e-22 +/- 4.76e-36]
+threshold intervals PASS 6
+
+COMPLETED phases
+
+### condition5 verify
+sum(abs(YF)) [+/- 1.66e-29] sum(abs(I-YJ)) [+/- 3.68e-13]
+Contraction on radius 1e-18 PASS
+u weights 0,2,4 [[0.00779142178620299 +/- 5.55e-18], [0.05074976869455073 +/- 3.44e-18], [0.44140319516764839 +/- 3.05e-18]]
+mu [0.00030179532608373 +/- 3.39e-18]
+a,c [0.00256840998218456 +/- 5.21e-18] [0.00240069347744937 +/- 4.40e-18] Gdiag [[0.00064467900290820 +/- 2.21e-18], [0.000270104276842355 +/- 9.07e-19], [0.001714432553976249 +/- 8.89e-19]]
+section 5 old [-0.0010405523287657 +/- 2.95e-17]
+section 5 with square [-0.0009768296310873 +/- 2.57e-17]
+separate dual norms [-0.0001241503335236 +/- 3.15e-17]
+X+Z, Y [0.0001467026411460 +/- 5.80e-17]
+all axes [0.0002611406944835 +/- 6.50e-17]
+section 4 RHS x 1e6 [[-629.444305998463 +/- 6.25e-13], [-426.762900442000 +/- 1.94e-13], [-446.3775403293455 +/- 9.69e-14]]
+Joint stationary point, false alarms, and stricter conditioning PASS
+
+
+### condition5 margins
+Radius 1/81000, dominant-axis coefficient >0.008 PASS
+
+
+### condition5 compare
+sum(abs(YF)) [+/- 1.66e-29] sum(abs(I-YJ)) [+/- 3.68e-13]
+Contraction on radius 1e-18 PASS
+u weights 0,2,4 [[0.00779142178620299 +/- 5.55e-18], [0.05074976869455073 +/- 3.44e-18], [0.44140319516764839 +/- 3.05e-18]]
+mu [0.00030179532608373 +/- 3.39e-18]
+a,c [0.00256840998218456 +/- 5.21e-18] [0.00240069347744937 +/- 4.40e-18] Gdiag [[0.00064467900290820 +/- 2.21e-18], [0.000270104276842355 +/- 9.07e-19], [0.001714432553976249 +/- 8.89e-19]]
+section 5 old [-0.0010405523287657 +/- 2.95e-17]
+section 5 with square [-0.0009768296310873 +/- 2.57e-17]
+separate dual norms [-0.0001241503335236 +/- 3.15e-17]
+X+Z, Y [0.0001467026411460 +/- 5.80e-17]
+all axes [0.0002611406944835 +/- 6.50e-17]
+section 4 RHS x 1e6 [[-629.444305998463 +/- 6.25e-13], [-426.762900442000 +/- 1.94e-13], [-446.3775403293455 +/- 9.69e-14]]
+Joint stationary point, false alarms, and stricter conditioning PASS
+candidate SHA256 e2d1c8e6f154f1a4862ea6105e07356d805a553f322c7eaa71b794dfe0974ec9
+u Frobenius distance from true pair [2.0903e-13 +/- 6.68e-18]
+W Frobenius distance from true pair [2.253e-13 +/- 1.54e-17]
+Both distances < 1e-11 PASS
+
+
+### condition5 crosscheck
+120 random-site checks and 24 comparisons PASS
+Dense solve on 256 variables agrees with the odd-sector interval signs PASS
+
+
+### . saddletest
+sum(abs(YF)) [+/- 1.66e-29] sum(abs(I-YJ)) [+/- 3.68e-13]
+Contraction on radius 1e-18 PASS
+u weights 0,2,4 [[0.00779142178620299 +/- 5.55e-18], [0.05074976869455073 +/- 3.44e-18], [0.44140319516764839 +/- 3.05e-18]]
+mu [0.00030179532608373 +/- 3.39e-18]
+a,c [0.00256840998218456 +/- 5.21e-18] [0.00240069347744937 +/- 4.40e-18] Gdiag [[0.00064467900290820 +/- 2.21e-18], [0.000270104276842355 +/- 9.07e-19], [0.001714432553976249 +/- 8.89e-19]]
+section 5 old [-0.0010405523287657 +/- 2.95e-17]
+section 5 with square [-0.0009768296310873 +/- 2.57e-17]
+separate dual norms [-0.0001241503335236 +/- 3.15e-17]
+X+Z, Y [0.0001467026411460 +/- 5.80e-17]
+all axes [0.0002611406944835 +/- 6.50e-17]
+section 4 RHS x 1e6 [[-629.444305998463 +/- 6.25e-13], [-426.762900442000 +/- 1.94e-13], [-446.3775403293455 +/- 9.69e-14]]
+Joint stationary point, false alarms, and stricter conditioning PASS
+lifted input bound [1.00000 +/- 6e-11]
+Sylvester gap [1.00000 +/- 4e-11]
+30 directions in Schur complement [1.00000 +/- 4e-11]
+independent directions [1.00000 +/- 5e-11]
+coupled descent, 5 dimensions [1.00000 +/- 7.2e-10]
+PASS: strict separate spectral gaps modulo phases and five real descent directions
+
+COMPLETED saddle
+
+### novel6 forest_exact
+sign 1 q .21605183948 violation negative minors [(1, 7), (2, 6), (4, 4)] solves 64 seconds 0.553
+sign 1 q .21605183949 positive negative minors [] solves 64 seconds 0.574
+sign -1 q .21651174722 violation negative minors [(1, 7), (2, 6), (4, 4)] solves 64 seconds 0.67
+sign -1 q .21651174723 positive negative minors [] solves 64 seconds 0.628
+RATIONAL FOREST PASS
+
+
+### novel6 cubic
+5 sites 16 distinct exact values PASS
+6 sites 19 distinct exact values PASS
+
+
+### novel6 arithmetic
+forest_pos N 5 h_min 2/5 q .21605183948 integer numerator -3086647680950737518253964895091140397457744061273621639368712884918442747631996261595893528658119212224177621078407152753511410850907844370366464
+forest_neg N 5 h_min 2/5 q .21651174722 integer numerator -1130267411956181876375849069035170933332521186732602543158256783215747584046463108522547335369977930256442119904295454486134923872671985100339806208
+small_pos N 171 h_min 814/3249 q .22037893313 integer numerator -622534550687230467751321784235663432902486308626658308277033547192809034598907344010352780585561181637541827538638346586031002964541906792966122643619840
+small_neg N 171 h_min 814/3249 q .22024664040 integer numerator -62993644885689196985189710745998389915733499384684715276801563894223871139027731276641628563898470944106046357649826720148273984929792
+twin_pos N 12429 h_min 3436504/17164449 q .22073700437 integer numerator -35284708329007474690501185855967205151242274597743034927700634803213678579437593582015767224738632730375960796520114103101716273799111357905147729863278592
+twin_neg N 12429 h_min 3436504/17164449 q .22069143886 integer numerator -30673923893128728056695177467260121772545391612436439630183495899414353342758791987270112670118555261849121748870976351338604121971088439554867236536320
+compact N 1458 h_min 23651/118098 q .22074530111 integer numerator -4526041621041706801932488972684528055049454915519705067033202165920139675309445675337780109983200448771522191902802465168010407646796622894767097481068544
+dom N 27435 h_min 539616/2697775 q .22075526904 integer numerator -916848816770931963931639296031493553186195518669900276642449458605653872506732320915461989756720089342597345727274088518823656173966666107551744
+large N 443496 h_min 2185468887/10927150112 q .22075548704 integer numerator -2393213928156559510332025852158158902297111505494711051391531117355720563192350428434983090186696758773321050085464875030935047458009415680
+forest identical labeled purities 31 equal spectra 31
+small identical labeled purities 31 equal spectra 22
+twin identical labeled purities 31 equal spectra 22
+EXACT CHECKS PASS
+
+
+### novel6 phases_exact
+All 31 purities and all one- and two-site spectra at nine rational unit phases PASS (35, 4, 8, -16, 2)
+All 31 purities and all one- and two-site spectra at nine rational unit phases PASS (4, 1, 1, -2, 1)
+
+
+### novel6 forest_check
+entropy [0.400000000000000000 +/- 1e-23]
+lo .21605183948 direct D [-1.61206386235453e-11 +/- 2.77e-26]
+hi .21605183949 bound on all W
+two lowest modes: Schur 11, determinant [5.388389395413e-12 +/- 2.36e-25] [2.903474027660e-23 +/- 1.83e-36]
+entropy [0.400000000000000000 +/- 1e-23]
+lo .21651174722 direct D [-1.44117407145670e-12 +/- 5.25e-28]
+hi .21651174723 bound on all W
+two lowest modes: Schur 11, determinant [1.996325976790e-11 +/- 2.50e-24] [3.985317405606e-22 +/- 4.44e-35]
+both forest rays PASS
+
+
+### novel6 cases
+I (4, 1, 1, -2, 1)
+entropy [0.250538627269929209 +/- 1.27e-20]
+lo .22037893313 direct D [-5.66647059789787e-12 +/- 3.42e-27]
+hi .22037893314 bound on all W
+two lowest modes: Schur 11, determinant [1.252152087674e-11 +/- 3.91e-24] [3.448005940563e-14 +/- 4.76e-27]
+I (4, 1, 1, -2, -1)
+entropy [0.250538627269929209 +/- 1.27e-20]
+lo .22024664040 direct D [-9.61979492087698e-12 +/- 6.36e-28]
+hi .22024664041 bound on all W
+two lowest modes: Schur 11, determinant [8.590238503902e-12 +/- 1.25e-25] [2.689899011872e-14 +/- 4.75e-27]
+I (35, 4, 8, -16, 2)
+entropy [0.200210563123814810 +/- 4.85e-19]
+lo .22073700437 direct D [-4.41871136639943e-12 +/- 2.56e-27]
+hi .22073700438 bound on all W
+two lowest modes: Schur 11, determinant [1.336256928717e-11 +/- 6.26e-25] [2.219821908242e-14 +/- 3.64e-27]
+I (35, 4, 8, -16, -2)
+entropy [0.200210563123814810 +/- 4.85e-19]
+lo .22069143886 direct D [-1.57339724678734e-11 +/- 4.91e-26]
+hi .22069143887 bound on all W
+two lowest modes: Schur 11, determinant [2.053239354060e-12 +/- 3.24e-25] [3.596553495454e-15 +/- 3.12e-28]
+I (52, 6, 14, -20, 3)
+entropy [0.200022611225917654 +/- 3.64e-19]
+lo .22075526904 direct D [-3.57452137543971e-12 +/- 1.15e-27]
+hi .22075526905 bound on all W
+two lowest modes: Schur 11, determinant [1.419966432447e-11 +/- 3.77e-24] [2.321002709623e-14 +/- 4.33e-27]
+I (12, 1, 3, -5, 1)
+entropy [0.200265880878592356 +/- 4.99e-19]
+lo .22074530111 direct D [-4.83177063016005e-12 +/- 1.30e-28]
+hi .22074530112 bound on all W
+two lowest modes: Schur 11, determinant [1.291517139656e-11 +/- 1.65e-24] [2.174895650882e-14 +/- 8.90e-28]
+I (209, 26, 56, -81, 12)
+entropy [0.200003556700475572 +/- 2.72e-19]
+lo .22075548704 direct D [-9.68360006372705e-12 +/- 4.62e-27]
+hi .22075548705 bound on all W
+two lowest modes: Schur 11, determinant [8.100967344495e-12 +/- 1.84e-25] [1.324536877763e-14 +/- 2.03e-27]
+all fixed and phase pairs PASS
+
+
+### novel6 compare
+OLD 0.20002075754178006 0.2207264981644946
+entropy [0.200020757541779948 +/- 9.72e-20]
+lo .22072649816 direct D [-7.97715049448916e-12 +/- 3.25e-27]
+hi .22072649817 bound on all W
+two lowest modes: Schur 11, determinant [9.781695289602e-12 +/- 3.29e-25] [4.460140767196e-14 +/- 4.52e-27]
+
+
+### novel6 review
+distinct binary inputs 540 of 540 max gap disagreement 2.6645352591003757e-15
+optimizer successes 250 min gap 3.219646771412954e-15 min gap with h>=.2 0.0011430317361284525
+stage 0 tolerance 0.001 greedy separated profile count 175
+stage 0 tolerance 1e-05 greedy separated profile count 180
+stage 1 tolerance 0.001 greedy separated profile count 69
+stage 1 tolerance 1e-05 greedy separated profile count 96
+stage 2 tolerance 0.001 greedy separated profile count 44
+stage 2 tolerance 1e-05 greedy separated profile count 53
+perturbed mixes 12 q range 0.22064428772694475 0.22075543080719268
+min released gap 6.106226635438361e-16 max released h 1.073918731719914e-12
+NUMERICAL RECORDS PASS
+
+
+### novel6 recover
+threshold and entropy 0.2207555048901805 0.20000020227339577 weakest triple (0, 1, 2) Schmidt values [9.43931753e-01 2.52221901e-01 2.13018682e-01 1.64931433e-07
+ 2.51667919e-09 1.10893330e-09 5.78752847e-10 1.84015751e-10]
+Schmidt values in interpolated family [9.43931821e-01 2.52220456e-01 2.13020090e-01 4.15897335e-17
+ 2.77991252e-18 6.49618328e-34 2.52354894e-50 2.32577173e-66]
+threshold and entropy in family 0.22075550557387505 0.2000000104554377
+distance between sorted descriptors 1.817544598636583e-05
+
+COMPLETED six
+PASS requested groups

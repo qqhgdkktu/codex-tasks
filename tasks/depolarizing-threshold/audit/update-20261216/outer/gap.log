@@ -1,0 +1,11 @@
+q 27/122 uniform spectral gap 1/500
+n 1 graphs/labelled/internal/external/sharp 1 1 1 0 0 distinct ordinary 1 subdivided 0 max degree 2
+n 2 graphs/labelled/internal/external/sharp 2 2 6 6 0 distinct ordinary 8 subdivided 0 max degree 4
+n 3 graphs/labelled/internal/external/sharp 3 8 21 63 0 distinct ordinary 37 subdivided 0 max degree 8
+n 4 graphs/labelled/internal/external/sharp 6 64 90 630 0 distinct ordinary 180 subdivided 0 max degree 16
+n 5 graphs/labelled/internal/external/sharp 11 1024 341 5115 0 distinct ordinary 895 subdivided 0 max degree 32
+n 6 graphs/labelled/internal/external/sharp 26 32768 1638 50778 0 distinct ordinary 5626 subdivided 0 max degree 64
+TOTAL 49 33867 2097 56592 0
+n 5 guaranteed radius 1/41000
+n 6 guaranteed radius 1/97000
+GAP PASS

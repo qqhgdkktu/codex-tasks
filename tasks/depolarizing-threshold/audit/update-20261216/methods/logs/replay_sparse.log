@@ -1,0 +1,109 @@
+
+### sparse6words replay
+masks [3, 5, 6, 9, 10, 12, 17, 18, 20, 24]
+334 (0, 1, 6, 11, 23, 28) matching [4, 4, 4, 4, 4, 4, 4, 4, 3, 4] ranks at ones [4, 4, 4, 4, 4, 4, 4, 4, 3, 4] det [2, 2, 3, 3, 2, 4, 1, 4, 0, 3] ranks 1..6 [4, 4, 4, 4, 4, 4, 4, 4, 3, 4]
+361 (0, 1, 6, 15, 26, 29) matching [4, 4, 4, 4, 4, 4, 4, 4, 4, 3] ranks at ones [4, 4, 4, 4, 4, 4, 4, 4, 4, 3] det [2, 2, 3, 1, 4, 4, 3, 2, 4, 0] ranks 1..6 [4, 4, 4, 4, 4, 4, 4, 4, 4, 3]
+374 (0, 1, 14, 22, 27, 29) matching [4, 4, 3, 4, 4, 4, 4, 4, 4, 3] ranks at ones [4, 4, 3, 4, 4, 4, 4, 4, 4, 3] det [2, 2, 0, 2, 4, 4, 2, 4, 4, 0] ranks 1..6 [4, 4, 3, 4, 4, 4, 4, 4, 4, 3]
+386 (0, 3, 5, 9, 17, 30) matching [3, 3, 3, 3, 3, 3, 3, 3, 3, 3] ranks at ones [3, 3, 3, 3, 3, 3, 3, 3, 3, 3] det [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ranks 1..6 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+406 (0, 3, 5, 14, 22, 25) matching [3, 3, 3, 4, 4, 4, 4, 4, 4, 3] ranks at ones [3, 3, 3, 4, 4, 4, 4, 4, 4, 3] det [0, 0, 0, 4, 4, 4, 4, 4, 4, 0] ranks 1..6 [3, 3, 3, 4, 4, 4, 4, 4, 4, 3]
+417 (0, 3, 12, 15, 21, 26) matching [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] ranks at ones [3, 4, 4, 4, 4, 3, 4, 4, 4, 4] det [0, 4, 4, 4, 4, 0, 4, 4, 4, 4] ranks 1..6 [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+418 (0, 3, 12, 21, 22, 25) matching [4, 4, 4, 4, 3, 4, 4, 4, 4, 4] ranks at ones [4, 4, 4, 4, 3, 4, 4, 4, 4, 4] det [1, 4, 4, 4, 0, 1, 4, 4, 4, 4] ranks 1..6 [4, 4, 4, 4, 3, 4, 4, 4, 4, 4]
+419 (0, 3, 12, 21, 22, 27) matching [3, 4, 4, 4, 4, 4, 4, 4, 4, 4] ranks at ones [3, 4, 4, 4, 4, 4, 4, 4, 4, 4] det [0, 4, 4, 4, 4, 2, 4, 4, 4, 2] ranks 1..6 [3, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+420 (0, 3, 12, 21, 26, 31) matching [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] ranks at ones [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] det [3, 3, 4, 4, 3, 3, 4, 4, 4, 4] ranks 1..6 [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+421 (0, 3, 12, 21, 27, 30) matching [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] ranks at ones [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] det [3, 3, 4, 4, 4, 3, 4, 3, 4, 3] ranks 1..6 [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+PASS matching upper bounds and explicit ranks
+PASS 421 (0, 3, 12, 21, 27, 30) [] dimension 6138 blocks 798 798 max 55 entries 118958
+PASS 420 (0, 3, 12, 21, 26, 31) [] dimension 6138 blocks 802 802 max 56 entries 118706
+PASS 419 (0, 3, 12, 21, 22, 27) [21, 22] dimension 11253 blocks 1172 1172 max 92 entries 290187
+PASS 418 (0, 3, 12, 21, 22, 25) [0, 21] dimension 11253 blocks 1243 1243 max 87 entries 273347
+PASS 417 (0, 3, 12, 15, 21, 26) [] dimension 6138 blocks 802 802 max 57 entries 119726
+PASS 415 (0, 3, 5, 26, 28, 31) [] dimension 6138 blocks 778 778 max 56 entries 121242
+PASS 413 (0, 3, 5, 24, 27, 30) [5, 30] dimension 11253 blocks 1234 1234 max 98 entries 276343
+PASS 412 (0, 3, 5, 24, 27, 29) [] dimension 6138 blocks 742 742 max 60 entries 126582
+PASS 411 (0, 3, 5, 14, 26, 28) [] dimension 6138 blocks 770 770 max 59 entries 123790
+PASS 409 (0, 3, 5, 14, 24, 31) [] dimension 6138 blocks 790 790 max 60 entries 120994
+PASS 408 (0, 3, 5, 14, 24, 27) [] dimension 6138 blocks 778 778 max 61 entries 122774
+PASS 407 (0, 3, 5, 14, 22, 26) [] dimension 6138 blocks 762 762 max 60 entries 126338
+PASS 406 (0, 3, 5, 14, 22, 25) [] dimension 6138 blocks 802 802 max 60 entries 121254
+PASS 403 (0, 3, 5, 10, 28, 31) [0, 3] dimension 11253 blocks 1102 1102 max 100 entries 313317
+PASS 402 (0, 3, 5, 10, 22, 29) [0, 3] dimension 11253 blocks 1153 1153 max 91 entries 294691
+PASS 400 (0, 3, 5, 10, 22, 25) [0, 3] dimension 11253 blocks 1161 1161 max 95 entries 294699
+PASS 399 (0, 3, 5, 10, 20, 31) [0, 3, 5] dimension 15345 blocks 1337 1337 max 120 entries 520515
+PASS 374 (0, 1, 14, 22, 27, 29) [] dimension 6138 blocks 792 792 max 59 entries 119334
+PASS 372 (0, 1, 14, 22, 26, 29) [] dimension 6138 blocks 780 780 max 61 entries 121622
+PASS 370 (0, 1, 6, 27, 29, 30) [] dimension 6138 blocks 764 764 max 61 entries 122122
+PASS 369 (0, 1, 6, 26, 29, 31) [] dimension 6138 blocks 758 758 max 62 entries 122498
+PASS 367 (0, 1, 6, 26, 27, 29) [] dimension 6138 blocks 758 758 max 63 entries 123518
+PASS 365 (0, 1, 6, 25, 30, 31) [] dimension 6138 blocks 734 734 max 62 entries 125034
+PASS 364 (0, 1, 6, 24, 30, 31) [] dimension 6138 blocks 734 734 max 66 entries 126054
+PASS 362 (0, 1, 6, 15, 27, 29) [] dimension 6138 blocks 756 756 max 63 entries 124670
+PASS 361 (0, 1, 6, 15, 26, 29) [] dimension 6138 blocks 780 780 max 63 entries 121622
+PASS 359 (0, 1, 6, 15, 26, 27) [] dimension 6138 blocks 730 730 max 63 entries 127334
+PASS 358 (0, 1, 6, 15, 25, 31) [] dimension 6138 blocks 726 726 max 65 entries 127582
+PASS 357 (0, 1, 6, 15, 25, 30) [] dimension 6138 blocks 756 756 max 64 entries 124158
+PASS 356 (0, 1, 6, 15, 25, 26) [] dimension 6138 blocks 760 760 max 65 entries 124418
+PASS 355 (0, 1, 6, 15, 24, 31) [] dimension 6138 blocks 746 746 max 66 entries 124786
+PASS 354 (0, 1, 6, 15, 24, 30) [] dimension 6138 blocks 744 744 max 67 entries 125938
+PASS 353 (0, 1, 6, 15, 24, 27) [] dimension 6138 blocks 756 756 max 67 entries 124670
+PASS 350 (0, 1, 6, 15, 23, 26) [] dimension 6138 blocks 760 760 max 63 entries 125438
+PASS 348 (0, 1, 6, 15, 23, 24) [] dimension 6138 blocks 764 764 max 67 entries 124670
+PASS 347 (0, 1, 6, 14, 27, 29) [] dimension 6138 blocks 758 758 max 63 entries 123518
+PASS 346 (0, 1, 6, 14, 25, 31) [] dimension 6138 blocks 734 734 max 64 entries 126054
+PASS 345 (0, 1, 6, 14, 25, 27) [] dimension 6138 blocks 716 716 max 65 entries 128210
+PASS 344 (0, 1, 6, 14, 23, 27) [] dimension 6138 blocks 738 738 max 69 entries 127334
+PASS 343 (0, 1, 6, 14, 23, 25) [] dimension 6138 blocks 746 746 max 68 entries 126314
+PASS 342 (0, 1, 6, 14, 23, 24) [] dimension 6138 blocks 746 746 max 69 entries 127334
+PASS 341 (0, 1, 6, 11, 30, 31) [] dimension 6138 blocks 726 726 max 62 entries 127582
+PASS 340 (0, 1, 6, 11, 28, 31) [] dimension 6138 blocks 768 768 max 64 entries 122890
+PASS 339 (0, 1, 6, 11, 28, 30) [] dimension 6138 blocks 738 738 max 65 entries 126314
+PASS 338 (0, 1, 6, 11, 28, 29) [] dimension 6138 blocks 750 750 max 65 entries 125046
+PASS 337 (0, 1, 6, 11, 23, 31) [] dimension 6138 blocks 718 718 max 65 entries 130130
+PASS 336 (0, 1, 6, 11, 23, 30) [] dimension 6138 blocks 748 748 max 64 entries 126706
+PASS 334 (0, 1, 6, 11, 23, 28) [] dimension 6138 blocks 780 780 max 65 entries 123150
+PASS 332 (0, 1, 6, 11, 22, 31) [] dimension 6138 blocks 726 726 max 67 entries 128602
+PASS 331 (0, 1, 6, 11, 22, 29) [] dimension 6138 blocks 758 758 max 65 entries 125046
+PASS 330 (0, 1, 6, 11, 22, 28) [] dimension 6138 blocks 746 746 max 67 entries 127334
+PASS 329 (0, 1, 6, 11, 22, 27) [] dimension 6138 blocks 708 708 max 65 entries 130758
+PASS 328 (0, 1, 6, 11, 22, 26) [] dimension 6138 blocks 718 718 max 67 entries 131150
+PASS 327 (0, 1, 6, 11, 21, 31) [] dimension 6138 blocks 748 748 max 69 entries 126706
+PASS 326 (0, 1, 6, 11, 21, 30) [] dimension 6138 blocks 768 768 max 68 entries 124418
+PASS 325 (0, 1, 6, 11, 21, 27) [] dimension 6138 blocks 738 738 max 71 entries 128862
+PASS 324 (0, 1, 6, 11, 21, 26) [] dimension 6138 blocks 768 768 max 69 entries 125438
+PASS 323 (0, 1, 6, 11, 21, 24) [] dimension 6138 blocks 768 768 max 71 entries 126966
+PASS 317 (0, 1, 6, 10, 29, 31) [] dimension 6138 blocks 746 746 max 66 entries 124786
+PASS 315 (0, 1, 6, 10, 28, 31) [] dimension 6138 blocks 768 768 max 68 entries 124418
+PASS 314 (0, 1, 6, 10, 28, 29) [] dimension 6138 blocks 738 738 max 69 entries 127334
+PASS 313 (0, 1, 6, 10, 23, 31) [] dimension 6138 blocks 726 726 max 66 entries 128602
+PASS 311 (0, 1, 6, 10, 23, 29) [] dimension 6138 blocks 764 764 max 67 entries 124670
+PASS 310 (0, 1, 6, 10, 23, 28) [] dimension 6138 blocks 768 768 max 69 entries 125438
+PASS 309 (0, 1, 6, 10, 23, 27) [] dimension 6138 blocks 736 736 max 67 entries 128486
+PASS 308 (0, 1, 6, 10, 22, 29) [] dimension 6138 blocks 754 754 max 69 entries 127334
+PASS 307 (0, 1, 6, 10, 22, 27) [] dimension 6138 blocks 726 726 max 69 entries 131150
+PASS 306 (0, 1, 6, 10, 21, 31) [] dimension 6138 blocks 756 756 max 68 entries 125686
+PASS 304 (0, 1, 6, 10, 21, 29) [] dimension 6138 blocks 734 734 max 69 entries 128602
+PASS 303 (0, 1, 6, 10, 21, 28) [] dimension 6138 blocks 748 748 max 71 entries 128234
+PASS 302 (0, 1, 6, 10, 21, 27) [] dimension 6138 blocks 756 756 max 69 entries 126706
+PASS 301 (0, 1, 6, 10, 21, 26) [] dimension 6138 blocks 734 734 max 71 entries 130130
+PASS 300 (0, 1, 6, 10, 21, 25) [] dimension 6138 blocks 744 744 max 71 entries 129502
+PASS 297 (0, 1, 6, 10, 20, 31) [0, 6] dimension 11253 blocks 1113 1113 max 104 entries 316127
+PASS 290 (0, 1, 6, 10, 19, 29) [] dimension 6138 blocks 776 776 max 69 entries 125438
+PASS 289 (0, 1, 6, 10, 19, 28) [] dimension 6138 blocks 768 768 max 71 entries 126966
+PASS 256 (0, 1, 6, 7, 26, 29) [0, 1] dimension 11253 blocks 962 962 max 122 entries 354365
+PASS 214 (0, 1, 2, 13, 22, 27) [1, 2] dimension 11253 blocks 1105 1105 max 107 entries 317227
+PASS 184 (0, 1, 2, 12, 21, 27) [1, 2] dimension 11253 blocks 1113 1113 max 105 entries 314563
+Rejected negative diagonal controls 79
+all pairs [374, 386, 406, 417, 419, 420, 421] 2896
+matching sum >=39 [334, 361, 417, 418, 419, 420, 421] 10704
+matching sum >=38 [184, 214, 256, 290, 297, 308, 310, 311, 323, 324, 326, 331, 334, 340, 361, 367, 374, 399, 400, 402, 403, 408, 409, 413, 415, 417, 418, 419, 420, 421] 55984
+counts {'open': 674048, 'local rotation': 1040, 'integer': 152144, 'fixed': 78960} orbits (without fixed) {'open': 340, 'local rotation': 3, 'integer': 79}
+total covered by supplied verifications 232144
+unverified at sum >=38 []
+Largest remaining upper bounds on rank sum and number of full pairs: 37 8
+PASS 79 exact integer certificates
+
+
+### sparse6words radius
+PASS eta 8.358876737237153e-13 radius 2e-13
+
+COMPLETED sparse
+PASS requested groups
