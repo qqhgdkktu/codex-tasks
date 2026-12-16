@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Degree-512 fields and norm equations for the Diophantine sextuple S3457},
+ pdfauthor={Mikita Aharodni},pdfsubject={A reduction of the 32-descent problem for a genus-two Jacobian},
+ pdfkeywords={rational Diophantine septuple, S3457, Cassels--Tate pairing, multiquadratic norms}}
+\title{Degree-512 fields and norm equations for the Diophantine sextuple S3457}
+\author{Mikita Aharodni}
+\date{16 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Degree-512 fields for S3457}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/2333ce841aed1efacc65a970f15f46a088e0a985/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Degree-512 fields and norm equations\\[1.5pt]
+for the Diophantine sextuple S3457\par}
+\vspace{6pt}
+{\large Thirteen norm groups and a test for global representatives\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 16 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{10pt}
+\term{Abstract}We give explicit equations and primitive elements for 264 fields arising in a descent on a genus-two Jacobian. Using the earlier descent results, we show that thirteen of the fields suffice for a rational multinorm criterion. For four specified classes we construct products of norms giving the required local images at 701 finite places and at infinity. All four products fail at 5167. We give a finite certificate excluding every recombination of the tested elements. The next Cassels--Tate pairing remains undetermined.
+
+\section{The four target classes}
+We ask whether the following six numbers admit a common extension $x$ to a rational Diophantine septuple \cite{duj}.
+\[
+\setlength{\arraycolsep}{12pt}\begin{array}{ccc}
+ -\dfrac{181808800736923360}{103234096766200689}&
+ -\dfrac{55}{36}&-\dfrac{27}{20}\\[13pt]
+ \dfrac{1472041960599823717}{3004892616524890580}&
+ \dfrac59&\dfrac{16496323485300585792}{29072855521122340205}.
+\end{array}
+\]
+Denote this set by $T$. We require $x\in\Q\setminus(T\cup\{0\})$ and $1+ax\in\{u^2:u\in\Q\}$ for all $a\in T$, allowing zero as a square. Let $J$ be the Jacobian of $y^2=\prod_{a\in T}(1+ax)$. In the split quintic model, write $T_0,\dots,T_3$ for the first four branch differences. The ordered two-Selmer basis in \cite{sign} is $T_0,\dots,T_3,D_0,\epsilon_1,\epsilon_2$, with $D_0$ of infinite order. Let $\delta_r$ denote the Kummer tuple indexed by the bits of $r$, starting at the low bit. Put
+\[
+  \beta_i=\prod_{0\le j<4,\ j\ne i}\delta_{32,j},\qquad 0\le i<4.
+\]
+We work modulo squares. Let $S$ denote the 72 primes in the original two-descent support. Write $\Q(S,2)$ for the rational square classes with even valuations outside $S$.
+
+\theorem{1}{Rational multinorm criterion}Assume the earlier descent and fibre calculations of \cite{mixed,shift,global,sign,fibre}. For the thirteen labels $\mathcal A$ of Table~1,
+\begin{equation}
+ \boxed{\quad \Q(S,2)\cap\prod_{F\in\mathcal A} \overline{\Nm}_{F/\Q}(F^\times)
+     =\{b\in\Q(S,2):\ \vv_{106207}(b)\equiv0\pmod2\}.\quad} \label{eq:criterion}
+\end{equation}
+The bar denotes projection to $\Q^\times/\sq$. All four $\beta_i$ belong to the right side. The theorem concerns rational norms. It does not prescribe relative norms over five quadratic bases or assert minimality of the family.
+
+\newpage
+\section{Fields and primitive elements}
+Use the tower $X\to V'\to Z\to J$ of \cite{shift,global}. Each arrow is geometrically multiplication by two. The image of $\epsilon_i$ in $\Sha(J)[2]$ is $e_i$, and $4[X]=e_2$. We use the five points $C_l$ over $K_l=\Q(\sqrt{d_l})$ and their lifts $q_l\in Z(K_l)$ in \cite{fibre}. In the notation of that calculation $A_l$ is the tuple for the fibre of $V'$ at $q_l$. These data are in \file{points.json} and \file{middle.json}. For $0\le m<32$ let $R_m$ be the indicated sum of the first five generators with coefficients zero or one.
+
+Choose $B\in V'$ above $q_l+R_m$. The field $E$ of $B$ and the field $F$ of a point on $X$ above $B+R_t$ are given by
+\begin{align}
+  a_j&=A_{lj}\delta_{m,j}, & E&=K_l(\sqrt{a_j}:0\le j<4), \label{eq:middle}\\
+  G_i&=g_i\delta_{t,i}, & F&=E(\sqrt{G_i}:0\le i<4),\quad t\in\{0,16\}. \label{eq:upper}
+\end{align}
+Here $g_i$ represents the $i$th fibre character at $B$. The degrees $[E:\Q]=32$ and $[F:E]=16$ follow from the independence argument of \cite{fibre}, recalled in Section~5. There are 132 retained pairs $(l,m)$ in \cite{sign}. We construct all 264 labelled fields. The table gives the subfamily used in Theorem~1.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rllrr}
+\toprule
+Base $l$ & $m$ with $t=0$ & $m$ with $t=16$ & Conjugation & Pivot labels\\
+\midrule
+0  & 2, 16, 24 & 19 &64&2, 66\\
+9  & --- & 4, 16, 31 &70&4, 66\\
+13 & 1 & 10 &73&1, 72\\
+16 & 6, 26 & --- &75&6, 77\\
+25 & 6, 7 & --- &79&6, 73\\
+\bottomrule
+\end{tabular}
+\caption{The thirteen fields. Conjugation acts on middle labels by bitwise exclusive or with the fourth column. The last column is used in the gluing argument.}
+\end{table}
+
+\term{Encoding}The low bit in an $E$-basis index selects $\sqrt{d_l}$. The next four bits select the four roots in \eqref{eq:middle}. Each $g_i$ is stored as 32 signed hexadecimal integers in this basis. The four multipliers for $t=16$ occur in the same record. These integral coordinates give the primitive element
+\begin{equation}
+                  \theta_F=1+\sum_{i=0}^3\sqrt{G_i}.                 \label{eq:theta}
+\end{equation}
+
+\term{Verification}At $p=1\,000\,000\,007$ enumerate the two base roots, sixteen middle signs and sixteen upper signs in $\F_{p^8}$. Each step requires at most a quadratic finite-field extension. In every model all 512 resulting values are distinct. Indeed \file{simple.py} tests their cardinality and records their product modulo $p$. In the integral algebra defined by the monic equations, the first 512 powers starting at 1 are therefore independent after reduction, by the Vandermonde determinant. They remain independent over $\Q$. This proves primitivity given the field degree. Distinct specialization values alone would not prove irreducibility.
+
+\newpage
+\section{Computing the upper radicands}
+We describe the specialization in \file{projector.py}. We use the shifted chart with constants $\alpha_j$ over $K_0$, already including the shift of mask 32. Set $\alpha_4=\prod_{j<4}\alpha_j$. Work over $EK_0$. For $l\ne0$ take $P$ to be the chosen half of $C_l-C_0$ plus $R_m$. For $l=0$ take $P=4D_0+R_m$. The added $4D_0$ lifts twice rationally, so it leaves the upper field unchanged up to conjugacy. With $w_j$ the quintic roots and $U_P$ the Mumford polynomial, choose
+\[
+ Z_j^2=U_P(w_j)/(\alpha_j a_j),\qquad z_j=Z_j\sqrt{a_j},\qquad
+ b_j=z_j\sqrt{\alpha_j}\quad(j<4).
+\]
+The $Z_j$ are computed in $K_lK_0$. Set $b_4=N(P)/\prod_{j<4}b_j$ with $N(P)$ the product of the ordinates. These choices give a lift in the chart of \cite{shift}. Changing the lift permutes the conjugate fields.
+
+\term{Coefficient formula}Fix $i$. Use the four indices $j\ne i$ in increasing order and write $d'_j=w_i-w_j$, $R_j'^2=d'_j$, $\mu_j=\sqrt{\alpha_i}\sqrt{\alpha_j}$. Here $\sqrt{\alpha_4}$ is the product of the first four roots. A subset in a subscript denotes a product. In the notation of \cite[\S\S2--3]{mixed} use the geometric factor $H$, operators $X_j$, form $q(u,v)=\Tr(\kappa u\sigma_*v)$, and projector $\Pi=16^{-1}\sum_M X_M/\mu_M$. The involution $\sigma_*$ negates the four $R'_j$. Write $v=\sum_L c_LR'_L$ for the sum of the sixteen semilinear transforms of 1, so that $c_L$ is the cocycle product, with $c_\varnothing=1$.
+
+Write $\mu_M=s_M\sqrt{\alpha}_{I(M)}$ in the basis on four roots. Brackets extract the coefficient of the indicated monomial. Up to squares the value sought over $EK_0$ is
+\begin{equation}
+ \frac{\mathrm{den}_i}{\lambda_i}
+ \sum_{M,L}(-1)^{|M\cap L|}d'_L
+ [\kappa X_M(1)]_{R'_L}\,[Hc_L]_{b_{I(M)}}\,
+ \frac{Z_{I(M)}\sqrt a_{I(M)}}{s_M}.                             \label{eq:sum}
+\end{equation}
+The products $\sqrt{\alpha}_{I}$ and $\sqrt a_{I}$ use the indicated individual roots. The denominator factor and $\lambda_i$ are the normalizations of \cite{mixed,shift}. Coefficients in the $b_j$ are taken before specialization in the formal algebra on the first four roots.
+
+\textit{Proof.}\enspace For the sign change $\tau_L$ of the $\mu_j$ indexed by $L$, the identities of \cite{mixed} give
+\[
+ \tau_L H/H=(-1)^{|L|}d'_L c_L^2,\qquad
+ \tau_L(\Pi v)=R'_L\Pi v/(d'_Lc_L).
+\]
+Multiplication by $R'_j$ is skew adjoint. Hence the sum of the sixteen transforms of $Hq(1,\Pi v)$ is $Hq(v,\Pi v)=Hq(\Pi v,\Pi v)$. Division by 16 preserves its square class. In expanding the average, $X_M R'_L=(-1)^{|M\cap L|}R'_L X_M$. The trace satisfies $q(1,u)=\Tr(\kappa u)$ since $\sigma_*\kappa=\kappa$. Thus the trace on $R'_L X_M(1)$ gives $16d'_L[\kappa X_M(1)]_{R'_L}$. Averaging on the other four roots retains just the coefficient indexed by $I(M)$. This proves \eqref{eq:sum}. All retained evaluations are nonzero. \done
+
+\term{Implementation of the trace}For a factor $L_f$ of mask $f$ in the projector, put $n=|M\cap f|$ and $\lambda_f=L_f\overline L_f$. The successive occurrences of $L_f$ in $X_M(1)$ alternate with $\overline L_f$, starting with $L_f$. In $\kappa X_M(1)$ one occurrence cancels for even $|f|$ because $\kappa$ contains $L_f^{-1}$. Define $e=n-\mathbf{1}_{2\mid |f|}$. The contribution to the product is therefore
+\[
+  \lambda_f^{\lfloor e/2\rfloor}
+    \begin{cases}
+       1 & e\text{ even},\\
+       L_f & e\text{ odd and }|f|\text{ odd},\\
+       \overline L_f & e\text{ odd and }|f|\text{ even}.
+    \end{cases}
+\]
+This includes $e=-1$, which gives $\overline L_f/\lambda_f$. The resulting coefficient array depends on $i$ and the chart only. The geometric coefficients $[Hc_L]$ are computed anew at each point. The direct evaluator used for comparison instead constructs a twisted sum by Hilbert's Theorem 90.
+
+\newpage
+\section{Descent of the values and local norm images}
+\term{Descent to $E$}For $l=0$ the chart already has coefficients in $E$. Suppose $l\ne0$ and write \eqref{eq:sum} as $u=A+\sqrt{d_0}\,B$, with $A,B\in E$. The point of $V'$ is defined over $E$, so the square class of its fibre character is the restriction of one over $E$. In particular $A^2-d_0B^2$ is a square in $E$. The program finds $U$ by successive quadratic extraction and checks $U^2=A^2-d_0B^2$ exactly. We have
+\begin{equation}
+                 (u+U)^2=2(A+U)u.                                 \label{eq:down}
+\end{equation}
+The nonzero class $2(A+U)$ is thus determined up to multiplication by $d_0$ when viewed as a candidate over $E$.
+
+The parity at 83 distinguishes the two choices. This prime is outside $S$, has valuation one in $d_0$, and is unramified in the other bases. In each completion of $K_l$ at 83 the four $a_j$ have even valuation. Dividing their roots by the corresponding powers of 83 gives an étale integral basis of the local product. In that basis the minimum valuation of the coefficients is the minimum over factors, since membership in $83^n$ times the ring of integers can be tested on coefficients. The true fibre class has even valuation in every factor. Indeed, subtract the image of a local point of $X$ and use the unramified Kummer map at a prime of good reduction. The false choice has odd valuation in every factor.
+
+As a further check let $\sigma_j$ negate $\sqrt{a_j}$ over $K_l$, and put $r_j=15\mathbin{\mathrm{xor}}2^j$. The off-diagonal Weil matrix identifies this action on $B$ with translation by $R_{r_j}$. Direct extraction in $E$ gives
+\begin{equation}
+           \sigma_j(g_i)g_i\delta_{r_j,i}\ \in E^{\times2}
+             \qquad(0\le i,j<4).                                   \label{eq:transport}
+\end{equation}
+The 2,112 equalities are checked after clearing denominators. They test the four generators of the middle Galois group. They do not determine an overall rational twist.
+
+\term{Local images for Table 1}At each odd $p\in S$ we first find an unramified completion, which supplies the units. Except at 106207 we also find a completion of residue degree one, supplying an odd valuation. Indeed $\vv_p(\Nm x)=f\vv_F(x)$ for residue degree $f$ with normalized valuations. These witnesses can come from different fields. In each selected embedding the base splits. At either higher step the four classes are all trivial, or their nontrivial entries are a single class. A nonsquare unit gives an unramified quadratic step and a class of odd valuation gives a totally ramified one. The verifier performs the second test in the actual first completion.
+
+At 137 the label $(0,2,0)$ supplies both kinds of quartic completion. At 106207 the label $(0,19,16)$ supplies an unramified quartic completion. Every middle field there has even residue degree by the check of all 320 orientations in \cite{fibre}. At 2 and at infinity the labels $(13,10,16)$ and $(9,4,16)$ respectively have degree-one completions. Outside $S$ some base is unramified since the five radicands have gcd one. Over such a base, a local point on $X$ identifies the successive division problem with fourth roots of a Jacobian point, up to intermediate translations by rational points. These divisions are unramified by good reduction and étaleness. This suffices for classes of even valuation.
+
+\newpage
+\section{Passage from local to rational norms}
+\textit{Proof of Theorem 1.}\enspace We detail the change needed in the gluing proof of \cite{fibre}. We keep only one upper label above each selected middle field. Let $D$ be the span of the five $d_l$ and $\Delta_r$ the span of the four coordinates of $\delta_r$ in $\Q^\times/\sq$. Write $r\oplus s$ for exclusive or. For
+$\mathcal R=\{1,\ldots,31\}\cup\{64,\ldots,95\}$, put
+\[
+  r\sim s\quad\Longleftrightarrow\quad
+      \dim(D+\Delta_r+\Delta_s)=13 .
+\]
+The independence checks in \cite{fibre} give $\dim D=5$ and $\dim(D+\Delta_r)=9$ for all $r\in\mathcal R$. They also show that for each nonzero four-bit row $c$ some $c\cdot\delta(T_i)$ lies outside $D+\Delta_r$. The tests use Legendre symbols at 315 unit primes, so full column rank is a certificate over $\Q$.
+
+The middle radicands are independent even modulo rational classes over their base. Indeed conjugating a relation and adding it gives a relation on the four classes of the corresponding conjugation mask in Table~1, modulo $d_l$. This proves the assertion. The same argument for $g_i$ uses \eqref{eq:transport} and the noncontainment test. Thus each field has degree 512. Over a fixed middle field, two distinct upper labels are disjoint, and the relative labels $0,r,s$ are jointly disjoint if $r\sim s$. Here the origin is the retained upper label, so that relative labels $0,\ldots,15$ are all available by conjugation. The corresponding middle statement uses differences from one fixed label. The pairwise disjointness follows by eliminating the common radicands in a relation and testing the remaining difference classes.
+
+For completeness let $P=\bigoplus_{F\in\mathcal A}\mathrm{Ind}_F^\Q\F_2$ and let $M$ be the kernel of augmentation to $\F_2$. By Section~4 and Shapiro's lemma it suffices to show $\Sha^2(M)=0$, or equivalently $\Sha^1(P/\F_2)=0$ by Poitou--Tate duality \cite[I, Thm.~4.10]{milne}. Here $\Sha^j$ denotes the kernel of localization at every place. By the Brauer local-global principle a locally trivial class in the latter group lifts to a tuple of quadratic characters over the fields. In fact the dual of $M$ is $P/\F_2$ with diagonal inclusion, since $\mu_2$ is constant. The connecting homomorphism for this quotient takes a locally trivial class to a locally trivial class of $H^2(\Q,\mu_2)$. This is zero, giving the lift. At each place the tuple comes from one local character. All transported characters therefore agree on pairwise composita by the local-global principle for square classes. Each is invariant under the normalizer of its field.
+
+For two linearly disjoint Galois extensions the corresponding absolute subgroups generate the absolute group of the base. Invariant characters agreeing on their intersection extend uniquely by adding the two values on a product. A third extension jointly disjoint from them inherits the same character, since its intersections with those subgroups generate its absolute group. Over each $E$ start with relative labels 0 and 1. Attach a label $s$ whenever $r\sim s$ for a previously attached nonzero $r$. The first pass reaches
+\[
+                1,\ 2,\ 3,\ 4,\ 5,\ 8,\ 9,\ 14,\ 15 .
+\]
+A second pass reaches all fifteen. The calculation in \file{glue.py} gives these ranks and the pivots of Table~1. Uniqueness preserves invariance under transport.
+
+\newpage
+\term{Agreement across fields}For distinct middle fields the rational kernel in $L=EE'$ lies in $D+\Delta_s$ for the middle difference $s$ over one base, and in $D$ over distinct bases. This follows by the same conjugation test, applied separately to each base in the second case. The eight upper radicands from the two fields are independent modulo rational classes in $L$. In fact the automorphisms fixing one field act by all middle sign changes on the other. Applying these changes to a relation and using \eqref{eq:transport} gives the noncontainment contradiction above. Interchange the fields to eliminate both rows.
+
+For every $s\in\mathcal R$ at least eight labels $1\le h\le15$ pass $h\sim s$. Use any one of them, or any nonzero $h$ over distinct bases. Over $L$ the two upper fields of relative labels $0,h$ on one side and one fixed upper field on the other are jointly disjoint, by independence of the eight entries and the four differences in $\Delta_h$. Thus the glued character on the first side agrees with that of the fixed field on the second side after restriction to their compositum with $L$. Using labels $0,h$ on the second side proves agreement over $L$.
+
+Over each quadratic base the middle labels include the conjugates in Table~1. For the two pivots $a,b$ and every remaining label $c$, the test $(a\oplus b)\sim(a\oplus c)$ holds. This glues the characters over each base. Over two distinct bases, any two selected middle labels on one side and one on the other remain jointly disjoint over $K_lK_{l'}$, by the separate conjugation tests and the rank of the difference. Repeating the preceding agreement argument gives agreement over the two-base compositum. Finally the five rational radicands are independent. The resulting rational character restricts to the given tuple, so the class in $\Sha^1(P/\F_2)$ vanishes. This proves sufficiency. Necessity follows from the residue degrees at 106207. \done
+
+\section{Explicit elements and the obstruction at 5167}
+A separate construction uses twenty labels in \file{choice3.json}. These were chosen to give simple split local branches wherever possible. They serve to test explicit elements and are distinct as a collection from the thirteen labels of Theorem~1. Write
+\begin{equation}
+        u=H+\sum_{j=0}^3 C_j\sqrt{G_j},\qquad H,C_j\in E.           \label{eq:trial}
+\end{equation}
+The coefficients are integral in the basis of Section~2. At $(0,0,16)$ replace the second and third upper radicands by their products with the first. This invertible change of generators applies only to the trials.
+
+For the first system, at a split place project to a single middle embedding. Scale the upper roots there so their signed sums are the odd integers from $-15$ to 15. Choose $H$ to obtain the prescribed class of their translated product. Use the value 1 at the other middle embeddings. At 137 and 106207 we instead take the trace of the two conjugate middle projectors and test the upper product over the quadratic completion. Clearing denominators by a rational factor does not change the norm class, since 512 is even. Simultaneous congruences give 71 elements. An additional element of negative norm corrects the real sign for all four targets.
+
+\newpage
+Let $n_i$ be the product of rational norms assigned to target $i$, including the shared sign correction. The 72 entries are recorded in \file{trials.zip}. The first system matches each $\beta_i$ at all $p\in S$ and at infinity. Its norms are separately local squares at the 165 auxiliary primes of \cite{sign}. This last choice is restrictive. At $149,157,179,263$ the four target columns have rank four whereas every trial norm has trivial character. At 37 the residues of $n_i\beta_i$ are $31,13,31,8$, all nonsquares. Throughout we use the exact products of the three integer representatives in the Selmer certificate.
+
+\term{Second system}Let $P$ consist of the 629 primes below 5000 outside $S$. For labels $(9,0,0)$ and $(13,1,0)$ divide each $G_j$ by the largest square supported on $P$ dividing its coefficient content, multiplying $C_j$ by the corresponding root. At each of the 604 primes where some $\beta_i$ is nonsquare, test \eqref{eq:trial} with $C_j=1$ and $H=1,\ldots,20$. The first field provides a nonsquare unit at 601 primes and the second covers the remaining three. For every target use the chosen vector when needed and the identity elsewhere. The Chinese remainder theorem adjusts the original coefficients while preserving the original support conditions. The sign correction uses the longer modulus. Direct integer norms verify all local claims, including at the primes dividing the denominators used during interpolation.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Target $i$& Factors & First nonsquare unit above 5000 & $n_i\beta_i\bmod 5167$\\
+\midrule
+0&18&5009&4105\\
+1&19&5009&4321\\
+2&20&5011&155\\
+3&18&5011&3686\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four products in the second system match at the 701 finite places of $S\cup P$ and at infinity. The last column contains four nonsquares. These two explicit systems show why even an extensive list of local agreements cannot certify these rational norm identities.
+
+\theorem{2}{Finite obstruction}Let $W$ be the span of the norms of the two sets of 72 elements and the 264 elements \eqref{eq:theta} in $\Q^\times/\sq$. Then
+\begin{equation}
+ \dim_{\F_2}\bigl(\langle W,\beta_0,\beta_1,\beta_2,\beta_3\rangle/W\bigr)=4.    \label{eq:four}
+\end{equation}
+
+\textit{Proof.}\enspace Compute the 408 norms modulo the product of primes $5000<p<10800$ outside $S$. Keep the 605 primes where all entries and targets are units. Encode nonsquare residues by 1. After removal of repeated residue columns there are 396 norm columns. Their rank is 396 and rises to 400 on adjoining the four targets. Equivalently four sums of rows vanish on all norm columns and give the four coordinate rows on the targets. The prime lists are in \file{combined.log}. Any rational square relation would give a relation at every unit prime, proving \eqref{eq:four}. \done
+
+This argument excludes every product and quotient from the stated list, including integer powers. It imposes no such restriction on arbitrary sums or other elements of the fields.
+
+\newpage
+\section{Verification and the remaining pairing}
+The data are a supplement to revision
+\href{https://github.com/qqhgdkktu/mathematical-proofs/commit/2333ce841aed1efacc65a970f15f46a088e0a985}{\texttt{2333ce841aed}}.
+The directory \file{upper3457} includes all five coefficient archives and both construction procedures. Run \file{sh verify.sh full} with SageMath 10.10, gmpy2 and Lean 4.36.0 available. The following checks separate the geometric inputs from the finite arithmetic.
+
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item All 132 middle records can be regenerated from the preceding chart data. The comparison with the earlier evaluator uses 3,044 local square-class tests. The exact identities \eqref{eq:transport} are separate from those tests.
+\item The witnesses for Table 1 are checked twice at finite places with an increase of 81 digits of local precision. The real witness uses interval arithmetic. The degrees and the passage to rational norms use the arguments in Sections 2--5.
+\item The two sets of trial norms use integer arithmetic. An independent elimination of one radical at a time checks residues. At 37 and 5167, \file{conjugates.py} also multiplies all 512 specialized values in a finite field, allowing repeated values.
+\item Lean checks the supplied sums of binary rows for the first system and for Theorem~2. The axiom reports list only propositional extensionality. Generation of the rows, the geometric identifications and Theorem~1 are outside Lean.
+\end{itemize}
+
+\term{What remains}The soluble orbit of sixteen-covers selected in \cite{sign} has mask 87. For its class $c=[Y]$ we have $8c=e_2$. The sign of $\langle c,e_1\rangle_{\rm CT}$ would be given, with compatible functions $h_i$ on $Y$ satisfying $\operatorname{div}(h_i)=2D_i$, $[D_i]=T_i$, by
+\begin{equation}
+                    \prod_v\prod_{i=0}^3 (h_i(P_v),\beta_i)_v,
+           \qquad P_v\in Y(\Q_v).                                  \label{eq:pairing}
+\end{equation}
+The field calculations concern points on $X$. The elements in Section~6 do not give global norm representatives for the four coefficients. Evaluating \eqref{eq:pairing} by this approach still requires such representatives, compatible evaluations on $Y$, and control of the full support. In particular 5167 is a failed square-class test, not a local sign of the pairing. The Mordell--Weil rank remains between one and three. The extension problem for S3457 and the general septuple question remain open here.
+
+AI tools assisted with analysis, implementation and exposition. This working paper has not undergone external peer review.
+
+\begin{thebibliography}{9}\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{duj} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf\#page=9}{Open problems on Diophantine $m$-tuples and elliptic curves}, Problem 3.2.
+\bibitem{mixed} M. Aharodni, \old{mixed3457/mixed.pdf}{An eight-descent on the genus-two Jacobian of S3457}, \S\S2--3.
+\bibitem{shift} M. Aharodni, \old{sixteen3457/NOTES.md}{The shifted eight-cover}, Proposition 1.
+\bibitem{global} M. Aharodni, \old{global3457/pairing.pdf}{A global Cassels--Tate pairing and the 16-Selmer group of the Jacobian attached to S3457}.
+\bibitem{sign} M. Aharodni, \old{sign3457/signals.pdf}{Local signs and quadratic divisors for the Diophantine sextuple S3457}, \S\S9--12.
+\bibitem{fibre} M. Aharodni, \old{fibres3457/FIBRES.md}{Multinorms from fibres of the eight-cover of S3457}, with \old{fibres3457/README.md}{quadratic factors and marked middle fields}.
+\bibitem{milne} J. S. Milne, \href{https://www.jmilne.org/math/Books/ADTnot.pdf\#page=65}{Arithmetic Duality Theorems}, second edition, 2006, I, \S4.
+\end{thebibliography}
+\end{document}

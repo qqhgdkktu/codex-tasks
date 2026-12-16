@@ -2,6 +2,8 @@
 
 ## 2026-12-16
 
+- Added the [degree-512 models for S3457](tasks/diophantine-septuple/upper3457/), the thirteen-field norm criterion and a finite obstruction to the proposed representatives. The second system of norm products agrees locally at 701 primes and at infinity. All four products fail at 5167. The next Cassels–Tate value remains open.
+
 - Recovered the [eight signs for S3457](tasks/diophantine-septuple/sign3457/), which select mask 87. The [point certificates](tasks/diophantine-septuple/point3457/) exclude the remaining quadratic fields up to absolute squarefree radicand ten billion for classes outside the known subspace modulo two. The [twenty quadratic norm factors](tasks/diophantine-septuple/fibres3457/) do not yet determine the next global pairing.
 
 - Reduced the [next S3457 descent](tasks/diophantine-septuple/lift3457/) to eight local test values for selecting a cover. The [divisor search](tasks/diophantine-septuple/divisor3457/) excluded all absolute squarefree radicands below 4,523,473,849 for classes outside the known subspace modulo two. The next pairing and the rank remain open.

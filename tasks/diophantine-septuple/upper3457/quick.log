@@ -1,0 +1,10 @@
+Trial records 72 field labels 20
+target 0 factors 18 product times beta mod 37 31 valuation one at 1063
+target 1 factors 19 product times beta mod 37 13 valuation one at 197
+target 2 factors 20 product times beta mod 37 31 valuation one at 613
+target 3 factors 18 product times beta mod 37 8 valuation one at 1567
+Legendre rows 76 ranks 66 70
+separator 0 149 157 179 263
+separator 1 149 263
+separator 2 149 179 263
+separator 3 179 263

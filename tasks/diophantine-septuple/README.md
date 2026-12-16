@@ -14,6 +14,8 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Research in progress
 
+**[Degree-512 fields and norm equations for S3457](upper3457/).** We give explicit towers for 264 fields and a rational norm criterion using thirteen. Four trial products agree at 701 finite places and at infinity but fail at 5167. No recombination of the 408 tested elements gives a target. The global Cassels–Tate pairing on the sixteen-cover remains open. [Preprint](upper3457/fields.pdf) · [Checks](upper3457/#reproduction) · [Lean 4](upper3457/Combined.lean)
+
 **[Local signs and the 32-descent on S3457](sign3457/).** The eight local tests of the [relative-cover reduction](lift3457/) have values $0,1,0,0,0,1,0,0$. They select the locally soluble orbit with twist mask 87 among 256 possibilities. We give [twenty quadratic norm factors](fibres3457/) for the next pairing. The global value and the exact rank remain unknown. [Paper](sign3457/signals.pdf) · [Calculations](sign3457/replay.log) · [Lean 4](sign3457/Orbit.lean)
 
 **[Point descent for quadratic divisors](point3457/).** All seven pairs from the [field sieve](divisor3457/) up to ten billion are excluded at every height. If the reduced pair represents a class outside the known subspace modulo two, its field has squarefree radicand $|d|>10^{10}$. [Proof](point3457/README.md) · [Certificates](point3457/certificates.json) · [Lean 4](point3457/Rows.lean)
@@ -159,6 +161,7 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 
 * **Структура семёрки.** [Пятёрка с парой произведения −1](general/RESULT-RU.md), [четырёхциклы](irregular/RESULT-RU.md), [регулярные пятёрки](theta/RESULT-RU.md), [исключение семиугольника](heptagon/RESULT-RU.md) и [общая тройка](core/RESULT-RU.md).
 * **Семёрки с заданной тройкой.** [Условная конечность и оценки размера для S3457](fixed-triple/Triple-RU.pdf) · [Word](fixed-triple/Triple-RU.docx?raw=1) · [Английский препринт](fixed-triple/triple.pdf).
+* **Поля степени 512.** [Явные уравнения и проверка норм](upper3457/#по-русски) · [Английский препринт](upper3457/fields.pdf). Четыре произведения проходят проверки при 701 простом числе и на вещественном месте. При 5167 все четыре дают неверный квадратный класс.
 * **Переход к уровню 32.** [Восемь тестов](sign3457/#по-русски) выделили орбиту с маской 87. Найдены [20 квадратичных множителей](fibres3457/#по-русски) для следующего спаривания. Его значение остаётся неизвестным. [Препринт](sign3457/signals.pdf)
 * **Поиск делителя.** [Спуск по двум сопряжённым точкам](point3457/#по-русски) исключает все семь пар из таблицы до десяти миллиардов при любой высоте. Для классов вне известного подпространства теперь $|d|>10^{10}$. [Сертификаты](point3457/certificates.json)
 * **Спуск уровня 16.** [Спаривание равно нулю](global3457/#по-русски). Группа Сельмера имеет 65 536 элементов. Ранг остаётся от 1 до 3. [Препринт](global3457/pairing.pdf) · [Нормы в полях степени 32](tower3457/#по-русски) · [Сдвинутое накрытие](sixteen3457/#по-русски).
