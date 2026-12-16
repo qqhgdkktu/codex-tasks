@@ -673,5 +673,30 @@
     "abstract": "A quadratic field sieve leaves three possible radicands through ten billion for a rational class outside the known subspace modulo two. Three exclusions use Cassels–Tate pairings on quadratic twists. An independent coefficient bound exceeds ten to the power 42. The rank remains open.",
     "keyword": "rational Diophantine septuple, S3457, rational divisors, genus two Jacobian, quadratic twists",
     "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/divisor3457/fields.pdf"
+  },
+  {
+    "id": "aharodni-2026-local-signs",
+    "type": "manuscript",
+    "title": "Local signs and quadratic divisors for the Diophantine sextuple S3457",
+    "author": [
+      {
+        "family": "Aharodni",
+        "given": "Mikita"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          16
+        ]
+      ]
+    },
+    "genre": "Working paper (research branch)",
+    "language": "en",
+    "abstract": "Eight local signs select one orbit of sixteen-covers for S3457. A descent on conjugate points excludes all seven field and mask pairs left by the norm sieve up to absolute squarefree radicand ten billion. Twenty quadratic norm factors are given for the next Cassels–Tate computation. The value of that pairing and the existence of a seventh entry remain open.",
+    "keyword": "rational Diophantine septuple, S3457, Cassels–Tate pairing, Selmer groups, quadratic divisors, genus two Jacobian",
+    "URL": "https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/sign3457/signals.pdf"
   }
 ]

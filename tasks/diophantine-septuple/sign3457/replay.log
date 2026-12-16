@@ -1,0 +1,112 @@
+Trace 38 0 8
+Trace 38 1 8
+Trace 38 2 8
+Trace 37 0 6
+Trace 37 3 6
+Trace 43 0 2
+Trace 43 3 2
+Trace 43 2 8
+Trace 34 0 15
+Trace 34 3 15
+Point 2
+Point 13
+Point 23
+Point 113
+Point 181
+Point 193
+Point 199
+Point 229
+Point 283
+Point 293
+Point 383
+Point 1103
+Point 1117
+Point 1409
+Point 1423
+Point 1439
+Point 1549
+Point 1663
+Point 1669
+Point 1777
+Point 2683
+Point 26339
+Point 106207
+Coefficient 38 0 8 index 100 sign -1
+  calibrate 293 47 0 1 0
+  calibrate 1117 34 1 0 1
+  calibrate 1549 50 0 1 0
+  test 2 branch 0 classes 0 1 selected 1
+  test 106207 branch 1 classes 1 0 selected 0
+Coefficient 38 1 8 index 176 sign -1
+  calibrate 293 47 0 0 1
+  calibrate 1117 34 0 0 1
+  calibrate 1549 50 1 1 0
+  test 2 branch 0 classes 1 0 selected 1
+  test 383 branch 0 classes 1 0 selected 1
+Coefficient 38 2 8 index 197 sign -1
+  calibrate 293 47 0 1 0
+  calibrate 1117 34 0 1 0
+  calibrate 1549 50 1 0 1
+  test 2 branch 0 classes 1 0 selected 0
+  test 1777 branch 0 classes 1 0 selected 0
+  test 106207 branch 1 classes 0 1 selected 1
+Coefficient 37 0 6 index 137 sign -1
+  calibrate 229 43 0 0 1
+  calibrate 1103 47 0 0 1
+  calibrate 1409 43 0 0 1
+  test 13 branch 0 classes 2 3 selected 2
+  test 26339 branch 0 classes 1 0 selected 1
+Coefficient 37 3 6 index 222 sign -1
+  calibrate 229 43 0 0 1
+  calibrate 1103 47 1 1 0
+  calibrate 1409 43 1 1 0
+  test 13 branch 0 classes 2 3 selected 2
+  test 26339 branch 0 classes 0 1 selected 0
+Coefficient 43 0 2 index 113 sign -1
+  calibrate 181 38 0 1 0
+  calibrate 1423 47 0 1 0
+  calibrate 1669 37 1 0 1
+  test 113 branch 0 classes 2 3 selected 3
+Coefficient 43 3 2 index 52 sign -1
+  calibrate 181 38 1 0 1
+  calibrate 1423 47 0 1 0
+  calibrate 1669 37 0 1 0
+  test 113 branch 0 classes 3 2 selected 2
+Coefficient 43 2 8 index 181 sign -1
+  calibrate 193 37 1 0 1
+  calibrate 1103 47 0 1 0
+  calibrate 1663 34 0 1 0
+  test 23 branch 0 classes 1 0 selected 0
+Coefficient 34 0 15 index 67 sign 1
+  calibrate 199 38 0 1 0
+  calibrate 1439 38 1 0 1
+  calibrate 2683 42 0 1 0
+  test 283 branch 1 classes 2 3 selected 3
+Coefficient 34 3 15 index 20 sign 1
+  calibrate 199 38 1 0 1
+  calibrate 1439 38 0 1 0
+  calibrate 2683 42 0 1 0
+  test 283 branch 1 classes 2 3 selected 3
+Dyadic restriction kernel 38 [0, 3, 5, 6]
+Dyadic restriction kernel 47 [0, 1, 4, 5]
+Direct valuation bits 2 [0, 1, 1, 1]
+Direct valuation bits 383 [1, 0, 1, 1]
+Direct valuation bits 23 [0, 0, 0, 0]
+Equation 2 1029 246 0
+Equation 2 1400 16 1
+Equation 13 65 245 0
+Equation 113 193 85 0
+Equation 106207 19 72 1
+Equation 26339 67 220 1
+Equation 383 132 177 0
+Equation 1777 16 20 0
+Equation 2 1029 246 0
+Equation 2 1400 16 1
+Equation 13 65 245 0
+Equation 23 144 76 0
+Equation 113 193 85 0
+Equation 283 193 124 1
+Equation 383 132 177 0
+Equation 1777 16 20 0
+Reference bits [0, 1, 0, 0, 0, 1, 0, 0]
+Unique twist 87

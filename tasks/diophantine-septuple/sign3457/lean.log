@@ -1,0 +1,4 @@
+'Orbit3457.alternate' depends on axioms: [propext]
+'Orbit3457.original' depends on axioms: [propext]
+'Orbit3457.recovered' depends on axioms: [propext]
+'Orbit3457.fibres' depends on axioms: [propext, Classical.choice, Quot.sound]

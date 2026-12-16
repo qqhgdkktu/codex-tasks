@@ -1,0 +1,28 @@
+52 60838489 296 71 [350, 291, 292] 61 [302, 291, 292] 55
+52 2008984849 296 71 [352, 291, 292] 61 [302, 291, 292] 55
+52 3309603529 296 71 [355, 291, 292] 61 [304, 291, 292] 56
+96 5150040289 296 71 [361, 291, 292] 61 [307, 291, 292] 55
+107 4523473849 296 68 [339, 291, 292] 60 [297, 291, 292] 55
+116 9553716649 296 70 [347, 291, 292] 61 [298, 291, 292] 58
+127 138625999 296 71 [360, 291, 292] 61 [305, 291, 292] 59
+All seven JSON witnesses and the Lean input lists agree.
+12 synthetic quadratic points, 192 norm choices, 1232 inert and 928 split controls passed
+22 S3457 quadratic pairs, 348 inert and 1165 split controls passed
+Mask 107, split factors outside the support verified [(239, 83, 230), (773, 345, 126)]
+Two invalid norm inputs rejected and 110 witness mutations detected
+verified 52 60838489 dual sum 0 = 1 with 55 places
+verified 52 2008984849 dual sum 0 = 1 with 55 places
+verified 52 3309603529 dual sum 0 = 1 with 56 places
+verified 96 5150040289 dual sum 0 = 1 with 55 places
+verified 107 4523473849 dual sum 0 = 1 with 55 places
+verified 116 9553716649 dual sum 0 = 1 with 58 places
+verified 127 138625999 dual sum 0 = 1 with 59 places
+Seven contradictions verified by the pairwise-difference calculation.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+coverage : List.map Prod.fst casesData =
+  [60838489, 2008984849, 3309603529, 5150040289, 4523473849, 9553716649, 138625999]
+inconsistent : ∀ (d : Nat) (rs : List Nat),
+  (d, rs) ∈ casesData → ∀ (q : Nat → Bool), (∀ (r : Nat), r ∈ rs → ev q 296 r = false) → False
+'PointDescent.coverage' does not depend on any axioms
+'PointDescent.checksum' depends on axioms: [propext]
+'PointDescent.inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]

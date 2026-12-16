@@ -14,9 +14,9 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 ## Research in progress
 
-**[Towards the 32-descent on S3457](lift3457/).** The comparison equations leave 256 orbits of covers modulo two-Selmer twists. Eight rational local tests distinguish them. The values for the reference orbit and the next pairing remain unknown. A norm obstruction rules out direct repetition of the preceding construction in the seven marked towers. [Paper](lift3457/lift.pdf) · [Data](lift3457/data/candidates.json) · [Checks](lift3457/#2-data-and-checks)
+**[Local signs and the 32-descent on S3457](sign3457/).** The eight local tests of the [relative-cover reduction](lift3457/) have values $0,1,0,0,0,1,0,0$. They select the locally soluble orbit with twist mask 87 among 256 possibilities. We give [twenty quadratic norm factors](fibres3457/) for the next pairing. The global value and the exact rank remain unknown. [Paper](sign3457/signals.pdf) · [Calculations](sign3457/replay.log) · [Lean 4](sign3457/Orbit.lean)
 
-**[Quadratic fields of rational divisor classes](divisor3457/).** For a class outside the known subspace modulo two, the absolute squarefree radicand of the field of the conjugate pair is at least 4,523,473,849 at every height. Three candidate fields remain through ten billion. No independent class was found. [Paper](divisor3457/fields.pdf) · [Enumeration](divisor3457/fields.json) · [Checks](divisor3457/audit.log)
+**[Point descent for quadratic divisors](point3457/).** All seven pairs from the [field sieve](divisor3457/) up to ten billion are excluded at every height. If the reduced pair represents a class outside the known subspace modulo two, its field has squarefree radicand $|d|>10^{10}$. [Proof](point3457/README.md) · [Certificates](point3457/certificates.json) · [Lean 4](point3457/Rows.lean)
 
 **[A global Cassels–Tate pairing for S3457](global3457/).** The next pairing after the eight-descent vanishes. Of 437 retained places, 222 have negative local product. Together with the preceding descents this gives a 16-Selmer group of order 65,536. The rank remains between one and three. The extension problem for S3457 is open.
 
@@ -159,8 +159,8 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 
 * **Структура семёрки.** [Пятёрка с парой произведения −1](general/RESULT-RU.md), [четырёхциклы](irregular/RESULT-RU.md), [регулярные пятёрки](theta/RESULT-RU.md), [исключение семиугольника](heptagon/RESULT-RU.md) и [общая тройка](core/RESULT-RU.md).
 * **Семёрки с заданной тройкой.** [Условная конечность и оценки размера для S3457](fixed-triple/Triple-RU.pdf) · [Word](fixed-triple/Triple-RU.docx?raw=1) · [Английский препринт](fixed-triple/triple.pdf).
-* **Переход к уровню 32.** [Осталось 256 вариантов накрытия](lift3457/#по-русски). Известны восемь тестов, которые их различают. Новое спаривание пока не вычислено. [Препринт](lift3457/lift.pdf)
-* **Поиск делителя.** [Ограничение на квадратичное поле](divisor3457/#по-русски) действует при любой высоте. До десяти миллиардов осталось три возможных поля. [Препринт](divisor3457/fields.pdf)
+* **Переход к уровню 32.** [Восемь тестов](sign3457/#по-русски) выделили орбиту с маской 87. Найдены [20 квадратичных множителей](fibres3457/#по-русски) для следующего спаривания. Его значение остаётся неизвестным. [Препринт](sign3457/signals.pdf)
+* **Поиск делителя.** [Спуск по двум сопряжённым точкам](point3457/#по-русски) исключает все семь пар из таблицы до десяти миллиардов при любой высоте. Для классов вне известного подпространства теперь $|d|>10^{10}$. [Сертификаты](point3457/certificates.json)
 * **Спуск уровня 16.** [Спаривание равно нулю](global3457/#по-русски). Группа Сельмера имеет 65 536 элементов. Ранг остаётся от 1 до 3. [Препринт](global3457/pairing.pdf) · [Нормы в полях степени 32](tower3457/#по-русски) · [Сдвинутое накрытие](sixteen3457/#по-русски).
 * **Знаменатели седьмого числа.** [Русское изложение](density3457/Density-RU.pdf) · [Word](density3457/Density-RU.docx?raw=1) · [Препринт](density3457/density.pdf).
 * **Сведение к семи полям.** [Условие на нормы из семи полей](higher3457/RESULT-RU.md).

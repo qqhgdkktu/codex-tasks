@@ -1,0 +1,100 @@
+Quadratic points and restrictions of mask 64: [0, 9, 13, 16, 25]
+Gluing ranks: 315 test primes, 63 labels, 62 pairs, 945 noncontainments.
+Valuation rows at 106207: [5, 0, 5, 0] support checked for all seven generators.
+Full rational local images: real and 27 odd primes.
+Split 2 chart 13 local choices 1 14 16
+Split 5 chart 0 local choices 1 11 6
+Split 13 chart 25 local choices 1 0 20
+Split 43 chart 0 local choices -1 10 17
+Split 47 chart 13 local choices 1 0 0
+Split 67 chart 0 local choices 1 14 2
+Split 79 chart 9 local choices 1 15 1
+Split 97 chart 9 local choices -1 0 3
+Split 101 chart 0 local choices 1 10 1
+Split 107 chart 0 local choices 1 8 4
+Split 113 chart 0 local choices -1 2 9
+Split 131 chart 0 local choices 1 1 2
+Additional 137 first code 1 second nonzero codes [1] local choices 1 1 1
+Additional 137 first code 2 second nonzero codes [3] local choices 1 5 1
+Split 223 chart 0 local choices 1 16 8
+Split 241 chart 0 local choices 1 4 4
+Split 283 chart 9 local choices 1 13 0
+Split 367 chart 0 local choices 1 1 0
+Split 383 chart 9 local choices 1 16 16
+Split 461 chart 0 local choices -1 9 2
+Split 463 chart 25 local choices -1 4 0
+Split 769 chart 0 local choices 1 19 1
+Split 821 chart 0 local choices 1 21 17
+Split 967 chart 0 local choices 1 4 7
+Split 1571 chart 0 local choices -1 0 0
+Split 1619 chart 16 local choices 1 12 4
+Split 1777 chart 9 local choices 1 3 17
+Split 2417 chart 0 local choices -1 2 1
+Split 4051 chart 9 local choices -1 14 0
+Split 8677 chart 13 local choices 1 13 5
+Split 12343 chart 0 local choices -1 7 0
+Split 26339 chart 9 local choices -1 11 2
+Split 83257 chart 9 local choices 1 2 0
+Forced unramified quadratic subextension at 106207 in 320 local fibres.
+Additional 106207 first code 1 second nonzero codes [1] local choices 1 0 0
+Split 121493 chart 0 local choices 1 12 0
+Split 132611 chart 0 local choices -1 0 0
+Split 133271 chart 0 local choices -1 18 2
+Split 182747 chart 0 local choices -1 10 10
+Split 389761 chart 0 local choices -1 16 2
+Split 1056169 chart 0 local choices 1 1 0
+Split 1680421 chart 13 local choices 1 14 8
+Split 1807301 chart 0 local choices 1 16 16
+Split 4919737 chart 16 local choices 1 19 18
+Split 13516423 chart 13 local choices 1 8 8
+Split 2332973483 chart 0 local choices 1 7 1
+Split 2411342179 chart 0 local choices 1 0 0
+Checked 43 split places and 3 exceptional completions, extra precision 0
+Split 2 chart 13 local choices 1 14 16
+Split 5 chart 0 local choices 1 11 6
+Split 13 chart 25 local choices 1 0 20
+Split 43 chart 0 local choices -1 10 17
+Split 47 chart 13 local choices 1 0 0
+Split 67 chart 0 local choices 1 14 2
+Split 79 chart 9 local choices 1 15 1
+Split 97 chart 9 local choices -1 0 3
+Split 101 chart 0 local choices 1 10 1
+Split 107 chart 0 local choices 1 8 4
+Split 113 chart 0 local choices -1 2 9
+Split 131 chart 0 local choices 1 1 2
+Additional 137 first code 1 second nonzero codes [1] local choices 1 1 1
+Additional 137 first code 2 second nonzero codes [3] local choices 1 5 1
+Split 223 chart 0 local choices 1 16 8
+Split 241 chart 0 local choices 1 4 4
+Split 283 chart 9 local choices 1 13 0
+Split 367 chart 0 local choices 1 1 0
+Split 383 chart 9 local choices 1 16 16
+Split 461 chart 0 local choices -1 9 2
+Split 463 chart 25 local choices -1 4 0
+Split 769 chart 0 local choices 1 19 1
+Split 821 chart 0 local choices 1 21 17
+Split 967 chart 0 local choices 1 4 7
+Split 1571 chart 0 local choices -1 0 0
+Split 1619 chart 16 local choices 1 12 4
+Split 1777 chart 9 local choices 1 3 17
+Split 2417 chart 0 local choices -1 2 1
+Split 4051 chart 9 local choices -1 14 0
+Split 8677 chart 13 local choices 1 13 5
+Split 12343 chart 0 local choices -1 7 0
+Split 26339 chart 9 local choices -1 11 2
+Split 83257 chart 9 local choices 1 2 0
+Forced unramified quadratic subextension at 106207 in 320 local fibres.
+Additional 106207 first code 1 second nonzero codes [1] local choices 1 0 0
+Split 121493 chart 0 local choices 1 12 0
+Split 132611 chart 0 local choices -1 0 0
+Split 133271 chart 0 local choices -1 18 2
+Split 182747 chart 0 local choices -1 10 10
+Split 389761 chart 0 local choices -1 16 2
+Split 1056169 chart 0 local choices 1 1 0
+Split 1680421 chart 13 local choices 1 14 8
+Split 1807301 chart 0 local choices 1 16 16
+Split 4919737 chart 16 local choices 1 19 18
+Split 13516423 chart 13 local choices 1 8 8
+Split 2332973483 chart 0 local choices 1 7 1
+Split 2411342179 chart 0 local choices 1 0 0
+Checked 43 split places and 3 exceptional completions, extra precision 43

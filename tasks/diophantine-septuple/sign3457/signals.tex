@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Local signs and quadratic divisors for the Diophantine sextuple S3457},
+ pdfauthor={Mikita Aharodni},pdfsubject={A reduction of the 32-descent problem for a genus-two Jacobian},
+ pdfkeywords={rational Diophantine septuple, S3457, Cassels--Tate pairing, multiquadratic norms}}
+\title{Local signs and quadratic divisors for the Diophantine sextuple S3457}
+\author{Mikita Aharodni}
+\date{16 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local signs and quadratic divisors for S3457}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/4bf74bc4a2603f07eee9ee0adadc6a41f147266f/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Local signs and quadratic divisors\\[1.5pt]
+for the Diophantine sextuple S3457\par}
+\vspace{6pt}
+{\large A sixteen-cover and norm conditions for the next descent\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 16 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{10pt}
+\term{Abstract}For the genus-two Jacobian attached to the rational Diophantine sextuple S3457, we identify the locally soluble orbit of sixteen-covers in the comparison coordinates of \cite{lift}. Signed traces recover the missing local information. A separate descent on conjugate points excludes all seven pairs of a field and a Selmer class left by the norm sieve up to $10^{10}$. Finally we exhibit twenty quadratic norm factors for the next Cassels--Tate computation. That pairing and the existence of a seventh entry remain open.
+
+\section{The sextuple and the results}
+Let $T$ be the following sextuple, in the order of \cite{orbit}.
+\[
+\setlength{\arraycolsep}{12pt}\begin{array}{ccc}
+ -\dfrac{181808800736923360}{103234096766200689}&
+ -\dfrac{55}{36}&-\dfrac{27}{20}\\[13pt]
+ \dfrac{1472041960599823717}{3004892616524890580}&
+ \dfrac59&\dfrac{16496323485300585792}{29072855521122340205}.
+\end{array}
+\]
+An extension is an $x\in\Q\setminus(T\cup\{0\})$ for which $1+ax$ is a rational square for every $a\in T$, allowing zero \cite{duj}. Write $J$ for the Jacobian of $y^2=\prod_{a\in T}(1+ax)$. Use the four branch differences $T_0,\dots,T_3$, the known class $D_0$ of infinite order and the residual classes $\epsilon_1,\epsilon_2$ as the ordered two-Selmer basis. A mask selects their coefficients starting with the low bit. Put $\Gamma=\langle J[2],D_0\rangle$, and let $V$ be its image modulo $2J(\Q)$.
+
+\theorem{1}{Local selection and field bound}Assume the earlier descent, comparison and enumeration results of \cite{global,lift,fields,div}. In the reference conventions of \cite[\S3]{lift}, the eight bits $b$, the twist mask $z$ of the soluble orbit modulo two-Selmer twists, and the bound on the signed squarefree radicand $d$ of a reduced pair representing a class outside $V$ satisfy
+\begin{equation}
+ \boxed{\quad b=(0,1,0,0,0,1,0,0),\qquad z=87,\qquad |d|>10^{10}.\quad}
+\end{equation}
+The first two assertions concern a relative cover. The independent bound on $d$ applies at every point height. It does not bound the denominator of a seventh entry.
+
+Sections 2--6 identify the soluble orbit. Sections 7--8 give a point obstruction even in the case $d=4\,523\,473\,849$, where the pairing on a quadratic twist had a zero row. Sections 9--11 treat the next global pairing and its norm conditions.
+
+\newpage
+\section{A sign that survives restriction}
+Let $X$ be the shifted eight-cover of \cite{global}, and let $e_i$ denote the image of $\epsilon_i$ in $\Sha(J)[2]$. Thus $4[X]=e_2$. The prior pairing gives an everywhere locally soluble relative cover $Y\to X$ of geometric type $[2]$. It has $8[Y]=e_2$. There are 256 candidate orbits in the reference calculation. The eight coordinates of the twist mask refer to the eight rational differences of \cite{lift}, separately from the seven Selmer coordinates.
+
+Use the reference functions $g_i$ on $X$ for $0\le i<4$ in the sense of \cite[\S3]{lift}. They need only be known up to squares. A local point of $X$ gives four classes modulo the local Kummer image $L_p$. The coset is independent of the point since translation by a local divisor adds its Kummer class. With a mark $m$, let $K$ be its quadratic base, $E=K(\sqrt{a_0},\dots,\sqrt{a_3})$ and $G_{mi}$ its second projector. By the comparison calculation,
+\begin{equation}
+ f=G_{mi}/c_{mi}=k_{mi}g_i v^2,\qquad
+ k_{mi}\in K^\times,\qquad v\in E(X)^\times .
+ \label{eq:f}
+\end{equation}
+The constants $k_{mi}$ are products of the generators listed in \file{candidates.json}. We suppress $m,i$ when unambiguous. The elements $c_{mi}$ are those of \cite{global}.
+
+\term{Signed trace lemma}Let $\sigma\ne1$ be an involution over $K$ and suppose a fixed square root $h$ of $f\,\sigma f$ is known. Then one choice of sign, the same at every place, gives the class of $g_i$ in the fixed field by
+\begin{equation}
+       (f+\sigma f\ \pm 2h)/k_{mi}.
+ \label{eq:trace}
+\end{equation}
+Here we use specializations at which the two expressions are defined and nonzero.
+
+\textit{Proof.}\enspace By \eqref{eq:f}, $h/(k_{mi}g_i v\,\sigma v)$ is a square root of one in the function field, hence constantly $1$ or $-1$. The two expressions are $g_i(v+\sigma v)^2$ and $g_i(v-\sigma v)^2$ in some order. The first square is taken in the fixed field. The second has the class of the defining radicand of the quadratic extension. At a nonsplit place the two classes are distinct. A second mark split over $\Q_p$ then distinguishes the correct sign by \eqref{eq:f} at the same point. \done
+
+A choice of square root made anew in each completion would leave precisely this sign undetermined. Sections 3 and 4 explain how we make a single algebraic choice and specialize it. At 2 we use marks 38 and 47 in the same quadratic chart. Thus no identification between the two independent dyadic charts is required.
+
+
+\section{Construction of the square root}
+Write the quintic model as $y^2=\prod_{j=0}^4(x-w_j)$ and let $U_P$ be the monic Mumford polynomial of a degree-two representative. In the marked equations take $R,Z_j$ with $U_R(w_j)=\gamma_j Z_j^2$. Over a field of constants choose $\rho_j^2=\gamma_j$, with $\rho_4=\prod_{j<4}\rho_j$. The signed half $Q$ of $R$ uses roots $\rho_j Z_j$ as in \cite{proj}. A change of signs $t$ in the four roots $\sqrt{a_j}$ gives $\sigma R=R+T$ with
+\[
+ T=\sum_{j<4}\left(t_j+\sum_{k<4}t_k\right)T_j .
+\]
+This follows from the off-diagonal Weil matrix. Using $\sum_{j=0}^4T_j=0$, write $T=\sum_{a\in I}T_a$. In our ten calculations $1\le |I|\le2$ and $i\notin I$.
+
+\term{Halves of branch points}Choose $d_j=w_i-w_j$, $D_j^2=d_j$ for $j\ne i$, $\iota^2=-1$ and $r_{aj}^2=w_a-w_j$ for $j\ne a$. Take $r_{ai}=\iota D_a$ up to the change in Table 1, and $r_{ba}=\iota r_{ab}$ for $a<b$ in $I$. If $s,b,h_1,c$ are the elementary symmetric functions of the four $r_{aj}$ and $u=x-w_a$, then
+\[
+ \prod_j(x-w_j)=u(u^2-bu+c)^2+(su^2-h_1u)^2 .
+\]
+Thus $S_a=(u^2-bu+c,\,su^2-h_1u\bmod(u^2-bu+c))$ doubles to $T_a$, by the divisor of $y-(su^2-h_1u)$. Here $T_a$ is the class of $(w_a,0)$ relative to the point at infinity.
+
+Put $S=\sum S_a$. For $X_j=r_{aj}/r_{ai}$ and $Y_j=D_j/D_a$ one has $X_j^2+Y_j^2=1$. Expanding $U_{S_a}(w_i)=r_{ai}^4\prod_{j\ne i,a}(1+X_j)$ and using $(1+X_j+Y_j)^2=2(1+X_j)(1+Y_j)$ gives
+\begin{equation}
+ U_S(w_i)=V_S^2\,L,\qquad
+ L=2^{-3|I|}\prod_{a\in I}\prod_{j\ne i,a}(1+D_j/D_a).
+ \label{eq:L}
+\end{equation}
+The multiplier $V_S$ includes the ordinary Mumford addition factor when $|I|=2$. In general, evaluating the cubic addition identity at $w_i$ gives $U_{P+S}(w_i)=U_P(w_i)U_S(w_i)\ell(P,S)^2$.
+
+Now $Q'=Q+S$ doubles to $\sigma R$. Dividing its signed tangent roots by $\sigma Z_j$ gives constants $\rho'_j$ with squares $\sigma\gamma_j$. Their signs are fixed by the addition law. A function with constant square on a geometrically integral variety is constant over the extended constants.
+
+
+\section{An exact test in the constant field}
+Use the split projector expression of \cite{proj} in the form
+\[
+ f=A\,U_Q(w_i)B^2,\qquad \sigma f=A'\,U_{Q'}(w_i)(B')^2,\qquad
+ A=\rho_i C,\quad A'=\rho'_i\sigma C.
+\]
+Here $\sigma$ acts on the first radicals and fixes the $D_j$. In the projector notation, let $\lambda_f=L_f\bar L_f$ be a factor norm, $h_f$ the size of its difference mask and $s_j^2=\gamma_i\gamma_j\prod_{f:j\in N_f}\lambda_f$. Then
+\[
+ B_0=\frac{\prod_{j\ne i}s_j}{\gamma_i\gamma_4},\quad
+ B_0^2=\gamma_i\prod_f\lambda_f^{h_f},\quad
+ C=\frac{\mathrm{corr}}{c_{mi}B_0}\prod_f\bar L_f\lambda_f^{[h_f\ge3]} .
+\]
+The bar changes the sign of the difference radical. These formulas follow by grouping the $h_f$ occurrences of $L_f$ into conjugate pairs in the projector and including its even-mask factor. The term $B$ is the signed tangent multiplier times the projector sum divided by four. The supplement \file{sign3457/README.md} gives the first projector coefficient $P$ explicitly.
+
+Choose $D$ with $D^2=\gamma_i\sigma\gamma_i$ by removing a square root of $\prod_f(\lambda_f\sigma\lambda_f)^{h_f}$ from $B_0\sigma B_0$. For fixed norms use $\lambda_f^{h_f}$, and for all remaining norms together use the monomial root checked in \file{normsign.py}. The first projector supplies $\gamma_i=P H_1^2$ by \cite{proj}. The constant calculation constructs
+\begin{equation}
+       y_0^2=s_0 P L C\,\sigma C\,D,\qquad s_0\in\{1,-1\}.
+ \label{eq:constant}
+\end{equation}
+Set $N=y_0 V_S H_1/\rho_i$. Then $N^2/(U_S(w_i)AA')=s_0D/(\rho_i\rho'_i)$ is identically $1$ or $-1$. Choose the orientation for which it is $1$. Thus
+\begin{equation}
+               h=N\, U_Q(w_i)\ell(Q,S) BB',\qquad h^2=f\,\sigma f .
+\end{equation}
+
+The independence of $-1$, the ten oriented branch differences and the two base radicands follows from a rank-13 matrix of Legendre symbols. The four $a_j$ are independent modulo rational classes by their norms. The four $\gamma_j$ are independent modulo base classes in $E$ by \cite{lift}. The extra rational radical classes remain independent over $E$ apart from the base radicand. Consequently the sign choices above, subject to the stated relations, specialize via embeddings of a common field. The orientation test separates $+1$ from $-1$ and the checks exclude the opposite sign. Its use relies on the preceding algebraic identity.
+
+
+\section{Trace computation and local tests}
+After removing explicit squares, the product on the right of \eqref{eq:constant} without $s_0$ has the form $M=a\prod_u X_u$. Here $a\in K^\times$ and $X_u$ belongs to the quadratic algebra generated by a radical monomial of mask $u$. The sign group $G$ of the four first radicals and four differences has size $n=256$. For mark 34 we include $\iota$ and $n=512$. Write $n_u=X_u\bar X_u$. For a generator $g$ choose
+\[
+ H_g=\frac{\sqrt{\prod_{u:\,g\cdot u=1} n_u}}
+                 {\prod_{u:\,g\cdot u=1} X_u}.
+\]
+The numerator is a constant times a radical monomial. Exact squaring checks this. Verify $H_g g(H_g)=1$ and $H_g g(H_j)=H_j j(H_g)$ on generators. These tests extend the choices by $H_{g+j}=H_g g(H_j)$ and give $H_g^2=g(M)/M$.
+
+For a character $\chi$ put $L_\chi=\sum_g\chi(g)H_g$. Then $g(L_\chi)=\chi(g)L_\chi/H_g$, so $M L_\chi^2=\Tr(M L_\chi)$. Write $aF_\chi$ for the constant coefficient of $M L_\chi$. Only this coefficient survives the trace. If $q^2=s_0 a F_\chi/n$ in $K$ with $q\ne0$, then $(nq/L_\chi)^2=s_0 M$. This proves the test in \file{traceform.py} and \file{pick.py}. The preliminary modular tests select candidates only. The final square test is exact.
+
+\begin{center}
+\begin{tabular}{rrllcl}
+\toprule
+$m$ & $t$ & $i$ & Character indices & $s_0$ & Trace signs\\
+\midrule
+38&8&0, 1, 2&100, 176, 197&$-1$&$-,+,-$\\
+37&6&0, 3&137, 222&$-1$&$+,+$\\
+43&2&0, 3&113, 52&$-1$&$-,-$\\
+43&8&2&181&$-1$&$-$\\
+34&15&0, 3&67, 20&$+1$&$-,-$\\
+\bottomrule
+\end{tabular}\par
+\small Table 1. In the increasing order of $I$, reverse $r_{ai}$ for the first index, except for $(m,i,t)=(34,3,15)$, where neither reversal nor a second index is needed.
+\end{center}
+
+Each trace sign was fixed at three comparison primes. In table order they are $(293,1117,1549)$, $(229,1103,1409)$, $(181,1423,1669)$, $(193,1103,1663)$ and $(199,1439,2683)$. For instance at 199 the split mark 38 gives classes $0,1$ at $i=0,3$. Both require the minus sign. At 283 each chosen class is $3$, so the test with mask $193$ has value $1$.
+
+
+\section{Solving for the orbit}
+At an odd prime the local code is the nonsquare unit bit plus twice the valuation parity. At 2 use the three coordinates for $(-1,2,5)$ in that order. Pack four such codes starting with the low bit. With this convention the recorded functionals are binary dot products with the mask $a$. All tests below vanish on $L_p$, as checked on a local Kummer basis. Each response row $u$ is recomputed from the eight twists, using their rational representatives.
+
+\term{The place above two}In mark 38 the fixed subfield for $t=8$ kills exactly the rational classes $0,3,5,6$. Thus the trace detects the dot product with 7. On coordinates $0,1,2$ it gives $(1,1,0)$. Restriction to mark 47 kills $0,1,4,5$, so the dot products with 2 are $(0,1,1,1)$. Both marks start from the same point in the first chart. The two dyadic masks $1029$ and $1400$ have blocks $(5,0,0,2)$ and $(0,7,5,2)$. Their values are $0$ and $1$. These masks have the same twist responses as the original $1028$ and $864$, respectively.
+
+\begin{center}
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$p$&$a$&$u$&bit&$p$&$a$&$u$&bit\\
+\midrule
+2&1029&246&0&2&1400&16&1\\
+13&65&245&0&113&193&85&0\\
+106207&19&72&1&26339&67&220&1\\
+383&132&177&0&1777&16&20&0\\
+\midrule
+23&144&76&0&283&193&124&1\\
+\bottomrule
+\end{tabular}\par
+\small Table 2. Two full-rank tests. The last row can replace the third row.
+\end{center}
+
+\textit{Proof of the first part of Theorem 1.}\enspace At 23 and 383 we also need the valuation bit of the fourth coordinate. Restriction to the unramified quadratic extension gives 0 and 1, respectively. All other odd entries follow directly from the signed traces. Local solubility forces $u\cdot z$ to equal the indicated bit. In either system the unique solution is
+\[
+                  z=1+2+4+16+64=87 .
+\]
+An everywhere soluble orbit exists by the preceding descent. Thus the original dyadic functionals take the values of their responses on this same $z$. This last step uses existence. Only the substitute dyadic expressions were evaluated directly. Reading the six odd tests in the order of \cite{lift} gives the stated vector. \done
+
+The recovered mask specifies one orbit of restrictions. Its integer value depends on the ordering of the chosen twists.
+
+
+\section{A point descent for quadratic pairs}
+For this section use $X_0=-1/x$ and the sextic model $Y_0^2=\prod_{j=1}^6(X_0-a_j)$, with the six entries of $T$ numbered from one. Let $O=(a_6,0)$. By \cite{div}, all rational points have image in $V$. For a divisor class $D$ outside $V$ the unique effective representative of $D+2O$ consists of points with distinct, conjugate quadratic abscissae $\theta,\bar\theta$. Indeed Riemann--Roch leaves only the canonical exception $D=0$, and the rational and hyperelliptic pairs give classes in $V$.
+
+Use the integer quintic roots $w_i$ with $0\le i<5$ and the verified substitution $w=R+s/(\theta-a_6)$, $w_i=R+s/(a_{i+1}-a_6)$. The five nonzero $z_i=w-w_i$ have square product in $K=\Q(\sqrt d)$. Their norms have prescribed square classes $\delta_i$ equal to the descent entries of $D$. For $i<4$ choose a primitive triple satisfying
+\[
+ x_i^2-dy_i^2=\delta_i t_i^2,\qquad \gamma_i=x_i+y_i\sqrt d,\qquad t_i\ne0 .
+\]
+Here the $\gamma_i$ are local to this section. Since $z_i/\gamma_i$ has square norm, it lies in $\Q^\times K^{\times2}$. Indeed after dividing by a rational square root of the norm, an element $a$ of norm one satisfies $a=(1+a)^2/\Nm(1+a)$ unless $a=-1$. Hence
+\begin{equation}
+                      z_i=\gamma_i q_i u_i^2,\qquad q_i\in\Q^\times,\quad u_i\in K^\times.
+\end{equation}
+
+Take the 72 primes of the two-descent support together with the divisors of $d$. Outside this set the five roots are distinct modulo the prime. A pole gives five equal valuations, necessarily even. Otherwise at most one valuation is positive, again even. At an inert prime a positive valuation of $\gamma_i$ would contradict primitivity. At a split prime at most one branch has positive valuation and their sum is even. This proves that $q_i$ may be taken signed squarefree with this support.
+
+At an odd unramified prime take a nearest root $w_j$. If the largest valuation is $h\ge0$, terms with $v(w_j-w_i)<h$ have the class of $w_j-w_i$. The others have valuation $h$ and equal unit characters within each equal-residue group after division by $p^h$. Allow either character per group and require square product. Beyond the largest valuation of a root difference only the parity of $h$ matters. This finite enumeration is an upper bound. At a split prime the two tuples differ by the norm classes, and both must pass. At an inert prime the unit character equals the character of the norm, by the finite-field norm identity. All affine equations valid on these sets are necessary.
+
+
+\section{Seven contradictions}
+The norm enumeration of \cite{fields} on 96 masks outside $V$ gives the seven pairs below before further sieving. For each of them the support of the $q_i$ has 73 finite primes. Including a sign gives $4\cdot74=296$ binary unknowns. The table uses only odd unramified primes at least 53. In each row the coefficient rank is 291 and the augmented rank is 292.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Mask& $d$ & Primes & Equations & Witness size\\
+\midrule
+52&60\,838\,489&61&302&55\\
+52&2\,008\,984\,849&61&302&55\\
+52&3\,309\,603\,529&61&304&56\\
+96&5\,150\,040\,289&61&307&55\\
+107&4\,523\,473\,849&60&297&55\\
+116&9\,553\,716\,649&61&298&58\\
+127&138\,625\,999&61&305&59\\
+\bottomrule
+\end{tabular}\par
+\small Table 3. The last column counts local equations in a sum giving $0=1$.
+\end{center}
+\textit{Proof of the remaining assertion of Theorem 1.}\enspace The witnesses in \file{point3457/certificates.json} list for each prime a linear form constant on all permitted local tuples, and its induced equation in the rational unknowns. Adding the indicated rows in each case cancels every coefficient and leaves the constant one. All signed squarefree fields in the stated range are therefore excluded for classes outside $V$. \done
+
+For instance $4\,523\,473\,849=17\cdot19\cdot61\cdot229583$. All four primes are retained in the support. The calculation on the associated quadratic twist gave a zero pairing row \cite{fields}. The obstruction here comes from the two individual points. It does not exclude arbitrary points over that field with different norm data.
+
+\section{The next pairing}
+Write $c=[Y]$ for a soluble choice in the selected orbit. For $0\le i<4$ put $\beta_i=\prod_{j\ne i,\,j<4}\delta_{32,j}$, using the off-diagonal Weil matrix. If $h_i$ on $Y$ has even divisor with half-divisor label $T_i$, then the sign corresponding to $\langle c,e_1\rangle$ is
+\begin{equation}
+                 \prod_p\prod_{i=0}^3 (h_i(P_p),\beta_i)_p,\qquad P_p\in Y(\Q_p).
+ \label{eq:pairing}
+\end{equation}
+This is the Brauer evaluation of \cite[Thm.~6.1]{cv} as in \cite{global}. Formula \eqref{eq:pairing} requires functions on $Y$. The functions $g_i$ in \eqref{eq:f} live on $X$ and select $Y$.
+
+
+\section{Quadratic factors for the next evaluation}
+Use the tower $X\to V'\to Z\to J$ of \cite{global}. The seven original families of degree-512 fields fail the required norm condition \cite[Thm.~2]{lift}. Instead use the five quadratic bases $K_l=\Q(\sqrt{d_l})$ indexed by $l=0,9,13,16,25$ in \file{fibres3457/points.json}. These labels refer to the list of conjugate pairs in \cite{div}. For each, the given $C_l$ has Kummer class $\delta_{64}$ over $K_l$, so it lifts to $q_l\in Z(K_l)$.
+
+For $0\le r,t<32$ use representatives $R_r,R_t$ in $\Gamma$ with coefficients zero or one. Take $B$ above $q_l+R_r$ on $V'$, and a point of $X$ above $B+R_t$. Write $E$ and $F$ for their successive fields. The independence tests in \file{fibres3457/FIBRES.md} give degrees 32 and 512 over $\Q$. Conjugation over $K_l$ identifies the upper norm groups for all sixteen labels $t$ with the same coefficient of $D_0$.
+
+\term{Explicit middle fields}If $A_l$ is the tuple of fibre classes over $q_l$, then $E=K_l(\sqrt{A_{lj}\delta_{r,j}}:j<4)$. On the first base use the shifted chart $A_0$. For $l\ne0$, interpolate $B_l$ satisfying $2B_l=C_l-C_0$ over $K_lK_0$. The possible difference by rational two-torsion is absorbed in the choice of $q_l$. Hence $A_l=A_0\delta(B_l)$ over this compositum, modulo squares. Restricting from $K_l$ loses exactly the class of $d_0$. It is recovered at 83, where $K_l$ is unramified and $v_{83}(d_0)=1$. The true fibre class has even valuation there, by local solubility of $V'$ and good reduction. The twenty entries of \file{middle.json} pass these checks. The conjugation masks are $64,70,73,75,79$ respectively.
+
+\theorem{2}{A factorization modulo squares}There are explicit $b_{li}\in K_l^\times$ such that
+\begin{equation}
+ \prod_l\Nm_{K_l/\Q}(b_{li})\equiv\beta_i\bmod\sq,\qquad
+ b_{li}\in K_l^{\times2}\prod_F\Nm_{F/K_l}(F^\times).
+ \label{eq:b}
+\end{equation}
+For the second assertion one may use respectively $31,30,23,24,24$ middle labels and two upper norm groups per label, giving 264 groups in total. This is a sufficient family for the four specified targets.
+
+
+\section{Verification of the norm conditions}
+\textit{Proof of Theorem 2.}\enspace A row $(n,x,y,z,q)$ in \file{weights.json} denotes $b_{li}=q(x+y\sqrt{d_l})$. The checks give $x^2-d_ly^2=n z^2$, $qz\ne0$, $\gcd(x,y,z)=\gcd(z,d_l)=1$. Multiplication of the five $n$ gives each $\beta_i$ modulo squares. The search used auxiliary primes splitting in two or more bases to adjust pairs of rational norms. A second binary system chose the rational factors $q$.
+
+\term{Local verification}Outside the 72 primes, the factors of $nq$ lie among 165 auxiliary primes, the largest being 2381. At all further primes each valuation of $b_{li}$ is even. Indeed if $p\mid z$ then $p\nmid d_l$ and primitivity forces $p$ to split, with the entire valuation $2v_p(z)$ on one branch. Good reduction and odd residue characteristic give unramified upper completions over the base there, so units are norms.
+
+At a place where $\Gamma$ covers $J(\Q_p)/2J(\Q_p)$ and the base splits, a label giving a split middle fibre permits a further shift yielding a split upper fibre. The verifier retains at least one such label for each required branch. At the remaining support places use a local point of $X$ with image $P$ in $J$. A half of $P+s C_l$ corresponds to the embedding with $\sqrt{d_l}$ sent to $-s\sqrt{d_l}$ for the local choice of root on the right. Try its translates by $\Gamma$ and repeat the division test. The opposite branch is checked to have square weight. The verifier keeps every middle label compatible with the local witness, allowing for the unknown two-torsion translation.
+
+At 137 the same branch gives both an unramified and a totally ramified completion of degree four. Together they supply all square classes. At 106207 an unramified completion suffices since the relevant valuations are even. The file \file{targets.py} checks the other branches, including nonsplit bases, and the real signs. It retains labels 0 and 16 for every base.
+
+\term{Global verification}Apply the gluing argument of \file{FIBRES.md} over each fixed $K_l$. For the sum of the permutation modules of the retained upper fields, the kernel of augmentation has trivial second Tate--Shafarevich group. Indeed the dual local kernel in degree one vanishes by gluing first over each $E$ and then over $K_l$. The proof uses labels 0 and 16 and the joint disjointness with any third retained label. The cross-field comparison also uses upper label 1 by conjugacy when two middle labels differ by 16. Thus the local tests give \eqref{eq:b}. \done
+
+
+\newpage
+\section{Reproducibility and scope}
+The source archive is a supplement to revision
+\href{https://github.com/qqhgdkktu/mathematical-proofs/commit/4bf74bc4a2603f07eee9ee0adadc6a41f147266f}{\texttt{4bf74bc4a260}}. The earlier inputs are fixed by that revision. Run the scripts with assertions enabled in the Python interpreter distributed with SageMath 10.10. The finite proofs use Lean 4.36.0 and its standard library.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Directory & Principal checks\\
+\midrule
+\file{sign3457} & \file{python3 -B replay.py}, \file{lean Orbit.lean}\\
+\file{point3457} & \file{sh verify.sh}\\
+\file{fibres3457} & \file{python3 -B middle.py}, \file{python3 -B targets.py}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ten trace computations use exact quadratic arithmetic for the coefficients and finite-precision local arithmetic for specialization. The second run increases the local precision and changes auxiliary root choices. The two calculations of the point constraints use nearest roots and pairwise differences. They share the curve and norm triples. Twenty-two known quadratic pairs serve as controls. The construction of the twenty quadratic weights can be repeated independently of the verification of their norms.
+
+Lean verifies the two binary systems, the recovered bit vector, the count for the valuation criterion, and the contradictions obtained from the supplied point equations. The passage from the variety to these data, the field enumeration and the local calculations are outside the formalization. AI tools assisted with the mathematical analysis, implementation and exposition. This note has not received external peer review.
+
+The right side of \eqref{eq:b} is a membership assertion. To use it for \eqref{eq:pairing} one still needs explicit upper norm representatives, compatible evaluations of the functions on $Y$, and a sum including every place of nontrivial support. By alternation and the previous descents, a nonzero value would force rank one, excluding extension by \cite[\S10]{orbit}. The rank remains between one and three. Neither the extension of S3457 nor the general septuple problem is decided.
+
+\begin{thebibliography}{9}\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{duj} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf\#page=9}{Open problems on Diophantine $m$-tuples and elliptic curves}, Problem 3.2.
+\bibitem{cv} B. Creutz and B. Viray, \href{https://arxiv.org/abs/1403.2924}{Two torsion in the Brauer group of a hyperelliptic curve}, Theorem 6.1.
+\bibitem{orbit} M. Aharodni, \old{torsion3457/orbits.pdf}{Torsion and elliptic orbits for the rational Diophantine sextuple S3457}, \S\S9--10.
+\bibitem{global} M. Aharodni, \old{global3457/pairing.pdf}{A global Cassels--Tate pairing and the 16-Selmer group of the Jacobian attached to S3457}.
+\bibitem{lift} M. Aharodni, \old{lift3457/lift.pdf}{Relative covers and a norm obstruction for the next descent on S3457}.
+\bibitem{proj} M. Aharodni, \old{tower3457/transport/README.md}{Signed transitions}, \old{tower3457/projectors/NOTES.md}{second projectors} and \old{global3457/local/README.md}{local coordinates for S3457}.
+\bibitem{fields} M. Aharodni, \old{divisor3457/fields.pdf}{Quadratic fields of rational divisor classes on the S3457 Jacobian}.
+\bibitem{div} M. Aharodni, \old{rank3457/divisors/DIVISORS.md}{Degree-two divisors on the six-factor curve for S3457}.
+\end{thebibliography}
+\end{document}
