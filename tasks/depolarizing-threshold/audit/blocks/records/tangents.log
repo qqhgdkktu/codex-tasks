@@ -1,0 +1,3 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+interval determinant [7.25717908534262633655823e+139 +/- 3.69e+115]
+PASS: 21 independent tangents, replacing Z by I destroys full rank

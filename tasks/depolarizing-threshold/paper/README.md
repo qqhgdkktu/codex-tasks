@@ -1,4 +1,8 @@
-# Rebuilding the preprint
+# Rebuilding the C11 preprints
+
+The 16 December [four-use](four-use.tex) and [five-use](five-use.tex) manuscripts are standalone LaTeX sources. Run `tectonic --outdir build paper/four-use.tex` and `tectonic --outdir build paper/five-use.tex` after creating `build` in the C11 task directory. The corresponding files in `reports` use the suffix `-en.pdf`. The [verification guide](../BLOCK-AUDIT.md) is separate from typesetting.
+
+## Earlier papers
 
 The editable Russian text is in [text_ru.py](text_ru.py). [report.py](report.py) creates the Word file, native footnotes, native Office Math expressions, data table and threshold figure. Run from `tasks/depolarizing-threshold/` in an environment with Python 3.12, python-docx 1.2.0, ReportLab 4.4.9, Poppler and LibreOffice.
 

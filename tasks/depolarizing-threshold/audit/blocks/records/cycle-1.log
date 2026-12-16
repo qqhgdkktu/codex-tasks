@@ -1,0 +1,35 @@
+97 data files. All 651 required character sectors covered.
+sites 5 files 40 sectors 75
+sites 6 files 57 sectors 576
+PASS 532101 dimensions 3 76 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 0.9
+PASS 532121 dimensions 3 67 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 1.4
+PASS 53291 dimensions 4 67 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 2.7
+PASS 54210 dimensions 3 56 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 2.8
+PASS 54211 dimensions 3 50 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 3.1
+PASS 54212 dimensions 3 54 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 3.3
+PASS 542131 dimensions 2 50 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 3.4
+PASS 542902 dimensions 3 56 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 3.6
+PASS 542912 dimensions 3 50 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 4.0
+PASS 542922 dimensions 3 54 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 4.2
+PASS 55211 dimensions 2 42 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 4.3
+PASS 558101 dimensions 3 104 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 6.5
+PASS 558121 dimensions 3 102 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 8.7
+PASS 66200 dimensions 3 160 P Q margins [1.0000 +/- 4e-10] [1.0000 +/- 3e-10] sec 10.7
+PASS 662011 dimensions 2 150 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 13.1
+PASS 66203 dimensions 3 152 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 15.1
+PASS 662101 dimensions 2 132 P Q margins [1.0000 +/- 5e-10] [1.0000 +/- 3e-10] sec 17.1
+PASS 662121 dimensions 2 132 P Q margins [1.0000 +/- 4e-10] [1.0000 +/- 3e-10] sec 19.5
+PASS 66221 dimensions 3 80 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 20.8
+PASS 662221 dimensions 2 85 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 21.4
+PASS 662241 dimensions 2 85 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 22.2
+PASS 662301 dimensions 2 38 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 22.3
+PASS 662321 dimensions 2 36 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 22.4
+PASS 66280 dimensions 3 85 P Q margins [1.0000 +/- 5e-10] [1.0000 +/- 3e-10] sec 22.8
+PASS 662901 dimensions 2 132 P Q margins [1.0000 +/- 4e-10] [1.0000 +/- 3e-10] sec 24.9
+PASS 662921 dimensions 2 132 P Q margins [1.0000 +/- 5e-10] [1.0000 +/- 3e-10] sec 27.1
+PASS 66301 dimensions 4 150 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 41.2
+PASS 663021 dimensions 3 156 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 48.2
+PASS 663041 dimensions 3 156 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 55.1
+PASS 663101 dimensions 3 132 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 60.5
+PASS 66320 dimensions 4 85 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 61.5
+PASS 663231 dimensions 3 80 P Q margins [1.0000 +/- 3e-10] [1.0000 +/- 3e-10] sec 63.2

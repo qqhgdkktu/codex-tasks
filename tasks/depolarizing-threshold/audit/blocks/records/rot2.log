@@ -1,0 +1,30 @@
+q 11069611/50000000 read 0.56
+added affine terms 3/2500 0 0 sector 2
+subtracted full norm coefficient 3/200000
+transposed (2, 3, 4) denominator bits 375
+transposed (2,) denominator bits 375
+transposed (3, 4) denominator bits 375
+P exact SHA256 afc1d8257e39ea0077cfe22f84bd0fbc337bdf786fc4ec8e4daecd7f8b0c5471
+computed P 389 bits 10.78
+00000 1547 ok 16 sec 16.68
+00001 1243 ok 32 sec 20.17
+00002 313 ok 48 sec 20.32
+00011 998 ok 64 sec 22.62
+00012 251 ok 72 sec 22.8
+00022 63 ok 80 sec 22.81
+00111 802 ok 96 sec 24.22
+00112 202 ok 112 sec 24.29
+00122 51 ok 120 sec 24.29
+00222 13 ok 128 sec 24.29
+01111 647 ok 144 sec 25.18
+01112 164 ok 152 sec 25.24
+01122 42 ok 160 sec 25.25
+01222 11 ok 164 sec 25.25
+02222 3 ok 168 sec 25.25
+11111 527 ok 184 sec 25.72
+11112 136 ok 200 sec 25.74
+11122 36 ok 208 sec 25.74
+11222 10 ok 216 sec 25.74
+12222 3 ok 220 sec 25.74
+22222 1 ok 224 sec 25.74
+PASS 11069611/50000000 blocks 84 pieces 224 max 558 sec 25.74

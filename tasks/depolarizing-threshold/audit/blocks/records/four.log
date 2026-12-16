@@ -1,0 +1,45 @@
+Integer C++ dot products: 1
+Pauli and elementary matrices PASS
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+independent stationary tangent directions PASS 21
+raw residual norm < [5.55013e-13 +/- 2.27e-20]
+0000 [0, 0, 16, 16] PD PASS
+0001 [4, 4, 28, 28] PD PASS
+0002 [0, 0, 31, 31] PD PASS
+0011 [16, 16, 48, 48] PD PASS
+0012 [5, 5, 27, 27] PD PASS
+0022 [0, 0, 5, 5] PD PASS
+0111 [34, 34, 109, 109] PD PASS
+0112 [7, 7, 24, 24] PD PASS
+0122 [1, 1, 5, 5] PD PASS
+0222 [0, 0, 1, 1] PD PASS
+1111 [36, 36, 94, 94] PD PASS
+1112 [10, 10, 22, 22] PD PASS
+1122 [3, 3, 5, 5] PD PASS
+1222 [1, 1, 1, 1] PD PASS
+2222 [0, 0, 0, 0] PD PASS
+face loss < [1.1098355e-13 +/- 4.64e-21]
+equal spin permutations PASS
+S nonzeros before rounding 212292 trace 2552
+entries 45805
+A nonzeros before rounding 98467 trace -
+entries 179083
+B nonzeros before rounding 2956175 trace -
+compress 0 7.18
+compress 1 18.23
+entries 3037210
+compress 2 35.7
+entries 3150694
+compress 3 56.02
+H >= I/64 PASS 61.33 seconds
+FINITE CHECKS FOR THE ENDPOINT PASS
+four-site complex input against 256 Pauli words PASS
+indefinite minor and wrong sign rejected PASS
+Tr(Y2 H) unscaled -3073969286685370498609469045621036107328197740503240401086408818688
+H tensor I on Sym^3 PASS blocks 15 max 102 sec 0.29
+primal q 55348057/250000000
+Q PASS blocks 15 max 102 sec 0.26
+Z PASS blocks 15 max 305 sec 0.8
+D PASS blocks 15 max 305 sec 0.82
+residual P PASS blocks 15 max 102 sec 0.44
+ALL CHECKS PASS 88.6 seconds

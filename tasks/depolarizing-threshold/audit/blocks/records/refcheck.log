@@ -1,0 +1,23 @@
+35 pairs checked, minimum released gap -6.661338147750939e-16
+released 2
+two lowest modes: Schur 11, determinant [2.409877311476e-16 +/- 6.48e-30] [7.029249854948e-19 +/- 3.63e-32]
+released 34
+two lowest modes: Schur 11, determinant [1.312801017540e-16 +/- 2.78e-29] [5.102315258507e-22 +/- 1.73e-35]
+entropy [0.0100000189008149037 +/- 1.22e-20]
+lo .22136574118 direct D [-1.81148901218142e-11 +/- 3.58e-26]
+hi .22136574120 bound on all W
+two lowest modes: Schur 11, determinant [1.623448244019e-11 +/- 2.42e-24] [5.282075745775e-14 +/- 4.03e-27]
+entropy [0.100000026586238016 +/- 3.95e-19]
+lo .22109477317 direct D [-3.29335459379575e-11 +/- 1.62e-26]
+hi .22109477320 bound on all W
+two lowest modes: Schur 11, determinant [1.931053954486e-11 +/- 1.78e-24] [1.143168367166e-13 +/- 3.54e-26]
+prism, exact minimum linear entropy 4/9, six cuts
+entropy [0.444444444444444444 +/- 4.45e-19]
+lo .22056888543 direct D [-7.14764729466896e-12 +/- 2.37e-27]
+hi .22056888544 bound on all W
+two lowest modes: Schur 11, determinant [1.049885679990e-11 +/- 4.13e-26] [1.033045133526e-13 +/- 6.69e-28]
+cyclic weight 0
+strict diagonal dominance [0.99999999999999978486482720023723445296036656164 +/- 7.48e-48]
+cyclic weight 1
+strict diagonal dominance [0.9999999999999955479571200938375885031407486 +/- 6.21e-44]
+cyclic controls PASS

@@ -1,0 +1,7 @@
+360 input diagnostics. Shifted maximum, minimum eigenvalue, unshifted failures, converged
+1.0000000000000786 -2.0729945537922845e-16 51 165
+shifted maximum for min linear entropy > .001 0.9896502073463609
+physical swap check 0 max error 2.688821387764051e-17
+physical swap check 1 max error 6.5052130349130266e-18
+physical swap check 2 max error 4.553649124439119e-18
+conditioning identities PASS

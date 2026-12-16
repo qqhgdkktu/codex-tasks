@@ -1,0 +1,4 @@
+critical q [0.221392221577124580617413155801719057485197571139 +/- 3.07e-49] slope h [44.043907 +/- 3.30e-7] contraction < [1.736e-75 +/- 3.04e-79]
+1 (6, 5) CacheInfo(hits=15, misses=18, maxsize=None, currsize=18) 0.02
+2 (54, 10) CacheInfo(hits=416, misses=342, maxsize=None, currsize=342) 0.118
+AFFINE BOUNDS PASS
