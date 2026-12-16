@@ -2,6 +2,9 @@
 
 ## 2026-12-16
 
+- Added the [height comparison](tasks/diophantine-septuple/quadratic3457/) for five fixed sextuples, including S3457. The proof is awaiting external review. Earlier bounds on a possible seventh element are retained for comparison.
+- Added the [octic calculation](tasks/diophantine-septuple/ideals3457/), [successive lifts](tasks/diophantine-septuple/ray3457/) and [exact examples](tasks/diophantine-septuple/lift00/). The ramified-prime test now checks the unit after removal of its valuation. This work concerns a separate descent.
+
 - Added the [degree-512 models for S3457](tasks/diophantine-septuple/upper3457/), the thirteen-field norm criterion and a finite obstruction to the proposed representatives. The second system of norm products agrees locally at 701 primes and at infinity. All four products fail at 5167. The next Cassels–Tate value remains open.
 
 - Recovered the [eight signs for S3457](tasks/diophantine-septuple/sign3457/), which select mask 87. The [point certificates](tasks/diophantine-septuple/point3457/) exclude the remaining quadratic fields up to absolute squarefree radicand ten billion for classes outside the known subspace modulo two. The [twenty quadratic norm factors](tasks/diophantine-septuple/fibres3457/) do not yet determine the next global pairing.

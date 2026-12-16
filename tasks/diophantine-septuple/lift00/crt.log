@@ -1,0 +1,5 @@
+aux p, base branches 129 159
+Counter({('forbidden', 1): 916, ('forbidden', -1): 916, 'different parity': 0, ('zero', 1): 0, ('zero', -1): 0})
+aux p, base branches 129 159
+Counter({('forbidden', 1): 916, ('forbidden', -1): 916, 'different parity': 0, ('zero', 1): 0, ('zero', -1): 0})
+Counter({('tested', 1): 2544, ('tested', -1): 2544, ('remaining odd and split', 1): 179, ('remaining odd and split', -1): 179})

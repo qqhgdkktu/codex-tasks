@@ -1,0 +1,22 @@
+Hensel witnesses, auxiliary primes, largest 3719 1637 800419
+verified field 0 (0, 2, 0)
+verified field 1 (0, 16, 0)
+verified field 2 (0, 19, 16)
+verified field 3 (0, 24, 0)
+verified field 4 (9, 4, 16)
+verified field 5 (9, 16, 16)
+verified field 6 (9, 31, 16)
+verified field 7 (13, 1, 0)
+verified field 8 (13, 10, 16)
+verified field 9 (16, 6, 0)
+verified field 10 (16, 26, 0)
+verified field 11 (25, 6, 0)
+verified field 12 (25, 7, 0)
+Exact product identities 4
+auxiliary K-places 11184
+exact conics 208
+nonsplit R-classes tested 57
+odd auxiliary R-places 7826
+split nonzero R-classes 144
+support and real K-places 6624
+trivial above K 6427

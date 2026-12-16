@@ -1,0 +1,2 @@
+'S3457.Masks.all_masks' depends on axioms: [propext]
+S3457.Masks.all_masks : inputs.length = 52 ∧ (inputs.all fun rs => remaining rs == [0, 15]) = true

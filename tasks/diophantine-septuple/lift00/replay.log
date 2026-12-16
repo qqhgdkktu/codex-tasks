@@ -1,0 +1,28 @@
+h=2: product, both factors, construction, relative norm, degree 16 checked
+h=3: product, both factors, construction, relative norm, degree 16 checked
+sign=1: relative norm and degree 32 checked
+sign=-1: relative norm and degree 32 checked
+inert 6599 L3 v(+),v(-),v(alpha),v(beta),residue norms (-1, -1, 0, 0, 4846) (0, 0, 0, 0, 2635)
+inert 12041 L2 v(+),v(-),v(alpha),v(beta),residue norms (2, 2, 0, 0, 39) (1, 1, 0, 0, 5536)
+inert 1975399 L23 v(+),v(-),v(alpha),v(beta),residue norms (0, 1, 0, 0, 1634971) (0, 0, 0, 0, 845511)
+split 2767 4 1 (1, 1, 1, 0, 2115)
+split 2767 12 0 (0, 0, 1, 1, 1397)
+split 2767 10 0 (-1, -1, 0, 1, 1973)
+split 2767 14 0 (0, 0, 1, 1, 1490)
+split 2767 8 0 (0, 0, 1, 1, 1523)
+new obstruction 1499 6 0 (0, 0, 1, 0, 1130)
+variant 6599 orders (+,-) (-1, -1) (0, 0) residue norms 4846 2635
+variant 12041 orders (+,-) (2, 2) (1, 1) residue norms 39 5536
+variant 1975399 orders (+,-) (0, 1) (0, 0) residue norms 1634971 845511
+variant 409 orders (+,-) (1, 0) (0, 0) residue norms 226 168
+Modified U2: both signs require factors from all three subfields.
++1-L2 [[2767, 1381, 1072, 1360, 1990, 617], [[4, 1, 1, 2115], [12, 0, 0, 1397]]]
++1-L3 [[2767, 1381, 1072, 1360, 1990, 617], [[10, -1, 0, 1973], [14, 0, 0, 1490]]]
++1-L23 [[2767, 1381, 1072, 1360, 1990, 617], [[4, 1, 1, 2115], [8, 0, 0, 1523]]]
+-1-L2 [[2767, 1381, 1072, 1360, 1990, 617], [[4, 1, 1, 2115], [12, 0, 0, 1397]]]
+-1-L3 [[2767, 1381, 1072, 1360, 1990, 617], [[10, -1, 0, 1973], [14, 0, 0, 1490]]]
+-1-L23 [[2767, 1381, 1072, 1360, 1990, 617], [[4, 1, 1, 2115], [8, 0, 0, 1523]]]
+Both signs obstructed even after any one subfield multiplier.
+aux p, base branches 129 159
+Counter({('forbidden', 1): 916, ('forbidden', -1): 916, 'different parity': 0, ('zero', 1): 0, ('zero', -1): 0})
+Counter({('tested', 1): 2544, ('tested', -1): 2544, ('remaining odd and split', 1): 179, ('remaining odd and split', -1): 179})

@@ -1,0 +1,5 @@
+'S3457.Quadratic.slopeObstruction' depends on axioms: [propext, Quot.sound]
+'S3457.Quadratic.nonzeroDifference' does not depend on any axioms
+S3457.Quadratic.slopeObstruction (a b c : Nat) (ha : a < 83) (hb : b < 83) (hc : c < 83)
+  (h₁ : (62 * a + 34 * b) % 83 = 1) (h₂ : (50 * a + 31 * b) % 83 = 0) (h₃ : 76 * c % 83 = 1)
+  (equal : (2 * a * 3 + b * (79 - 3 - 0) + 2 * 27) % 83 = (4 * c * 1 + 27) % 83) : False

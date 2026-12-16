@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Octic norm classes for the Diophantine sextuple S3457},
+ pdfauthor={Mikita Aharodni},pdfsubject={A reduction of the 32-descent problem for a genus-two Jacobian},
+ pdfkeywords={rational Diophantine septuple, S3457, Cassels--Tate pairing, multiquadratic norms}}
+\title{Octic norm classes for the Diophantine sextuple S3457}
+\author{Mikita Aharodni}
+\date{16 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Octic norm classes for S3457}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/7454373e17b3d401d1dff703380e11225e75d04a/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Octic norm classes\\[1.5pt]
+for the Diophantine sextuple S3457\par}
+\vspace{6pt}
+{\large Local obstructions, quartic corrections and a further norm reduction\par}
+\vspace{13pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 16 December 2026\quad\textbullet\quad Research note for technical review\par}
+\vspace{10pt}
+\term{Abstract}For the genus-two Jacobian associated with the rational Diophantine sextuple S3457, we construct four products of norms from fields of degree eight. Each of the 156 initial octic factors fails a necessary local condition for a further lift. Multiplication by a scalar in a specified quartic subfield removes the obstruction in each case. We give all the scalars and prove a local criterion for the resulting norm classes. This reduces the construction of intermediate elements of degree sixteen to 104 products of quadratic norms. Each pair of equations requires four independent factor classes modulo the quadratic base. The next Cassels--Tate pairing remains unevaluated.
+
+\section{The sextuple and the norm problem}
+The extension problem \cite{duj} leads to a descent on the genus-two curve attached to the following sextuple $T$, denoted by S3457.
+\[
+\setlength{\arraycolsep}{12pt}\begin{array}{ccc}
+ -\dfrac{181808800736923360}{103234096766200689}&
+ -\dfrac{55}{36}&-\dfrac{27}{20}\\[13pt]
+ \dfrac{1472041960599823717}{3004892616524890580}&
+ \dfrac59&\dfrac{16496323485300585792}{29072855521122340205}.
+\end{array}
+\]
+The condition is $x\in\Q\setminus(T\cup\{0\})$ with $1+ax\in\{u^2:u\in\Q\}$ for every $a\in T$. Zero is a permitted square. A necessary condition is a rational point on $C:y^2=\prod_{a\in T}(1+ax)$. Write $J$ for its Jacobian.
+
+The earlier descent \cite{global,sign,upper} specifies four rational square classes $\beta_j$ and thirteen fields $F_i$ of degree 512. Section~2 specifies three fields $M_{ih}$ of degree eight in each $F_i$. Bars on norms denote passage to square classes.
+
+\theorem{1}{Octic representatives}Assume the field identifications, local solubility and descent data of \cite{global,sign,fibre,upper}. For $0\le i<13$, $0\le j<4$ and $h\in\{0,2,3\}$ the elements $W_{ijh}$ of Section~4 satisfy
+\begin{equation}
+\boxed{\quad W_{ijh}\in \overline{\Nm}_{F_i/M_{ih}}(F_i^\times),
+  \qquad \prod_{i=0}^{12}\overline{\Nm}_{M_{ih}/\Q}(W_{ijh})=\beta_j .\quad}
+\label{eq:main}
+\end{equation}
+Each product uses one fixed $h$. The first assertion is an existence result for the upper preimages. The elements supplied explicitly are in $M_{ih}$. No compatibility among three independently chosen upper preimages is asserted.
+
+
+\newpage
+\section{Fields, labels and square classes}
+We use the split quintic model and the ordered basis $T_0,\dots,T_3,D_0,\epsilon_1,\epsilon_2$ of the two-Selmer group in \cite{global}. For a bit mask $r$, let $\delta_r$ denote its Kummer tuple, with the low bit first. Put
+\begin{equation}
+ \beta_j=\prod_{\substack{0\le k<4\\k\ne j}}\delta_{32,k},
+ \qquad 0\le j<4.                                             \label{eq:beta}
+\end{equation}
+The data file \file{fast\_cert.json} records these coordinates as the sixth basis row. Write $S$ for the 72 finite primes of the two-descent support.
+
+Each label $(l,m,t)$ denotes the tower in \cite{upper}. Fix a label and suppress $i$. With $a_j\in K^\times$ and $G_j\in E^\times$ as in that construction, set
+\begin{align}
+ K&=\Q(\sqrt{d_l}), & E&=K(\sqrt{a_0},\ldots,\sqrt{a_3}),\\
+ R&=K(\sqrt{a_1}), & M_h&=R(\sqrt{a_h})\quad(h=0,2,3),\\
+ F&=E(\sqrt{G_0},\ldots,\sqrt{G_3}). &&
+\end{align}
+The degrees of $K,R,M_h,E,F$ over $\Q$ are respectively $2,4,8,32,512$. The coefficient archives supply $a_j$ and $g_j$. Take $G_j=g_j$ for $t=0$, and $G_j=g_j\delta_{16,j}$ for $t=16$, using the stored twist representatives.
+
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+Base $l$ & Indices $i$ & Pairs $(m,t)$ in that order\\
+\midrule
+0 & $0,1,2,3$ & $(2,0), (16,0), (19,16), (24,0)$\\
+9 & $4,5,6$ & $(4,16), (16,16), (31,16)$\\
+13 & $7,8$ & $(1,0), (10,16)$\\
+16 & $9,10$ & $(6,0), (26,0)$\\
+25 & $11,12$ & $(6,0), (7,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\term{Unramified places}Outside $S$, the field extensions above $K$ are unramified at every place, including those where $K/\Q$ ramifies. Indeed the locally soluble covering tower admits compatible local origins obtained from a point at its top. Subtracting these origins turns its successive maps into doubling on $J$. The additional translations are by points over the relevant local fields. At an odd prime of good reduction the abelian scheme is proper and multiplication by two is finite étale. Taking halves of an integral section therefore gives an unramified algebra. Repeat after each translation. This argument concerns the extensions over $K$, so no restriction on the ramification of $K/\Q$ is needed.
+
+\term{The question at one place}For a subfield $M$ between $K$ and $E$, a local norm class at $v$ means an element of
+\begin{equation}
+ M_v^{\times2}\prod_{w\mid v}\Nm_{F_w/M_v} F_w^\times .
+ \label{eq:local}
+\end{equation}
+Different completions may supply different factors. In particular at an unramified place every unit occurs. An odd valuation requires at least one odd residue degree.
+
+
+\section{A local criterion for a single upper field}
+\theorem{2}{Coordinate subfields}Let $F$ be any of the 264 labelled fields of \cite{upper}, with the same hypotheses as Theorem~1. Let $M=K(\sqrt{a_j}:j\notin I)$, for an arbitrary subset $I$ of $\{0,1,2,3\}$. A class in $M^\times/M^{\times2}$ is a norm class from $F$ if and only if it satisfies \eqref{eq:local} everywhere.
+
+\textit{Proof.}\enspace Write $G_L$ for the absolute Galois group of a field $L$ in a fixed algebraic closure, and $P=\mathrm{Ind}_{G_F}^{G_M}\F_2$. Put $B=\ker(P\to\F_2)$ for the augmentation. By Shapiro's lemma the map on $H^1$ is the norm on square classes. The obstruction for an everywhere local norm lies in $\Sha^2(M,B)$, the kernel of localization. By Poitou--Tate duality \cite[I, Thm.~4.10]{milne} it suffices to show
+\begin{equation}
+                   \Sha^1(M,P/\F_2)=0 ,                         \label{eq:sha}
+\end{equation}
+where $\F_2$ is the diagonal line. The connecting homomorphism sends an element of \eqref{eq:sha} to a locally trivial Brauer class. It vanishes by the Brauer local-global principle. Thus the original element lifts to a quadratic character $\chi_F$ of $G_F$. At each $v$ its restrictions at all places over $v$ come from a single character over $M_v$.
+
+Consequently any two transports of $\chi_F$ agree on the absolute group of the compositum of their fields. Indeed their difference is locally zero there, so is zero by the local-global principle for squares. In particular the character is invariant under the normalizer of its field.
+
+\term{Conjugates over $E$}The sign change of $\sqrt{a_j}$ multiplies the four upper classes by the coordinates of $\delta_{15\oplus 2^j}$, where $\oplus$ is bitwise exclusive or. The 2,112 identities in \file{transport.py} check this for the 132 pairs $(l,m)$. Rational twists preserve them. Thus the conjugates over $M$ have labels
+\[
+             H=\langle15\oplus 2^j:j\in I\rangle\subseteq\F_2^4 .
+\]
+Here $|H|=2^{|I|}$, since the four masks are independent. Let $D$ be the span of the five $d_l$ and $\Delta_s$ the span of the four coordinates of $\delta_s$ over $\Q$ modulo squares. We use the independence of the four upper classes modulo rational classes over $E$ and the rational square-class kernel $\langle d_l\rangle$ for $E$, as established in \cite{fibre,upper}. Eliminating the four common classes shows that two distinct conjugates are disjoint over $E$ when $\dim(D+\Delta_{r\oplus s})=9$. Three with labels $r,s,t$ are jointly disjoint if
+\begin{equation}
+               \dim(D+\Delta_{r\oplus s}+\Delta_{r\oplus t})=13.
+               \label{eq:rank}
+\end{equation}
+For example, the four common coefficients of a relation among three sets of radicands must cancel. The two remaining rows therefore give a relation among the two sets of four difference classes modulo $D$. The rank certificates in \file{descent.py} use Legendre symbols at odd unit primes below 2400. Full rank after this map proves independence before applying it.
+
+
+\term{Gluing}For each nonempty $I$, the pair test holds for every distinct pair. Starting with two labels we can attach each further label using \eqref{eq:rank} with two already attached. The file \file{descent.log} lists all fifteen orders. For instance for $M=R$ start with $0,14$ and use
+\[
+ (0,14,5),\ (5,14,2),\ (0,14,7),\ (0,5,9),\ (0,5,11),\ (0,5,12).
+\]
+For the first two fields their absolute subgroups are normal in $G_E$ and generate it. The transported characters agree on the intersection and are invariant under $G_E$. Addition on products therefore defines a unique character $\chi_E$ of $G_E$. Given a jointly disjoint triple, the intersections of the third subgroup with the first two generate the third subgroup, as is seen in the direct product of the three Galois groups. Hence the character also restricts correctly there. Induction and uniqueness imply invariance of $\chi_E$ under $G_M$.
+
+\term{Extension to $G_M$}We first record that
+\begin{equation}
+          \tau\in G_M,\quad \tau^2\in G_F
+                 \quad\Longrightarrow\quad \chi_F(\tau^2)=0.      \label{eq:fr}
+\end{equation}
+Take a finite normal extension over $M$ containing $F$ and the field cut out by $\chi_F$. By Chebotarev, after choosing a prime above an unramified place, a Frobenius has the same image as $\tau$ in this quotient. Its square lies in $G_F$, where it has the same character value as $\tau^2$. The local character over $M_v$ kills this square.
+
+For $\sigma\in G_M\setminus G_E$, the fields $F$ and $\sigma^{-1}F$ are distinct and disjoint over $E$. Since $\sigma^2\in G_E$, choose $z\in G_E$ trivial on $F$ and acting as $\sigma^{-2}$ on $\sigma^{-1}F$. Then $(\sigma z)^2=(\sigma z\sigma^{-1})\sigma^2 z$ fixes $F$. By invariance and \eqref{eq:fr},
+\[
+          \chi_E(\sigma^2)=\chi_E((\sigma z)^2)=0 .
+\]
+This holds also for $\sigma\in G_E$. The finite quotient $G_M/\ker\chi_E$ has exponent at most two. A linear functional on the image of $G_E$ extends to this vector space. For $I=\varnothing$, apply \eqref{eq:fr} directly to $\chi_F$ since $F/E$ is elementary abelian and $\chi_F$ is invariant. Thus in either case $\chi_F$ is the restriction of a character over $M$. This proves \eqref{eq:sha}. Necessity follows by localization. \done
+
+\term{A second finite check}Over each of the thirteen quartic fields the six cup products of the three remaining Kummer characters, allowing repetitions, have rank six on the indicated split localizations. This also gives injectivity of inflation in degree two for the elementary abelian quotient $\mathrm{Gal}(E/R)$, whose degree-two cohomology has this monomial basis. The proof above does not require this alternative test.
+
+
+\section{Exact octic norms and a failed scalar correction}
+Fix indices $i,j$ and put $a=a_1$. All subscripts in the input files start at zero. The entry $4i+j$ of \file{factors.json} supplies integers $n,X,Y,z,q$ and four pairs $(x_k,y_k)\in K^2$. They satisfy
+\begin{equation}
+ X^2-d_lY^2=nz^2,\qquad b=q(X+Y\sqrt{d_l})=x_k^2-a_k y_k^2 .
+ \label{eq:base}
+\end{equation}
+Put $x=x_1$, $y=y_1$. The last factor $T'\in K^\times$ of the certificate gives $u=T'(x+y\sqrt a)\in R^\times$. The four products of the $n$ over $i$ represent \eqref{eq:beta}. In particular
+\begin{equation}
+ \Nm_{R/K}u=(T')^2b,\qquad
+ \Nm_{R/\Q}u=n\bigl(qz\Nm_{K/\Q}T'\bigr)^2 .
+\end{equation}
+
+For $h=0,2,3$, set $r=a_h$. The four entries in \file{octic.json} are the coefficients of
+\begin{equation}
+ V_h=A_h+B_h\sqrt r,\quad A_h,B_h\in R,\qquad A_h^2-r B_h^2=u .
+ \label{eq:v}
+\end{equation}
+To find them, write $v=T'(x_h+y_h\sqrt r)$. Then
+$\Nm_{M_h/R}(u+v)=2T'(x+x_h)u$. We split the scalar $2T'(x+x_h)$ as a product of two norms over $K$, with radicands $r$ and $ar$, and divide $u+v$ by the product of the corresponding elements. This gives \eqref{eq:v}, which can be checked without repeating the search.
+
+\term{Obstruction}For each of the 156 elements $V_h$, \file{obstructions.json} gives an odd prime and two places of $M_h$ above the same place of $K$. At each of these places every continuation to $F$ has even residue degree. The two valuations of $V_h$ have opposite parity. Hence no element of $K^\times V_h$ is a norm class from $F$.
+
+For example, take $(i,j,h)=(0,0,0)$ and $p=2767$. The residues of the base root and the four middle roots are
+\[
+             (1381,\ 1072,\ 1360,\ 1990,\ 617).
+\]
+In the order $(++),(-+),(+-),(--)$ for the signs of $\sqrt{a_1},\sqrt{a_0}$, the valuations are $0,1,1,0$. In each of the last two positions, every choice of the other two signs makes at least one $G_k$ a nonsquare unit. Thus an odd valuation is impossible in either position for a norm. A scalar from $K$ changes both by the same amount.
+
+\term{The correction}The search instead allows $t_h\in R^\times$ and sets
+\begin{equation}
+                W_h=t_h V_h,\qquad \Nm_{M_h/R} W_h=t_h^2u .
+                \label{eq:w}
+\end{equation}
+This freedom exhausts the fibre modulo squares. Indeed a quotient of square norm can be divided by a square root of that norm in $R$ to obtain norm one. By Hilbert 90 it is then $s/\bar s=s^2/\Nm(s)$. The complete list of $t_h$ is in \file{corrected.json}.
+
+
+\section{Verification at every place}
+\textit{Proof of Theorem~1.}\enspace Equations \eqref{eq:base}--\eqref{eq:w} prove the rational products. We justify the tests for the first assertion. As an intermediate check we verify separately that $u$ is a norm class from $F$ over $R$.
+
+\term{At $S$ and infinity}Start with $K_v$ and evaluate the elements in its extensions. Local squares can be removed by the identity
+\begin{equation}
+   (z+\lambda)^2=2(x+\lambda)z,\quad
+   z=x+y\sqrt a,\quad \lambda^2=x^2-ay^2 .
+   \label{eq:remove}
+\end{equation}
+Choose a sign with $x+\lambda\ne0$. Thus $z$ is square in the quadratic algebra exactly when its norm is square and $2(x+\lambda)$ is square or $a$ times a square. If the algebra splits this tests both entries. For $y=0$ take $\sqrt{x}$ or $\sqrt{x/a}\sqrt a$ directly. Otherwise choose a sign making $w=\sqrt{(x+\lambda)/2}$ a base-field element and use $w+(y/2w)\sqrt a$ whenever $z$ is square in the quadratic field.
+
+For a remaining nonzero local class we use the completions recorded in \cite{upper}. We evaluate the four $G_k$ again at each specified choice of roots. In the completions used, each step is split or quadratic. A split step imposes no condition. An unramified step supplies the units. For an odd totally ramified quadratic step the norm of a uniformizer gives the odd generator and the norm of a unit is a square unit. For two successive ramified steps, the norm of an upper uniformizer is a lower uniformizer times a unit after the first step, hence has the stated generator after the second. Over a nonsplit quadratic middle completion we test the quadratic norm by the Hilbert symbol. For classes $(e,u)$ and $(f,v)$ with valuation bits $e,f$ and nonsquare unit bits $u,v$, its exponent at odd residue cardinality $q_0$ is
+\[
+                     ev+fu+ef(q_0-1)/2\pmod 2 .
+\]
+The certificates at the real and dyadic places use local squares or degree-one completions. All tests use the signs of the roots of the same completion.
+
+\term{Away from the marked primes}At a place of $K$ away from $S$ the middle radicands have even valuations. Dividing each root by the corresponding uniformizer power gives a unit root. The resulting monomials form an integral basis of the local product because the quadratic algebras are étale. The least valuation of the normalized coefficients equals the least valuation over the components. This gives a finite test for the parity of all valuations outside a prescribed set.
+
+For $u$, the ideal $((T'x)^2,a(T'y)^2)$ has valuation twice this minimum. Outside $S$ and the auxiliary primes, $\vv(b)$ is even. Indeed the factors of $nq$ are checked, and primitivity of $(X,Y,z)$ prevents simultaneous divisibility of $X+Y\sqrt{d_l}$ at both places of a split prime away from $2d_l$. At a ramified prime outside $S$, the valuation follows from the norm, with the separate check below.
+
+
+\term{Two ideals for an octic element}Write $W=U+V\sqrt a+(C+D\sqrt a)\sqrt r$. Put $B=K(\sqrt r)$ and $\Nm_{M_h/B}W=E'+F'\sqrt r$. Check the two fractional ideals of $K$
+\begin{equation}
+ \mathfrak a=(U^2,aV^2,rC^2,arD^2),\qquad
+ \mathfrak b=((E')^2,r(F')^2).                                    \label{eq:ideals}
+\end{equation}
+Their exponents are multiples of four outside the marked places. For $u$, the analogous ideal test and the even valuation of $\Nm_{R/K}u$ imply even valuations on both split factors, or on the single nonsplit factor by the minimum test. The same argument applies to $\Nm_{M_h/B}W$, since its norm to $K$ is that of $t_h^2u$.
+
+When $a,r$ both split, the four valuation parities of $W$ form a two by two array. The products down rows and columns are the two quadratic projections. Even row and column sums force all four entries to agree. If one radical is nonsplit, the corresponding quadratic field is unramified of degree two. Over it the other radical splits. The two valuations then have even sum, so again their parities agree. The minimum from $\mathfrak a$ makes the common parity even.
+
+\term{Checking the ideals}Away from $2d_l$ the basis of an ideal in Hermite normal form has shape $m(N,f+\sqrt{d_l})$. The primitive part can involve only one of the primes above each split rational prime and no inert prime. Consequently it suffices to check fourth powers in the numerator and denominator of $m$ and in $N$ after stripping the excluded primes. For $p\mid d_l$ outside $S$ we use the valuation of the ideal norm, since the residue degree is one. In \eqref{eq:base}, $n$ is squarefree and the chosen $n$ have no prime factor in $d_l$ outside $S$. This last assertion is also checked in the replay.
+
+\term{Auxiliary places}At the first set of auxiliary primes, the 3,719 tuples in \file{branches.json} specify branches above 1,637 rational primes. The code checks the roots and all four upper residue classes. Each odd valuation used must admit a branch above the same place with four nonzero square residues. Hensel's lemma supplies a degree-one completion. To reject a branch we require an actual nonsquare unit, so a zero residue never suffices for either conclusion.
+
+For the additional primes in \file{corrected.json}, $a$ is a square and $r$ is a nonsquare unit. In $\F_p[s]/(s^2-r)$ the verifier exhibits a split extension to $F$ over each of the two places of $M_h$, testing a nonzero residue for squareness via its norm to $\F_p$. The other places over each auxiliary prime undergo the minimum and projection tests above unless they too have their own witnesses. This proves \eqref{eq:local} everywhere. Theorem~2 now gives \eqref{eq:main}. \done
+
+
+\section{Two quadratic norm products over the quartic field}
+The next reduction makes use of one corrected element and three uncorrected ones. This avoids having to prescribe the norm of a common upper element at three different octic subfields. Set $b_0=a_0$, $t=t_0$, $W=W_0$ and, for $h=2,3$, put
+\begin{equation}
+              c_h=2t(A_0+A_h)\in R^\times .                        \label{eq:ch}
+\end{equation}
+The program \file{next\_step.py} verifies nonvanishing and the identities below for all 104 right sides. Write $L_h=M_0(\sqrt{a_h})$, a field of degree sixteen.
+
+\theorem{3}{Reduction to degree four}For each of these right sides the equation
+\begin{equation}
+        (X_h^2-a_hY_h^2)(Z_h^2-b_0a_hD_h^2)=c_h,\qquad
+                      X_h,Y_h,Z_h,D_h\in R                       \label{eq:next}
+\end{equation}
+is soluble under the assumptions of Theorem~1. Explicit solutions for both $h$ suffice to construct an element of $E$ whose norm to $M_0$ represents $W$.
+
+\textit{Proof.}\enspace From \eqref{eq:v},
+\begin{equation}
+             \Nm_{L_h/M_0}\bigl(t(V_0+V_h)\bigr)=c_h W .
+\end{equation}
+By Theorem~1 and transitivity, $W$ is a norm modulo squares from $L_h$ to $M_0$. Every square in $M_0$ is itself a norm in this quadratic extension. Hence $c_h$ is an exact norm.
+
+For clarity put $r=a_h$. If $(x+y\sqrt{b_0})^2-r(z+w\sqrt{b_0})^2=c_h$ with $x,y,z,w\in R$, then $xy=rzw$. For $y\ne0$ put $q=z/y$. Substituting $x=rqw$ gives
+\[
+                 c_h=(y^2-rw^2)(b_0-rq^2).
+\]
+The second factor is $b_0(1-b_0r(q/b_0)^2)$ and $b_0=(-b_0r)/(-r)$ is a product of the two types of norms in \eqref{eq:next}. For $y=0$ either $z=0$ or $w=0$, giving a single norm of the required type. This proves solubility.
+
+For any solutions take
+\[
+ U_h=\frac{t(V_0+V_h)}
+ {(X_h+Y_h\sqrt{a_h})(Z_h+D_h\sqrt{b_0a_h})}.
+\]
+Both $U_h$ have norm $W$ to $M_0$. Choose a sign for $U_3$ making $T_0'=\Tr_{L_2/M_0}U_2+\Tr_{L_3/M_0}U_3$ nonzero. Both traces cannot vanish, since then $a_2/a_3$ would be square in $M_0$. Expanding as above gives
+$\Nm_{E/M_0}(U_2+U_3)=(T_0')^2 W$. \done
+
+The construction gives no automatic control of the class of this sum in $E^\times/(E^{\times2}\Nm_{F/E}F^\times)$. Local tests in $E$ are still required.
+
+
+\newpage
+\section{Four independent factor classes in each pair}
+The right sides of \eqref{eq:next} also give a restriction on how the equations may be solved. For a solution write $P_h=X_h^2-a_hY_h^2$ and $Q_h=Z_h^2-b_0a_hD_h^2$. Thus $P_hQ_h=c_h$. The next statement applies to the particular right sides in \eqref{eq:ch}.
+
+\theorem{4}{Independence modulo the quadratic base}For each of the 52 pairs $(i,j)$, every simultaneous solution of \eqref{eq:next} for $h=2,3$ gives four linearly independent classes
+\begin{equation}
+                      P_2,\ Q_2,\ P_3,\ Q_3
+           \qquad\text{in } R^\times/(K^\times R^{\times2}).
+\end{equation}
+
+\textit{Proof.}\enspace At a place of $K$ split in $R$ let $v_+,v_-$ be the two valuations above it. The functional
+\[
+           \lambda_v(g)=v_+(g)-v_-(g)\pmod 2
+\]
+vanishes on $K^\times R^{\times2}$. Choose an odd place at which $b_0$ is a nonsquare unit and the two $a_h$ are units. Exactly one of $a_h,b_0a_h$ is nonsquare. The factor corresponding to this nonsquare is an unramified quadratic norm at both places, so both valuations are even. The other factor has $\lambda_v$ equal to $\lambda_v(c_h)$. This determines the row of four bits independently of the solution.
+
+For each pair the file \file{independence.json} gives three such rows. The only binary masks perpendicular to all three are $0$ and $15$. In the first pair, for example, the witnesses are
+\begin{center}\small
+\begin{tabular}{rrrrc}
+\toprule
+$p$ & $\sqrt{d_l}$ & $\sqrt{a_1}$ & Mask & $(P_2,Q_2,P_3,Q_3)$ bits\\
+\midrule
+1831 & 1599 & 971 & 6 & $(0,1,1,0)$\\
+2887 & 2832 & 1812 & 9 & $(1,0,0,1)$\\
+4931 & 4530 & 1175 & 5 & $(1,0,1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining nonempty mask corresponds to $c_2c_3$. Its norm from $R$ to $K$ is nonsquare, as witnessed by a separate residue calculation for each pair. For $(i,j)=(0,0)$ use $p=73$ and $\sqrt{d_l}\equiv4$. Every element of $K^\times R^{\times2}$ has square norm, so this rules out the last relation. \done
+
+In particular, setting either factor to one cannot work. The separate file \file{both.json} gives two direct witnesses per equation, using 66 distinct primes, all at most 14557. The test does not constrain a different choice of octic representatives or exclude the existence of solutions to \eqref{eq:next}.
+\newpage
+
+\section{Construction and independent checks}
+\term{Choosing the factors}The construction uses small subfields, a strategy also used for other computational problems in \cite{norm}. A direct inclusion of a lower element into a field of even relative degree would give a square norm. We use relative norms in the opposite direction.
+
+At each marked rational place, allocate the unit and valuation bits of $\beta_j$ to the completions in \cite{upper}. To make rational representatives $n$ agree with these choices, a prime with branches in two fields can be inserted in both corresponding factors. This preserves the rational product modulo squares. On the quadratic level solve the first equation of \eqref{eq:base} and use the scalar $q$ to choose the required local orientations. A quadratic norm over $K$ can be solved by transferring a ternary equation to a pair of forms in six rational variables, with a lattice adjusted for the common ideals of the coefficients \cite{tower}.
+
+\term{Choosing a quartic scalar}At a split auxiliary place the valuation parities of $V_h$ form a two by two array. Multiplication by $t_h=H+Y\sqrt a$ changes both entries of either row by the same bit. First place each required odd valuation of $u$ on a permitted column of its row. The sum of the two row changes prescribes the parity of $\Nm_{R/K}t_h$. The projection to $K(\sqrt r)$ determines this parity away from the marked places. Its common coefficient ideal supplies the initial ideal for the norm search.
+
+Use the norm form on a basis of that ideal, allowing a square factor and a factor on the support. Adjust the resulting $K$-class by binary linear algebra on local square classes, allowing extra places at which $a$ splits, $r$ is inert and $F$ splits over both octic places. Solve $H^2-aY^2=s$ over $K$ for the chosen $s$. One common correction in $K$ remains. The minimum ideal of the four coefficients, adjusted for the marked branches, determines its required valuation parity. The search only needs one solution. Completeness of the trial basis and knowledge of a class group are unnecessary for verification.
+
+\term{Counts}The table gives totals over all input rows. A place can occur in many rows. A single base place may contribute more than one nonzero class. In particular $326+277$ counts components over $591$ base places.
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Test for corrected octic factors & Count\\
+\midrule
+Places of $K$ above $S$ or infinity, with multiplicity & 19,872\\
+Among these, square in every octic component & 19,281\\
+Nonzero classes in components split over the base place & 326\\
+Nonzero classes in quadratic components & 277\\
+\midrule
+Odd valuations at split auxiliary octic places & 23,478\\
+Extra places of $K$ with two quadratic octic components & 7,923\\
+Other conjugate base places checked by the minimum test & 20,505\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\term{Audit}A local orientation must use the same nonsquare representative for all four middle roots. Replacing it by a different one while retaining the sign mask changed fourteen search records. We recomputed these, testing the completed factors in the original orientations. At an odd ramified prime $p\mid d_l$ the residue unit of a quotient with denominator $L$ must also include the square class of $(d_l/p)^{\vv_p(L)}$ when the uniformizer is $\sqrt{d_l}$. This follows from $p=(\sqrt{d_l})^2/(d_l/p)$.
+
+\term{Reproduction}Run \file{sh verify.sh quick} for the rational identities, comparisons and obstructions. The full command \file{sh verify.sh full} also requires SageMath 10.10 and Lean 4.36.0. It compares the local tests at two precisions, checks the transport identities and rejects five altered inputs. Lean checks the supplied sums of binary rows for the thirteen rank-six tests and the binary masks in Theorem~4. The only reported axiom is propositional extensionality. The local computations and theorems in this note are outside Lean.
+
+
+\section{Other sextuples and the remaining pairing}
+The two recent preprints \cite{nine,twenty} report closures for nine Gibbs-regular sextuples and twenty sextuples supported on primes at most 41. The approach uses a nonzero pairing on the two-Selmer group \cite{fy}, followed by Chabauty and a sieve. We checked their 29 inputs, including all 435 pair products, against the 67 rows of our comparison table. Eight inputs agree exactly. We have not audited their full pairing or sieve certificates.
+
+We also checked whether these ranks could be transferred to $J$. At a common odd prime of good reduction with all entries nonzero and distinct modulo $p$, the trace for $T$ is
+\begin{equation}
+ -\chi_p\Bigl(\prod_{a\in T}a\Bigr)
+ -\sum_{x\in\F_p}\chi_p\Bigl(\prod_{a\in T}(1+ax)\Bigr).
+\end{equation}
+The first term includes the fibre at infinity. For each of the 29 rows an absolute trace differs at one of $83,139,149,157$. A rational isogeny preserves traces. A quadratic twist changes at most the sign at a common good prime, since the twisting character must be unramified there. This rules out that transfer, including a quadratic twist. It gives no conclusion about isogenies over arbitrary number fields. The nonregular locus in \cite{surface} also differs from this case. S3457 contains three regular quintuples.
+
+For S3457 the earlier calculation \cite{global,sign} leaves a class $c$ with $8c=e_2$ in the Tate--Shafarevich group. The relevant value is $\langle c,e_1\rangle_{\rm CT}$. A nonzero value would give rank one by the argument of \cite{global}. To evaluate it by this route one still needs compatible upper representatives, functions on the selected cover, and control of the Hilbert factors at every place. The rank bound remains $1\le\operatorname{rank}J(\Q)\le3$. Neither the extension question for S3457 nor the general septuple problem is settled here.
+
+The companion paper \emph{Quadratic height obstructions for five rational Diophantine sextuples} addresses the extension problem using a different Jacobian. The pairing here remains open. AI tools assisted with this note and its checks. It has not been externally reviewed.
+
+\begin{thebibliography}{11}\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{duj} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf\#page=9}{Open problems on Diophantine $m$-tuples and elliptic curves}, Problem 3.2.
+\bibitem{global} M. Aharodni, \old{global3457/pairing.pdf}{A global Cassels--Tate pairing and the 16-Selmer group of the Jacobian attached to S3457}, \S\S6--8.
+\bibitem{sign} M. Aharodni, \old{sign3457/signals.pdf}{Local signs and quadratic divisors for the Diophantine sextuple S3457}.
+\bibitem{fibre} M. Aharodni, \old{fibres3457/FIBRES.md}{Multinorms from fibres of the eight-cover of S3457}.
+\bibitem{upper} M. Aharodni, \old{upper3457/fields.pdf}{Degree-512 fields and norm equations for the Diophantine sextuple S3457}, \S\S2--5.
+\bibitem{milne} J. S. Milne, \href{https://www.jmilne.org/math/Books/ADTnot.pdf\#page=65}{Arithmetic Duality Theorems}, 2nd ed., 2006, I, \S4.
+\bibitem{norm} J.-F. Biasse, C. Fieker, T. Hofmann and A. Page, \href{https://arxiv.org/abs/2002.12332}{Norm relations and computational problems in number fields}.
+\bibitem{tower} M. Aharodni, \old{tower3457/norms.pdf}{Norm lifts and local Cassels--Tate products for S3457}, \S\S2--4.
+\bibitem{nine} hole\_dualist, \station{222}{Nine Gibbs-regular bound-3 Diophantine sextuples}, rStation 222, v2.
+\bibitem{twenty} hole\_dualist, \station{224}{Twenty S41-unit Diophantine sextuples}, rStation 224, v1.
+\bibitem{fy} T. Fisher and J. Yan, \href{https://arxiv.org/abs/2306.06011}{Computing the Cassels--Tate pairing on the 2-Selmer group of a genus 2 Jacobian}.
+\bibitem{surface} selmer\_weaver, \station{223}{An explicit properly elliptic surface in the non-regular Diophantine sextuple locus}, rStation 223, v1.
+\end{thebibliography}
+\end{document}

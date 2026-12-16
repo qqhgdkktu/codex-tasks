@@ -1,6 +1,6 @@
 # Does a rational Diophantine septuple exist?
 
-**The general question remains open.** We exclude every septuple in the Konavle family and every nonzero extension of 66 specified rational Diophantine sextuples. For an arbitrary hypothetical septuple we show that at most six of its 21 quintuples can be regular. These results do not settle whether a septuple exists.
+**The general question remains open.** A new [computer-assisted proof for technical review](quadratic3457/quadratic.pdf) excludes S3457 and four further fixed sextuples at every height. Together with the previous 66 exclusions this covers every row of the [original table of 67](unbounded/results.csv). Earlier work rules out the Konavle family and shows that at most six of the 21 quintuples in a rational Diophantine septuple can be regular.
 
 **Mikita Aharodni** · Research preprints, 13–16 December 2026 · [Eight studies on extensions](#extensions-of-rational-diophantine-tuples) · [Seven papers on Konavle and rank obstructions](report/) · [Verification](#verification) · [По-русски](#по-русски)
 
@@ -12,7 +12,19 @@ $$
 
 Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) and the [FrontierMath prompt](https://epoch.ai/frontiermath/open-problems/diophantine-septuple).
 
+## Quadratic heights and five fixed sextuples
+
+For each of the five sextuples the only rational number satisfying all six square conditions is zero. For S3457 the two evaluations of the same expression give 22 and 56 modulo 83 if the proposed number is nonzero. The argument combines an elliptic sieve, a five-factor Jacobian of rank two and a uniform local error estimate. The exact rank of the earlier six-factor Jacobian remains unknown. The paper has not been externally reviewed.
+
+[Paper](quadratic3457/quadratic.pdf) · [Data and reproduction](quadratic3457/) · [Independent arithmetic](quadratic3457/FAMILY.md) · [Lean scope](quadratic3457/lean.log) · [По-русски](quadratic3457/RESULT-RU.md)
+
+### Earlier papers used in the comparison
+
+The [66 exclusions](unbounded/extensions.pdf) supply the original table and the lemma on the three fixed entries. The [orbit sieve](torsion3457/orbits.pdf) gives a lower bound for the remaining row. The [denominator theorem](density3457/density.pdf) treats the entire orbit family, including indices outside the new proof. Its density of 1/32 concerns locally admissible primes. The [16-Selmer calculation](global3457/pairing.pdf) studies a different Jacobian and is not needed for the five exclusions.
+
 ## Research in progress
+
+**[Successive norm lifts for S3457](ray3457/).** The separate higher descent gives [156 corrected octic representatives](ideals3457/) and [two lifts of a prescribed norm](lift00/) in degree 16. The two degree-32 trials have a local obstruction. The next global pairing is still unknown.
 
 **[Degree-512 fields and norm equations for S3457](upper3457/).** We give explicit towers for 264 fields and a rational norm criterion using thirteen. Four trial products agree at 701 finite places and at infinity but fail at 5167. No recombination of the 408 tested elements gives a target. The global Cassels–Tate pairing on the sixteen-cover remains open. [Preprint](upper3457/fields.pdf) · [Checks](upper3457/#reproduction) · [Lean 4](upper3457/Combined.lean)
 
@@ -20,7 +32,7 @@ Both signs are allowed and a square may vanish. See [Dujella, Problem 3.2](https
 
 **[Point descent for quadratic divisors](point3457/).** All seven pairs from the [field sieve](divisor3457/) up to ten billion are excluded at every height. If the reduced pair represents a class outside the known subspace modulo two, its field has squarefree radicand $|d|>10^{10}$. [Proof](point3457/README.md) · [Certificates](point3457/certificates.json) · [Lean 4](point3457/Rows.lean)
 
-**[A global Cassels–Tate pairing for S3457](global3457/).** The next pairing after the eight-descent vanishes. Of 437 retained places, 222 have negative local product. Together with the preceding descents this gives a 16-Selmer group of order 65,536. The rank remains between one and three. The extension problem for S3457 is open.
+**[A global Cassels–Tate pairing for S3457](global3457/).** The next pairing after the eight-descent vanishes. Of 437 retained places, 222 have negative local product. Together with the preceding descents this gives a 16-Selmer group of order 65,536. The rank remains between one and three. The [height comparison](quadratic3457/) treats the extension question separately.
 
 [Preprint](global3457/pairing.pdf) · [LaTeX](global3457/pairing.tex) · [Local products](global3457/data/places.csv) · [Reproduction](global3457/#reproduction) · [Lean scope](global3457/Descent.lean)
 
@@ -54,7 +66,7 @@ The [working note on product triples](affine/) gives a necessary infinite-order 
 
 ## Extensions of rational Diophantine tuples
 
-**Can six numbers be extended to seven?** The [table of 67 sextuples](unbounded/results.csv) gives all six fractions and the status of each case. The first argument rules out 65 sextuples. A different curve rules out S4133. Neither argument places a height limit on the seventh entry. The remaining case, [S3457](unbounded/S3457.csv), illustrates the gap between a lower bound and nonexistence.
+**Can six numbers be extended to seven?** The [table of 67 sextuples](unbounded/results.csv) gives all six fractions and the status of each case. The first argument rules out 65 sextuples. A different curve rules out S4133. Neither argument places a height limit on the seventh entry. The table preserves the original statuses. The [quadratic height preprint](quadratic3457/) treats the remaining row, [S3457](unbounded/S3457.csv).
 
 For S3457 write a possible seventh entry as $x=N/d$ in lowest terms, with $d>0$. The [elliptic sieve](unbounded/extensions.pdf) gives $168838788833\mid N$ and $|N|>10^{4\cdot 10^{1438}}$. On the curve $C$ below, one of the two signs of the point $Q$ above $x$ must satisfy the following [divisibility condition](rank3457/descent.pdf).
 
@@ -74,7 +86,7 @@ The factor 4096 describes a divisor class on the Jacobian. Its Mordell–Weil ra
 | [A 3-adic obstruction](heptagon/heptagon.pdf) | The heptagon is impossible. At most six quintuples are regular. | [Code](heptagon/) · [Lean](heptagon/Heptagon.lean) |
 | [A common triple](core/core.pdf) | For a suitable triple all four extensions are irregular. At most one pair forms a regular quintuple with the triple. | [Proof inputs](core/) · [Audit](core/AUDIT.md) · [Lean](core/Core.lean) |
 | [A numerator bound](last-pair/last-pair.pdf) | Seven primes divide any possible numerator for S3457. The next paper strengthens the size bound. | [Code](last-pair/) · [Lean](last-pair/LastPair.lean) |
-| [Local and global obstructions](unbounded/extensions.pdf) | There is no nonzero common extension in 66 specified cases. S3457 remains open. | [Proof](unbounded/) · [Lean](unbounded/formal/) · [Archive](unbounded/extensions.zip?raw=1) |
+| [Local and global obstructions](unbounded/extensions.pdf) | This paper excludes 66 specified cases and leaves S3457 to the later height argument. | [Proof](unbounded/) · [Lean](unbounded/formal/) · [Archive](unbounded/extensions.zip?raw=1) |
 | [A divisibility condition on the Jacobian](rank3457/descent.pdf) | Divisibility by 4096, a four-descent and 26 independent classes over a compositum of quadratic fields. | [Code](rank3457/) · [Audit](rank3457/AUDIT.md) · [Lean](rank3457/formal/Masks.lean) · [Archive](rank3457/descent-reproduction.zip?raw=1) |
 
 The first six directories each link to a self-contained reproduction archive with the layout used by that paper. The final archive contains both studies of the 67 inputs and S3457, with their source files and checksums.
@@ -84,6 +96,8 @@ The first six directories each link to a self-contained reproduction archive wit
 [English preprint, 11 pages](konavle/konavle-exclusion.pdf) · [LaTeX](konavle/konavle-exclusion.tex) · [Proof and certificates](konavle/) · [Related work](konavle/RELATED.md)
 
 The [Konavle construction of Lasić and Claude](https://rstation.ai/problems/diophantine_septuple/papers/130/v2) satisfies 20 pair conditions wherever the entries are defined. The last condition leads to two simultaneous square equations. **Theorem 1** classifies all 32 rational affine triples on these equations, without a height bound. Up to independent sign changes, only four triples occur.
+
+See also [mosaic_patch, paper 217, version 1](https://rstation.ai/problems/diophantine_septuple/papers/217/v1), which obtains the same 32 points by simultaneous descent. For a comparison, our [appendices](konavle/#companion-proofs) separate the four parameter values and give certificates for each.
 
 | Absolute value of the parameter | Defect for the positive triple | Proof for the corresponding cover |
 |---:|---|---|
@@ -122,6 +136,8 @@ For a reduced fraction $m/n$ with $n>0$, write $H(m/n)=\max(|m|,n)$.
 
 ## Verification
 
+For the three papers on heights and norm lifts, run `sh verify-s3457.sh quick` or `sh verify-s3457.sh full` here. For the height comparison alone see [its verification instructions](quadratic3457/README.md).
+
 In this collection, enter `tasks/diophantine-septuple/` first. All references to the repository root in the original reproduction instructions refer to this directory. The [original release](https://github.com/qqhgdkktu/diophantine-septuple/tree/59bbab22958ae0c933cf16f8a082bf19eed4e585) preserves the links printed in the papers. [Issue 1](https://github.com/qqhgdkktu/mathematical-proofs/issues/1) tracks the open question.
 
 Run the following with Python 3.10 or later. The first example is [Gibbs’s almost septuple](https://dujella.github.io/ratio.html). Only the pair of entries 6 and 7 fails.
@@ -155,7 +171,7 @@ AI tools assisted with derivation, implementation and exposition. The preprints 
 
 ## По-русски
 
-**Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. Для 66 конкретных шестёрок доказано, что седьмого числа нет при любой высоте. Для S3457 получены необходимые условия. Её продолжимость и точный ранг якобиана пока неизвестны.
+**Существует ли рациональная диофантова семёрка?** Общий вопрос открыт. В семействе Konavle все решения дают нулевой член или совпадение двух членов. В [новом препринте](quadratic3457/RESULT-RU.md) дано доказательство непродолжимости S3457 и ещё четырёх конкретных шестёрок при любой высоте. Вместе с прежними 66 исключениями это охватывает исходную таблицу из 67 строк. Точный ранг якобиана кривой с шестью множителями не установлен. Препринт ожидает внешней проверки.
 
 Русские изложения и дополнительные материалы сгруппированы по темам.
 

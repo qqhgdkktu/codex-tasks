@@ -1,24 +1,32 @@
 """Solving quadratic norms by gluing a locally integral lattice before transfer."""
 
+import operator
+from functools import lru_cache, reduce
+
+import targets as inputs
+from conic import lagr, minimize
 from sage.all import (
-    ZZ,
     QQ,
-    pari,
-    vector,
-    matrix,
+    ZZ,
     block_diagonal_matrix,
     gcd,
-    prod,
     identity_matrix,
+    matrix,
+    pari,
+    prod,
+    vector,
 )
-from conic import minimize, lagr
-from functools import lru_cache
-import targets as inputs
 
 
 @lru_cache(None)
 def primes():
-    return sorted(set(map(ZZ, inputs.mid["P"][1:] + sum(inputs.raw["inert"], []))))
+    return sorted(
+        set(
+            map(
+                ZZ, inputs.mid["P"][1:] + reduce(operator.iadd, inputs.raw["inert"], [])
+            )
+        )
+    )
 
 
 def strip(n):
@@ -84,7 +92,7 @@ def hnf(cols):
 
 def glued(K, r, U, R, S):
     # N(R+S sqrt(r)) is a square outside support; denominators are allowed.
-    k = ZZ(K.gen() ** 2)
+    ZZ(K.gen() ** 2)
     A = floorroot(K, K.ideal(r))
     J = K.ideal(R) + K.ideal(S) * A
     D = off(K, K.ideal(R * R - r * S * S) / (J**2), True)
@@ -107,7 +115,11 @@ def assemble(K, r, U, A, L, patches):
         [matrix(QQ, [[z[1], z[0]], [z[0], k * z[1]]]) for z in (U, -r * U, r)]
     )
     w = block_diagonal_matrix([matrix(ZZ, [[0, k], [1, 0]])] * 3)
-    Q = matrix(ZZ, C.transpose() * q * C)
+    # For k == 1 mod 4 the integral basis can be half-integral.
+    # Clearing a common factor leaves the isotropic subspaces unchanged.
+    gram = C.transpose() * q * C
+    assert gram.denominator() in (1, 2)
+    Q = matrix(ZZ, gram.denominator() * gram)
     T = matrix(ZZ, C.inverse() * w * C)
     assert T * T == k * identity_matrix(ZZ, 6)
     assert (Q * T).is_symmetric()
@@ -117,8 +129,8 @@ def assemble(K, r, U, A, L, patches):
 
 def solve(r, U, R, S):
     K = r.parent()
-    k = ZZ(K.gen() ** 2)
-    rho = K.gen()
+    ZZ(K.gen() ** 2)
+    K.gen()
     Q, T, C = glued(K, r, U, R, S)
     return finish(r, U, Q, T, C)
 

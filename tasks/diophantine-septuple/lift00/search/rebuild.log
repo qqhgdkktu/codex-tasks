@@ -1,0 +1,144 @@
+system (646, 585) 433 433 split False
+q 4907
+det Q 3046 -1 * 83^2 entries 4948
+detG 178
+factors [(2, 4), (3, 12), (83, 7), (2977729, 4), (13234170386381156402005167672137, 3)]
+solved R [2818, 2725]
+scalar (14139, 14665)
+system (280, 585) 220 220 split True
+OK P,Q 2 [17375, 17272] [9594, 9472]
+Knorm P2 31662
+patch 0 830 108461
+Kcover (830, 1) 108461
+patch 0 830 108461
+det Q 3147 -1 * 83^2 entries 31025
+detG 174
+factors [(2, 16), (3, 4), (83, 5), (2339, 4), (408979891, 4), (35774154653, 4), (13234170386381156402005167672137, 1)]
+split P2 16711
+patch 0 1296 63342
+patch 1 1 63342
+patch 2 1 63233
+patch 3 1 63233
+patch 4 1 63233
+patch 5 1 63233
+patch 6 1 63233
+patch 0 2719 60515
+patch 1 2320 58196
+splitK (1296, 1) (5038, 1) 58196
+system (498, 585) 350 350 split False
+solving R1 and R2 2465 19263
+patch 0 1296 1837
+det Q 2353 -1 * 2^2 * 83^2 entries 2354
+detG 178
+factors [(2, 16), (83, 5), (5107, 4), (3802905319, 4), (20664176627, 4), (13234170386381156402005167672137, 1)]
+patch 0 2719 70121
+patch 1 2320 67802
+det Q 2375 -1 entries 21535
+detG 153
+factors [(2, 12), (3, 4), (7, 4), (13, 4), (83, 1), (20743, 4), (1763120633685623, 4), (13234170386381156402005167672137, 1)]
+done P2 13719
+Knorm Q2 18410
+patch 0 14274 6433
+Kcover (14274, 1) 6433
+patch 0 14274 6433
+det Q 4533 -1 * 2^2 * 83^2 entries 15568
+detG 174
+factors [(2, 2), (3, 4), (5, 4), (83, 5), (93503, 4), (240445764563180723, 4), (13234170386381156402005167672137, 1)]
+split Q2 9717
+patch 0 471 13061
+patch 1 1 13061
+patch 2 1 13061
+patch 3 1 13061
+patch 4 1 13061
+patch 5 1 13061
+patch 6 1 13061
+patch 0 9291 3771
+splitK (471, 1) (9291, 1) 3771
+system (463, 585) 330 330 split False
+solving R1 and R2 2501 11473
+patch 0 471 2501
+det Q 2311 -1 * 83^2 entries 2334
+detG 179
+factors [(2, 4), (5, 4), (11, 4), (83, 5), (25605948517, 4), (3033220791541, 4), (13234170386381156402005167672137, 1)]
+patch 0 9291 13115
+det Q 4352 -1 * 83^2 entries 11132
+detG 179
+factors [(2, 4), (13, 4), (83, 5), (19559, 4), (15019921027510692343, 4), (13234170386381156402005167672137, 1)]
+done Q2 15120
+system (681, 581) 433 433 split False
+q 6073
+det Q 3117 -1 * 2^2 * 83^2 entries 5878
+detG 183
+factors [(2, 8), (3, 4), (7, 4), (83, 7), (11527667, 4), (13234170386381156402005167672137, 3)]
+solved R [3428, 3280]
+scalar (13996, 15611)
+system (284, 581) 219 219 split True
+OK P,Q 3 [17697, 17535] [9579, 9517]
+Knorm P3 32236
+patch 0 841 110226
+Kcover (841, 1) 110226
+patch 0 841 110226
+det Q 3288 -1 * 2^2 * 83^2 entries 31215
+detG 181
+factors [(2, 8), (3, 4), (83, 5), (27011, 4), (51933656060042324567, 4), (13234170386381156402005167672137, 1)]
+split P3 16904
+patch 0 1206 64200
+patch 1 1 64200
+patch 2 1 64200
+patch 3 1 64200
+patch 4 1 64200
+patch 5 1 64200
+patch 6 1 64200
+patch 0 2773 61378
+patch 1 2670 58708
+splitK (1206, 1) (5443, 1) 58708
+system (484, 581) 341 341 split False
+solving R1 and R2 2603 19386
+patch 0 1206 2138
+det Q 2696 -1 * 2^2 * 83^2 entries 2732
+detG 179
+factors [(2, 2), (3, 8), (7, 4), (83, 5), (137, 4), (42397, 4), (5979751180870433, 4), (13234170386381156402005167672137, 1)]
+patch 0 2773 70688
+patch 1 2670 68019
+det Q 2729 -1 * 83^2 entries 21951
+detG 181
+factors [(2, 4), (5, 8), (17, 4), (73, 4), (83, 7), (8297, 4), (13234170386381156402005167672137, 3)]
+done P3 14036
+Knorm Q3 18346
+patch 0 14733 5250
+Kcover (14733, 1) 5250
+patch 0 14733 5250
+det Q 5243 -1 entries 15857
+detG 165
+factors [(2, 4), (3, 4), (5, 4), (83, 3), (6673187, 4), (13234170386381156402005167672137, 3)]
+split Q3 9621
+patch 0 437 12604
+patch 1 1 12604
+patch 2 1 12604
+patch 3 1 12604
+patch 4 1 12604
+patch 5 1 12604
+patch 6 1 12604
+patch 0 9499 3105
+splitK (437, 1) (9499, 1) 3105
+system (487, 581) 345 345 split False
+solving R1 and R2 2671 11735
+patch 0 437 2936
+det Q 2078 -1 * 83^2 entries 2794
+detG 175
+factors [(2, 4), (3, 4), (29, 4), (83, 5), (1276925113, 4), (11732328381049, 4), (13234170386381156402005167672137, 1)]
+patch 0 9499 13619
+det Q 4165 -1 * 2^2 entries 11068
+detG 161
+factors [(2, 12), (5, 4), (13, 4), (23, 4), (83, 3), (3769, 4), (13234170386381156402005167672137, 3)]
+done Q3 15130
+2 product and both exact quadratic norms verified
+U2.json 381748 bytes 2c432edd969760384d20bbfe76de56b2e9edd34a5d44e0fa3661b98c2a12fc4d
+2 N(Lh/M0)(Uh) = W verified
+3 product and both exact quadratic norms verified
+U3.json 389988 bytes f886603a568031c1540e87f86ff730f40fd44bcdd2973b7cd675b42930a046da
+3 N(Lh/M0)(Uh) = W verified
+N(E/M0)(U2 + sign * U3) = W * tau^2; sign 1
+sum.json 730921 bytes 17606b43f08899e6cb3c2ce4ef936af61338ad4e38b18abcbf209db88647f07b
+tau.json 344414 bytes f1280fdef18a3648fca1b91e791fa15b930c4a07403d81c828206d130693da88
+All ten generated JSON files agree byte for byte with the saved certificates.

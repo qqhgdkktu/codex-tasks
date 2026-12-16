@@ -1,0 +1,16 @@
+'S3457.Cups.spans0' depends on axioms: [propext]
+'S3457.Cups.spans1' depends on axioms: [propext]
+'S3457.Cups.spans2' depends on axioms: [propext]
+'S3457.Cups.spans3' depends on axioms: [propext]
+'S3457.Cups.spans4' depends on axioms: [propext]
+'S3457.Cups.spans5' depends on axioms: [propext]
+'S3457.Cups.spans6' depends on axioms: [propext]
+'S3457.Cups.spans7' depends on axioms: [propext]
+'S3457.Cups.spans8' depends on axioms: [propext]
+'S3457.Cups.spans9' depends on axioms: [propext]
+'S3457.Cups.spans10' depends on axioms: [propext]
+'S3457.Cups.spans11' depends on axioms: [propext]
+'S3457.Cups.spans12' depends on axioms: [propext]
+spans0 : List.map (combine rows0) masks0 = basis
+theorem S3457.Cups.spans0 : List.map (combine rows0) masks0 = basis :=
+spans0._proof_1_1

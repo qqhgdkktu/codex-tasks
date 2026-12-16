@@ -1,0 +1,10 @@
+Orbit 7 prime 101
+Dimensions (696, 348, 348, 690, 6)
+Elliptic sieve rows and tests (excluding the 9 seed tests): 15 30
+m = 1 mod 37848429178560
+Simple collisions 57 with L divisible []
+Strict depths (prime, lower bound) [(2, 10), (3, 7), (5, 2), (7, 3), (11, 3), (13, 3), (101, 3)]
+Boundary checked by quartic interpolation 23 [17, 23, 31, 37, 41, 43, 47, 59, 61, 103, 199, 337, 349, 419, 563, 1091, 1381, 1627, 6551, 13187, 61609, 239641, 2086831]
+Nonzero corrections [29, 28, 29, 29, 3]
+logs/p 16 64 38 65 3 heights/p 80 90 17 20 24 MW 81 43 29
+p NJ NE globalJ globalE localJ localE residue 101 8400 120 18 79 45 90 96

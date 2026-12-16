@@ -1,6 +1,6 @@
 # Mathematical Proofs · Research catalogue
 
-[English papers and LaTeX sources](README.md#english-papers) · [CSL-JSON bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) · [Verification guide](docs/verification.md) · [Working notes](README.md#research-in-progress)
+[English papers and LaTeX sources](README.md#english-papers) · [CSL-JSON bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/papers.json) · [Verification guide](docs/verification.md) · [Working notes](README.md#research-in-progress)
 
 Mikita Aharodni's preprints are grouped by the question they address. The links to the original repositories identify the earlier releases cited in the manuscripts.
 
@@ -44,7 +44,9 @@ Mikita Aharodni's preprints are grouped by the question they address. The links 
 ### Rational Diophantine septuples
 
 - **Question.** Does a rational Diophantine 7-tuple exist? A D(1)-septuple consists of seven distinct nonzero rational numbers such that the product of any two, plus one, is a rational square. All 21 pairs must qualify. Both signs and a zero square are allowed. [Dujella, Problem 3.2](https://dujella.github.io/pdf/open2.pdf#page=9) · [FrontierMath](https://epoch.ai/frontiermath/open-problems/diophantine-septuple)
-- **Results.** Mikita Aharodni’s preprints classify the 32 rational affine solutions of the Konavle equations. All are degenerate. They exclude every nonzero extension of 66 fixed sextuples, without a height bound. A [working note](tasks/diophantine-septuple/affine/) adds six further examples. The general problem and the case S3457 remain open.
+- **Results.** Mikita Aharodni’s preprints classify the 32 rational affine solutions of the Konavle equations. All are degenerate. They exclude every nonzero extension of 66 fixed sextuples, without a height bound. A [working note](tasks/diophantine-septuple/affine/) adds six further examples. The general problem remains open.
+- **Five fixed sextuples.** A [computer-assisted proof for review](tasks/diophantine-septuple/quadratic3457/quadratic.pdf) treats the last row S3457 and four other indices. [Arithmetic and Lean audit](tasks/diophantine-septuple/quadratic3457/AUDIT.md).
+- **Separate descent on six factors.** The [octic norm classes](tasks/diophantine-septuple/ideals3457/ideals.pdf) and [two explicit lifts](tasks/diophantine-septuple/ray3457/ray.pdf) concern the next pairing. The five exclusions do not require its value.
 - **S3457.** The [orbit sieve](tasks/diophantine-septuple/torsion3457/orbits.pdf) forces more than $10^{10446}$ decimal digits in the numerator of any seventh entry. Its existence would force the 83-adic logarithmic dimension of the genus-49 Jacobian to be 49. The proven lower bound is 48. [Source and checks](tasks/diophantine-septuple/torsion3457/) · [Русское изложение](tasks/diophantine-septuple/torsion3457/RESULT-RU.md)
 - **Eight-descent.** For the last genus-two quotient of S3457, the [mixed Cassels–Tate pairing](tasks/diophantine-septuple/mixed3457/mixed.pdf) is zero. The eight-Selmer group has order 8192. The rank is still between one and three. [Checks](tasks/diophantine-septuple/mixed3457/AUDIT.md) · [Forcing primes](tasks/diophantine-septuple/mixed3457/FORCING.md) · [По-русски](tasks/diophantine-septuple/mixed3457/RESULT-RU.md)
 - **Denominator primes.** For the orbit family the local density is 1/32. A stronger necessary test for S3457 has density 301/55296. [Paper](tasks/diophantine-septuple/density3457/density.pdf) · [Checks](tasks/diophantine-septuple/density3457/) · [Русское изложение](tasks/diophantine-septuple/density3457/Density-RU.pdf)

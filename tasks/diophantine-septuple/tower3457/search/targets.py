@@ -1,25 +1,31 @@
 """Split each octic norm into two quadratic norms over K, via exact Hilbert conditions."""
 
+import json
+import operator
+from functools import lru_cache, reduce
+from pathlib import Path
+
+from localpoints import alpha_at as alpha_at  # noqa: PLC0414 -- public API for the split solvers
+from localpoints import d as d  # noqa: PLC0414 -- public API for the split solvers
+from localpoints import e as e  # noqa: PLC0414 -- public API for the split solvers
+from midextended import choose_q, extra_basis
+from midnorm import normbs
+from quartic import adjustlattice, base, outside
+from rational import row as row  # noqa: PLC0414 -- public API for the split solvers
 from sage.all import (
-    ZZ,
     QQ,
-    vector,
-    matrix,
-    pari,
+    ZZ,
+    Mod,
     diagonal_matrix,
     gcd,
     kronecker_symbol,
-    Mod,
+    matrix,
+    pari,
+    vector,
 )
-from sage.all import QuadraticField
-from localpoints import d, e, alpha_at
-from rational import row
-from quartic import adjustlattice, outside, base
-from midnorm import normbs
-from midextended import choose_q, extra_basis
-from functools import lru_cache
-from pathlib import Path
-import json
+
+# These names are also part of the interface used by splitk and solvef.
+from sage.all import QuadraticField as QuadraticField  # noqa: PLC0414 -- public API for the split solvers
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -35,7 +41,7 @@ mid = read(root / "midnorm.json")
 cor = read(root / "quartic.json")
 cons = read(root / "conics.json")
 raw = read(here / "primes.json")
-Pmax = set(map(ZZ, mid["P"][1:] + sum(raw["inert"], [])))
+Pmax = set(map(ZZ, mid["P"][1:] + reduce(operator.iadd, raw["inert"], [])))
 
 
 def im(K, z):
@@ -55,7 +61,7 @@ def getroot(K, m, j, i):
 
 
 def correction(k, K, a, x, y, m, j):
-    B, L, ti, G = adjustlattice(k, K, a, x, y)
+    B, L, ti, _G = adjustlattice(k, K, a, x, y)
     f, v1, v2, w = map(ZZ, cor[str(m)][j]["pre"])
     z = B.transpose() * vector(ZZ, [v1, v2])
     t = (z[0] + K.gen() * z[1]) / L
@@ -127,7 +133,7 @@ def getbasis(k, K, P, select):
     for p in sorted(P.difference(base)):
         bs.append(K(p))
         if kronecker_symbol(k, p) > 0:
-            x, y, c, z = extra_basis(k, p, select(p))
+            x, y, _c, _z = extra_basis(k, p, select(p))
             bs.append(x + y * K.gen())
     return bs
 
@@ -171,7 +177,11 @@ def char(k, p, t, z):  # valuation and quadratic residue of unit
         vx = 2 * x.valuation(p)
         vy = 2 * y.valuation(p) + 1
         v = min(vx, vy)
-        u = (x if vx < vy else y) // (p ** (v // 2)) * (k // p) ** (v // 2) * L
+        # Uniformizer pi=sqrt(k): p=pi^2/(k/p). The denominator
+        # contributes (k/p)^il to the residue unit, even though its
+        # contribution to the valuation is even. Work modulo squares.
+        unit = (k // p) ** ((v // 2 + il) % 2)
+        u = (x if vx < vy else y) // (p ** (v // 2)) * unit * L
         r = kronecker_symbol(u, p)
         assert r
         return int(v % 2), int(r < 0)
@@ -183,5 +193,5 @@ def char(k, p, t, z):  # valuation and quadratic residue of unit
 
 def hs(v, w, t):
     a, b = v
-    c, d = w
-    return (a * (t * c + d) + b * c) & 1
+    c, unit = w
+    return (a * (t * c + unit) + b * c) & 1

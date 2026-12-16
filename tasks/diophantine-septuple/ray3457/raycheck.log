@@ -1,0 +1,21 @@
+Affine pairs, target vectors per pair, cases: 256 1024 262144
+All covered by at most four inert primes, or by three with a split auxiliary prime.
+First occurrence by length in the displayed construction: [(1, 8192), (2, 196352), (3, 57600)]
+Independent rank checks: D=5, 63 ranks of 9, 62 ranks of 13, 945 noncontainments.
+D plus each pair from 11, 7, 12 has rank 13.
+Independently connected coordinate groups: 15
+Direct rank 4 of four rational norms for every middle model: 132
+Index, b_sigma, b_rho, two sample primes of each type (decimal masks, first bit low).
+0 4 12 563 691 859 1051
+1 4 12 199 691 487 1051
+2 4 12 199 787 691 991
+3 4 12 1499 1663 1259 1487
+4 4 12 191 211 139 307
+5 4 12 479 547 211 239
+6 4 12 139 331 547 683
+7 4 12 379 499 587 599
+8 4 12 151 239 599 619
+9 4 12 271 743 331 439
+10 4 12 599 727 487 1699
+11 4 12 199 467 499 599
+12 4 12 467 499 727 883

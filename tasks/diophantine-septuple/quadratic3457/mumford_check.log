@@ -1,0 +1,15 @@
+S3457 p 83 orders D0,D1,P 746 746 42
+Doublings (initial, period, sign) for J and E (1, 186, -1) (1, 6, 1)
+Localization (228, 456) rank 228
+Descent equations (228, 228) rank 222 kernel 6
+E rank 1, torsion order 12, 6G = +/-6P for a generator G.
+Nonzero corrections [19, 18, 19, 19, 3] logs/p [25, 26, 74, 23, 58]
+D0 unit logs/p [30, 74, 16] local/p 28 Lie/p (62, 50) digits 220
+D1 unit logs/p [80, 33, 34] local/p 26 Lie/p (34, 31) digits 220
+D0+D1 unit logs/p [22, 3, 26] local/p 70 Lie/p (13, 81) digits 220
+D0-D1 unit logs/p [16, 61, 53] local/p 33 Lie/p (28, 19) digits 220
+D(83) unit logs/p [59, 29, 7] local/p 55 Lie/p (63, 50) digits 220
+P unit logs/p [26, 33, 24] local/p 59 Lie/p 39
+P(83) unit logs/p [8, 81, 48] local/p 3 Lie/p 69
+Heights/p [3, 0, 79, 10, 1] coefficients (5, 8, 71)
+Global slopes 57 59 local slopes 27 27 obstruction 49

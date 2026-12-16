@@ -12,7 +12,7 @@ Preprints by [Mikita Aharodni](https://mikitaaharodni.com/research/), curated wi
 | --- | --- | --- |
 | [SubsetConnectivity and phylogenetic star covers](tasks/tree-covers/) | The [proposed proof](tasks/tree-covers/proof/proof.md) gives a minimum of **c(n) = n − 2** spanning trees for n ≥ 4. Every nonempty vertex subset must induce a connected subgraph in at least one tree. For shortest cherry-picking sequences, see [Kollmann, Murakami and Suzuki, §7](https://arxiv.org/abs/2608.19916v2). | 🟡 [Partial Lean proof](tasks/tree-covers/lean/) · [Finite check of c(9) = 7](tasks/tree-covers/checks/independent.md) |
 | [Qubit depolarizing channel capacity (C11)](tasks/depolarizing-threshold/) | For three uses and arbitrary complex inputs, the [quadratic test](tasks/depolarizing-threshold/reports/three-use-threshold-en.pdf) has threshold **q₃ ≈ 0.22139222157712458** in total Pauli error probability. The general quantum capacity threshold remains open. [Open Quantum Problems C11](https://openquantumproblems.com/p/C11) | 🟢 [Partial Lean proof](tasks/depolarizing-threshold/README.md#lean-statements-and-scope) · [Computer-assisted proof](tasks/depolarizing-threshold/COVER-AUDIT.md) |
-| [Rational Diophantine septuples (FrontierMath)](tasks/diophantine-septuple/) | The [Konavle equations](tasks/diophantine-septuple/konavle/konavle-exclusion.pdf) yield **32 rational affine solutions**, all degenerate. The [extension papers](tasks/diophantine-septuple/unbounded/extensions.pdf) exclude **66 fixed sextuples** at all heights. S3457 and [Dujella’s general D(1)-septuple problem](https://dujella.github.io/pdf/open2.pdf#page=9) remain open. | 🟢 [Partial Lean proofs](tasks/diophantine-septuple/formal/) · [SageMath and other checks](tasks/diophantine-septuple/AUDIT.md) |
+| [Rational Diophantine septuples (FrontierMath)](tasks/diophantine-septuple/) | The [Konavle equations](tasks/diophantine-septuple/konavle/konavle-exclusion.pdf) yield **32 rational affine solutions**, all degenerate. The [extension papers](tasks/diophantine-septuple/unbounded/extensions.pdf) exclude **66 fixed sextuples** at all heights. The [quadratic height argument](tasks/diophantine-septuple/quadratic3457/quadratic.pdf) covers S3457, the last of the 67 rows, and four more examples. [Dujella’s general D(1)-septuple problem](https://dujella.github.io/pdf/open2.pdf#page=9) remains open. | 🟢 [Partial Lean proofs](tasks/diophantine-septuple/formal/) · [SageMath and other checks](tasks/diophantine-septuple/AUDIT.md) |
 
 ## Research in progress
 
@@ -75,6 +75,9 @@ The [research bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathemat
 
 | Paper | Source |
 | --- | --- |
+| [Quadratic height obstructions for five rational Diophantine sextuples](tasks/diophantine-septuple/quadratic3457/quadratic.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/quadratic3457/quadratic.tex) |
+| [Octic norm classes for the Diophantine sextuple S3457](tasks/diophantine-septuple/ideals3457/ideals.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/ideals3457/ideals.tex) |
+| [Successive norm lifts for S3457 by prescribed prime ideals](tasks/diophantine-septuple/ray3457/ray.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/ray3457/ray.tex) |
 | [Torsion and elliptic orbits for the rational Diophantine sextuple S3457](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/torsion3457/orbits.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/torsion3457/orbits.tex) |
 | [An eight-descent on the genus-two Jacobian of S3457](https://github.com/qqhgdkktu/mathematical-proofs/blob/research/tasks/diophantine-septuple/mixed3457/mixed.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/mixed3457/mixed.tex) |
 | [Denominator primes in a family of rational Diophantine sextuples](tasks/diophantine-septuple/density3457/density.pdf) | [TeX](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/tasks/diophantine-septuple/density3457/density.tex) |
@@ -88,6 +91,6 @@ The [research bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathemat
 
 ## Citation and review
 
-The [CSL-JSON bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/main/papers.json) gives the author, date, abstract and direct PDF link for each English paper. Cite the individual paper and the original problem source. For computations, include the commit you checked. For the collection, use [CITATION.cff](CITATION.cff).
+The [CSL-JSON bibliography](https://raw.githubusercontent.com/qqhgdkktu/mathematical-proofs/research/papers.json) gives the author, date, abstract and direct PDF link for each English paper. Cite the individual paper and the original problem source. For computations, include the commit you checked. For the collection, use [CITATION.cff](CITATION.cff).
 
 [Report a proof gap or suggest a problem](https://github.com/qqhgdkktu/mathematical-proofs/issues) · [Publication rules](AGENTS.md) · [History](HISTORY.md)

@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=14pt,headsep=25pt,footskip=32.8pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1B405B}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,unicode]{hyperref}
+\hypersetup{pdftitle={Quadratic height obstructions for five rational Diophantine sextuples},
+ pdfauthor={Mikita Aharodni},pdfsubject={An elliptic curve and a genus-two Jacobian in a common residue disk},
+ pdfkeywords={rational Diophantine septuple, S3457, quadratic Chabauty, Kummer surface, p-adic height}}
+\title{Quadratic height obstructions for five rational Diophantine sextuples}
+\author{Mikita Aharodni}
+\date{16 December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Quadratic heights and five Diophantine sextuples}
+\fancyhead[R]{\small Mikita Aharodni}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt plus .7pt minus .4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\station}[2]{\href{https://rstation.ai/problems/diophantine_septuple/papers/#1}{\emph{#2}}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\theorem}[2]{\par\addvspace{5pt}\textbf{Theorem #1 (#2).}\enspace}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\newcommand{\sq}{\Q^{\times 2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fq}{\F_p}
+\newcommand{\normal}{\mathcal P}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathop{\rm Sha}}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\vv}{\operatorname{v}}
+\newcommand{\old}[2]{\href{https://github.com/qqhgdkktu/mathematical-proofs/blob/7454373e17b3d401d1dff703380e11225e75d04a/tasks/diophantine-septuple/#1}{\emph{#2}}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\rule{\linewidth}{.8pt}}\par
+\vspace{9.3pt}
+{\LARGE\bfseries Quadratic height obstructions for five\\[1.5pt]
+rational Diophantine sextuples\par}
+\vspace{6pt}
+{\large An elliptic curve and a genus-two Jacobian in one residue disk\par}
+\vspace{9pt}
+{\large\bfseries Mikita Aharodni\par}
+\vspace{3.8pt}
+{\large\itshape 16 December 2026\quad\textbullet\quad Preprint for technical review\par}
+\vspace{11pt}
+
+\term{Abstract}We prove that five explicit rational Diophantine sextuples admit no seventh element of either sign. They arise from the odd multiples $3P,5P,7P,9P,11P$ of one point on an elliptic curve, translated by its rational subgroup of order three. For each sextuple the only rational number satisfying all six square conditions is zero. An elliptic sieve restricts the common parameter to one residue disk. On that disk we compare quadratic heights on an elliptic curve of rank one and a genus-two Jacobian of rank two. Their contributions away from the working prime cancel with weights $1,-2$. For the sextuple S3457 the two evaluations of the remaining coefficient give 22 and 56 modulo 83. A uniform error estimate excludes nonzero parameters at every depth. The proof uses exact computer calculations.
+
+\section{The fixed extension problem}
+A rational Diophantine tuple consists of distinct nonzero rationals whose pairwise products increased by one are rational squares. Dujella's Problem~3.2 \cite{duj} asks whether any such tuple has size seven. We begin with the ordered sextuple $T=(t_0,\ldots,t_5)$ given by
+\[
+\begin{aligned}
+(t_1,t_2,t_4)&=(-55/36,-27/20,5/9),\\
+ t_0&=-181808800736923360/103234096766200689,\\
+ t_3&=1472041960599823717/3004892616524890580,\\
+ t_5&=16496323485300585792/29072855521122340205.
+\end{aligned}
+\]
+All fifteen pair conditions hold. Put $\mathcal S=\{z^2:z\in\Q\}$, including zero.
+
+\theorem{1}{S3457}For this $T$ one has
+\begin{equation}
+ \boxed{\quad\{x\in\Q: 1+t_i x\in\mathcal S\ \text{for all }0\le i\le5\}=\{0\}.\quad}
+ \label{eq:main}
+\end{equation}
+In particular, $T$ admits no rational seventh entry of either sign. No bound on a numerator or denominator is imposed.
+
+\term{Previous bounds}The sieve in \cite{orbit} gives a lower bound of more than $10^{10446}$ digits for the absolute numerator of a hypothetical seventh element. The present argument uses only a small part of that sieve. Its purpose here is to control the local height corrections.
+
+\term{Choice of curves}The six-factor curve in \cite{oldpair} has Jacobian of rank between one and three. We use the product of the first five factors, together with the three factors indexed by $1,2,4$. A solution gives points on both curves at the same $x$. This is a quadratic Chabauty argument on their common cover. The sixth square condition enters through the sieve in Section~\ref{sec:sieve}. We use the same local parameter on both curves, with independent choices of the two signs.
+
+\term{Plan of the proof}The combined height is evaluated twice. Its global expression uses two independent classes on the Jacobian and one point on the elliptic curve. Its local expression uses the derivative of a polynomial in $x$. Section~\ref{sec:cancel} accounts for bad reduction, and Section~\ref{sec:height} justifies division by $x$ throughout the disk. Section~\ref{sec:orbit} treats the four other sextuples.
+\newpage
+
+\section{The two Mordell--Weil groups}
+\term{Elliptic curve}Put $A=601$, $B=-4469256$, $C=2857971600$ and write
+\begin{equation}
+ E:\quad Y^2=X^3+AX^2+BX+C=(X+2673)(X-972)(X-1100).
+\end{equation}
+Use $P=(0,53460)$ and $S=(1296,15876)$. At $X=1485x$ the cubic equals $53460^2\prod_{i\in\{1,2,4\}}(1+t_i x)$. We denote the corresponding point by $P(x)$ and take $P(0)=P$.
+
+\term{Anchor lemma \cite[Lemma 2]{anchors}}The points giving the three individual squares have abscissae $X(mP+jS)$ with $m$ odd and $j$ taken modulo three. Here $P$ generates the free quotient of $E(\Q)$ and $S$ has order three. We recall the certificate to specify the dependency completely.
+
+In the split two-descent with roots $e_1<e_2<e_3$, the differences are $3^6\cdot5,7^3\cdot11,2^7$. A prime in a square class occurs in two slots and divides the corresponding root difference. The signs are $(+,+,+)$ or $(+,-,-)$. Thus the candidate triples are
+\[
+ (fg,sf,sg),\quad f\in\{1,3,5,15\},\quad g\in\{1,7,11,77\},
+ \quad s\in\{\pm1,\pm2\}.
+\]
+For $X=u/b^2$ in lowest terms require $u-e_i b^2$ to be the indicated multiple of a square modulo $16,9,25$ with locally primitive $u,b$. The counts are $64,24,12,8$, including the branch images and the origin. Full rational two-torsion gives rank at most one. Reduction orders $12,24$ at $13,17$ give the torsion bound 12, attained by $E[2]$ and $S$.
+
+For $X=u/v$ reduced, let $H=\max(|u|,2048v)$ and $H(O)=1$. The two quartics for duplication and integral B\'ezout identities in \file{anchors.py} give
+\begin{equation}
+ H(Q)^4/K\le H(2Q)\le11H(Q)^4,\qquad K=3687195139194178502656 .
+\end{equation}
+Indeed, the two identities express a common integer times $u^7,v^7$ in the quartics. Their gcd on primitive inputs divides that integer. The weighted coefficient bounds after this cancellation give the lower estimate. Telescoping shows that the canonical limit of $4^{-j}\log_2 H(2^j Q)$ differs from $\log_2 H(Q)$ by a quantity in $[-\log_2 K/3,\log_2(11)/3]$. It is quadratic and torsion invariant. Evaluation at $16P$ gives a limit for $P$ strictly between 2 and 3. A proper generator below $P$ would have limit below 1 and $H^3<8K<2^{75}$. Enumerating the eight descent classes with $H\le 2^{25}$ gives 28 nonbranch abscissae. The four with $H(8Q)^3<K\,2^{192}$ are all killed by 6. This proves primitivity. Finally, the three square tests compare the descent image with that of $P$. The branch points fail them, so the coset is $P+2E(\Q)$.
+\newpage
+
+\term{A quintic}Write $y^2=\prod_{i=0}^4(1+t_i x)$. In the monic integral model put
+\begin{equation}
+ w=U+Vx,\quad z=Ly,\quad r_i=U-V/t_i,\qquad z^2=f(w)=\prod_{i=0}^4(w-r_i),
+ \label{eq:model}
+\end{equation}
+where
+\[
+\begin{aligned}
+ U&=45133581894727585138808133321450480861,\\
+ V&=-79486164496851751346059234754980748640,\qquad
+ L=\sqrt{V^5/\textstyle\prod_{i=0}^4t_i}>0.
+\end{aligned}
+\]
+Here $L$ and the five distinct $r_i$ are integers. Denote the Jacobian by $J$ and write $D(x)=[(w,z)-\infty]$. Take $D_0=D(0)$ and $D_1=D(t_5)$ with positive ordinates. These two classes are defined over $\Q$ by the pair conditions.
+
+\term{Rank bound}The split descent \cite{schaefer,stoll} injects $J(\Q)/2J(\Q)$ into five square classes of product one. The coordinates on the curve are $w-r_i$ with the derivative substituted in the zero slot at a branch point. The first four coordinates suffice. Outside the 56 primes dividing
+\[
+ \Delta=2^8\prod_{i<j}(r_i-r_j)^2
+\]
+the image is unramified by good reduction and the Kummer map at an odd prime. Thus the four free coordinates are supported on these primes and the sign.
+
+The local dimensions of $J(\Q_v)/2J(\Q_v)$ are 2 at infinity, 6 at 2 and 4 at each odd prime. Indeed, the six real branch points give four real components, and at finite places the rational two-torsion has order 16. The formal subgroup contributes the additional factor $2^2$ at 2. At every place the file \file{packet.json} supplies enough abscissae of local curve points to attain the indicated dimension. The checker verifies the square condition and row independence, so no search completeness assumption is involved.
+\begin{equation}
+\begin{array}{c|rrrr}
+ &\text{ambient}&\text{local span}&\text{global span}&\text{sum}\\ \hline
+ \dim_{\F_2}&456&228&228&450
+\end{array}
+\end{equation}
+The global columns use $-1$ and the 56 primes in each of four slots. Their joint localization has full column rank. The intersection therefore has dimension $228+228-450=6$. Subtracting $\dim J(\Q)[2]=4$ gives $\operatorname{rank}J(\Q)\le2$. The logarithms in Section~\ref{sec:slopes} prove that $D_0,D_1$ are independent. In particular these classes span $J(\Q)\otimes\Q$.
+
+\term{Scope}This rank calculation concerns the curve \eqref{eq:model} only. No rank assertion for the six-factor Jacobian is needed.
+\newpage
+\section{An elliptic sieve for the residue disk}\label{sec:sieve}
+The three outer entries $t_0,t_3,t_5$ are the abscissae of $5P+jS$, divided by 1485, for $j=0,1,2$ respectively. Use the anchor lemma and choose the sign of $P(x)$ below. This section compresses the sieve of \cite{orbit} to the congruences used here.
+
+\term{Test at a prime}At an odd prime of good reduction for $E$ away from 1485, let $(u:v)$ and $(u':v')$ be the reduced projective abscissae of $P(x)$ and one of the three outer points. Finite abscissae are written with denominator one, and infinity as $(1:0)$. A necessary condition is
+\begin{equation}
+                   1485^2 vv'+uu'\quad\text{is a square or zero}.
+\end{equation}
+Indeed a rational abscissa on this monic integral cubic has square denominator. At a pole the numerator is a square unit modulo the prime by the curve equation. Thus the stated projective normalization removes square factors only. All three tests are imposed.
+
+\term{Lifting the index}Start with $m$ odd modulo 12 and $j$ modulo three. Testing at $13,17,19,23,73$ and at $103,199,211,337$ leaves $(1,0)$ and $(-1,0)$. Choose the sign giving the former. Given $m\equiv1\bmod M$, a row of \file{packet.json} supplies a prime $q$ and pairs $(\ell,r)$ with $rP=O\bmod\ell$ and $r\mid Mq$. For each $1\le k<q$ at least one test fails for $(1+kM)P$. We may replace $M$ by $Mq$. The 49 rows after the seed use 110 tests. In particular $P(x)=mP$ with $m\equiv1\bmod M$ for the final $M$.
+
+\term{Depth}For each of 51 bad primes $\ell\le130468$ of \eqref{eq:model}, and for 83, a divisor $r\mid M$ puts $rP$ in the formal group at depth at least $s$. This is checked by reduction at good primes, and by the rational coordinates of $rP$ at $2,3,5,7,11$. Hence $(m-1)P$ has depth at least $e=s+v_\ell(M/r)$. If this point is $O$ then $x=0$. Otherwise write its coordinates as $(X_R,Y_R)$. The chord formula gives
+\[
+ 1485x=B/X_R+2C/X_R^2-106920Y_R/X_R^2 .
+\]
+Using $v_\ell(X_R)\le-2e$ and $2v_\ell(Y_R)=3v_\ell(X_R)$ gives the lower bound
+\begin{equation}
+ b_\ell=\min\{v_\ell(B)+2e,v_\ell(2C)+4e,v_\ell(106920)+e\}-v_\ell(1485).
+\end{equation}
+The 52 checks in \file{sieve.py} give $b_{83}\ge3$ and, for all these places,
+\begin{equation}
+ b_\ell\ge1,\quad b_\ell+v_\ell(t_i)>2v_\ell(2)\ (0\le i<5),\qquad
+ b_\ell+v_\ell(V)>v_\ell(2L).
+ \label{eq:depth}
+\end{equation}
+\newpage
+
+\section{Homogeneous coordinates and finite corrections}
+Use $k_E=(1,X)$ and the Kummer coordinates of Flynn \cite{flynn}. For two finite points $(w,z),(u,v)$ with $w\ne u$ the class of their sum minus $2\infty$ has coordinates
+\begin{equation}
+ k_J=\left(1,s,t,\frac{F_0(w,u)-2zv}{(w-u)^2}\right),
+ \quad s=w+u,\quad t=wu,
+\end{equation}
+where $f(w)=\sum_{j=0}^5 f_jw^j$ is monic and
+\[
+ F_0=2f_0+f_1s+2f_2t+f_3st+2f_4t^2+st^2 .
+\]
+The theta point $[(w,z)-\infty]$ has coordinates $(0,1,w,w^2)$. In either dimension write $g$ for the last coordinate index and $\mathbf e$ for the last unit vector, representing the origin.
+
+Use the symmetric biquadratic matrix $\mathcal B$ and duplication quartics $\delta$ with $\mathcal B(a,\mathbf e)=aa^t$ and $\delta(\mathbf e)=\mathbf e$. For rational lifts $a,b,u,v$ at $R,T,R+T,R-T$ put $u\odot v=(uv^t+vu^t)/2$. The addition law gives $u\odot v=c\,\mathcal B(a,b)$ for some $c\in\Q^\times$. For $E$, at $(z,x),(z',x')$ put $d=xz'+zx'$, $q=zz'$, $w=xx'$. The three entries in order $11,12,22$ are
+\[
+ (xz'-zx')^2,\quad (w+Bq)d+2Awq+2Cq^2,\quad (w-Bq)^2-4Cq(d+Aq).
+\]
+
+\term{Compatibility}The same scalar for the four doubled lifts is $c^4$:
+\begin{equation}
+       \delta(u)\odot\delta(v)=c^4\,\mathcal B(\delta a,\delta b).
+       \label{eq:compat}
+\end{equation}
+To see this, choose local nonvanishing lifts on the product of the two copies of the abelian variety. Each side gives the same projective map. Their scalar ratio is regular and invertible and is independent of every rescaling of the four lifts, by homogeneity. It is constant by properness and equals one at the origin.
+
+\term{A homogeneous valuation}For $a$ a lift at a finite prime $\ell$ set
+\begin{equation}
+ m_\ell(a)=\min_i v_\ell(a_i),\quad
+ \HH_\ell(a)=\lim_{j\to\infty}4^{-j}m_\ell(\delta^j a)
+            =m_\ell(a)+\mu_\ell(R).
+\end{equation}
+The error $\eps_\ell(R)=m_\ell(\delta a)-4m_\ell(a)$ is bounded by compactness on primitive lifts, since duplication has no base points in characteristic zero. Telescoping gives the limit and $\HH_\ell(da)=v_\ell(d)+\HH_\ell(a)$. Equivalently $\mu_\ell(R)=\sum_{j\ge0}4^{-j-1}\eps_\ell(2^j R)$. We use integral forms, so these corrections are nonnegative.
+\newpage
+
+\term{Addition}Measure a symmetric matrix by the minimum valuation of the coefficients of its quadratic form, including twice the off-diagonal entries. The content of $u\odot v$ is $m_\ell(u)+m_\ell(v)$ by Gauss's lemma, also at 2. On pairs of primitive lifts the content of $\mathcal B$ is bounded, since it is never zero as a matrix. Iterating \eqref{eq:compat}, dividing by $4^j$ and taking the limit gives
+\begin{equation}
+ \HH_\ell(u)+\HH_\ell(v)=2\HH_\ell(a)+2\HH_\ell(b)+v_\ell(c).
+ \label{eq:localadd}
+\end{equation}
+Define $a_0=\mathbf e,\ a_1=a,\ a_{2j}=\delta(a_j)$ and for $j\ge1$ set
+\begin{equation}
+ a_{2j+1}\odot a=\mathcal B(a_{j+1},a_j).
+ \label{eq:ladder}
+\end{equation}
+This determines $a_n$ uniquely and represents $nR$. Induction by \eqref{eq:localadd} gives $\HH_\ell(a_n)=n^2\HH_\ell(a)$.
+
+\term{Rationality and support}When a primitive lift reduces to $\mathbf e$ projectively, all its successive doubles are primitive, hence $\mu_\ell=0$. Every local point has a positive multiple in this open neighborhood of the origin by compactness of the local group. The multiplication identity therefore gives $\HH_\ell(a)\in\Q$ for rational lifts. For good odd primes the smooth models and duplication laws give zero correction on primitive lifts. Thus all sums of corrections below are finite. For $J$ we use the criterion $\eps_\ell=0\Rightarrow\mu_\ell=0$ of M\"uller and Stoll \cite[Theorem 3.10]{ms}. For $E$ we use the same implication for integral models \cite[proof of Proposition 4.5]{mse}. We do not assume minimality at 2.
+
+\term{Local constancy used here}If a lift of $T$ reduces to $\mathbf e$, then $\mu_\ell(R+T)=\mu_\ell(R)$. Indeed for primitive inputs the reduction of $\mathcal B(a,b)$ is a unit multiple of $aa^t$, of content zero. Taking primitive output lifts gives $v_\ell(c)=0$. Since $\mu_\ell(T)=0$, equation \eqref{eq:localadd} says that the sequence $\mu_\ell(R+jT)$ has zero second difference. It is bounded, hence constant.
+
+\term{Exact evaluation}Write $d=v_\ell(\Delta)$ for $J$ and use the elliptic Weierstrass discriminant for $E$. At a bad prime we use the bounds
+\begin{equation}
+ 0\le\eps_\ell\le d,\qquad
+ \operatorname{den}(\mu_\ell)\le
+ \begin{cases}
+  \max(2,\lfloor d^2/3\rfloor)&(J),\\
+  \max(2,d)&(E).
+ \end{cases}
+\end{equation}
+See \cite[Corollary 11.5 and Lemma 12.5]{ms} and \cite[Lemma 4.3]{mse}. For denominator bound $M'$ we take $k$ terms with $d/(3\cdot4^k)<1/(M')^2$. The interval from the partial sum to that sum plus $d/(3\cdot4^k)$ contains at most one fraction of denominator at most $M'$. The check starts with $kd+1$ digits, removes the common valuation at each doubling, and verifies interval membership exactly.
+\newpage
+
+\section{Cancellation on the common line}\label{sec:cancel}
+Write
+\[
+ j(x)=(0,1,U+Vx,(U+Vx)^2),\qquad e(x)=(1,1485x).
+\]
+We prove for any candidate $x$, at every $\ell\ne83$,
+\begin{equation}
+ \HH_\ell(j(x))-2\HH_\ell(e(x))
+        =\HH_\ell(j(0))-2\HH_\ell(e(0)).
+ \label{eq:cancel}
+\end{equation}
+All prime divisors of $1485V$ and of the elliptic discriminant divide $\Delta$, as checked by factor removal. Outside its support the two minima are $2\min(0,v_\ell(x))$ and $\min(0,v_\ell(x))$ and both corrections vanish. This cancellation also covers arbitrarily large prime divisors of a denominator.
+
+\term{Small bad primes}At the 51 primes in Section~\ref{sec:sieve} the minima are zero. The elliptic difference $P(x)-P$ lies in the formal subgroup by the sieve. Hence its projective lift reduces to the origin and the elliptic correction is unchanged.
+
+For $J$ choose the local sign with $y$ near 1. Equation \eqref{eq:depth} gives $v_\ell(y-1)>v_\ell(2)$, with the sign congruent to 1 modulo 4 at 2. Changing the sign of $D(x)$ has no effect on its Kummer coordinates. For $x\ne0$, the fourth coordinate of $D(x)-D_0$ is
+\begin{equation}
+ \frac{(z+L)^2}{(Vx)^2}+
+ \frac{F_0(w,U)-f(w)-f(U)}{(w-U)^2}.
+\end{equation}
+The second summand is integral since its numerator is divisible by $(w-U)^2$ over $\Z$. The first has negative valuation by \eqref{eq:depth}, since $v_\ell(z+L)=v_\ell(2L)$. The first three entries are integral. The difference therefore reduces on the Kummer surface to the origin, proving equality of the corrections.
+
+\term{Five remaining bad primes}These are
+\[
+       133271,\quad182747,\quad598903,\quad1807301,\quad2411342179 .
+\]
+Here $V,L,t_0,\ldots,t_4$ are units. The unique collision of roots has indices $(0,2)$ at the first prime, $(3,4)$ at the second, and $(0,3)$ at the last three. In each case we have $v_\ell(t_i-t_j)=1$. For a nonintegral $x$ the theta lift reduces to the origin. For integral $x$ a collision at $w$ would make both $1+t_i x$ and $1+t_j x$ divisible by $\ell^2$ since both are squares. Yet their difference has valuation one, as $x$ would be a unit. Thus $w$ is never a multiple root in reduction. The first coordinate of $\delta(j(x))$ is $4f(w)$ and the last is $f'(w)^2$ modulo $f(w)$. Duplication is primitive, so $\mu_\ell=0$, also at $x=0$. Both minima cancel as at good primes. This proves \eqref{eq:cancel}.
+\newpage
+\section{An estimate for every depth in the disk}\label{sec:height}
+We give the local precision argument because an isolated congruence modulo $83^2$ would leave points arbitrarily close to zero. Our construction uses the naive $p$-adic height limit of the type studied by Trip \cite{trip}, with the corrections included at the outset. Fix $p=83$ and use $\log_p(p)=0$. Both varieties have good reduction.
+
+\term{Formal coordinates}Let $G_i$ be the rational points in the formal group of depth at least $i$ at $p$. At the origin, the nonlast coordinates of the lift normalized by its last entry are integral analytic functions starting in degree at least two. For $E$ this follows from $1/X$. For $J$ it follows from the good reduction Kummer map and its invariance under inversion. Here is a local verification in the chosen coordinates.
+
+Translate by $D_0$. Near the pair $((U,L),\infty)$ the Abel map is an integral local isomorphism: the two columns of the differential in $dw/z,w\,dw/z$ are $(1,U)^t/L$ and $(0,2)^t$ for parameters $w-U,-w^2/z$ respectively. The lift near $D_0$ with second entry 1 is integral analytic by the explicit formulas. Near twice $(U,L)$ in the symmetric square, the Abel map is again a local isomorphism, since the divisor is nonspecial in reduction. The lift near $2D_0$ with first entry 1 is regular: $F_0-f(w)-f(u)$ and $(z-v)^2$ are both divisible by $(w-u)^2$ on the same local sheet. Apply $\mathcal B$ to $D_0+R,D_0$. Knowing the lift at $2D_0+R$ with first entry 1 recovers the other lift at $R$ by the first row of the symmetric product. At $R=O$ its last entry is $4f(U)$, a unit. Division by this entry is integral analytic. Inversion has differential $-1$, so invariance kills the linear terms.
+
+\term{Quadratic limit}For $R\in G_1$ with rational lift $a$, define
+\begin{equation}
+ L_p(R)=\log_p a_g-\sum_{\ell\ne p}\HH_\ell(a)\log_p\ell .
+ \label{eq:L}
+\end{equation}
+The lift cancels by the product formula for the rational scaling factor. For $R,T\in G_1$ let $a',b'$ be the lifts divided by their last entries. Equation \eqref{eq:localadd} gives the exact defect
+\begin{align}
+ &L_p(R+T)+L_p(R-T)-2L_p(R)-2L_p(T) \notag\\
+ &\hspace{35mm}=\log_p\mathcal B_{gg}(a',b').\label{eq:defect}
+\end{align}
+On $G_m\times G_m$, $m\ge1$, the right side belongs to $p^{4m}\Z_p$. Indeed, every nonconstant term in the normalized $\mathcal B_{gg}$ uses at least one nonlast coordinate from each argument by $\mathcal B(a,\mathbf e)=aa^t$. Each such coordinate is in $p^{2m}\Z_p$.
+\newpage
+
+If the two inputs change by elements of $G_n$, $n\ge m$, the change in each nonlast coordinate is in $p^{n+m}\Z_p$, by the same integral series. The change in \eqref{eq:defect} is therefore in $p^{n+3m}\Z_p$. For odd $p$ the logarithm on $1+p\Z_p$ preserves these valuation bounds.
+
+Apply \eqref{eq:defect} to $jR,R$, $1\le j<p$, with weights $p-j$. Summing second differences, using $L_p(O)=0$, gives
+\begin{equation}
+ Z(R)=L_p(pR)-p^2 L_p(R)\in p^{4m}\Z_p,\qquad
+ Z(R')-Z(R)\in p^{n+3m}\Z_p
+\end{equation}
+for $R\in G_m$ and $R'-R\in G_n$. Since $p^kG_m\subseteq G_{m+k}$, the series
+\begin{equation}
+ h_p(R)=\lim_{k\to\infty}p^{-2k}L_p(p^kR)
+       =L_p(R)+\sum_{k\ge0}p^{-2k-2} Z(p^k R)
+\end{equation}
+converges. The scaled defects in \eqref{eq:defect} tend to zero. Hence $h_p$ satisfies the parallelogram law and extends uniquely as a quadratic form to the rational group tensored with $\Q$, since $G_1$ has finite index. In the sum the first error term has valuation at least $4m-2$ and the first difference has valuation at least $n+3m-2$. Each subsequent lower bound increases by two.
+
+\term{Evaluation rule}Take $R$ with $NR\in G_1$ for an integer $N$ prime to $p$. Use the homogeneous ladder \eqref{eq:ladder}. We have proved
+\begin{align}
+ h_p(R)&=N^{-2}\log_p\big((a_N)_g\big)-\sum_{\ell\ne p}\HH_\ell(a)\log_p\ell+\eta_N(R),
+ \label{eq:formula}\\
+ \eta_N(R)&\in p^2\Z_p,\qquad
+ \eta_N(R')-\eta_N(R)\in p^{n+1}\Z_p\quad(R'-R\in G_n). \notag
+\end{align}
+This follows by applying the bounds with $m=1$ to $NR$ and $NR'$. In particular the possible denominator of a rational point creates no loss of precision in the last assertion.
+
+For $J$ use $N=746$ and for $E$ use $N=42$. Both $746D_i$ and $42P$ reduce to zero. The same holds for points with $x\equiv0\bmod p$ and signs chosen near the positive ordinates at zero. For these lifts \eqref{eq:ladder} determines each odd multiple by solving with a fixed coordinate equal to one, so the resulting entries are integral polynomials in $x$. For $v_p(x)=n\ge2$ the change in $N^{-2}\log_p\big((a_N)_g\big)$, divided by $x$ and reduced modulo $p$, is its derivative at zero. The constant term of the entry is a unit. Thus a test displacement of $p$ modulo $p^2$ suffices for this derivative, even if the proposed point lies much deeper.
+\newpage
+
+\section{Two evaluations of the slope}\label{sec:slopes}
+To give the arithmetic explicitly, write $[u]=\log_p(u)/p\bmod p$ for a $p$-adic unit. This is $(1-u^{p-1})/p\bmod p$, computed from $u\bmod p^2$. Use primitive integer lifts for the next table. For each row the local column is $N^{-2}[(a_N)_g]$ and the correction column is $\sum_{\ell\ne p}\mu_\ell(R)[\ell]$. The denominators of the listed corrections are prime to $p$.
+\begin{equation}
+\begin{array}{c|rrrr}
+ R & (a_N)_g\bmod p^2 & \text{local} & \text{correction} & h_p(R)/p\bmod p\\ \hline
+ D_0 & 2897 &28&25&3\\
+ D_1 & 3039 &26&26&0\\
+ D_0+D_1 & 1183 &70&74&79\\
+ D_0-D_1 & 3720 &33&23&10\\
+ P & 5685 &59&58&1
+\end{array}\label{eq:values}
+\end{equation}
+We use separate forms $h_J,h_E$ for the two groups. The last column checks the parallelogram identity $79+10\equiv2(3+0)$. At the displaced abscissa $x=p$ use the raw lifts $j(x),e(x)$. The local terms after division by $p$ are $55,3$, respectively. Both derivatives are therefore 27 modulo 83.
+
+\term{Logarithms}Use the abelian logarithm $\Log$ in the basis $dx/y,x\,dx/y$ of \eqref{eq:model} and $dX/Y$ on $E$. The values, divided by $p$, are
+\begin{equation}
+\begin{array}{c|cc}
+ & \Log(746D_i)/p & \Log(D_i)/p\\ \hline
+ i=0 &(21,33)&(62,50)\\
+ i=1 &(49,52)&(34,31)
+\end{array}
+\quad
+ \Log(P)/p=39 \qquad\text{in }\F_{83}.
+ \label{eq:logs}
+\end{equation}
+For a direct computation let $(w,z)$ represent $D_i$. Normalize $k(747D_i)$ by its second entry. The first entry vanishes modulo $p^2$. Subtract $(0,1,w,w^2)$ and divide the last two differences by $p$, obtaining $s,t$ modulo $p$. The logarithm of $746D_i$ divided by $p$ in the monic basis $dw/z,w\,dw/z$ is
+\[
+           (s/z,\ (t-ws)/z)=(a,b).
+\]
+Indeed the parameter $-w'^2/z'$ at infinity gives a first-order change of $2z$ in the last normalized coordinate and zero in the third, while motion along the curve gives $(1,2w)$ there. The change of basis is $(La/V,L(b-Ua)/V^2)$. In particular the second point has $y(t_5)=41\bmod83$, which must be included in this normalization. On $E$ the corresponding parameter at infinity is $-X/Y$ and the differential there has leading coefficient 2. Alternatively evaluate $X(43P)/(53460\cdot42p)$ modulo $p$.
+\newpage
+
+\term{Comparison}The two vectors in the last column of \eqref{eq:logs} have determinant 56 modulo 83. This proves independence, and the rank bound gives a basis over $\Q$. Assume now $x\ne0$ and take $n=v_p(x)\ge3$ from the sieve. Write in the groups tensored with $\Q$
+\begin{equation}
+ D(x)-D_0=\alpha D_0+\beta D_1,\qquad P(x)-P=\gamma P .
+\end{equation}
+The logarithms of the two differences, divided by $x$, reduce to $(1,0)$ and $1485/53460=1/36$ respectively. This follows by integration on the two disks at zero. In either disk the ordinate is a unit and a term of degree $k-1$ in the integrand contributes, after division by $x$, a multiple of $x^{k-1}/k$, zero modulo $p$ for $k\ge2$. Thus $(a,b,c)=p(\alpha,\beta,\gamma)/x$ is $p$-integral and satisfies
+\begin{equation}
+ \begin{pmatrix}62&34\\50&31\end{pmatrix}
+ \binom{a}{b}=\binom{1}{0},\qquad 36\cdot39 c=1
+ \quad\Longrightarrow\quad (a,b,c)=(5,8,71)\quad\text{in }\F_{83}.
+\end{equation}
+
+Write $\Delta_x h_J=h_J(D(x))-h_J(D_0)$ and define $\Delta_x h_E$ similarly. Quadraticity and \eqref{eq:values} give
+\begin{align}
+ \Delta_x h_J/x &\equiv 2\cdot5\cdot3+8(79-3-0)=57\pmod{83},\\
+ \Delta_x h_E/x &\equiv 2\cdot71\cdot1=59\pmod{83}.
+\end{align}
+Indeed $\alpha,\beta,\gamma$ have valuations at least $n-1$, so every quadratic remainder after division by $x$ has valuation at least $n-1$.
+
+On the other hand, subtract \eqref{eq:formula} at zero and use \eqref{eq:cancel} on the difference of the two heights with weights $1,-2$. The remaining error after division by $x$ is zero modulo 83. Hence the same quantity has two values:
+\begin{equation}
+ \frac{\Delta_x h_J-2\Delta_x h_E}{x}
+       \equiv 57-2\cdot59=22
+       \quad\text{and}\quad
+       27-2\cdot27=56 \pmod {83}.
+\end{equation}
+Their difference is $49\ne0$ in $\F_{83}$. This contradicts the assumption $x\ne0$. All six radicands at zero equal one. This proves Theorem~1. \done
+
+\term{Boundary of the argument}The proof of cancellation away from 83 uses all six square conditions. For example, $\mu_5(D_0)=8/5$ while $\mu_5(D_1)=0$. The point $D_1$ belongs to the five-factor curve and fails the sixth test. Applying the same cancellation to every rational point of that curve would be invalid.
+\newpage
+\section{Four further members of the elliptic family}\label{sec:orbit}
+For an odd integer $h$ with $|h|\ge3$, put
+\[
+ u_{h,j}=X(hP+jS)/1485\quad(0\le j<3),\qquad
+ V_h=\{-55/36,-27/20,5/9,u_{h,0},u_{h,1},u_{h,2}\}.
+\]
+Thus $V_{-h}=V_h$ and $V_5$ is S3457. The earlier uniform bound \cite[Theorem 3]{anchors} concerns the size of an extension. We apply the height comparison to four other indices. This requires an additional local argument at the boundary of \eqref{eq:depth}.
+
+\theorem{2}{Four more fixed sextuples}For $h=3,7,9,11$ the six entries of $V_h$ are distinct and nonzero and satisfy the fifteen pair conditions. For each of these indices,
+\begin{equation}
+ \boxed{\quad\{x\in\Q:1+tx\in\mathcal S\ \text{for all }t\in V_h\}=\{0\}.\quad}
+\end{equation}
+
+\textit{Proof.} Rational addition gives the entries, and comparison of integer squares verifies the assertions about $V_h$. Keep the anchors at $1,2,4$ and now set
+\[
+ (t_0,t_3,t_5)=(u_{h,0},u_{h,2},u_{h,1}).
+\]
+In each case we again omit $t_5$ in \eqref{eq:model}. In particular $V_3$ is S3597 in \cite{anchors}. To fix the integral models exactly, use the five ordered roots in \file{packet.json} of the respective directories \file{v3}, \file{v7}, \file{v9}, \file{v11}. Recover $V=(r_1-r_0)/(1/t_0-1/t_1)$, $U=r_0+V/t_0$ and take $L>0$ as in Section~2. The checker verifies the five identities and integrality. The symbol $V$ without a subscript continues to denote the scaling constant.
+
+\term{Descent}The columns in the following table are the number $s$ of bad primes, the ambient binary dimension, the two subspace dimensions and the dimension of their sum. Each list of witnesses has full local rank. The support is certified by division and primality tests, with Lucas certificates for the larger primes.
+\begin{equation}
+\begin{array}{c|r|rrrr}
+ h&s&\text{ambient}&\text{local}&\text{global}&\text{sum}\\ \hline
+ 3&27&224&112&112&218\\
+ 7&86&696&348&348&690\\
+ 9&106&856&428&428&850\\
+ 11&122&984&492&492&978
+\end{array}
+\end{equation}
+The four intersections have dimension six. All four Jacobians have rank at most two. The two logarithms below prove equality.
+
+\term{Sieve}Use the seed 211 for $h=3,9$ and 937 for $h=11$. At both primes $12P=O$ in reduction. For $h=7$ take the nine primes of Section~3. In each case the seed leaves $(\pm1,0)$. Use all three outer entries in each test and lift as before.
+\newpage
+
+\term{Local data}The next table gives the working prime $p$, the number of lifting rows, the test count after the seed and the resulting modulus. We use 101 for $h=7$ because 83 divides the quintic discriminant in that model.
+\begin{equation}
+\begin{array}{c|rrrr}
+ h&p&\text{rows}&\text{tests}&M\\ \hline
+ 3&83&18&22&3183385931819533440\\
+ 7&101&15&30&37848429178560\\
+ 9&83&14&15&118443124800\\
+ 11&83&14&15&177664687200
+\end{array}
+\end{equation}
+In all four cases $3\operatorname{lcm}(h-1,h+1)\mid M$. At every good $\ell\ge17$ for $E$ at which some outer entry is zero in reduction, $hP+jS$ reduces to $\pm P$. Hence the order of $P$ divides $3(h-1)$ or $3(h+1)$. This explains the short period witnesses even for large prime divisors of $V$.
+
+The $s$ bad primes and $p$ are partitioned as follows. The strict column includes $p$. All prime divisors of $1485V$ and of the elliptic discriminant occur in the bad set.
+\begin{equation}
+\begin{array}{c|rrrr}
+ h&\text{strict}&\text{boundary}&\text{simple collision}&b_p\\ \hline
+ 3&11&0&17&3\\
+ 7&7&23&57&3\\
+ 9&8&30&69&2\\
+ 11&8&42&73&2
+\end{array}
+\end{equation}
+At a strict prime we verify \eqref{eq:depth}. This includes 43 for $h=11$, where two pairs of roots collide. At a simple collision $\ell>13$, $V$ is a unit and only two roots agree in reduction. Their two entries are units with difference of valuation one. The argument of Section~\ref{sec:cancel} therefore applies. It needs no unit condition on the other entries. In particular at $\ell=97$ for $h=9$ we have $v_\ell(t_0)=-2$ and $v_\ell(L)=1$. The colliding indices are 1 and 3. The root at $U$ is simple.
+
+\term{Boundary lemma}At the remaining primes $\ell>13$ we have $v_\ell(V)=1$, $v_\ell(L)=2$ and $b_\ell=1$. The first two inequalities in \eqref{eq:depth} hold. Thus $v_\ell(t_i)\ge0$ for $0\le i<5$ and their sum is $5-4=1$ by \eqref{eq:model}. The four unit entries give roots reducing to $U$. Only $v_\ell(x)=1$ requires an argument. Put
+\[
+ R=-f_2-2Uf_3-4U^2f_4-6U^3,\qquad c=(z+L)^2/(Vx)^2 .
+\]
+Choose the sign near 1. Then $c$ is a unit. Reducing the difference lift in Section~\ref{sec:cancel} gives $(1,2U,U^2,R+c)$. Indeed $R$ is the value at $w=U$ of the integral second summand there. At each of these primes we have the polynomial identity
+\begin{equation}
+ \delta_1(1,2U,U^2,R+C)=4C^3\quad\text{in }\F_\ell[C].
+\end{equation}
+Substitute $(w-U)^4(w-r)$ in Flynn's first quartic, as in \file{boundary\_identity.py}. Independently, \file{orbit\_check.py} tests $C=0,1,2,3,4$, sufficient in degree at most four. The duplication of the difference has a unit entry.
+\newpage
+
+Write $T'=D(x)-D_0$. By \cite[Theorem 3.10]{ms} we have $\mu_\ell(T')=0$. To see why this suffices, take primitive lifts in \eqref{eq:localadd}. The integral matrix has nonnegative content, and the symmetric product of primitive outputs has content zero. Hence the scalar has nonpositive valuation. The bounded sequence $\mu_\ell(D_0+jT')$, $j\in\Z$, has nonpositive second differences. Its successive increments are nonincreasing and must vanish by boundedness in both directions. This proves constancy. The elliptic argument is unchanged. We have therefore proved \eqref{eq:cancel} with the indicated $p$ for every case.
+
+\term{Logarithms and heights}Section~\ref{sec:height} applies verbatim at either prime. In the next table $N_J,N_E$ are multipliers prime to $p$ putting the chosen points in the formal kernels. The logarithm columns are divided by $p$ in the basis used in Section~\ref{sec:slopes}.
+\begin{equation}
+\begin{array}{c|rr|ccr|c}
+ h&N_J&N_E&D_0&D_1&P&(a,b,c)\\ \hline
+ 3&8016&84&(75,46)&(77,23)&39&(21,41,71)\\
+ 7&8400&120&(16,64)&(38,65)&3&(81,43,29)\\
+ 9&6672&84&(34,30)&(22,11)&39&(67,21,71)\\
+ 11&7008&84&(51,20)&(0,18)&39&(70,79,71)
+\end{array}
+\end{equation}
+The reductions of the two Jacobian columns are independent in each row. Here $a,b,c$ solve the same linear systems as in Section~\ref{sec:slopes}, using the respective columns. The basis heights divided by $p$ and reduced modulo $p$ are
+\begin{equation}
+\begin{array}{c|rrrrr}
+ h&D_0&D_1&D_0+D_1&D_0-D_1&P\\ \hline
+ 3&42&72&70&75&1\\
+ 7&80&90&17&20&24\\
+ 9&66&57&58&22&1\\
+ 11&49&47&56&53&1
+\end{array}
+\end{equation}
+The corrections used here have denominators prime to the working prime. The first pair below gives the two global slopes, calculated by quadraticity. The second gives the two local slopes, calculated by displacement at $x=p$. In the last column we subtract the local combination from the global one, using weights $1,-2$ in both.
+\begin{equation}
+\begin{array}{c|rr|rr|r}
+ h&G_J&G_E&L_J&L_E&\text{difference}\\ \hline
+ 3&43&59&74&27&71\\
+ 7&18&79&45&90&96\\
+ 9&9&59&76&27&35\\
+ 11&48&59&37&27&30
+\end{array}
+\end{equation}
+For $v_p(x)\ge2$ the error after division by $x$ still vanishes modulo $p$. A nonzero $x$ would force zero in the last column. This proves Theorem~2. \done
+
+\term{Scope}The two theorems treat $h=\pm3,\pm5,\pm7,\pm9,\pm11$. The computation supplies neither a rank bound nor a nonzero first-order obstruction for general $h$.
+\newpage
+
+\section{Reproducibility and scope}
+For S3457 use Python 3.11 or later with assertions enabled. From this directory run
+\begin{verbatim}
+python3 -B check.py
+python3 -B jets83.py . S3457.csv
+python3 -B slopes.py --repeat
+lean Slope.lean
+\end{verbatim}
+The first command checks the input, the anchor lemma's arithmetic, the split descent, the 49 sieve rows, the finite corrections and both height calculations. The mixed-translation check uses the addition law along $D_0+jD_1$ and elliptic division polynomials. It obtains $30$ and $32$ for the global minus local contributions. Thus $30-2\cdot32=49$ modulo 83. Repetition at five formal depths is a numerical cross-check. The estimate in Section~\ref{sec:height} supplies the uniform argument.
+
+The second command differentiates over the dual numbers. It uses the same specialized Kummer biquadratics and finite corrections. The third uses an expanded sieve of 84 rows and 234 tests after the seed. It gives nonzero differences at all 39 selected primes, including $68\bmod71$, $49\bmod83$ and $38\bmod97$. Only the calculation at 83 is used for Theorem~1. An independent SageMath computation in \file{mumford\_check.py} recovers 49 using Mumford coordinates in place of the Kummer tables. The fourth command uses Lean 4.36.0 to check the final congruence system with supplied coefficients. Its obstruction theorem uses propositional extensionality and quotient soundness. The input arithmetic, geometry and height argument are outside this formalization.
+
+For Theorem~2 run \file{python3 -B orbit\_check.py 3}, then repeat with 7, 9 and 11. The analogous Lean checks are in \file{OrbitSlope.lean}. The command \file{sh verify.sh full} also repeats the five sieves and arithmetic checks with SageMath 10.10. See \file{README.md} and \file{AUDIT.md} for the data, the independent calculations and their shared assumptions.
+
+\term{Status}The argument does not evaluate the next Cassels--Tate pairing in \cite{oldpair} or decide the general septuple problem. AI systems assisted with the mathematics, code and internal review. This preprint is for technical review and has not been externally refereed.
+
+\begin{thebibliography}{10}\small
+\bibitem{duj} A. Dujella, \href{https://dujella.github.io/pdf/open2.pdf\#page=9}{Open problems on Diophantine $m$-tuples and elliptic curves}, Problem 3.2.
+\bibitem{anchors} M. Aharodni, \old{unbounded/extensions.pdf}{Local and global obstructions to extending rational Diophantine sextuples}, Lemma 2.
+\bibitem{orbit} M. Aharodni, \old{torsion3457/orbits.pdf}{Torsion and elliptic orbits for the rational Diophantine sextuple S3457}, Sections 1--3, 10.
+\bibitem{oldpair} M. Aharodni, \old{global3457/pairing.pdf}{A global Cassels--Tate pairing and the 16-Selmer group of S3457}.
+\bibitem{schaefer} E. F. Schaefer, 2-descent on the Jacobians of hyperelliptic curves, \emph{J. Number Theory} \textbf{51} (1995), 219--232.
+\bibitem{stoll} M. Stoll, Implementing 2-descent for Jacobians of hyperelliptic curves, \emph{Acta Arith.} \textbf{98} (2001), 245--277.
+\bibitem{flynn} E. V. Flynn, \href{https://people.maths.ox.ac.uk/flynn/arts/art5.pdf}{The group law on the Jacobian of a curve of genus 2}. See also the \href{https://people.maths.ox.ac.uk/flynn/genus2/kummer/}{Kummer formulas}.
+\bibitem{ms} J. S. M\"uller and M. Stoll, \href{https://arxiv.org/abs/1603.00640}{Canonical heights on genus two Jacobians}, Sections 3, 11--12.
+\bibitem{mse} J. S. M\"uller and M. Stoll, \href{https://arxiv.org/abs/1509.08748}{Computing canonical heights on elliptic curves in quasi-linear time}, Lemma 4.3.
+\bibitem{trip} M. T. Trip, \href{https://arxiv.org/abs/2309.08472}{A naive $p$-adic height on the Jacobians of curves of genus 2}, Sections 3--4.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+Orbit 3 prime 83
+Dimensions (224, 112, 112, 218, 6)
+Elliptic sieve rows and tests (excluding one seed test): 18 22
+m = 1 mod 3183385931819533440
+Simple collisions 17 with L divisible []
+Strict depths (prime, lower bound) [(2, 11), (3, 6), (5, 2), (7, 3), (11, 3), (13, 2), (17, 2), (19, 2), (73, 2), (83, 3), (103, 2)]
+Boundary checked by quartic interpolation 0 []
+Nonzero corrections [9, 9, 9, 10, 3]
+logs/p 75 46 77 23 39 heights/p 42 72 70 75 1 MW 21 41 71
+p NJ NE globalJ globalE localJ localE residue 83 8016 84 43 59 74 27 71
